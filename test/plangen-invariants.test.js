@@ -4,7 +4,8 @@
    not only for the weekly targets behind them:
    - V  volume: the sum of a week's runs stays at its target, rises by at most the level's step
         over the last full week, a deload week is easier, the taper shrinks; the long run keeps
-        its share of the actual week; the quality session is never longer than the long run;
+        its share of the actual week and goes above it only to draw level with the longest easy
+        run, which is never longer (since 4.4); neither is the quality session;
    - P  placement: no quality session or long run on, or directly next to, a demanding fixed
         commitment (the long run only the day before, and only when no calm day is left); two
         demanding sessions the plan builds never fall on consecutive days;
@@ -20,6 +21,9 @@
         the day before a match or race, never in the race week;
    - T  taper: the phase holds only weeks in which the volume falls, whatever the plan's length (since 4.4);
         strength and full quality sessions go on until then;
+   - L  the long run takes place in every week that leaves a day for it, at the price of the quality
+        session if need be (since 4.4);
+   - F  the note on what does not fit names a week exactly when its commitments leave no room (since 4.4);
    - W  one week built alone equals that week of the whole plan;
    - B  side races (B/C, since 4.2): one race session each, a B race with shakeout and a free day
         before, nothing demanding the day before or in the recovery days after, a C race instead of
@@ -125,8 +129,14 @@ function volumeViolations({ plan, event, units }, tag, under = false) {
       if (info.taper && !raceWeek && maxBuild && sum > maxBuild + 0.5) bad.push(`${tag} W${w}: taper ${sum} km above the build peak ${maxBuild}`);
       if (!info.taper && !info.deload && !walking) { lastFull = sum; maxBuild = Math.max(maxBuild, sum); }
       const long = list.find((u) => u.type === 'long');
-      if (long && sum >= 15 && !raceWeek && long.targetDistanceKm > cfg.longShare * sum + 1) {
-        bad.push(`${tag} W${w}: long run ${long.targetDistanceKm} of ${sum} km (share ${Math.round(cfg.longShare * 100)} %)`);
+      // Above its share the long run goes only as far as it draws level with the longest easy run (since 4.4)…
+      const easy = Math.max(0, ...list.filter((u) => (u.type === 'easy' || u.type === 'recovery') && !u.fixed && !runWalk(u)).map((u) => u.targetDistanceKm || 0));
+      if (long && sum >= 15 && !raceWeek && long.targetDistanceKm > Math.max(cfg.longShare * sum + 1, easy + 0.5)) {
+        bad.push(`${tag} W${w}: long run ${long.targetDistanceKm} of ${sum} km (share ${Math.round(cfg.longShare * 100)} %, longest easy run ${easy} km)`);
+      }
+      // …and no easy run is longer than the long run.
+      if (long && sum >= 15 && !raceWeek && easy > long.targetDistanceKm + 0.5) {
+        bad.push(`${tag} W${w}: easy run ${easy} km longer than the long run ${long.targetDistanceKm} km`);
       }
       const q = list.find((u) => (u.type === 'tempo' || u.type === 'interval') && !u.fixed);
       // Below 15 km every run of the week is 3–4 km long; the order of the runs means nothing there.
@@ -152,6 +162,46 @@ test('PLAN-V: also with fixed commitments – no week above its target, no jump,
     bad.push(...volumeViolations(makePlan({ key, level, days, hist, commitments: MASKS[mask] }), `${key}/${level}/${days}d/hist ${hist.weekKm || 0}/${mask}`, true));
   }
   report('volume with commitments', bad);
+});
+
+test('PLAN-V: plans of two and three weeks – levelling the runs keeps the week at its target', () => {
+  const bad = [];
+  for (const key of Object.keys(DIST)) for (const level of LEVELS) for (const days of DAYS) for (const weeks of [2, 3]) for (const raceDow of [1, 5, 6, 7]) for (const mask of ['none', 'football Tue+Thu']) {
+    const made = makePlan({ key, level, days, hist: { weekKm: 25, longKm: 12 }, commitments: MASKS[mask], weeks, raceDow });
+    const tag = `${key}/${level}/${days}d/${weeks} weeks/race on day ${raceDow}/${mask}`;
+    const targets = weekVolumes(made.plan, volumeConfig(made.plan, made.event, made.plan.paces || {}));
+    // Only weeks whose runs all lie before the last six days (those have their own lengths).
+    for (let w = 1; w <= made.plan.weeks; w++) {
+      const list = made.units.filter((u) => u.week === w && !u.fixed && RUN.has(u.type));
+      if (!list.length || list.some(runWalk) || diffDays(addDays(made.plan.startDate, w * 7 - 1), made.event.date) <= 6) continue;
+      const sum = runKm(list);
+      if (Math.abs(sum - targets[w].km) > 0.75) bad.push(`${tag} W${w}: ${sum} km of sessions, target ${targets[w].km}`);
+    }
+  }
+  report('short plans', bad);
+});
+
+test('PLAN-V: runs in the last six days hand nothing over to the long run before them', () => {
+  // Race on Saturday: the extra runs of the week before already lie in those days and stay short. If the
+  // long run took kilometres from them, the week would hold 16 km instead of its 14.
+  const { units } = makePlan({ key: '5k', level: 'leistung', days: 6, hist: { weekKm: 25, longKm: 12 }, commitments: MASKS['football Tue+Thu'], weeks: 3, raceDow: 6 });
+  assert.equal(runKm(units.filter((u) => u.week === 2)), 14);
+});
+
+test('PLAN-V: two extra runs of the same length hand over the kilometres of both', () => {
+  // Football took the day of the continuous run, so the extra runs are the longest easy ones; both get shorter.
+  const { plan, event, units } = makePlan({ key: '5k', level: 'einsteiger', days: 6, hist: { weekKm: 25, longKm: 12 }, commitments: MASKS['football Tue+Thu'], weeks: 2 });
+  assert.equal(weekVolumes(plan, volumeConfig(plan, event, plan.paces))[1].km, 20);
+  assert.equal(runKm(units.filter((u) => u.week === 1)), 20.5);
+});
+
+test('PLAN-V: no run takes longer than the time cap of the long run, also for slow runners', () => {
+  const { plan, event } = makePlan({ key: 'hm', level: 'leistung', days: 3, hist: { weekKm: 60, longKm: 22 } });
+  const slow = { ...plan, paces: planPaces({ distanceKm: 10, targetSec: 5100 }).zones };
+  const cap = volumeConfig(slow, event, slow.paces).longTimeCapKm;
+  const runs = generatePlanUnits(slow, event, {}).filter((u) => u.type === 'long' || u.type === 'easy').map((u) => u.targetDistanceKm || 0);
+  assert.ok(cap < 20, `the cap matters here (${cap} km)`);
+  assert.equal(Math.max(...runs), cap, 'both runs may get there, none beyond');
 });
 
 /* ---------------- P: placement next to fixed commitments ---------------- */

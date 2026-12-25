@@ -19,8 +19,12 @@ MIT licence they came with.
 
 - **Long race plans (30 weeks and more) keep strength and full tempo sessions until the volume really falls.** The
   taper phase was a fixed share of the plan: in a 48-week plan it took six weeks, while the volume only falls in the
-  last three. It now never lasts longer than those three weeks. Shorter plans stay exactly as they were. The app offers
-  to recalculate a running plan only where this changes something; nothing changes by itself.
+  last three. It now never lasts longer than those three weeks. Shorter plans keep their phases.
+- **The long run is the longest run of the week again.** In plans for 5 and 10 km with three run days an easy run was
+  longer than the long run in about nine weeks out of ten (22 and 15 km, for example), in half marathon plans in some
+  weeks. The easy run now hands kilometres over until both are about the same length. The week's total stays the same, and
+  its longest run gets shorter. Marathon plans hardly change.
+- For both, the app offers to recalculate a running plan only where this changes something; nothing changes by itself.
 
 ### Fixed
 

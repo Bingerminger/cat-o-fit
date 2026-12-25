@@ -217,13 +217,31 @@ export function currentPhases(plan) {
   return limitTaper(plan.phases, TAPER_MAX_WEEKS + (raceOnlyLastWeek(plan) ? 1 : 0));
 }
 
-/** Would "Recalculate from today" bring this plan newer logic? Generation 5 only changed plans whose taper phase was
-    too long: a plan of generation 4 is asked only while the weeks that would change are still ahead. */
+/** What "Recalculate from today" would bring this plan: null for nothing, else the reasons – ['logic'] for plans before
+    generation 4. Generation 5 changed only plans whose taper phase was too long ('taper') or whose easy runs outgrew the
+    long run ('long'): a plan of generation 4 is asked only while such weeks are still ahead. */
 export function planOutdated(plan, today) {
-  if (plan.gen === PLAN_GEN || planTooNew(plan)) return false;
-  if (plan.gen !== 4) return true;
+  if (plan.gen === PLAN_GEN || planTooNew(plan)) return null;
+  if (plan.gen !== 4) return ['logic'];
+  const why = [];
   const phases = currentPhases(plan);
-  return phases !== plan.phases && addDays(plan.startDate, phases[phases.length - 2].endWeek * 7 - 1) >= today;
+  if (phases !== plan.phases && addDays(plan.startDate, phases[phases.length - 2].endWeek * 7 - 1) >= today) why.push('taper');
+  if (easyOutgrowsLong(plan, today)) why.push('long');
+  return why.length ? why : null;
+}
+
+/** Is an easy run clearly (more than 1 km) longer than the long run in one of the coming full weeks? */
+function easyOutgrowsLong(plan, today) {
+  const weeks = new Map();
+  for (const u of plan.units || []) {
+    if (u.fixed || !['easy', 'recovery', 'long'].includes(u.type)) continue;
+    const w = u.week ?? weekOfPlan(plan, u.date);
+    if (addDays(plan.startDate, (w - 1) * 7) < today) continue;
+    const km = weeks.get(w) || { easy: 0, long: 0 }, kind = u.type === 'long' ? 'long' : 'easy';
+    km[kind] = Math.max(km[kind], Number(u.targetDistanceKm) || 0);
+    weeks.set(w, km);
+  }
+  return [...weeks.values()].some((km) => km.long && km.easy > km.long + 1);
 }
 
 function phasesOf(plan) {
@@ -432,7 +450,7 @@ export function volumeConfig(plan = {}, event = {}, pz = {}) {
   return {
     key, level, runDays, peak, start,
     step: WEEK_STEP[level],
-    longShare, longCapKm,
+    longShare, longCapKm, longTimeCapKm: Math.floor(timeCapKm * 2) / 2,
     peakLongKm: r05(Math.min(peak * longShare, longCapKm)),
     runWalkWeeks,
   };
@@ -544,9 +562,11 @@ function allocateWith(cfg, info, roles, phaseKey, qualityKm, walk, refit = false
   const nQ = roles.quality ? 1 : 0;
   const nRec = recovery ? 1 : 0;
   const rest = V - long - quality - recovery;
-  // The continuous run (Thu) remains the second-longest run; extra runs share the rest.
+  // The continuous run (Thu) remains the second-longest run; extra runs share the rest. The time cap
+  // of the long run holds for it as well.
+  const enduranceMax = Math.min(ENDURANCE_MAX[cfg.level], Math.max(3, cfg.longTimeCapKm));
   let endurance = nEnd
-    ? r05(clamp(nExtra ? Math.max(V * 0.2, rest * 0.4) : rest / nEnd, 3, ENDURANCE_MAX[cfg.level]))
+    ? r05(clamp(nExtra ? Math.max(V * 0.2, rest * 0.4) : rest / nEnd, 3, enduranceMax))
     : 0;
   let extra = nExtra ? r05(clamp((rest - endurance * nEnd) / nExtra, 3, 10)) : 0;
   const others = () => quality * nQ + recovery * nRec + extra * nExtra + endurance * nEnd;
@@ -561,9 +581,9 @@ function allocateWith(cfg, info, roles, phaseKey, qualityKm, walk, refit = false
   // within their limits (3 km up to their caps). The quality session and the long run stay.
   const upTo = (cap) => () => cap;
   const flex = [
-    { n: nEnd, min: 3, max: upTo(ENDURANCE_MAX[cfg.level]), get: () => endurance, set: (v) => { endurance = v; } },
-    { n: nExtra, min: 3, max: upTo(10), get: () => extra, set: (v) => { extra = v; } },
-    { n: nRec, min: 3, max: upTo(8), get: () => recovery, set: (v) => { recovery = v; } },
+    { role: 'endurance', n: nEnd, min: 3, max: upTo(enduranceMax), get: () => endurance, set: (v) => { endurance = v; } },
+    { role: 'extra', n: nExtra, min: 3, max: upTo(10), get: () => extra, set: (v) => { extra = v; } },
+    { role: 'recovery', n: nRec, min: 3, max: upTo(8), get: () => recovery, set: (v) => { recovery = v; } },
   ].filter((f) => f.n);
   const total = () => others() + long * (roles.long ? 1 : 0);
   for (let round = 0; round < (refit ? 4 : 2); round++) {
@@ -592,11 +612,26 @@ function allocateWith(cfg, info, roles, phaseKey, qualityKm, walk, refit = false
       && longTarget(cfg, info) >= need.longKm - 0.5 && need.longKm <= cfg.longCapKm) {
     const othersNeeded = (need.longKm * (1 - cfg.longShare)) / cfg.longShare;
     for (let guard = 0; guard < 100 && others() < othersNeeded; guard++) {
-      const f = flex.filter((x) => x.get() < Math.min(x.max() + 1, ENDURANCE_MAX[cfg.level])).sort((a, b) => a.get() - b.get())[0];
+      const f = flex.filter((x) => x.get() < Math.min(x.max() + 1, enduranceMax)).sort((a, b) => a.get() - b.get())[0];
       if (!f) break;
       f.set(f.get() + 0.5);
     }
     if (others() >= othersNeeded) long = need.longKm;
+  }
+  // No easy run is longer than the long run (since 4.4): with few run days its share leaves more
+  // kilometres to the continuous run than it has itself (10 km race, three days: 22 and 15 km). The
+  // longest easy run hands over until both are level – the week's total stays, its longest run gets
+  // shorter, in the taper too. That may take the long run above its distance cap (the easy run was
+  // above it already), never above its time cap (`enduranceMax`). Runs right before a race have their
+  // own lengths and take no part (`near`).
+  const near = info.near || new Set();
+  if (roles.long && !near.has('long')) {
+    for (let guard = 0; guard < 100; guard++) {
+      const f = flex.filter((x) => !near.has(x.role) && x.get() > Math.max(long, x.min)).sort((a, b) => b.get() - a.get())[0];
+      if (!f) break;
+      f.set(f.get() - 0.5);
+      long += 0.5 * f.n;
+    }
   }
   return { V, walk, long, quality, qualityBudget: budget, recovery, extra, endurance, fitTotal };
 }
@@ -1374,6 +1409,13 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
   // No strength in a B race's taper and the day before it, nor two days before a C race.
   const sideNoStrength = (d) => sides.some((r) => { const n = diffDays(d, r.date); return n >= -r.recovery && n <= (r.priority === 'B' ? r.taper + 1 : 2); });
   const sideHere = sides.filter((r) => r.date >= weekStart && r.date <= weekEnd);
+  // Runs in the last six days before the race or around a side race get their own lengths (nearRaceUnit).
+  const near = new Set();
+  for (const row of tpl) {
+    const d = dateOfDow(weekStart, row.dow);
+    if ((raceDate && diffDays(d, raceDate) <= 6) || sideOn(d) || sideDtr(d) != null || sideUneasy(d)) for (const x of row.units) near.add(x.role);
+  }
+  if (near.size) info = { ...info, near };
   let alloc = allocate(cfg, info, roles, phase.key);
   // The quality session is shaped first; the week's other runs are fitted around its real length
   // (otherwise its fixed warm-up and cool-down push a small week far above its target).

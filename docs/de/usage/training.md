@@ -67,7 +67,9 @@ So legst du dein Ziel an:
      für ein Ziel dahinter: In einer kleinen Woche bekommt die Qualitätseinheit ein kürzeres Ein- und
      Auslaufen oder wird ein lockerer Lauf mit Steigerungen, und kurze Zusatzläufe werden zu zügigem Gehen.
    - Der **Long Run** ist gedeckelt: als Anteil am Wochenumfang, auf höchstens ~2:30 h (Einsteiger)
-     bzw. ~3 h, und in den Wochen vor dem Rennen deutlich kürzer.
+     bzw. ~3 h, und in den Wochen vor dem Rennen deutlich kürzer. Kein lockerer Lauf ist länger als der
+     Long Run: Bei wenigen Lauftagen, wo dieser Anteil zu viel für den lockeren Lauf übrig ließe, sind
+     beide etwa gleich lang.
    - Die **Renneinheit** steht an deinem Wettkampftag – egal ob Samstag oder Ostermontag. Der Tag davor
      ist ein kurzer Shakeout, zwei Tage vorher ist frei (ein eingetragener fester Termin bleibt an seinem Tag).
    - **Einsteiger:innen** über 5 oder 10 km ohne Laufbasis starten mit **Lauf-Geh-Wechseln**

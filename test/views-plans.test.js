@@ -140,6 +140,33 @@ test('shorter plan from 4.3: the new logic would change nothing, so nothing is o
   assert.match(view.textContent, /Niveau Fortgeschritten/, 'the key facts are shown as for a current plan');
 });
 
+test('plan from 4.3 with easy runs longer than the long run: the recalculation is offered for that reason, and settles it', () => {
+  const ev = { id: 'e-10k', name: '10 km', date: addDays(todayStr(), 12 * 7), sport: 'run', distanceKm: 10, targetTime: '0:50:00' };
+  const old = storePlanOf43(ev);
+  const longest = (plan, week, types) => Math.max(0, ...plan.units.filter((u) => u.week === week && types.includes(u.type)).map((u) => u.targetDistanceKm || 0));
+  const render = () => { const view = setupShell(); plans.render(view, ev.id); return view.textContent; };
+  assert.doesNotMatch(render(), /Neue Planlogik verfügbar/, 'level runs: nothing to offer');
+  const plan = store.find('plans', old.id);
+  store.patch('plans', old.id, { units: plan.units.map((u) => (u.type === 'long' && u.week === 5 ? { ...u, targetDistanceKm: longest(plan, 5, ['easy', 'recovery']) - 3 } : u)) });
+  // The week concerned is over: too late, nothing to offer.
+  const shift = (days) => {
+    store.patch('events', ev.id, { date: addDays(ev.date, -days) });
+    store.patch('plans', old.id, { startDate: addDays(plan.startDate, -days), endDate: addDays(ev.date, -days) });
+  };
+  shift(42);
+  assert.doesNotMatch(render(), /Neue Planlogik verfügbar/);
+  shift(0);
+  const text = render();
+  assert.match(text, /In einigen Wochen ist ein lockerer Lauf länger als der Long Run\..* Vergangenes bleibt unverändert/);
+  assert.doesNotMatch(text, /Tapering früher als nötig/, 'only the reason that applies');
+  const updated = plans.updatePlanFromToday(store.find('plans', old.id), ev, {});
+  // (A week without a long run lies within six days of the race – depending on its weekday.)
+  const weeks = Array.from({ length: updated.weeks }, (_, i) => i + 1).filter((w) => longest(updated, w, ['long']));
+  assert.ok(weeks.length >= 9, `${weeks.length} weeks with a long run`);
+  for (const w of weeks) assert.ok(longest(updated, w, ['easy', 'recovery']) <= longest(updated, w, ['long']) + 0.5, `week ${w}`);
+  assert.doesNotMatch(render(), /Neue Planlogik verfügbar/);
+});
+
 test('long plan from 4.3 with only its last weeks left: too late for a change, nothing is offered', () => {
   const ev = { id: 'e-late', name: 'Marathon', date: addDays(todayStr(), 48 * 7), sport: 'run', distanceKm: 42.195, targetTime: '4:00:00' };
   const old = storePlanOf43(ev);

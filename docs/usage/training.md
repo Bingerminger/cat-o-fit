@@ -67,7 +67,9 @@ This is how you set your goal:
      behind them: in a small week the quality session gets a shorter warm-up and cool-down or becomes
      an easy run with strides, and short extra runs turn into brisk walks.
    - The **long run** is capped: as a share of the weekly volume, at about 2:30 h (beginners) or
-     about 3 h at most, and clearly shorter in the weeks before the race.
+     about 3 h at most, and clearly shorter in the weeks before the race. No easy run is longer than the
+     long run: with few run days, where that share leaves too much for the easy run, both end up about
+     the same length.
    - The **race session** falls on your race day – whether that is a Saturday or Easter Monday. The
      day before is a short shakeout, and two days before is a rest day (a fixed commitment you entered
      stays on its day).

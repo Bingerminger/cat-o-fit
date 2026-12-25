@@ -502,11 +502,16 @@ export function render(view, eventId) {
     ]));
   }
   // Legacy plan: new plan logic as an offer – never silently.
-  const outdated = !isProgram && planOutdated(plan, today);
+  const outdated = isProgram ? null : planOutdated(plan, today);
   if (outdated && event && (plan.endDate || '') >= today) {
+    const why = [];
+    if (outdated.includes('logic')) why.push(t('plans.newLogicText'));
+    if (outdated.includes('taper')) why.push(t('plans.newLogicTaper'));
+    if (outdated.includes('long')) why.push(t('plans.newLogicLong'));
+    if (!outdated.includes('logic')) why.push(t('plans.newLogicKeeps'));
     view.appendChild(el('div', { class: 'card mt-2', style: { borderLeft: '4px solid var(--accent)' } }, [
       el('div', { style: { fontWeight: '700', fontSize: '.9rem' }, text: t('plans.newLogic') }),
-      el('div', { class: 'muted', style: { fontSize: '.82rem', marginTop: '2px' }, text: plan.gen === 4 ? t('plans.newLogicTaper') : t('plans.newLogicText') }),
+      el('div', { class: 'muted', style: { fontSize: '.82rem', marginTop: '2px' }, text: why.join(' ') }),
       el('button', { class: 'btn btn--soft btn--block mt-2', onclick: () => openPlanSetup(event, { plan }) }, [icon('refresh'), t('plans.recalcPlanFromToday')]),
     ]));
   }
