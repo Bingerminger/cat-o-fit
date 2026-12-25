@@ -6,13 +6,13 @@
 # with an EMPTY instance: on first access the app walks you through the
 # initial setup (create an admin, optionally load demo data).
 # =============================================================================
-FROM php:8.4-apache
+FROM php:8.6-apache
 
-# zip for ZIP uploads of the Apple Health export (XMLReader is already included),
-# opcache for reasonable PHP performance on NAS hardware.
+# zip for ZIP uploads of the Apple Health export (XMLReader is already included).
+# OPcache (reasonable PHP performance on NAS hardware) is part of PHP itself since 8.5 – nothing to install.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libzip-dev \
-    && docker-php-ext-install -j"$(nproc)" zip opcache \
+    && docker-php-ext-install -j"$(nproc)" zip \
     && rm -rf /var/lib/apt/lists/*
 
 # Time zone (overridable: docker run -e TZ=Europe/Vienna …)

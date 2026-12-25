@@ -29,9 +29,10 @@ case "${CATOFIT_BASIC_AUTH:-}" in
     chown root:www-data "$PASSWD"
     chmod 640 "$PASSWD"
     # Exceptions: the container health check (local) and the health intake, which is protected
-    # by its own key (Health Auto Export). CATOFIT_BASIC_AUTH_ACTIVE tells api.php that the sign-in
-    # is in front of the app: it checks the action it really runs again, so the exception for the
-    # health intake can never cover another action.
+    # by its own key (Health Auto Export) – only at the API itself, the same query on any other address
+    # needs the sign-in. CATOFIT_BASIC_AUTH_ACTIVE tells api.php that the sign-in is in front of the
+    # app: it checks the action it really runs again, so the exception for the health intake can never
+    # cover another action.
     cat > "$AUTH_CONF" <<'EOF'
 SetEnv CATOFIT_BASIC_AUTH_ACTIVE 1
 <Location />
@@ -41,7 +42,7 @@ SetEnv CATOFIT_BASIC_AUTH_ACTIVE 1
     AuthUserFile /etc/apache2/cat-o-fit.passwd
     <RequireAny>
         Require ip 127.0.0.1 ::1
-        Require expr "%{QUERY_STRING} =~ /(^|&)action=health-ingest(&|$)/"
+        Require expr "%{REQUEST_URI} == '/api/api.php' && %{QUERY_STRING} =~ /(^|&)action=health-ingest(&|$)/"
         Require valid-user
     </RequireAny>
 </Location>

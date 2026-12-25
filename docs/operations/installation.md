@@ -27,7 +27,7 @@ No database, no build step and no Node.js needed.
 | What | At least | What for |
 |---|---|---|
 | **Docker** | a current version, amd64 or arm64 | Options 1 and 2, Unraid and CasaOS – the image brings everything else |
-| **or PHP** | **8.1** (tested with 8.4) | Option 3. With PHP 8.0 every save fails with “Server error” (saving needs `fsync`, which only exists from 8.1). |
+| **or PHP** | **8.1** (tested with 8.4 and 8.6) | Option 3. With PHP 8.0 every save fails with “Server error” (saving needs `fsync`, which only exists from 8.1). |
 | PHP extensions | `json` (standard); `XMLReader` for the full Apple Health import, `zip` (ZipArchive) for ZIP uploads; `curl` and `mbstring` for the online nutrition lookup | The app also starts without `XMLReader`/`zip` – only the import concerned then reports what is missing. |
 | Write access | to the `data/` folder | All data lives there as JSON files. |
 | Browser | a current Safari (iPhone/iPad), Chrome, Edge or Firefox | – |
@@ -49,7 +49,7 @@ Silicon or ARM. With Docker Compose: take the `docker-compose.yml` from the repo
 `docker compose up -d` – this pulls the ready-made image. **To build it yourself:**
 `docker compose build && docker compose up -d`.
 
-What the image brings: PHP 8.4 with all extensions, uploads up to 1 GB (full Apple Health import), a
+What the image brings: PHP 8.6 with all extensions, uploads up to 1 GB (full Apple Health import), a
 built-in health check (status shown in `docker ps`, for example), extra protection of `data/` against
 direct web access, and an empty first start with the first-time setup.
 
@@ -214,8 +214,9 @@ files; they are stored unencrypted (see [Privacy](privacy.md)).
 - **Docker:** switch on the built-in basic auth (see [Environment variables](#environment-variables))
   and expose the app only over HTTPS.
 - **Health ingest:** Health Auto Export and Shortcuts usually cannot cope with a sign-in in front –
-  `?action=health-ingest` is protected by its own key and should be exempted from the sign-in (the
-  built-in basic auth does that automatically).
+  `?action=health-ingest` is protected by its own key and should be exempted from the sign-in – only for
+  the path `/api/api.php`, not for every address with that query (the built-in basic auth does exactly
+  that).
 
 ---
 

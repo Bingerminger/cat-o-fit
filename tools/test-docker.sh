@@ -60,6 +60,13 @@ wait_healthy "$NAME-auth"; check "health check healthy (local ping passes)" $?
 B="http://127.0.0.1:$P2"
 req "$B/api/api.php?action=ping"; [ "$STATUS" = 401 ]; check "ping from outside without sign-in: 401" $? "$STATUS"
 req "$B/"; [ "$STATUS" = 401 ]; check "app without sign-in: 401" $? "$STATUS"
+# The exception for the health intake holds at the API only: the same query anywhere else needs the sign-in.
+for p in / /index.html /js/version.js /manifest.webmanifest /api/storage.php /api/api.php/x /API/api.php /tools/reset-pin.php; do
+  req "$B$p?action=health-ingest" --path-as-is; [ "$STATUS" = 401 ]; check "$p with the health intake's query, without sign-in: 401" $? "$STATUS"
+done
+for p in //index.html /api/../index.html /api/api.php/../../index.html /%69ndex.html; do
+  req "$B$p?action=health-ingest" --path-as-is; [ "$STATUS" != 200 ]; check "$p with the health intake's query, without sign-in: not served" $? "$STATUS"
+done
 req "$B/api/api.php?action=ping" -u "$USER_:$PASS"; [ "$STATUS" = 200 ]; check "with sign-in: 200" $? "$STATUS"
 req "$B/api/api.php?action=changes-all&user=u-1&since=sessions:0" -u "$USER_:$PASS"; [ "$STATUS" = 200 ] || [ "$STATUS" = 400 ]; check "with sign-in: the API answers" $? "$STATUS"
 for q in 'action=health-ingest&action=changes-all&user=u-1&since=sessions:0' \

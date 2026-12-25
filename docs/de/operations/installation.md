@@ -27,7 +27,7 @@ Eine Datenbank, ein Build-Schritt oder Node.js sind nicht nötig.
 | Was | Mindestens | Wofür |
 |---|---|---|
 | **Docker** | aktuelle Version, amd64 oder arm64 | Weg 1 und 2, Unraid und CasaOS – alles Weitere bringt das Image mit |
-| **oder PHP** | **8.1** (getestet mit 8.4) | Weg 3. Mit PHP 8.0 scheitert jedes Speichern mit „Serverfehler“ (die Speicherung braucht `fsync`, das es erst ab 8.1 gibt). |
+| **oder PHP** | **8.1** (getestet mit 8.4 und 8.6) | Weg 3. Mit PHP 8.0 scheitert jedes Speichern mit „Serverfehler“ (die Speicherung braucht `fsync`, das es erst ab 8.1 gibt). |
 | PHP-Erweiterungen | `json` (Standard); für den Apple-Health-Voll-Import `XMLReader`, für ZIP-Uploads `zip` (ZipArchive); für die Nährwertsuche im Netz `curl` und `mbstring` | Die App startet auch ohne `XMLReader`/`zip` – nur der jeweilige Import meldet dann, was fehlt. |
 | Schreibrechte | auf den Ordner `data/` | Dort liegen alle Daten als JSON-Dateien. |
 | Browser | aktuelles Safari (iPhone/iPad), Chrome, Edge oder Firefox | – |
@@ -48,7 +48,7 @@ Dann im Browser **http://localhost:8080** öffnen. Das Image läuft auf Intel/AM
 bzw. ARM. Mit Docker Compose: die `docker-compose.yml` aus dem Repo nehmen und `docker compose up -d`
 ausführen – das zieht das fertige Image. **Selbst bauen:** `docker compose build && docker compose up -d`.
 
-Was das Image mitbringt: PHP 8.4 mit allen Erweiterungen, Uploads bis 1 GB (Apple-Health-Voll-Import),
+Was das Image mitbringt: PHP 8.6 mit allen Erweiterungen, Uploads bis 1 GB (Apple-Health-Voll-Import),
 einen eingebauten Healthcheck (Status z. B. in `docker ps`), einen zusätzlichen Schutz von `data/`
 gegen direkten Webzugriff und einen leeren Erststart mit der Ersteinrichtung.
 
@@ -215,7 +215,8 @@ den Server betreibt, kann alle Dateien lesen; sie liegen unverschlüsselt (siehe
   und nur per HTTPS freigeben.
 - **Health-Eingang:** Health Auto Export und Kurzbefehle können eine vorgeschaltete Anmeldung meist nicht –
   `?action=health-ingest` ist durch seinen eigenen Schlüssel geschützt und sollte von der Anmeldung
-  ausgenommen werden (die eingebaute Basic Auth macht das automatisch).
+  ausgenommen werden – nur für den Pfad `/api/api.php`, nicht für jede Adresse mit dieser Abfrage (die
+  eingebaute Basic Auth macht genau das).
 
 ---
 
