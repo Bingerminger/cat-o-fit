@@ -100,7 +100,7 @@ sport-related layer.
 | Topic | Source |
 |---|---|
 | Football warm-up | FIFA 11+: Soligard T et al.: Comprehensive warm-up programme to prevent injuries in young female footballers. *BMJ* 337 (2008), a2469 |
-| Exercise illustrations | self-drawn, schematic animations of an on-screen instructor in time with the movement – they do not replace individual instruction |
+| Exercise illustrations | movements described for this project, shown by a 3D figure (MakeHuman, CC0) in the rhythm of the exercise – they do not replace individual instruction |
 | Workout music | generated on the device (Web Audio), no recordings by third parties; tempo follows the movement |
 | Announcements | synthetically spoken clips in every language, made with [Piper](https://github.com/OHF-Voice/piper1-gpl), one voice per language, only voices whose recordings are CC0, CC BY or public domain: German “Thorsten” ([Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), CC0), English “Cori” (LibriVox, public domain), French “Siwis” (SIWIS database, CC BY 4.0), Spanish “Davefx”, Italian “Paola”, Portuguese “Faber”, Dutch “Alex” ([Open Home Foundation voice datasets](https://github.com/OHF-Voice/voice-datasets), CC0); sources and links in [CREDITS](../../CREDITS.md#voice-clips) |
 

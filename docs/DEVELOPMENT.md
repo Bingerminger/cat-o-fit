@@ -372,42 +372,43 @@ Do **not** break these rules in the store (`storage.js`) and backend (`storage.p
   name + `ALIASES`, only at the start of a word – a “jump squat” is not a “squat”; `exercisesForUnit`
   returns `{ named, suggested, all }`). `test/exercises.test.js` enforces `caution` and `progression`
   (from `DETAIL_BY_ID`). 120 exercises, of which 8 prevention exercises as a football suggestion (`PREVENTION_IDS`).
-- **Animated exercises (since v3.22.0).** Every exercise has a movement sequence in `js/exercise-motions.js`
-  (`MOTIONS`, key = exercise ID; `test/exercise-motions.test.js` enforces the mapping in both
-  directions). A sequence is pure data: view (`side`/`front`), key poses (`keys`), start pose,
-  phases (`seq`: pose, duration in seconds, label, hint ≤ 44 characters, breathing), optionally an intro
-  (`intro`), sides (`alternate`/`each`), equipment (`props`) and the highlighted limbs
-  (`focus`). Exactly one of `reps` (repetitions) or `holdS` (hold exercise – which implies
-  `exercise.hold`). Every pass ends in the start pose. The poses are resolved by `js/motion-rig.js` (pure,
-  DOM-free): fixed limb lengths (`BODY`), floor at y = 0, two-segment inverse kinematics for targets
-  (`at`) or fixed angles (`a`); while blending, planted hands and feet stay put.
-  `js/motion-figure.js` draws tile still images from it (start faint, target pose strong) as an
-  SVG string and the animation as DOM that is built once and only repositioned per frame;
-  `js/motion-player.js` drives the preview and “Follow along” (`buildPlan`/`stateAt`: intro,
-  repetitions or time, side changes, pauses; sound via WebAudio, wake lock, reduced motion →
-  still image). A new exercise = catalogue entry + sequence; check it with
-  `node tools/motion-sheet.mjs --only <id>` (HTML contact sheet with single frames of both sides under
-  `.playwright-mcp/motion-sheet/`; with `PLAYWRIGHT_MODULE`, as for the render script, additionally as PNG).
-  Since v3.23.0 `js/coach-figure.js` draws the pose as an instructor figure (body with volume, clothing,
-  ponytail with follow-through, shadow; only shapes, drawn in `motion-figure.js`). `style: 'line'`
-  still gives the line figure. `viewBoxFor(m, aspect)` fits the frame to a stage.
+- **Exercises in motion.** Every exercise has a movement in `js/exercise-motions.js` (`MOTIONS`, key =
+  exercise ID; `test/exercise-motions.test.js` enforces the mapping in both directions). A movement is plain
+  data: a few postures (`keys`) in the words of `js/posture.js` – where feet and hands stand, how far a joint
+  bends, where the weight is –, the start posture, the phases of one repetition (`seq`: posture, duration in
+  seconds, label, cue ≤ 44 characters, breathing; `via` for postures passed on the way, `air` for a jump),
+  optionally a way in (`intro`), sides (`alternate`/`each`), equipment (`gear`) and the `muscles` that glow.
+  Exactly one of `reps` or `holdS` (hold exercise – which implies `exercise.hold`). Every pass ends in the
+  start posture.
+  - **No fixed joint angles from a picture.** `posture.js` solves a posture on the skeleton of the model that
+    shows it (`skeleton.js`: 62 joints; knees and elbows are hinges, the forearm turns about its length, the back
+    shares a bend over four segments). The same words therefore give a correct posture for every body.
+    `movement.js` moves between the postures: soft starts and stops without corners in the speed, planted feet and
+    hands stay where they are, in a jump gravity does the rest.
+  - **Three checks for a new or changed movement:** `node tools/motion-audit.mjs [id,id…]` measures every frame on
+    both bodies (joint ranges, sinking into the floor, slipping contacts, balance, jerks) – `test/movement.test.js`
+    runs the same measurement; `node tools/motion-sheet.mjs --only=<id>` draws the repetition in even steps
+    (`.playwright-mcp/motion-sheet/`); and then look at it moving, in the app.
+  - **Still pictures** of the tiles: `node tools/render-exercise-art.mjs` renders those whose movement changed
+    (`--all` after a change to figure, light or camera). `test/exercise-art.test.js` fails when a movement changed
+    and its pictures did not. Both tools need `PLAYWRIGHT_MODULE`, like the render script for the screenshots.
+  - `js/motion-player.js` drives the preview and “Follow along” (`buildPlan`/`stateAt`: way in, repetitions or
+    time, side changes, pauses; sound via WebAudio, wake lock). `js/motion-stage.js` shows it and lets the viewer
+    turn it. Without WebGL 2 the still picture stays; with reduced motion it stays until it is tapped.
 - **Follow along non-stop (since v3.23.0).** `js/show-program.js` (pure): `dosesFromText` reads amounts,
   rounds and round rest from the session description (`unit.description`; the text piece per exercise up to “·”
   or the end of the sentence, “A & B 8×/side” splits the amount), `programForUnit`/`programForWorkout` build the
   programme, `buildShow` the timeline (ready · work · switch · rest · roundRest). `beatPlan` puts
   every movement phase on half beats (fast ones on quarter beats) and every repetition on whole beats
   in the tempo range of the style; pauses last whole bars. `js/workout-show.js` is the full-screen view.
-  Since 4.2 the session plays on a **3D stage** (WebGL 1, no library): `js/body3d.js` lifts a solved pose
-  into space (`lift`; knees fold one way only, an arm the picture shortens in a side view points out to its
-  side, `top: true` lies down, `sit: { lean, twist }` is someone sitting towards the viewer),
-  `js/stage-rig.js retarget` fits it to the model's proportions (`model.rig` – never constants: the two
-  models differ), `js/stage-model.js poseSkeleton` poses the 23 bones. That port is checked against Blender
-  to the millimetre (`test/fixtures/trainer-pose.json`, `trainer-m-pose.json`). A model is a folder with
-  `trainer.json` (skeleton, meshes, rig measures), `trainer.bin` (vertex data, skin weights, the face shapes
-  `blink` and `smile` as sparse offsets) and textures; `stage-show.js TRAINERS` lists who can lead (a
-  model, or a colour variant of one). Check a new or changed exercise on the stage as well as in the
-  picture – a pose that reads well flat can bend a joint the wrong way in space. Without WebGL or with
-  reduced motion the session falls back to the drawn figure.
+  The session plays on the **stage** (WebGL 2, no library): `js/stage-flow.js` decides what the body does at a
+  time – the exercise, or the way from one to the next over postures everybody goes through (standing up,
+  kneeling, sitting down …) –, `js/stage-show.js` directs camera, light, cat and confetti, `js/stage-gl.js` draws.
+  Nothing there may use constants of one body: the models differ (`rig` holds the measures). A model is a folder
+  with `trainer.json` (skeleton, meshes), `trainer.bin` (vertex data, skin weights, the face shapes `blink` and
+  `smile`) and textures; `js/trainers.js` lists who can lead (a model, or a colour variant of one). Without
+  WebGL 2 the session shows the still pictures; with reduced motion the camera stands still, and light, trails
+  and confetti stay away – only the exercise moves.
   **Rules from the iPad test:** the clock is always the screen clock (the audio clock stands still on iOS at
   every interruption – the picture froze). The music plays pre-computed loops
   (`music.js renderLoop`, four bars, tail mixed in at the front) and locks in per section with the correct phase;

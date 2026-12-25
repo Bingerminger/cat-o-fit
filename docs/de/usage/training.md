@@ -494,10 +494,13 @@ bis zu Dehnungen für Rücken und Hüfte und den wichtigsten **Präventionsübun
 (Nordic Hamstring Curl, Copenhagen-Seitstütz, Clamshell, Monster Walk, Wadenheben mit gebeugtem Knie,
 Lauf-ABC, Fußgelenksprünge und das **Fußball-Aufwärmen nach FIFA 11+**).
 
-- **Jede Übung ist animiert.** Eine gezeichnete Vorturnerin zeigt die Bewegung im **Takt der
-  Ausführung** – etwa langsam absenken, kurz halten, zügig hochdrücken. Die arbeitenden Muskeln leuchten
-  in der Farbe der Kategorie, oben stehen die aktuelle Phase („Absenken“, „Halten“ …) und bei
-  einseitigen Übungen die Seite.
+- **Jede Übung bewegt sich.** Eine Figur mit echtem Körper zeigt die Bewegung im **Takt der
+  Ausführung** – etwa langsam absenken, kurz halten, zügig hochdrücken. Die **arbeitenden Muskeln
+  glühen**, ein Lichtring am Boden füllt sich mit der Wiederholung; oben stehen die aktuelle Phase
+  („Absenken“, „Halten“ …) und bei einseitigen Übungen die Seite.
+- **Von allen Seiten ansehen:** Drehe die Figur mit dem Finger, der Maus oder den Pfeiltasten. Unter
+  **„Figur“** wählst du, wer die Übungen zeigt (Blond · Rot · Mann) – auch auf den Bildern der Bibliothek
+  und in der durchgehenden Sitzung.
 - **Mitmachen:** Im Detail stellst du Wiederholungen (bei Halteübungen Sekunden) und Sätze ein und
   tippst auf **„Mitmachen“**. Die Animation zählt mit („Satz 1 von 3 · Wdh. 4 von 12“), zeigt einen
   kurzen **Technik-Hinweis** und wann du **ein- und ausatmest**, hält die Pause zwischen den Sätzen und
@@ -508,8 +511,8 @@ Lauf-ABC, Fußgelenksprünge und das **Fußball-Aufwärmen nach FIFA 11+**).
 - Dazu gibt es eine **Schritt-für-Schritt-Anleitung**, die beanspruchten **Muskelgruppen**, das nötige
   **Equipment**, die **Schwierigkeit**, einen **Tipp**, wie du sie **steigerst**, und wann du
   **vorsichtig** sein solltest.
-- Ist auf deinem Gerät **„Bewegung reduzieren“** eingeschaltet, siehst du ein Standbild aus Start- und
-  Zielpose; Antippen spielt die Animation ab.
+- Ist auf deinem Gerät **„Bewegung reduzieren“** eingeschaltet, siehst du ein Standbild mit Start und Ziel
+  der Bewegung; Antippen spielt sie ab. Auf Geräten ohne WebGL 2 bleibt es beim Bild.
 - Oben **suchen** (Name, Muskelgruppe oder gängige Bezeichnung wie „Lunges“), nach **Kategorie**
   (Kraft/Rumpf/Beweglichkeit/Kondition) **und** zusätzlich nach **Körperregion** filtern
   (Rücken · Hüfte · Bauch · Beine · Oberkörper).
@@ -529,7 +532,7 @@ Lauf-ABC, Fußgelenksprünge und das **Fußball-Aufwärmen nach FIFA 11+**).
   den Vorschlägen von Kraft- bzw. Beweglichkeitseinheiten vorn; Sätze, Bestwerte und Bestleistungen
   funktionieren wie bei jeder Übung.
 
-> Die Animationen sind bewusst schematisch – sie zeigen Ablauf und Takt der Grundbewegung und ersetzen
+> Die Figur zeigt Ablauf und Takt der Grundbewegung und ersetzen
 > keine individuelle Anleitung. Bei Schmerzen oder Unsicherheit lieber fachkundig anleiten lassen.
 
 <br clear="all" />
@@ -570,14 +573,16 @@ behält das ruhige Tempo, in dem ihre Übungen geschrieben sind) und die **Figur
   Die Kamera geht mit – weit zum Auftakt, nah bei der Arbeit, in den Pausen einmal um den Ort. Groß
   daneben stehen Name, Wiederholung bzw. Restzeit, ein kurzer Technik-Hinweis und die Atmung, darunter
   **„Danach“** mit der nächsten Übung.
-- **Drei Looks** zum Umschalten, während es läuft (der Funkel-Knopf in der Steuerleiste): natürlich am
-  Strand, eine Nacht-Arena mit farbigem Licht oder gezeichnet mit Tuschelinie im Comic-Studio.
+- **Drei Looks** zum Umschalten, während es läuft (der Funkel-Knopf in der Steuerleiste): das Studio in
+  der Farbe der Übung, ein Strand im Abendlicht oder eine Nacht-Arena, die mit der Musik pulsiert.
 - **Die Katze turnt mit:** Sie springt, wenn die Figur springt, geht bei jeder Kniebeuge mit nach
   unten, legt sich bei Bodenübungen lang, streckt sich in den Pausen und tanzt am Ende.
 - Punkte, eine Combo und Sterne zählen mit, was du schaffst – nur für diese Sitzung; gespeichert wird
   davon nichts.
-- Ist **Bewegung reduzieren** eingeschaltet oder kann das Gerät keine 3D-Grafik, zeigt die Sitzung
-  stattdessen die gezeichnete Vorturnerin der Übungs-Bibliothek und sagt das dazu.
+- Zwischen zwei Übungen geht die Figur den Weg, den ein Mensch nimmt: Wiederholung beenden, aufstehen,
+  sich drehen, hinübergehen, wieder in Position kommen.
+- Ist **Bewegung reduzieren** eingeschaltet, steht die Kamera still und nur die Übung selbst bewegt sich.
+  Kann das Gerät keine 3D-Grafik, zeigt die Sitzung stattdessen Bilder der Übungen und sagt das dazu.
 - In der **Pause** siehst du schon, was kommt (mit Probe-Wiederholung bzw. dem Weg in die Position);
   bei einseitigen Übungen gibt es einen eigenen **Seitenwechsel**, zwischen den Runden eine längere Pause.
 - **Musik:** ein Beat, der zur Übung passt – kräftig bei Kraft, ruhiger bei Rumpf, flächig bei

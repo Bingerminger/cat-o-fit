@@ -48,7 +48,7 @@ the source next to the switch and under "About & legal".
 |---|---|---|
 | Recipe ideas (48 dishes) | compiled for Cat-O-Fit; nutrition values calculated from the ingredients | AGPL-3.0-or-later (like the code) |
 | Nutrition table of the "estimate" helper | rounded averages per 100 g or ml, compiled for Cat-O-Fit | AGPL-3.0-or-later |
-| Exercise graphics | self-drawn, symbolic stick figures | AGPL-3.0-or-later |
+| Exercise pictures in `assets/exercises` | rendered from the trainer models below in the movements of this project (`tools/render-exercise-art.mjs`) | AGPL-3.0-or-later |
 | Voice clips in `assets/voice` (7 languages) | synthetically spoken with Piper, see [Voice clips](#voice-clips) | per voice: CC0, CC BY 4.0 or public domain |
 | Icons | self-drawn (see below) | AGPL-3.0-or-later |
 | Screenshots in `docs/assets` | generated from the app with sample data | AGPL-3.0-or-later |
@@ -56,10 +56,11 @@ the source next to the switch and under "About & legal".
 
 ## Trainer models
 
-The figures that lead the follow-along session on the 3D stage (`assets/trainer/`, `assets/trainer-m/`)
+The figures that show the exercises and lead the follow-along session (`assets/trainer/`, `assets/trainer-m/`)
 are humans generated with **[MakeHuman](http://www.makehumancommunity.org)** through the Blender
-extension MPFB 2: base mesh, skin, hair, eyes, shoes and the face shapes are MakeHuman assets released
-as **CC0**; body shape, face, colours and the painted sportswear are settings of this project. Each
+extension MPFB 2: base mesh, skin, hair, eyes and the face shapes are MakeHuman assets released
+as **CC0**; body shape, face and colours are settings of this project, sportswear and shoes are its own
+work (the shoes follow the form of a CC0 pair). Each
 folder has a `CREDITS.md` that lists every file with its source asset and licence. Nothing comes from a
 game, an avatar service or a motion library; the movement is this project's own exercise data.
 

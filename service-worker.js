@@ -10,7 +10,7 @@
  * On every version increase the old cache is discarded.
  */
 
-const VERSION = 'catofit-v122';
+const VERSION = 'catofit-v123';
 // Cache name unique per deployment path: production (/cat-o-fit/) and acceptance
 // (/cat-o-fit-acc/) live on the SAME origin and would otherwise share the
 // CacheStorage – then the app shell of one environment ends up in the other.
@@ -134,21 +134,23 @@ const SHELL_ASSETS = [
   './js/exercises.js',
   './js/exercise-art.js',
   './js/exercise-motions.js',
-  './js/motion-rig.js',
-  './js/motion-figure.js',
+  './js/skeleton.js',
+  './js/posture.js',
+  './js/movement.js',
+  './js/motion-timeline.js',
+  './js/trainers.js',
   './js/motion-player.js',
-  './js/coach-figure.js',
+  './js/motion-stage.js',
   './js/audio.js',
   './js/music.js',
   './js/show-program.js',
-  './js/body3d.js',
   './js/stage-mesh.js',
   './js/stage-gl.js',
   './js/stage-worlds.js',
   './js/stage-show.js',
-  './js/stage-body.js',
   './js/stage-rig.js',
-  './js/stage-model.js',
+  './js/stage-view.js',
+  './js/stage-flow.js',
   './js/workout-show.js',
   './js/workouts.js',
   './js/voice.js',

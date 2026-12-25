@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { MOTIONS } from '../js/exercise-motions.js';
 import { findExercise } from '../js/exercises.js';
 import { buildPlan, stateAt, defaultsFor, sideLabel, mountPlayer } from '../js/motion-player.js';
-import { cycleDuration } from '../js/motion-rig.js';
+import { cycleDuration } from '../js/motion-timeline.js';
 
 beforeEach(() => { globalThis.document.body.childNodes = []; });
 

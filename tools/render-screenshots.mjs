@@ -492,17 +492,17 @@ async function renderFlow({ page, h, server, lang }) {
     }
   }
   // Follow along non-stop, landscape on the iPad: paused in the middle of the first squat. The session plays on
-  // the 3D stage – the one view that is rendered with motion allowed (with reduced motion it shows the drawn figure).
+  // the 3D stage – the one view that is rendered with motion allowed (with reduced motion the stage stays calm).
   await page.setViewportSize({ width: TABLET.height, height: TABLET.width });
   if (h.wanted('ipad-42-non-stop')) {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.evaluate(`(async () => {
-      const [{ openShow }, { programForWorkout }, { findWorkout }, { loadTrainer }] = await Promise.all([import('/js/workout-show.js'), import('/js/show-program.js'), import('/js/workouts.js'), import('/js/stage-model.js')]);
+      const [{ openShow }, { programForWorkout }, { findWorkout }, { loadTrainer }] = await Promise.all([import('/js/workout-show.js'), import('/js/show-program.js'), import('/js/workouts.js'), import('/js/trainers.js')]);
       const s = document.createElement('style'); s.textContent = '.show__paused { display: none !important; }'; document.head.appendChild(s);
       await loadTrainer().catch(() => {});
       const run = openShow(programForWorkout(findWorkout('ganzkoerper'))).start();
       const work = run.show.segs.find((x) => x.kind === 'work');
-      run.seek(work.t0 + 2.2);
+      run.seek(work.t0 + 0.9);
       // Let the body settle into the squat for a moment, then hold the picture.
       await new Promise((r) => setTimeout(r, 700));
       run.toggle();

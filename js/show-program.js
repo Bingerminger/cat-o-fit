@@ -14,7 +14,7 @@
 import { findExercise, exerciseMentions, exercisesForUnit } from './exercises.js';
 import { findWorkout } from './my-library.js';
 import { MOTIONS } from './exercise-motions.js';
-import { cycleOf, introOf } from './motion-rig.js';
+import { cycleOf, introOf } from './motion-timeline.js';
 import { STYLES, styleFor } from './music.js';
 import { t as tr, tVariants } from './i18n.js';
 

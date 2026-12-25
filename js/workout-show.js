@@ -2,7 +2,7 @@
    workout-show.js — follow along continuously: full-screen session like a video.
 
    Overview (exercises, rounds, rest, music, voice) → "Let's go" → the
-   demonstrator figure does each exercise in time; in between a rest with a preview of
+   trainer on the 3D stage (stage-show.js) does each exercise in time; in between a rest with a preview of
    the next exercise, side change, round break – all without tapping. Large
    enough for the iPad on the floor: name, counter, hint and "Up next".
 
@@ -19,11 +19,10 @@
 import { el, icon, segmented, toast, localizeUnits } from './ui.js';
 import * as store from './storage.js';
 import { categoryMeta, loadExerciseTexts } from './exercises.js';
-import { exerciseArt } from './exercise-art.js';
-import { mountFigure } from './motion-figure.js';
-import { frameAt } from './motion-rig.js';
-import { mountStage, LOOKS, TRAINERS, DEFAULT_TRAINER } from './stage-show.js';
-import { loadTrainer } from './stage-model.js';
+import { exerciseArt, keepPictures, repaintPictures } from './exercise-art.js';
+import { phaseAt } from './motion-timeline.js';
+import { mountStage, LOOKS, DEFAULT_LOOK } from './stage-show.js';
+import { trainerOf, loadTrainer } from './trainers.js';
 import { stageError } from './stage-gl.js';
 import { buildShow, showStateAt, doseLabel, nextWorkAfter } from './show-program.js';
 import { createMusic } from './music.js';
@@ -33,8 +32,10 @@ import { doseKeys, preloadClips, sayClips } from './voice.js';
 import { t, tp } from './i18n.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
-/** The 3D stage is for devices that can draw it and people who have not asked for less motion. */
-const wantsStage = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** The stage needs a browser that can draw it (the tests run without one). */
+const inBrowser = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function';
+/** Someone who has asked for less motion sees the exercises and nothing else move: no camera moves, trails or confetti. */
+const calmly = () => inBrowser() && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** How much faster than written the exercises run. */
 const PACES = { calm: 1, brisk: 1.4, fast: 1.8 };
 const mmss = (s) => { const v = Math.max(0, Math.ceil(s)); return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`; };
@@ -110,8 +111,8 @@ export function openShow(program, { onFinish = null } = {}) {
   let rest = program.rest;
   // Workouts start brisk, like a video to follow along; a plan session keeps the calm tempo its exercises are written in.
   let pace = PACES[prefs.showPace] ? prefs.showPace : (program.format === 'interval' ? 'brisk' : 'calm');
-  // Who leads the session on the 3D stage.
-  let trainer = TRAINERS[prefs.showTrainer] ? prefs.showTrainer : DEFAULT_TRAINER;
+  // Who leads the session – and stands on the pictures of the exercises.
+  let trainer = trainerOf(prefs.showTrainer);
 
   const root = el('div', { class: 'show', role: 'dialog', 'aria-modal': 'true', 'aria-label': localizeUnits(program.title) });
   document.body.appendChild(root);
@@ -141,7 +142,7 @@ export function openShow(program, { onFinish = null } = {}) {
   function overview() {
     root.innerHTML = '';
     // Fetch the trainer model while the overview is read, so the stage has it when the session starts.
-    const fetchTrainer = () => { if (wantsStage()) loadTrainer(TRAINERS[trainer].base).catch(() => { /* the stage reports it when it starts */ }); };
+    const fetchTrainer = () => { if (inBrowser()) loadTrainer(trainer).catch(() => { /* the stage reports it when it starts */ }); };
     fetchTrainer();
     const current = () => ({ ...program, rounds, rest, pace: PACES[pace] });
     const total = el('span', { class: 'show-ov__total' });
@@ -169,12 +170,11 @@ export function openShow(program, { onFinish = null } = {}) {
       segmented([{ value: 'calm', label: t('workoutShow.paceCalm') }, { value: 'brisk', label: t('workoutShow.paceBrisk') }, { value: 'fast', label: t('workoutShow.paceFast') }], pace,
         (v) => { pace = v; store.setSetting('showPace', v); paint(); }, { label: t('workoutShow.pace') }),
     ]);
-    // The figure is a choice of the 3D stage; where that is off (reduced motion, no WebGL), there is nothing to choose.
-    const figure = wantsStage() ? el('div', { class: 'show-ov__stepper' }, [
+    const figure = el('div', { class: 'show-ov__stepper' }, [
       el('span', { class: 'show-ov__label', text: t('workoutShow.trainer') }),
       segmented([{ value: 'blond', label: t('workoutShow.trainerBlond') }, { value: 'red', label: t('workoutShow.trainerRed') }, { value: 'male', label: t('workoutShow.trainerMale') }], trainer,
-        (v) => { trainer = v; store.setSetting('showTrainer', v); fetchTrainer(); }, { label: t('workoutShow.trainer') }),
-    ]) : null;
+        (v) => { trainer = v; store.setSetting('showTrainer', v); fetchTrainer(); repaintPictures(); keepPictures(); }, { label: t('workoutShow.trainer') }),
+    ]);
     const voice = el('button', { class: `show-ov__toggle${voiceOn ? ' is-on' : ''}`, type: 'button', 'aria-pressed': String(voiceOn), disabled: !canSpeak(), onclick: () => {
       voiceOn = !voiceOn; store.setSetting('showVoice', voiceOn);
       voice.classList.toggle('is-on', voiceOn); voice.setAttribute('aria-pressed', String(voiceOn));
@@ -204,6 +204,7 @@ export function openShow(program, { onFinish = null } = {}) {
       ]),
     ]));
     paint();
+    keepPictures();
   }
 
   function musicHint() {
@@ -223,7 +224,7 @@ export function openShow(program, { onFinish = null } = {}) {
     let finished = false;
     let raf = 0; let lastNow = null; let errLogged = false;
     let segIndex = -1;
-    let fig = null; let figItem = -1; let fitted = false;
+    let shown = -1;         // the exercise whose colour and picture the stage has
     let lastCue = '';
     let cued = -1;          // section whose music is already scheduled
     let phase = null;       // { index, audioAt }: downbeat of the section on the audio clock
@@ -235,18 +236,16 @@ export function openShow(program, { onFinish = null } = {}) {
     if (voiceOn) preloadClips(['done', ...show.segs.flatMap((s) => voiceLines(s, show).flatMap((l) => l.keys))]);
 
     root.innerHTML = '';
-    const svg = document.createElementNS(SVGNS, 'svg');
-    svg.setAttribute('preserveAspectRatio', 'xMidYMax meet');
-    svg.setAttribute('class', 'mf mf--coach');   // before the first measurement: stage dimensions instead of 300×150
-    // The 3D stage (stage-show.js) fills the whole screen behind everything; without WebGL the drawn figure stays.
-    const canvas = wantsStage() ? el('canvas', { class: 'show__gl', 'aria-hidden': 'true' }) : null;
+    // The 3D stage (stage-show.js) fills the whole screen behind everything; without WebGL 2 the still picture of the exercise stands there.
+    const still = el('div', { class: 'show__still' });
+    const canvas = inBrowser() ? el('canvas', { class: 'show__gl', 'aria-hidden': 'true' }) : null;
     let gl3d = null;
-    let lookName = LOOKS[prefs.showLook] ? prefs.showLook : 'natural';
-    try { gl3d = canvas && typeof canvas.getContext === 'function' ? mountStage(canvas, show, { style: lookName, trainer }) : null; } catch { gl3d = null; }
-    // Why the drawn figure is shown instead – said on the stage, so nobody wonders where the 3D stage went.
-    const inBrowser = typeof window !== 'undefined' && typeof window.matchMedia === 'function';
+    let lookName = LOOKS[prefs.showLook] ? prefs.showLook : DEFAULT_LOOK;
+    const toneOf = (seg) => categoryMeta(prog.items[seg.i].ex.category).color;
+    try { gl3d = canvas && typeof canvas.getContext === 'function' ? mountStage(canvas, show, { style: lookName, trainer, tone: toneOf, calm: calmly() }) : null; } catch { gl3d = null; }
+    // Why there is only a picture – said on the stage, so nobody wonders where the trainer went.
     const why = () => { const e = stageError(); return e ? `${t('workoutShow.stageOffDevice')} (${e.slice(0, 90)})` : t('workoutShow.stageOffDevice'); };
-    const offNote = el('div', { class: 'show__stage-off', text: !inBrowser || gl3d ? '' : canvas ? why() : t('workoutShow.stageOffMotion') });
+    const offNote = el('div', { class: 'show__stage-off', text: !canvas || gl3d ? '' : why() });
     offNote.hidden = !offNote.textContent;
     const kicker = el('div', { class: 'show__kicker' });
     const side = el('span', { class: 'show__side' });
@@ -276,7 +275,7 @@ export function openShow(program, { onFinish = null } = {}) {
     }
     const stage = el('div', { class: 'show__stage' }, gl3d
       ? [el('div', { class: 'show__chips' }, [kicker, el('span', { class: 'show__chips-end' }, [side, scoreEl])]), cheerEl, offNote]
-      : [svg, el('div', { class: 'show__chips' }, [kicker, side]), offNote]);
+      : [still, el('div', { class: 'show__chips' }, [kicker, side]), offNote]);
     const meta = el('div', { class: 'show__meta' });
     const name = el('h1', { class: 'show__name' });
     const dose = el('div', { class: 'show__dose' });
@@ -303,8 +302,8 @@ export function openShow(program, { onFinish = null } = {}) {
     const playBtn = el('button', { class: 'show__ctl show__ctl--main', type: 'button', onclick: () => toggle() });
     const musicBtn = el('button', { class: 'show__ctl', type: 'button', title: t('workoutShow.music'), onclick: () => toggleMusic() }, [icon('music')]);
     const voiceBtn = el('button', { class: 'show__ctl', type: 'button', title: t('workoutShow.voice'), disabled: !canSpeak(), onclick: () => toggleVoice() }, [icon('mic')]);
-    // The look of the 3D stage: tap through natural → night arena → drawn.
-    const lookLabel = () => ({ natural: t('workoutShow.lookNatural'), night: t('workoutShow.lookNight'), drawn: t('workoutShow.lookDrawn') }[lookName]);
+    // Where the session takes place: tap through studio → beach → night arena.
+    const lookLabel = () => ({ studio: t('workoutShow.lookStudio'), natural: t('workoutShow.lookNatural'), night: t('workoutShow.lookNight') }[lookName]);
     const lookBtn = el('button', { class: 'show__ctl', type: 'button', title: `${t('workoutShow.look')}: ${lookLabel()}`, 'aria-label': `${t('workoutShow.look')}: ${lookLabel()}`, onclick: () => {
       const names = Object.keys(LOOKS);
       lookName = names[(names.indexOf(lookName) + 1) % names.length];
@@ -332,9 +331,6 @@ export function openShow(program, { onFinish = null } = {}) {
     root.appendChild(runEl);
     root.addEventListener('pointerdown', wake);
     root.addEventListener('pointermove', wake);
-    // Rotating or resizing the window: fit the view section to the stage again.
-    const onResize = () => { figItem = -1; segIndex = -1; };
-    window.addEventListener('resize', onResize);
     // App in the background (lock screen, app switch): pause instead of running on.
     const onVisible = () => { if (document.hidden && playing && !finished) toggle(); };
     document.addEventListener('visibilitychange', onVisible);
@@ -367,9 +363,9 @@ export function openShow(program, { onFinish = null } = {}) {
     function playSeg(k) {
       if (!music || !music.running || !ctx || !playing || k < 0) return;
       const s = show.segs[k];
-      const phaseAt = audioAt(s.t0);
-      music.play(specOf(s), { at: ctx.currentTime + 0.03, phaseAt });
-      phase = { index: k, audioAt: phaseAt };
+      const downbeat = audioAt(s.t0);
+      music.play(specOf(s), { at: ctx.currentTime + 0.03, phaseAt: downbeat });
+      phase = { index: k, audioAt: downbeat };
       stats.loops += 1;
     }
 
@@ -381,37 +377,30 @@ export function openShow(program, { onFinish = null } = {}) {
       });
     }
 
-    /** The 3D stage failed while running: back to the drawn figure, and say so. */
+    /** The 3D stage failed while running: on with the pictures, and say so. */
     function dropStage(e) {
       console.warn('Stage:', e);
       try { gl3d.destroy(); } catch { /* already gone */ }
       gl3d = null;
       if (canvas.remove) canvas.remove();
       runEl.classList.remove('show__run--gl');
-      stage.insertBefore(svg, stage.firstChild);
+      stage.insertBefore(still, stage.firstChild);
       scoreEl.hidden = true; cheerEl.hidden = true;
       // The figure's files did not arrive (offline before they were ever fetched) – that is not the device's fault.
       offNote.textContent = e && e.load ? t('workoutShow.stageOffLoad') : `${t('workoutShow.stageOffDevice')} (${String((e && e.message) || e).slice(0, 90)})`;
       offNote.hidden = false;
-      figItem = -1; segIndex = -1;
+      shown = -1; segIndex = -1;
     }
 
     /* ---- Section begins ---- */
     function enter(st) {
       const seg = st.seg;
       const it = prog.items[seg.i];
-      const color = categoryMeta(it.ex.category).color;
-      if (gl3d) {
-        if (figItem !== seg.i) { figItem = seg.i; if (stage.style.setProperty) stage.style.setProperty('--show-hi', color); }
-      } else if (figItem !== seg.i) {
-        // View section in the aspect ratio of the stage – the figure as large as possible.
-        // If the stage has no size yet (just mounted), this follows with the next frame.
-        const r = svg.getBoundingClientRect ? svg.getBoundingClientRect() : { width: 0, height: 0 };
-        fitted = r.width > 0 && r.height > 0;
-        fig = mountFigure(svg, it.m, { color, side: seg.side, aspect: fitted ? r.width / r.height : null });
-        figItem = seg.i;
-        if (stage.style.setProperty) stage.style.setProperty('--show-hi', color);
-      } else fig.setSide(seg.side);
+      if (shown !== seg.i) {
+        shown = seg.i; const color = toneOf(seg);
+        if (runEl.style.setProperty) runEl.style.setProperty('--show-hi', color);
+        if (!gl3d) still.innerHTML = exerciseArt(it.id, { color, eager: true });
+      }
       runEl.dataset.kind = seg.kind;
       kicker.textContent = {
         ready: t('workoutShow.getReady'), rest: t('workoutShow.restNext'), roundRest: t('workoutShow.roundDone', { round: seg.round - 1 }), switch: t('motion.switchSides'), work: t('workoutShow.now'),
@@ -449,7 +438,6 @@ export function openShow(program, { onFinish = null } = {}) {
     function render() {
       const st = showStateAt(show, T);
       if (st.done) { if (gl3d && segIndex === show.segs.length - 1 && playing) award(); finish(); return; }
-      if (!gl3d && !fitted && svg.getBoundingClientRect && svg.getBoundingClientRect().width > 0) { figItem = -1; segIndex = -1; }
       if (st.index !== segIndex) {
         // Reached by the clock, not by a jump: the exercise before counts as done.
         if (gl3d && playing && segIndex >= 0 && st.index === segIndex + 1 && show.segs[segIndex].kind === 'work') award();
@@ -461,14 +449,14 @@ export function openShow(program, { onFinish = null } = {}) {
         if (seg.timed) { const s = Math.floor(st.local); if (s > game.sec) { game.sec = s; gain(2); } }
         else if (st.rep !== game.rep) { if (game.rep > 0 && st.rep === game.rep + 1) { gain(10); again(big, 'is-pop'); } game.rep = st.rep; }
       }
-      const fr = gl3d ? frameAt(prog.items[seg.i].m, st.anim.t, st.anim.list) : fig.update(st.anim.t, st.anim.list);
+      const fr = phaseAt(st.anim.list, st.anim.t);
       // The stage is a picture, the session is the clock: a failing stage must never stop counters, music or tones.
       if (gl3d) { try { gl3d.render(T, st, { area: freeArea() }); } catch (e) { dropStage(e); } }
       // Counter
       let bigTxt = ''; let unitTxt = '';
       if (seg.kind === 'work' && !seg.timed) { bigTxt = `${st.rep}`; unitTxt = t('workoutShow.ofReps', { reps: seg.reps }); }
-      else { bigTxt = seg.kind === 'work' ? mmss(st.left) : `${Math.ceil(st.left)}`; unitTxt = seg.kind === 'rest' || seg.kind === 'roundRest' ? t('workoutShow.secondsOfRest') : t('workoutShow.seconds'); }
-      if (big.textContent !== bigTxt) big.textContent = bigTxt;
+      else { bigTxt = st.left > 60 ? mmss(st.left) : `${Math.ceil(st.left)}`; unitTxt = seg.kind === 'rest' || seg.kind === 'roundRest' ? t('workoutShow.secondsOfRest') : t('workoutShow.seconds'); }
+      if (big.textContent !== bigTxt) { big.textContent = bigTxt; big.classList.toggle('is-long', bigTxt.length > 3); }
       if (unit.textContent !== unitTxt) unit.textContent = unitTxt;
       ringFill.setAttribute('stroke-dasharray', `${(Math.min(1, st.local / seg.dur) * 326.7).toFixed(1)} 326.7`);
       // Hint and breathing from the current phase; in rest and preview the first step of the instructions.
@@ -630,7 +618,6 @@ export function openShow(program, { onFinish = null } = {}) {
       if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
       raf = 0;
       clearTimeout(idleTimer);
-      window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisible);
       if (music) { music.dispose(); music = null; }
       releaseAudio();

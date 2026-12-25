@@ -488,10 +488,13 @@ carry, to stretches for the back and hips and the most important **prevention ex
 and football** (Nordic hamstring curl, Copenhagen side plank, clamshells, monster walk, bent-knee
 calf raises, running drills, pogo jumps and the **FIFA 11+ football warm-up**).
 
-- **Every exercise is animated.** A drawn instructor shows the movement **in the rhythm of the
-  exercise** – for example lowering slowly, holding briefly, pushing up briskly. The working muscles
-  light up in the colour of the category; at the top you see the current phase (“Lower”, “Hold” …)
-  and, for one-sided exercises, the side.
+- **Every exercise moves.** A trainer with a real body shows the movement **in the rhythm of the
+  exercise** – for example lowering slowly, holding briefly, pushing up briskly. The **working muscles
+  glow**, a ring of light on the floor fills with the repetition; at the top you see the current phase
+  (“Lower”, “Hold” …) and, for one-sided exercises, the side.
+- **Look at it from all sides:** turn the figure with your finger, the mouse or the arrow keys. Under
+  **“Figure”** you choose who shows the exercises (Blonde · Redhead · Man) – also in the pictures of the
+  library and in the non-stop session.
 - **Follow along:** in the detail view you set repetitions (seconds for hold exercises) and sets and
   tap **“Follow along”**. The animation counts along (“Set 1 of 3 · rep 4 of 12”), shows a short
   **technique cue** and when to **breathe in and out**, keeps the rest between sets and shows you
@@ -500,8 +503,8 @@ calf raises, running drills, pogo jumps and the **FIFA 11+ football warm-up**).
   iPad is on silent. The screen stays on, and at the end the exercise automatically counts as done.
 - There is also a **step-by-step guide**, the **muscle groups** worked, the **equipment** needed, the
   **difficulty**, a **tip**, how to **progress**, and when to be **cautious**.
-- If **Reduce Motion** is switched on in your device settings, you see a still image of the start and
-  end pose; tapping it plays the animation.
+- If **Reduce Motion** is switched on in your device settings, you see a still picture with the start and the
+  goal of the movement; tapping it plays the movement. Devices without WebGL 2 keep the picture.
 - At the top you can **search** (name, muscle group or an everyday name such as “press-ups”), filter by
   **category** (Strength/Core/Mobility/Cardio) **and** additionally by **body region**
   (Back · Hips · Abs · Legs · Upper body).
@@ -521,7 +524,7 @@ calf raises, running drills, pogo jumps and the **FIFA 11+ football warm-up**).
   suggestions of strength or mobility sessions, and sets, best values and records work as for any
   exercise.
 
-> The animations are deliberately schematic – they show the sequence and rhythm of the basic movement
+> The figure shows the sequence and rhythm of the basic movement
 > and do not replace individual instruction. If you have pain or are unsure, get proper guidance.
 
 <br clear="all" />
@@ -562,14 +565,16 @@ Then **“Let’s go”** – after that you do not have to tap anything:
   camera moves with the session – wide at the start, close for the work, round the place in the rests.
   Beside it, large, you see the name, repetition or time left, a short technique cue and the
   breathing, with **“Up next”** underneath showing the next exercise.
-- **Three looks** to switch between while it runs (the sparkle button in the control bar): natural on
-  a beach, a night arena with coloured light, or drawn with an ink line in a comic studio.
+- **Three looks** to switch between while it runs (the sparkle button in the control bar): the studio in
+  the colour of the exercise, a beach in the evening light, or a night arena that pulses with the music.
 - **The cat trains along:** it jumps when the trainer jumps, goes down with every squat, lies long
   during floor exercises, stretches in the rests and dances at the end.
 - Points, a combo and stars count what you get through – for this session only; nothing of it is
   stored.
-- If **Reduce Motion** is switched on, or the device has no 3D graphics, the session shows the drawn
-  instructor of the exercise library instead and says so.
+- Between two exercises the trainer goes the way a person would: finish the repetition, stand up, turn,
+  walk over, get down again.
+- If **Reduce Motion** is switched on, the camera stands still and only the exercise itself moves. If the
+  device has no 3D graphics, the session shows pictures of the exercises instead and says so.
 - During the **rest** you already see what is coming (with a trial repetition, or the way into the
   position); one-sided exercises get a **switch of sides** of their own, and between the rounds there
   is a longer rest.

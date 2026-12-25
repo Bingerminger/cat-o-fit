@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STYLES, styleFor, tempoFor, barEvents, createMusic } from '../js/music.js';
 import { MOTIONS } from '../js/exercise-motions.js';
-import { cycleDuration } from '../js/motion-rig.js';
+import { cycleDuration } from '../js/motion-timeline.js';
 
 test('Style per category', () => {
   assert.equal(styleFor('strength'), 'power');

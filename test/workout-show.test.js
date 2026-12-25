@@ -1,5 +1,5 @@
 /* Follow along non-stop (3.23.0): overview, run without tapping until "Done!",
-   announcements per section, sound without Web Audio, the coach figure intact in every pose. */
+   announcements per section, sound without Web Audio, the picture where the stage cannot be. */
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import * as store from '../js/storage.js';
@@ -8,10 +8,6 @@ import { programForUnit, programForWorkout, buildShow } from '../js/show-program
 import { findWorkout } from '../js/workouts.js';
 import { openShow, voiceLines, cueTones, spokenDose } from '../js/workout-show.js';
 import { unlockAudio, tone, speak, keepAwake } from '../js/audio.js';
-import { MOTIONS } from '../js/exercise-motions.js';
-import { solvePose, introOf, cycleOf, frameAt, keyPose } from '../js/motion-rig.js';
-import { coachParts, coachExtent, floorOf } from '../js/coach-figure.js';
-import { viewBoxFor } from '../js/motion-figure.js';
 
 beforeEach(() => { globalThis.document.body.childNodes = []; });
 
@@ -96,40 +92,15 @@ test('Sound without Web Audio and without speech output: nothing throws; the sil
   assert.doesNotThrow(() => { tone(880); speak('Test'); keepAwake(true); keepAwake(false); });
 });
 
-test('Coach figure: no invalid values in any pose; the plait never hangs through the floor', () => {
-  for (const [id, m] of Object.entries(MOTIONS)) {
-    const floor = floorOf(m);
-    const sides = m.sides === 'each' || m.sides === 'alternate' ? ['a', 'b'] : ['a'];
-    for (const side of sides) {
-      for (const key of Object.keys(m.keys)) {
-        const S = solvePose(keyPose(m, key, side), m.view);
-        const parts = coachParts(S, m, null);
-        for (const sh of parts) {
-          const s = JSON.stringify(sh);
-          assert.ok(!/NaN|null|undefined/.test(s), `${id}/${key}: ${s.slice(0, 80)}`);
-        }
-        const tail = coachExtent(S, floor)[0][0];
-        if (floor !== Infinity) assert.ok(tail[1] <= 0.01, `${id}/${key}: plait below the floor (y=${tail[1].toFixed(1)})`);
-      }
-      // Follow-through swing over an animation: stays bounded.
-      const state = {};
-      for (const list of [introOf(m, side), cycleOf(m, side)]) {
-        const total = list.reduce((a, ph) => a + ph.dur, 0);
-        for (let i = 0; total && i <= 30; i++) coachParts(solvePose(frameAt(m, (i / 30) * total, list).pose, m.view), m, state);
-      }
-      assert.ok(Math.hypot(...(state.swing || [0, 0])) <= 1.1 + 1e-9, `${id}: plait swings too far`);
-    }
+test('Without the 3D stage the picture of the exercise stands there, in the colour of its category; the counter reads as plain seconds', () => {
+  const p = programForWorkout(findWorkout('bauch')); const h = openShow(p); const run = h.start(); const still = h.root.querySelector('.show__still');
+  const seen = new Set();
+  for (const s of run.show.segs) {
+    run.seek(s.t0 + 0.01); const id = p.items[s.i].id; seen.add(id);
+    assert.ok(still.innerHTML.includes(`/${id}.webp`), `${id}: ${still.innerHTML.slice(0, 120)}`); assert.match(still.innerHTML, /--art:#[0-9a-f]{6}/);
+    if (s.kind === 'work' && s.timed) assert.match(h.root.querySelector('.show__big').textContent, s.dur > 60 ? /^\d:\d\d$/ : /^\d{1,2}$/);
   }
-});
-
-test('Viewport for the stage: different aspect ratio, flush at the bottom, everything inside', () => {
-  for (const id of ['squat', 'pushup', 'jumping_jack', 'hip_flexor_stretch']) {
-    const m = MOTIONS[id];
-    const tall = viewBoxFor(m, 0.9);
-    const wide = viewBoxFor(m, 2);
-    assert.ok(Math.abs(tall[2] / tall[3] - 0.9) < 0.01 && Math.abs(wide[2] / wide[3] - 2) < 0.01, id);
-    assert.ok(Math.abs(tall[1] + tall[3] - (wide[1] + wide[3])) < 0.2, `${id}: flush at the bottom`);
-  }
+  assert.ok(seen.size > 3); h.close();
 });
 
 test('Announcements from voice building blocks: every block exists as a file, every announcement is complete', async () => {

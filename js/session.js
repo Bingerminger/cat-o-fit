@@ -29,7 +29,7 @@ import { isProtectedDay, PHASE_META } from './cycle.js';
 import { suggestOffsetUnit, weekLoad, rescheduleCheck, findPlannedMatch } from './planflow.js';
 import { compareToPlan, splitBarPct } from './sollist.js';
 import { simulateAdd, simulateMove, impactText } from './whatif.js';
-import { exercisesForUnit, openExercise, difficultyLabel, findExercise } from './exercises.js';
+import { exercisesForUnit, openExercise, difficultyLabel, findExercise, categoryMeta } from './exercises.js';
 import { fmtSet, volume, exerciseRecords, exerciseKey, newRecords } from './strength.js';
 import { newRecordText } from './strength-ui.js';
 import { exerciseArt } from './exercise-art.js';
@@ -219,7 +219,7 @@ function renderUnitExercises(view, plan, unit) {
     pool.forEach((e) => {
       const on = linkedIds.includes(e.id);
       list.appendChild(el('div', { class: 'card card--flat row gap-2', style: { alignItems: 'center', padding: '8px 10px' } }, [
-        el('span', { style: { flex: '0 0 auto', width: '48px', height: '32px', display: 'inline-flex' }, html: exerciseArt(e.art) }),
+        el('span', { class: 'ex-thumb', html: exerciseArt(e.art, { color: categoryMeta(e.category).color }) }),
         el('button', { class: 'grow', style: { textAlign: 'left', background: 'none', border: '0', padding: '0', font: 'inherit', color: 'inherit', cursor: 'pointer' }, onclick: () => openExercise(e.id) }, [
           el('div', { style: { fontWeight: '600', fontSize: '.9rem' }, text: e.name }),
           el('div', { class: 'dim', style: { fontSize: '.74rem' }, text: (namedIds.has(e.id) ? `${t('session.inPlan')} · ` : '') + (usage[e.id] ? t('session.usedTimes', { n: usage[e.id] }) : t('session.new')) + ' · ' + difficultyLabel(e.difficulty) }),

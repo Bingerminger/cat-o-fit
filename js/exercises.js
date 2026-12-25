@@ -1,6 +1,6 @@
 /* =========================================================================
    exercises.js — exercise library: catalogue (strength/core/mobility/conditioning)
-   with animated figures to follow along (exercise-motions.js, motion-player.js),
+   with a trainer to follow along (exercise-motions.js, motion-player.js),
    step-by-step instructions and filter/search.
 
    The catalogue + the filter logic are DOM-free and therefore testable; below
@@ -9,7 +9,7 @@
 
 import { el, icon, iconSvg, segmented, input, sectionHead, openSheet, closeSheet, toast, rerenderView } from './ui.js';
 import { setHeader } from './router.js';
-import { exerciseArt } from './exercise-art.js';
+import { exerciseArt, keepPictures } from './exercise-art.js';
 import { onAccent } from './contrast.js';
 import { exerciseUsage, bumpExerciseUsage, get as getArea } from './storage.js';
 import { exerciseRecords } from './strength.js';
@@ -491,6 +491,7 @@ export function render(view) {
     list.forEach((e) => grid.appendChild(exerciseCard(e, usage[e.id] || 0)));
   }
   drawGrid();
+  keepPictures();
 
   view.appendChild(el('p', { class: 'dim center mt-4', style: { fontSize: '.78rem' }, text: t('exerciseLib.disclaimer') }));
 }

@@ -151,7 +151,7 @@
   display: flex; align-items: center; gap: var(--sp-2); flex: 1; min-width: 0;
   background: none; border: 0; padding: 0; text-align: left; color: inherit; cursor: pointer; font: inherit;
 }
-.workout__ex-art { width: 48px; height: 32px; flex: 0 0 auto; display: inline-flex; }
+.workout__ex-art { width: 60px; height: 40px; flex: none; border-radius: 9px; overflow: hidden; }
 .workout__ex-name { display: block; font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .workout__ex-diff { display: block; font-size: 0.72rem; color: var(--text-3); }
 .workout__ex-toggle {

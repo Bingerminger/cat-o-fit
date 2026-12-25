@@ -7,6 +7,39 @@ Cat-O-Fit was developed privately, in German, up to v3.23.x. This repository and
 with v4.0.0, the first public release. Copies of v3.23.x or earlier that were handed out stay under the
 MIT licence they came with.
 
+## [Unreleased]
+
+Every exercise shown anew: one figure, one stage and one light from the smallest picture to the whole session –
+and movements that are solved on a real skeleton instead of drawn joint by joint.
+
+### Added
+
+- **Look at an exercise from all sides.** The player shows the trainer in space; turn the figure with a finger, the
+  mouse or the arrow keys. The figure you choose (Blonde · Redhead · Man) now shows the exercises everywhere: in the
+  pictures of the library, in the player and in the non-stop session.
+- **A ring of light on the floor** fills with every repetition, and hands and feet leave a trail of light where the
+  movement is large.
+- **A studio in the colour of the exercise** as the new look of the session, next to the beach and the night arena.
+
+### Changed
+
+- **All 120 movements are described anew**, in the words a coach uses – where the feet stand, how far the knee bends,
+  where the weight is – and solved on the skeleton of the figure that shows them. Knees and elbows are hinges, the back
+  bends as a whole, planted feet and hands stay where they are, and a jump follows gravity. A measurement of every frame
+  on both bodies (joint ranges, contact with the floor, slipping, balance, jerks) is part of the tests.
+- **Between two exercises the trainer goes the way a person would:** finish the repetition, stand up, turn, walk over,
+  get down again.
+- **The pictures of the library** are rendered from the same stage – the start of a movement as a shade, its goal in
+  full. They are kept on the device, so the library also works offline.
+- **New figures:** hands with fingers, real shoes, hair with strands and a ponytail that swings; the working muscles
+  glow in their own shape. The cat was redrawn as well.
+- **Reduced motion:** the session now shows the same stage with a still camera instead of a different figure; in the
+  library the picture stays until you tap it.
+
+### Removed
+
+- The drawn figure and the look “drawn”. Devices without WebGL 2 show the pictures of the exercises.
+
 ## [4.2.1] – 2026-11-19
 
 Race plans with fixed commitments build up again – in 4.2.0 such a plan could stop growing at some

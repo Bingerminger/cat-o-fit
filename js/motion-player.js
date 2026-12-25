@@ -1,10 +1,14 @@
 /* =========================================================================
    motion-player.js — follow-along player of an exercise.
 
-   Two modes: the preview shows the sequence in a loop (with reduced motion
-   only on button press). "Follow along" leads through a block of sets with
-   repetitions or seconds, side change and rest – in real time with the beat, with phase,
-   short hint, breathing and optionally a beat tone.
+   The trainer shows the exercise on the same stage as in the session (motion-stage.js);
+   the viewer turns the picture with a finger. Two modes: the preview shows the sequence
+   in a loop (with reduced motion only on a tap). "Follow along" leads through a block of
+   sets with repetitions or seconds, side change and rest – in real time with the beat,
+   with phase, short hint, breathing and optionally a beat tone.
+
+   Until the figure is loaded, and on a device that cannot draw her, the still picture of
+   the exercise stands there; counters, hints and tones do not depend on her.
 
    The scheduling (`buildPlan`, `stateAt`) is pure logic and tested; the display
    runs via requestAnimationFrame only while the image is attached to the document and the
@@ -12,8 +16,10 @@
    ========================================================================= */
 
 import { el, icon, segmented } from './ui.js';
-import { mountFigure, motionSVG, thumbKeys } from './motion-figure.js';
-import { cycleOf, introOf } from './motion-rig.js';
+import { exerciseArt, artTrainer, repaintPictures, keepPictures } from './exercise-art.js';
+import { setSetting } from './storage.js';
+import { mountMotion } from './motion-stage.js';
+import { cycleOf, introOf, phaseAt } from './motion-timeline.js';
 import { tone, unlockAudio, keepAwake } from './audio.js';
 
 import { t, tp } from './i18n.js';
@@ -99,15 +105,18 @@ export function mountPlayer(host, ex, m, { color = '', category = ex.category, o
   let lastBeepSec = -1;
   let lastCue = '';
   let raf = 0; let last = 0;
+  let moving = false;           // the figure moves; otherwise the still picture stands there
+  let motion = null; let motionOff = false;
+  let doneFor = 0;              // seconds since the end – that long the trainer still celebrates
 
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', t('motion.animationOf', { name: ex.name }));
-  const fig = mountFigure(svg, m, { color });
-  const still = el('div', { class: 'mp-still', html: motionSVG(m, { ...thumbKeys(m), color }) });
+  const canvas = el('canvas', { class: 'mp-gl', role: 'img', tabindex: '0', 'aria-label': `${t('motion.animationOf', { name: ex.name })}. ${t('motion.turnHint')}` });
+  canvas.hidden = true;
+  const still = el('div', { class: 'mp-still', role: 'img', 'aria-label': ex.name, html: exerciseArt(ex.id, { color, eager: true }) });
+  const turnChip = el('span', { class: 'mp-chip mp-chip--turn', 'aria-hidden': 'true' }, [icon('refresh'), el('span', { text: t('motion.turn') })]);
+  turnChip.hidden = true;
   const phaseChip = el('span', { class: 'mp-chip mp-chip--phase' });
   const sideChip = el('span', { class: 'mp-chip mp-chip--side' });
-  const stage = el('div', { class: 'mp-stage' }, [svg, still, el('div', { class: 'mp-chips' }, [phaseChip, sideChip])]);
+  const stage = el('div', { class: 'mp-stage' }, [canvas, still, el('div', { class: 'mp-chips' }, [phaseChip, sideChip]), turnChip]);
   // Reduced motion: still image, tapping plays the sequence.
   still.addEventListener('click', () => { if (mode === 'preview') { showMotion(true); loop(); } });
   const barFill = el('span', { class: 'mp-bar__fill' });
@@ -139,12 +148,19 @@ export function mountPlayer(host, ex, m, { color = '', category = ex.category, o
   } }, [icon('bell'), el('span', { text: t('motion.sound') })]);
   const tempo = segmented([{ value: '1', label: t('motion.normal') }, { value: '0.6', label: t('motion.slow') }], '1', (v) => { speed = Number(v); }, { label: t('motion.tempo') });
 
+  // The same choice as before a session; the pictures of the library follow it.
+  const figure = segmented([{ value: 'blond', label: t('workoutShow.trainerBlond') }, { value: 'red', label: t('workoutShow.trainerRed') }, { value: 'male', label: t('workoutShow.trainerMale') }], artTrainer(),
+    (v) => { setSetting('showTrainer', v); if (motion) motion.setTrainer(v); repaintPictures(); keepPictures({ after: 1500 }); }, { label: t('workoutShow.trainer') });
+
   host.appendChild(el('div', { class: 'mp' }, [
     stage, bar, count,
     el('div', { class: 'mp-cue-row' }, [cue, breath]),
     steppers,
     el('div', { class: 'mp-controls' }, [mainBtn, resetBtn, soundBtn]),
-    el('div', { class: 'mp-tempo' }, [el('span', { class: 'mp-tempo__label', text: t('motion.tempo') }), tempo]),
+    el('div', { class: 'mp-options' }, [
+      el('div', { class: 'mp-tempo' }, [el('span', { class: 'mp-tempo__label', text: t('motion.tempo') }), tempo]),
+      el('div', { class: 'mp-tempo' }, [el('span', { class: 'mp-tempo__label', text: t('workoutShow.trainer') }), figure]),
+    ]),
   ]));
 
   function paintButton() {
@@ -159,13 +175,36 @@ export function mountPlayer(host, ex, m, { color = '', category = ex.category, o
 
   const setText = (node, txt) => { if (node.textContent !== txt) node.textContent = txt; };
 
+  /** The stage gives up (no WebGL 2, files missing): the still picture stays, the training goes on. */
+  function dropMotion(e) {
+    if (e) console.warn('Stage:', e);
+    motionOff = true;
+    if (motion) { try { motion.destroy(); } catch { /* already gone */ } motion = null; }
+    canvas.hidden = true; still.hidden = false; turnChip.hidden = true;
+  }
+  /** The figure at the current time. */
+  function draw() {
+    if (!moving || motionOff || typeof canvas.getContext !== 'function') return;
+    canvas.hidden = false;
+    try {
+      if (!motion) {
+        motion = mountMotion(canvas, m, { color, trainer: artTrainer(), calm: reduced, onTurn: () => { turnChip.classList.add('is-used'); if (!raf) loop(true); } });
+        if (!motion) { dropMotion(); return; }
+        if (plan) motion.play(plan);
+      }
+      motion.render(clock);
+      if (motion.ready && !still.hidden) { still.hidden = true; turnChip.hidden = false; }
+    } catch (e) { dropMotion(e); }
+  }
+
   /** Draw a frame and set the caption. */
   function render() {
+    draw();
     let fr = null; let label = ''; let status = ''; let progress = 0; let pass = 'a';
     if (mode === 'preview') {
       const intro = introOf(m, 'a');
       const introDur = sum(intro);
-      fr = clock < introDur ? fig.update(clock, intro) : fig.update(clock - introDur, cycleOf(m, 'a'));
+      fr = clock < introDur ? phaseAt(intro, clock) : phaseAt(cycleOf(m, 'a'), clock - introDur);
       label = fr.phase.label; pass = fr.phase.pass;
       status = cfg.holdS != null ? t('motion.previewHold', { s: cfg.holdS })
         : m.sides ? t('motion.previewRepsEachSide', { n: cfg.reps }) : t('motion.previewReps', { n: cfg.reps });
@@ -174,17 +213,17 @@ export function mountPlayer(host, ex, m, { color = '', category = ex.category, o
       const st = stateAt(plan, clock);
       const seg = st.seg;
       if (st.done) {
-        fr = fig.update(0, seg.list); label = t('motion.done'); status = tp('motion.doneSets', plan.sets); progress = 1;
+        fr = phaseAt(seg.list, 0); label = t('motion.done'); status = tp('motion.doneSets', plan.sets); progress = 1;
         if (mode !== 'done') finish();
       } else if (seg.kind === 'rest' || seg.kind === 'switch') {
-        fr = fig.update(0, seg.list);
+        fr = phaseAt(seg.list, 0);
         label = seg.kind === 'rest' ? t('motion.rest') : t('motion.switchSides');
         status = seg.kind === 'rest' ? t('motion.restStatus', { time: mmss(st.left), set: seg.set + 1, sets: plan.sets }) : t('motion.switchStatus', { time: mmss(st.left) });
         progress = st.local / seg.dur;
         pass = seg.side;
         countdownBeep(st.left);
       } else {
-        fr = fig.update(st.local, seg.list);
+        fr = phaseAt(seg.list, st.local);
         label = fr.phase.label; pass = fr.phase.pass === 'b' || seg.side === 'b' ? 'b' : 'a';
         const setTxt = t('motion.setOf', { set: seg.set, sets: plan.sets });
         if (seg.kind === 'intro') status = t('motion.getInPosition', { set: setTxt });
@@ -220,7 +259,7 @@ export function mountPlayer(host, ex, m, { color = '', category = ex.category, o
   }
 
   function finish() {
-    mode = 'done';
+    mode = 'done'; doneFor = 0;
     keepAwake(false);
     if (sound) { beep(660, 160, 0.34); tone(990, { ms: 260, gain: 0.34, when: 0.18 }); }
     paintButton();
@@ -232,6 +271,7 @@ export function mountPlayer(host, ex, m, { color = '', category = ex.category, o
       plan = buildPlan(m, { reps: cfg.reps, holdS: cfg.holdS, sets: cfg.sets, rest: defaultsFor(m, category).rest });
       clock = 0; lastPhaseKey = ''; lastBeepSec = -1; lastCue = '';
       mode = 'train';
+      if (motion) motion.play(plan);
       showMotion(true);
       keepAwake(true);
       if (sound) { unlockAudio(); beep(880, 140, 0.3); }
@@ -247,6 +287,7 @@ export function mountPlayer(host, ex, m, { color = '', category = ex.category, o
 
   function reset() {
     mode = 'preview'; clock = 0; plan = null; lastCue = ''; keepAwake(false);
+    if (motion) motion.play(null);
     showMotion(!reduced);
     paintButton();
     render();
@@ -255,27 +296,35 @@ export function mountPlayer(host, ex, m, { color = '', category = ex.category, o
 
   /** Moving image or still image (reduced motion, as long as nothing is running). */
   function showMotion(on) {
-    svg.style.display = on ? '' : 'none';
-    still.hidden = on;
+    moving = on;
+    if (!on) { canvas.hidden = true; still.hidden = false; turnChip.hidden = true; }
   }
 
   function tick(dt) {
-    if (mode === 'preview' && !(reduced && svg.style.display === 'none')) clock += dt * speed;
+    // The preview waits for the figure, so that it starts with the way into the position.
+    if (mode === 'preview' && moving && !(motion && !motion.ready)) clock += dt * speed;
     else if (mode === 'train') clock += dt * speed;
+    else if (mode === 'done') doneFor += dt;
     render();
   }
 
   function frame(now) {
     raf = 0;
-    if (svg.isConnected !== true) { keepAwake(false); return; }
+    if (stage.isConnected !== true) { stop(); return; }
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
     last = now;
     if (!document.hidden) tick(dt);
-    const running = mode === 'train' || (mode === 'preview' && svg.style.display !== 'none');
+    // Paused she keeps breathing and can be turned; after the end she celebrates for a while.
+    const running = mode === 'train' || (mode === 'preview' && moving) || (motion && (mode === 'paused' || (mode === 'done' && doneFor < 9)));
     if (running) raf = requestAnimationFrame(frame);
     else last = 0;
   }
-  function loop() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function loop(again = false) { if (again) doneFor = 0; if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop() {
+    if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
+    raf = 0; keepAwake(false);
+    if (motion) { motion.destroy(); motion = null; motionOff = true; }
+  }
 
   showMotion(!reduced);
   paintButton();
@@ -285,7 +334,7 @@ export function mountPlayer(host, ex, m, { color = '', category = ex.category, o
   return {
     tick,
     get mode() { return mode; },
-    stop() { if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf); raf = 0; keepAwake(false); },
+    stop,
     start: () => onMain(),
   };
 }

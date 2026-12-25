@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STRENGTH_FOCUS, HYROX_STRENGTH, generatePlanUnits, makePhases, weekTemplateFor } from '../js/plangen.js';
 import { doseOf, dosesFromText, programForUnit, programForWorkout, buildShow, showStateAt, clipAt, nextWorkAfter, doseLabel, hasProgram, beatPlan } from '../js/show-program.js';
-import { cycleOf } from '../js/motion-rig.js';
+import { cycleOf } from '../js/motion-timeline.js';
 import { WORKOUTS } from '../js/workouts.js';
 import { STYLES } from '../js/music.js';
 import { MOTIONS } from '../js/exercise-motions.js';

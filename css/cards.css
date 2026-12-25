@@ -275,17 +275,16 @@
 }
 .ex-card:hover { border-color: var(--accent); }
 .ex-card:active { transform: scale(.98); }
-.ex-card__art { width: 100%; aspect-ratio: 3 / 2; }
-.ex-card__art svg { width: 100%; height: 100%; }
+.ex-card__art { width: 100%; aspect-ratio: 3 / 2; border-radius: calc(var(--r-md) - 4px); overflow: hidden; }
 .ex-card__name { font-weight: 700; font-size: .9rem; line-height: 1.15; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
 .ex-card__meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
 .ex-detail__art {
   width: 100%; max-width: 320px; margin: 0 auto; aspect-ratio: 3 / 2;
-  background: var(--surface-2); border-radius: var(--r-md); padding: 8px;
+  border-radius: var(--r-md); overflow: hidden;
 }
-.ex-detail__art svg { width: 100%; height: 100%; }
-.ex-steps { margin: var(--sp-2) 0 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.ex-steps { margin: var(--sp-2) 0 0; padding-left: 1.3em; list-style: decimal; display: flex; flex-direction: column; gap: 6px; }
 .ex-steps li { font-size: .9rem; line-height: 1.45; }
+.ex-steps li::marker { color: var(--text-2); font-weight: 600; }
 
 /* ---------- Interactive line charts: wrapper + scrubber tooltip ---------- */
 .chart-wrap { position: relative; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }

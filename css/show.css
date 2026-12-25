@@ -20,7 +20,6 @@ html.show-open, html.show-open body { overflow: hidden; }
   -webkit-tap-highlight-color: transparent;
 }
 .show button { color: inherit; font: inherit; }
-.show svg.mf { width: 100%; height: 100%; }
 
 /* ------------------------------ Overview ------------------------------ */
 .show-ov { display: flex; flex-direction: column; gap: 14px; height: 100%; max-width: 1100px; width: 100%; margin: 0 auto; min-height: 0; }
@@ -31,7 +30,7 @@ html.show-open, html.show-open body { overflow: hidden; }
 .show-ov__body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr); gap: 18px; flex: 1; min-height: 0; }
 .show-ov__list { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
 .show-ov__item { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 6px 12px 6px 6px; border-radius: 16px; background: rgba(255, 255, 255, .06); }
-.show-ov__art { width: 78px; height: 52px; border-radius: 12px; background: linear-gradient(180deg, #f7f4f0, #e8ecf3); overflow: hidden; }
+.show-ov__art { width: 78px; height: 52px; border-radius: 12px; overflow: hidden; }
 .show-ov__name { font-weight: 700; font-size: 1.02rem; line-height: 1.25; }
 .show-ov__dose { color: var(--show-dim); font-weight: 650; white-space: nowrap; }
 .show-ov__side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -68,10 +67,9 @@ html.show-open, html.show-open body { overflow: hidden; }
 }
 .show__stage {
   grid-area: stage; position: relative; min-height: 0; border-radius: 28px; overflow: hidden;
-  background: linear-gradient(180deg, #fbf8f4 0%, #f1f3f8 62%, #e2e7f0 100%);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, .35), inset 0 -40px 60px rgba(120, 130, 160, .12);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
 }
-.show .show__stage > svg { position: absolute; inset: 9% 3% 3%; width: 94%; height: 88%; }
+.show__still { position: absolute; inset: 0; }
 .show__chips { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
 .show__kicker {
   padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: clamp(.82rem, 1.5vw, 1.05rem); letter-spacing: .06em; text-transform: uppercase;
@@ -93,12 +91,13 @@ html.show-open, html.show-open body { overflow: hidden; }
 .show__run[data-kind="ready"] .show__ring-fg, .show__run[data-kind="switch"] .show__ring-fg { stroke: var(--show-ready); }
 .show__count { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .show__big { font-size: clamp(3rem, 8vw, 6.4rem); font-weight: 850; line-height: 1; letter-spacing: -.03em; }
+.show__big.is-long { font-size: clamp(1.7rem, 3.9vw, 3.4rem); }
 .show__unit { color: var(--show-dim); font-weight: 700; font-size: clamp(.85rem, 1.5vw, 1.1rem); }
 .show__cue-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 2.4em; }
 .show__cue { font-size: clamp(1.05rem, 2.1vw, 1.6rem); font-weight: 650; line-height: 1.3; }
 .show__breath { padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, .12); font-weight: 700; font-size: clamp(.85rem, 1.5vw, 1.05rem); }
 .show__next { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border-radius: 16px; background: rgba(255, 255, 255, .07); align-self: flex-start; max-width: 100%; }
-.show__next-art { width: 72px; height: 48px; flex: none; border-radius: 10px; overflow: hidden; background: linear-gradient(180deg, #f7f4f0, #e8ecf3); }
+.show__next-art { width: 72px; height: 48px; flex: none; border-radius: 10px; overflow: hidden; }
 .show__next-label { display: block; font-size: .74rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--show-dim); }
 .show__next-name { font-weight: 750; font-size: clamp(.95rem, 1.7vw, 1.2rem); }
 
@@ -166,7 +165,7 @@ html.show-open, html.show-open body { overflow: hidden; }
 /* ------------------------------ 3D stage ------------------------------ */
 /* The world fills the whole screen; the figure works out in the stage cell of the layout,
    name, counter and controls float over the picture. */
-.show__gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; background: #2a2440; touch-action: manipulation; }
+.show__gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; background: #171c30; touch-action: manipulation; }
 .show__run--gl { grid-template-columns: minmax(0, 1.9fr) minmax(270px, .8fr); }
 .show__run--gl::before { content: ""; position: fixed; inset: auto 0 0 0; height: 34%; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(8, 10, 24, 0), rgba(8, 10, 24, .62)); }
 .show__run--gl .show__stage, .show__run--gl .show__info, .show__run--gl .show__chapters, .show__run--gl .show__controls { position: relative; z-index: 1; }
@@ -179,7 +178,7 @@ html.show-open, html.show-open body { overflow: hidden; }
 }
 .show__run--gl .show__name { font-size: clamp(1.7rem, 3.4vw, 3.1rem); }
 .show__run--gl .show__counter { width: clamp(130px, 16vw, 210px); }
-.show__run--gl .show__big { font-size: clamp(2.6rem, 6vw, 5rem); }
+.show__run--gl .show__big:not(.is-long) { font-size: clamp(2.6rem, 6vw, 5rem); }
 .show__run--gl .show__ring-bg { stroke: rgba(255, 255, 255, .2); }
 .show__run--gl .show__ctl { background: rgba(14, 18, 38, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .show__run--gl .show__ctl--main { background: #fff; }
@@ -191,7 +190,7 @@ html.show-open, html.show-open body { overflow: hidden; }
   background: rgba(14, 18, 38, .5); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
   box-shadow: 0 18px 50px rgba(0, 0, 0, .3), inset 0 0 0 1px rgba(255, 255, 255, .13);
 }
-.show__stage-off { position: absolute; left: 14px; right: 14px; bottom: 10px; font-size: .8rem; line-height: 1.3; color: #5b6472; pointer-events: none; }
+.show__stage-off { position: absolute; left: 14px; right: 14px; bottom: 10px; font-size: .8rem; line-height: 1.3; color: #20263a; pointer-events: none; }
 .show__stage-off[hidden] { display: none; }
 .show__chips-end { display: inline-flex; align-items: center; gap: 8px; }
 .show__score {
@@ -225,6 +224,13 @@ html.show-open, html.show-open body { overflow: hidden; }
   .show__run--gl .show__counter { width: clamp(96px, 24vw, 170px); }
 }
 
+/* Seven buttons in one row of a phone. */
+@media (max-width: 430px) {
+  .show__controls { gap: 5px; }
+  .show__ctl { width: 44px; height: 44px; }
+  .show__ctl--main { width: 52px; height: 52px; }
+}
+
 /* ------------------------------ Entry points ------------------------------ */
 .show-cta { margin: 4px 0 10px; min-height: 52px; font-size: 1.02rem; gap: 10px; }
 .show-cta svg { width: 18px; height: 18px; }
@@ -241,7 +247,7 @@ html.show-open, html.show-open body { overflow: hidden; }
 .wo-card--flow { background: radial-gradient(120% 100% at 10% 0%, #1f5a4b 0%, #12302a 75%); }
 .wo-card--hiit { background: radial-gradient(120% 100% at 10% 0%, #7a3a1c 0%, #3a1a0e 75%); }
 .wo-card--groove { background: radial-gradient(120% 100% at 10% 0%, #1c4f63 0%, #102a36 75%); }
-.wo-card__art { display: block; height: 120px; border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #fbf8f4, #e8ecf3); margin-bottom: 4px; }
+.wo-card__art { display: block; height: 120px; border-radius: 12px; overflow: hidden; margin-bottom: 4px; }
 .wo-card__title { font-weight: 800; font-size: 1rem; line-height: 1.2; }
 .wo-card__sub { font-size: .8rem; line-height: 1.3; color: rgba(244, 246, 251, .7); min-height: 2.6em; }
 .wo-card__meta { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; font-weight: 700; color: rgba(244, 246, 251, .85); }

@@ -358,22 +358,23 @@ Pure logic in argument-based, testable modules; the views only consume it:
 - **“Today” in three modules (since v3.21.1):** `dashboard.js` (layout, training, load & form),
   `dashboard-goals.js` (goal cockpit, weekly and health goals) and `dashboard-coach.js` (the
   coach cards including apply/undo and the follow-up questions). The decision is made by `coach.js`.
-- **exercises.js + exercise-art.js:** exercise library – catalogue + filter (DOM-free) and still images for
-  tiles. View at `#/uebungen`.
-- **Animated exercises (since v3.22.0):** `exercise-motions.js` (movement sequences as data),
-  `motion-rig.js` (joint figure with inverse kinematics, pure), `motion-figure.js` (SVG still and
-  animation) and `motion-player.js` (preview and “follow along” with sets, beat, cues and rests).
-- **Follow along throughout (since v3.23.0):** `coach-figure.js` (the lead exerciser), `show-program.js`
-  (plan text → programme → timeline in beat, pure), `workout-show.js` (full-screen session),
+- **exercises.js + exercise-art.js:** exercise library – catalogue + filter (DOM-free) and the pictures
+  of the tiles (`assets/exercises/<trainer>/<id>.webp`). View at `#/uebungen`.
+- **Exercises in motion:** `exercise-motions.js` (the movements as data, in the words a coach uses),
+  `posture.js` (solves such a posture on a body), `movement.js` (moves between postures the way a body
+  does), `motion-timeline.js` (the clock of a repetition), `skeleton.js` (the skeleton of a trainer model) –
+  all pure –, `motion-stage.js` (one exercise to look at from all sides) and `motion-player.js` (preview and
+  “follow along” with sets, beat, cues and rests).
+- **Follow along throughout (since v3.23.0):** `show-program.js` (plan text → programme → timeline in beat, pure), `workout-show.js` (full-screen session),
   `music.js` (training music, generated live), `audio.js` (unlocking, tones, announcements, wake lock) and
   `workouts.js` (ready-made workouts).
-- **The 3D stage of following along (since 4.2):** `body3d.js` (a pose of the picture as a body in space,
-  flowing movement, a body with weight), `stage-body.js` (the body of a whole session including the ways
-  between exercises), `stage-rig.js` (the pose in the proportions of a model: contacts stay),
-  `stage-model.js` (the trainer model: reading it, posing its skeleton, face shapes – all pure),
-  `stage-mesh.js` (cat and equipment as triangles), `stage-worlds.js` (the three worlds as shaders),
-  `stage-gl.js` (the WebGL renderer) and `stage-show.js` (the direction: camera, cat, confetti, who leads).
-  The models live in `assets/trainer/` and `assets/trainer-m/` (MakeHuman, CC0 – see their `CREDITS.md`).
+- **One stage for everything:** `stage-gl.js` (the WebGL 2 renderer: figure, shadow, reflection, light),
+  `stage-worlds.js` (studio, beach, night arena as shaders), `stage-rig.js` (grips, bands, working muscles),
+  `stage-mesh.js` (cat and equipment as triangles), `stage-view.js` (camera, equipment, trails of light),
+  `stage-flow.js` (what the body does in a session, including the ways between exercises, pure) and
+  `stage-show.js` (the direction: camera, light, cat, confetti). `trainers.js` lists who can lead. The models
+  live in `assets/trainer/` and `assets/trainer-m/` (MakeHuman, CC0 – see their `CREDITS.md`); the still
+  pictures in `assets/exercises/` are rendered from the same stage.
 - **Activities from files (since v3.21.0):** `gpx.js` (GPX/TCX → `buildActivity`: splits, time in
   HR zones, elevation gain with 3 m hysteresis, simplified route – Douglas-Peucker down to at most 150
   points, encoded as a polyline), `fit.js` (binary FIT: definitions, compressed timestamps, both

@@ -17,7 +17,7 @@ test('Catalogue: every exercise has valid fields + an existing illustration', ()
     assert.ok(Array.isArray(e.steps) && e.steps.length >= 2, 'at least 2 steps');
     assert.ok(e.tip && (e.muscles || []).length, 'tip + muscles');
     assert.ok([1, 2, 3].includes(e.difficulty), 'difficulty 1–3');
-    assert.ok(exerciseArt(e.art).startsWith('<svg'), 'art is SVG');
+    assert.match(exerciseArt(e.art), /^<span class="ex-art"/, 'a picture');
   }
   assert.ok(EXERCISES.length >= 12, 'at least 12 exercises');
 });

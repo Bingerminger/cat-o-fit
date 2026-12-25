@@ -17,7 +17,7 @@ import {
 } from './ui.js';
 import { lsGet, lsSet, lsRemove } from './env.js';
 import { findUnit, completeUnit, saveUnitPatch } from './unit-actions.js';
-import { exercisesForUnit, openExercise, difficultyLabel } from './exercises.js';
+import { exercisesForUnit, openExercise, difficultyLabel, categoryMeta } from './exercises.js';
 import { exerciseArt } from './exercise-art.js';
 import { buildPhases, advance, phaseRemaining, unitTarget } from './workout-engine.js';
 import { cleanSet, fmtSet, recentSetsFor, progressionHint, toStrengthSets, exerciseRecords, newRecords, REST_CHOICES, DEFAULT_REST_SEC } from './strength.js';
@@ -410,7 +410,7 @@ function renderWorkoutExercises(host, plan, unit, setLog = null) {
       const on = linked.includes(e.id);
       const row = el('div', { class: 'workout__ex' + (on ? ' is-on' : '') }, [
         el('button', { class: 'workout__ex-main', onclick: () => openExercise(e.id) }, [
-          el('span', { class: 'workout__ex-art', html: exerciseArt(e.art) }),
+          el('span', { class: 'workout__ex-art', html: exerciseArt(e.art, { color: categoryMeta(e.category).color }) }),
           el('span', { class: 'grow' }, [
             el('span', { class: 'workout__ex-name', text: e.name }),
             el('span', { class: 'workout__ex-diff', text: (namedIds.has(e.id) ? `${t('workoutMode.inPlan')} · ` : '') + (usage[e.id] ? `${usage[e.id]}× · ` : '') + difficultyLabel(e.difficulty) }),
