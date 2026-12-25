@@ -406,7 +406,9 @@ Do **not** break these rules in the store (`storage.js`) and backend (`storage.p
   kneeling, sitting down …) –, `js/stage-show.js` directs camera, light, cat and confetti, `js/stage-gl.js` draws.
   Nothing there may use constants of one body: the models differ (`rig` holds the measures). A model is a folder
   with `trainer.json` (skeleton, meshes), `trainer.bin` (vertex data, skin weights, the face shapes `blink` and
-  `smile`) and textures; `js/trainers.js` lists who can lead (a model, or a colour variant of one). Without
+  `smile`) and textures; `js/trainers.js` lists who can lead (a model, or a colour variant of one). After a new
+  export run `node tools/stamp-trainers.mjs`: the description names the checksum of the other files, and the app asks
+  for them with it, so a browser never combines them with stored files of an earlier figure. Without
   WebGL 2 the session shows the still pictures; with reduced motion the camera stands still, and light, trails
   and confetti stay away – only the exercise moves.
   **Rules from the iPad test:** the clock is always the screen clock (the audio clock stands still on iOS at

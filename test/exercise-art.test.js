@@ -5,9 +5,10 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import * as store from '../js/storage.js';
 import { MOTIONS } from '../js/exercise-motions.js';
-import { TRAINERS, DEFAULT_TRAINER } from '../js/trainers.js';
+import { TRAINERS, DEFAULT_TRAINER, loadTrainer } from '../js/trainers.js';
 import { ART_KEYS, artUrl, exerciseArt, repaintPictures } from '../js/exercise-art.js';
 import { stampOf } from '../tools/exercise-stamp.mjs';
+import { trainerStamp } from '../tools/stamp-trainers.mjs';
 
 const DIR = new URL('../assets/exercises/', import.meta.url); const ids = Object.keys(MOTIONS).sort();
 
@@ -46,4 +47,20 @@ test('The trainer of the sessions stands on the pictures, and a change repaints 
   const box = document.createElement('div'); const wrap = document.createElement('span'); wrap.className = 'ex-art'; const img = document.createElement('img'); img.setAttribute('src', artUrl('lunge')); wrap.appendChild(img); box.appendChild(wrap);
   const before = store.settings().showTrainer;
   try { store.setSetting('showTrainer', 'male'); assert.equal(artUrl('squat'), './assets/exercises/male/squat.webp'); repaintPictures(box); assert.equal(img.getAttribute('src'), './assets/exercises/male/lunge.webp'); } finally { store.setSetting('showTrainer', before || DEFAULT_TRAINER); }
+});
+
+test('A figure is loaded in one piece: its description names the state of its files (else: node tools/stamp-trainers.mjs)', async () => {
+  const real = { fetch: globalThis.fetch, Image: globalThis.Image }; const asked = [];
+  const file = (url) => new URL(`../${url.replace('./', '').split('?')[0]}`, import.meta.url);
+  globalThis.fetch = async (url, how = {}) => { asked.push([url, how.cache]); const b = readFileSync(file(url)); return { ok: true, status: 200, json: async () => JSON.parse(b), arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }; };
+  globalThis.Image = class { set src(url) { asked.push([url]); statSync(file(url)); queueMicrotask(() => this.onload()); } };
+  try {
+    for (const who of ['blond', 'male']) {
+      const { base } = TRAINERS[who]; const dir = new URL(`../${base.replace('./', '')}`, import.meta.url); const stamp = trainerStamp(dir);
+      assert.equal(JSON.parse(readFileSync(new URL('trainer.json', dir), 'utf8')).stamp, stamp, who);
+      asked.length = 0; await loadTrainer(who); const [first, ...rest] = asked;
+      assert.deepEqual(first, [`${base}trainer.json`, 'no-cache']); assert.ok(rest.length >= 4, who);
+      for (const [url] of rest) assert.ok(url.startsWith(base) && url.endsWith(`?v=${stamp}`), url);
+    }
+  } finally { Object.assign(globalThis, real); }
 });

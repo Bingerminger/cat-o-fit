@@ -28,11 +28,14 @@ export function loadTrainer(name = DEFAULT_TRAINER) {
   const { base } = TRAINERS[trainerOf(name)]; let loading = loads.get(base);
   if (!loading) {
     loading = (async () => {
-      const get = async (file) => { const r = await fetch(`${base}${file}`); if (!r.ok) throw new Error(`${file}: ${r.status}`); return r; };
-      const [doc, bin] = await Promise.all([get('trainer.json').then((r) => r.json()), get('trainer.bin').then((r) => r.arrayBuffer())]);
+      const get = async (url, how) => { const r = await fetch(url, how); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r; };
+      // The description is always asked for; it names the state of the other files. Without that a browser could combine
+      // it with stored files of an earlier figure (over plain http there is no service worker that asks again).
+      const doc = await (await get(`${base}trainer.json`, { cache: 'no-cache' })).json(); const at = (file) => `${base}${file}${doc.stamp ? `?v=${doc.stamp}` : ''}`;
+      const bin = await (await get(at('trainer.bin'))).arrayBuffer();
       const model = parseModel(doc, bin); const images = {};
       await Promise.all([...new Set(model.meshes.map((m) => m.texture).filter(Boolean))].map((file) => new Promise((done, fail) => {
-        const img = new Image(); img.onload = () => { images[file] = img; done(); }; img.onerror = () => fail(new Error(`texture ${file}`)); img.src = `${base}${file}`;
+        const img = new Image(); img.onload = () => { images[file] = img; done(); }; img.onerror = () => fail(new Error(`texture ${file}`)); img.src = at(file);
       })));
       return { model, images };
     })();
