@@ -41,15 +41,24 @@ eingesprochene Ansagen in jeder Sprache, Englisch für Entwicklerinnen und Entwi
 AGPL-3.0-or-later, eine öffentliche Demo, der Import aus Strong, Hevy und FitNotes sowie Vorlagen für
 Unraid und CasaOS. Details im [CHANGELOG](../../CHANGELOG.md).
 
-## Nach v4.3
+## In Arbeit: v4.4.0 – Kalender und Strecken
 
-### v4.4 – Kalender und Strecken
+Sammel-Issue: [#15](https://github.com/Bingerminger/cat-o-fit/issues/15).
 
-- **Vereinskalender (.ics)** – Spiele und Trainings als feste Termine übernehmen; ein Abruf durch den
-  Server nur mit Schutz gegen Anfragen ins lokale Netz.
-- **GPX-Export** der Strecke, die die App zu einer Aktivität gespeichert hat. (Ein vollständiges
-  JSON-Backup, den CSV-Export und einen Lesezugang für eigene Werkzeuge wie einen KI-Assistenten gibt es
-  schon.) FIT und die volle Aufzeichnung mit Puls und Pace können folgen.
+- **Vereinskalender (.ics)** – Spiele und Trainings als feste Termine übernehmen, aus einer Datei mit
+  Vorschau oder über eine Abo-Adresse; ein Abruf durch den Server nur mit Schutz gegen Anfragen ins
+  lokale Netz. Vereinstermine stehen auch ohne Laufplan im Kalender; Programme ohne Wettkampf zeigen sie
+  an, planen aber noch nicht darum herum.
+- **Abonnierte Kalender hinter einer Anmeldung** – Kalender-Links von Cat-O-Fit mit persönlichem
+  Schlüssel funktionieren auch dort, wo eine Anmeldung vor der App sitzt.
+- **GPX-Export** der Strecke, die die App zu einer Aktivität gespeichert hat, mit Höhe und geschätzten
+  Zeiten. (Ein vollständiges JSON-Backup, den CSV-Export und einen Lesezugang für eigene Werkzeuge wie
+  einen KI-Assistenten gibt es schon.) FIT und die volle Aufzeichnung mit Puls und Pace können folgen.
+- **Laufpläne** – lange Pläne (ab 30 Wochen) behalten Kraft und volle Tempoeinheiten, bis der Umfang
+  wirklich sinkt, und der Plan sagt, wenn weniger Läufe oder Krafteinheiten in die Woche passen, als du
+  gewählt hast.
+
+## Nach v4.4
 
 ### v4.5 – Offene Verbindungen
 

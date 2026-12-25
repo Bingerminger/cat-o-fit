@@ -41,15 +41,23 @@ voice cues in every language, English for developers, the AGPL-3.0-or-later lice
 the import from Strong, Hevy and FitNotes, and templates for Unraid and CasaOS. Details are in the
 [CHANGELOG](../CHANGELOG.md).
 
-## After v4.3
+## In progress: v4.4.0 – Calendars and routes
 
-### v4.4 – Calendars and routes
+Tracking issue: [#15](https://github.com/Bingerminger/cat-o-fit/issues/15).
 
-- **Club calendars (.ics)** – take games and training sessions as fixed appointments; a server-side
-  fetch only with protection against requests into the local network.
-- **GPX export** of the route the app has stored for an activity. (A full JSON backup, the CSV export and
-  read access for your own tools such as an AI assistant already exist.) FIT and the full recording with
-  heart rate and pace may follow.
+- **Club calendars (.ics)** – take games and training sessions as fixed appointments, from a file with a
+  preview or from a subscription address; a server-side fetch only with protection against requests into
+  the local network. Club dates appear in the calendar even without a run plan; programmes without a race
+  show them but do not plan around them yet.
+- **Subscribed calendars behind a sign-in** – calendar links of Cat-O-Fit with a personal key also work
+  where a sign-in sits in front of the app.
+- **GPX export** of the route the app has stored for an activity, with elevation and estimated times. (A
+  full JSON backup, the CSV export and read access for your own tools such as an AI assistant already
+  exist.) FIT and the full recording with heart rate and pace may follow.
+- **Run plans** – long plans (30 weeks and more) keep strength and full tempo sessions until the volume
+  really falls, and the plan says when fewer runs or strength sessions fit into the week than you chose.
+
+## After v4.4
 
 ### v4.5 – Open connections
 
