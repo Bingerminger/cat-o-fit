@@ -28,7 +28,7 @@ import { commitmentsSummary, mkCommit, dowLabel, FOOTBALL_INTENSITY } from './co
 import { weekTriage } from './triage.js';
 import { estimateVdot, planPaces, formOptions } from './vdot.js';
 import {
-  PLAN_GEN, planTooNew, PLAN_LEVELS, RUN_DAYS, weekTemplateFor, planCommitments, generatePlanUnits, buildWeekUnits,
+  PLAN_GEN, planTooNew, planOutdated, currentPhases, PLAN_LEVELS, RUN_DAYS, weekTemplateFor, planCommitments, generatePlanUnits, buildWeekUnits,
   trainingHistory, suggestLevel, levelOf, planWindow, planReadiness, racePlanPhases, coveredFixed, clampDays,
   phaseForWeek, sideRacesOf, weekVolumes, volumeConfig, SIDE_RACE_MAX_KM,
 } from './plangen.js';
@@ -216,6 +216,7 @@ export function updatePlanFromToday(plan, event, options = {}) {
     weeks = Math.max(1, Math.ceil((diffDays(startDate, event.date) + 1) / 7));
     phases = racePlanPhases(weeks, startDate, event.date, plan.raceDayJoinsTaper);
   }
+  phases = currentPhases({ ...plan, startDate, endDate: event.date, weeks, phases });   // plans up to v4.3: a taper phase that was too long
   const level = PLAN_LEVELS[options.level] ? options.level : levelOf(plan);
   const daysPerWeek = sport === 'run' ? clampDays(options.daysPerWeek || plan.daysPerWeek || 4) : null;
   const pp = planPacesFor(event, { sessions, today, profile });
@@ -488,10 +489,11 @@ export function render(view, eventId) {
     ]));
   }
   // Legacy plan: new plan logic as an offer – never silently.
-  if (!isProgram && !tooNew && event && plan.gen !== PLAN_GEN && (plan.endDate || '') >= today) {
+  const outdated = !isProgram && planOutdated(plan, today);
+  if (outdated && event && (plan.endDate || '') >= today) {
     view.appendChild(el('div', { class: 'card mt-2', style: { borderLeft: '4px solid var(--accent)' } }, [
       el('div', { style: { fontWeight: '700', fontSize: '.9rem' }, text: t('plans.newLogic') }),
-      el('div', { class: 'muted', style: { fontSize: '.82rem', marginTop: '2px' }, text: t('plans.newLogicText') }),
+      el('div', { class: 'muted', style: { fontSize: '.82rem', marginTop: '2px' }, text: plan.gen === 4 ? t('plans.newLogicTaper') : t('plans.newLogicText') }),
       el('button', { class: 'btn btn--soft btn--block mt-2', onclick: () => openPlanSetup(event, { plan }) }, [icon('refresh'), t('plans.recalcPlanFromToday')]),
     ]));
   }
@@ -517,7 +519,7 @@ export function render(view, eventId) {
   // Key facts of the plan: level, run days, paces
   if (!isProgram && event) {
     const lines = [];
-    if (plan.gen === PLAN_GEN || tooNew) {
+    if (plan.gen >= 4) {   // an older plan shows only what its generator certainly stored
       const lv = PLAN_LEVELS[levelOf(plan)].label;
       lines.push(t('plans.levelLine', {
         level: lv,

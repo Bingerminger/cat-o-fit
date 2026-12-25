@@ -98,6 +98,59 @@ test('a plan from a newer app is shown, but never recalculated with the older lo
   assert.equal(JSON.stringify(store.find('plans', made.id).units), before, 'sessions unchanged');
 });
 
+/** A race plan as version 4.3 stored it: the taper phase 12 % of the plan, whatever its length. */
+function storePlanOf43(ev) {
+  store.replaceArea('events', [ev]);
+  store.replaceArea('plans', []);
+  const made = plans.createPlanForEvent(ev, { level: 'fortgeschritten', daysPerWeek: 4, strengthDays: 2 });
+  const taper = Math.max(1, Math.round(0.12 * made.weeks));
+  const phases = made.phases.map((p) => (p.key === 'taper' ? { ...p, startWeek: made.weeks - taper + 1 } : p.key === 'peak' ? { ...p, endWeek: made.weeks - taper } : p));
+  store.patch('plans', made.id, { gen: 4, phases });
+  return { id: made.id, phases, taper };
+}
+
+test('long plan from 4.3: recalculating shortens the taper phase, the phases before it keep their weeks', () => {
+  const ev = { id: 'e-long', name: 'Marathon', date: addDays(todayStr(), 48 * 7), sport: 'run', distanceKm: 42.195, targetTime: '4:00:00' };
+  const old = storePlanOf43(ev);
+  assert.ok(old.taper >= 6, `the stored taper phase is long (${old.taper} weeks)`);
+  let view = setupShell();
+  plans.render(view, ev.id);
+  assert.match(view.textContent, /Neue Planlogik verfügbar/, 'the recalculation is offered');
+  assert.deepEqual(store.find('plans', old.id).phases, old.phases, 'nothing changes silently');
+  const updated = plans.updatePlanFromToday(store.find('plans', old.id), ev, {});
+  const span = (list, key) => { const p = list.find((x) => x.key === key); return [p.startWeek, p.endWeek]; };
+  assert.deepEqual(span(updated.phases, 'base'), span(old.phases, 'base'));
+  assert.deepEqual(span(updated.phases, 'build'), span(old.phases, 'build'));
+  assert.deepEqual(span(updated.phases, 'peak'), [span(old.phases, 'peak')[0], updated.weeks - 3]);
+  assert.deepEqual(span(updated.phases, 'taper'), [updated.weeks - 2, updated.weeks]);
+  assert.equal(updated.units.filter((u) => u.type === 'strength' && u.week === updated.weeks - 3).length, 2, 'strength until the volume falls');
+  view = setupShell();
+  plans.render(view, ev.id);
+  assert.doesNotMatch(view.textContent, /Neue Planlogik verfügbar/);
+});
+
+test('shorter plan from 4.3: the new logic would change nothing, so nothing is offered', () => {
+  const ev = { id: 'e-short', name: 'HM', date: addDays(todayStr(), 16 * 7), sport: 'run', distanceKm: 21.0975, targetTime: '1:55:00' };
+  storePlanOf43(ev);
+  const view = setupShell();
+  plans.render(view, ev.id);
+  assert.doesNotMatch(view.textContent, /Neue Planlogik verfügbar/);
+  assert.match(view.textContent, /Niveau Fortgeschritten/, 'the key facts are shown as for a current plan');
+});
+
+test('long plan from 4.3 with only its last weeks left: too late for a change, nothing is offered', () => {
+  const ev = { id: 'e-late', name: 'Marathon', date: addDays(todayStr(), 48 * 7), sport: 'run', distanceKm: 42.195, targetTime: '4:00:00' };
+  const old = storePlanOf43(ev);
+  const plan = store.find('plans', old.id);
+  const shift = (plan.weeks - 2) * 7;   // the plan is now in its last but one week
+  const race = addDays(ev.date, -shift);
+  store.patch('events', ev.id, { date: race });
+  store.patch('plans', old.id, { startDate: addDays(plan.startDate, -shift), endDate: race });
+  const view = setupShell();
+  plans.render(view, ev.id);
+  assert.doesNotMatch(view.textContent, /Neue Planlogik verfügbar/);
+});
+
 test('TRAIN-06: programme unit from earlier versions shows duration and instructions', () => {
   const today = todayStr();
   store.replaceArea('events', [{ id: 'prog', name: 'Fit', kind: 'program', programType: 'fitness' }]);

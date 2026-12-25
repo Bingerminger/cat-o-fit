@@ -1606,6 +1606,7 @@
     "raceDay": "Wettkampf!",
     "newLogic": "Neue Planlogik verfügbar",
     "newLogicText": "Verbesserte Planlogik: Jede Woche hält ihre Umfangsregeln ein, lange Läufe und Qualitätseinheiten liegen nie neben einem fordernden festen Termin, ein Lauf, dessen Tag ein fester Termin belegt, weicht auf einen freien Tag aus, statt zu entfallen, und der Tag vor dem Rennen ist ein kurzer Shakeout. Auf Wunsch rechnet die App deinen Plan ab heute neu – Vergangenes bleibt unverändert, ebenso Einheiten, die du selbst angelegt oder verschoben hast.",
+    "newLogicTaper": "In deinem Plan beginnt das Tapering früher als nötig: Kraft und volle Tempoeinheiten enden, bevor der Umfang sinkt. Neu berechnet laufen sie weiter, bis er in den letzten drei Wochen wirklich fällt. Vergangenes bleibt unverändert, ebenso Einheiten, die du selbst angelegt oder verschoben hast.",
     "newerApp": "Dieser Plan stammt aus einer neueren Version der App.",
     "newerAppText": "Neu berechnen geht hier erst, wenn die App auf diesem Gerät aktualisiert ist. Trainieren und Abhaken klappt wie gewohnt.",
     "reloadApp": "App neu laden",

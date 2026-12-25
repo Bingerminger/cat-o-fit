@@ -6,7 +6,7 @@ import { addDays, isoDow } from '../js/ui.js';
 import { makePhases, generatePlanUnits, DEFAULT_WEEK_TEMPLATE, TRIATHLON_TEMPLATE, HYROX_TEMPLATE, pyramidSegments, alternatingSegments, longRunPeak } from '../js/plans.js';
 
 test('makePhases: invariants across many plan lengths', () => {
-  for (let weeks = 4; weeks <= 24; weeks++) {
+  for (let weeks = 4; weeks <= 60; weeks++) {
     const ph = makePhases(weeks);
     assert.ok(ph.length >= 1, `weeks=${weeks}`);
     assert.equal(ph[0].startWeek, 1, `Start at week 1 (weeks=${weeks})`);
@@ -18,6 +18,9 @@ test('makePhases: invariants across many plan lengths', () => {
       if (i > 0) assert.equal(ph[i].startWeek, ph[i - 1].endWeek + 1, `gap-free (weeks=${weeks})`);
     }
     assert.equal(total, weeks, `Sum of weeks = ${weeks}`);
+    const taper = ph.at(-1);
+    assert.equal(taper.key, 'taper');
+    assert.ok(taper.endWeek - taper.startWeek + 1 <= 3, `taper no longer than the weeks in which the volume falls (weeks=${weeks})`);
   }
 });
 

@@ -7,6 +7,15 @@ Cat-O-Fit was developed privately, in German, up to v3.23.x. This repository and
 with v4.0.0, the first public release. Copies of v3.23.x or earlier that were handed out stay under the
 MIT licence they came with.
 
+## [Unreleased]
+
+### Changed
+
+- **Long race plans (30 weeks and more) keep strength and full tempo sessions until the volume really falls.** The
+  taper phase was a fixed share of the plan: in a 48-week plan it took six weeks, while the volume only falls in the
+  last three. It now never lasts longer than those three weeks. Shorter plans stay exactly as they were. The app offers
+  to recalculate a running plan only where this changes something; nothing changes by itself.
+
 ## [4.3.0] – 2026-12-25
 
 Every exercise shown anew: one figure, one stage and one light from the smallest picture to the whole session –

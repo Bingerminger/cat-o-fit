@@ -18,6 +18,8 @@
    - S  strength (run plans): the chosen number in every week up to the taper – first on calm days, then, the person's choice
         coming first, on the day that disturbs least; never on a commitment or a demanding run, never
         the day before a match or race, never in the race week;
+   - T  taper: the phase holds only weeks in which the volume falls, whatever the plan's length (since 4.4);
+        strength and full quality sessions go on until then;
    - W  one week built alone equals that week of the whole plan;
    - B  side races (B/C, since 4.2): one race session each, a B race with shakeout and a free day
         before, nothing demanding the day before or in the recovery days after, a C race instead of
@@ -28,7 +30,7 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   planWindow, racePlanPhases, weekTemplateFor, generatePlanUnits, buildWeekUnits, volumeConfig, weekVolumes, PLAN_GEN,
-  sideRacesOf, SIDE_RACE_MAX_KM,
+  sideRacesOf, SIDE_RACE_MAX_KM, currentPhases,
 } from '../js/plangen.js';
 import { mkCommit } from '../js/commitments.js';
 import { planPaces } from '../js/vdot.js';
@@ -356,6 +358,28 @@ test('PLAN-S: strength in run plans – the chosen number in every week up to th
     }
   }
   report('strength', bad);
+});
+
+/* ---------------- T: the taper phase ---------------- */
+test('PLAN-T: the taper phase holds only weeks in which the volume falls; before it strength and full sessions go on', () => {
+  const bad = [];
+  for (const key of ['10k', 'hm', 'marathon']) for (const weeks of [4, 5, 6, 8, 12, 16, 20, 24, 29, 30, 31, 36, 40, 44, 48, 52, 60]) for (const raceDow of [1, 6, 7]) {
+    const made = makePlan({ key, level: 'fortgeschritten', days: 4, hist: { weekKm: 25, longKm: 12 }, weeks, raceDow });
+    const plan = { ...made.plan, strengthDays: 2 };
+    const units = generatePlanUnits(plan, made.event, {});
+    const targets = weekVolumes(plan, volumeConfig(plan, made.event, plan.paces || {}));
+    const taper = plan.phases.at(-1);
+    // Recalculating leaves the phases of a new plan alone (race day alone in the last week included).
+    if (currentPhases(plan) !== plan.phases) bad.push(`${key}/${plan.weeks} weeks/race dow ${raceDow}: a new plan's phases would be shortened again`);
+    for (let w = 1; w <= plan.weeks; w++) {
+      const tag = `${key}/${plan.weeks} weeks/race dow ${raceDow} W${w}`;
+      if (w >= taper.startWeek && !targets[w].taper) bad.push(`${tag}: taper phase at ${targets[w].km} km, the volume does not fall yet`);
+      const str = units.filter((u) => u.week === w && u.type === 'strength').length;
+      if (!targets[w].taper && str !== 2) bad.push(`${tag}: ${str} strength sessions before the taper, 2 chosen`);
+      if (targets[w].taper && str) bad.push(`${tag}: strength in the taper`);
+    }
+  }
+  report('taper phase', bad);
 });
 
 /* ---------------- W: one week alone equals the whole plan ---------------- */

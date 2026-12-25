@@ -322,7 +322,9 @@ Do **not** break these rules in the store (`storage.js`) and backend (`storage.p
   Tested in `test/commitments.test.js` and `test/plangen.test.js`.
 - **Plan generator (`plangen.js`, pure).** Volume by level (beginner/intermediate/advanced) and
   running days (3–6): starting point from `trainingHistory` (also downwards), +8/10/12 % per week over the
-  last full week, every 4th week 85 %, taper 70/50 % (an extra 85 % for long taper phases). Long
+  last full week, every 4th week 85 %, taper 70/50 % (an extra 85 % from about 21 weeks on). The taper
+  phase is 12 % of the plan, but never longer than the three weeks in which the volume falls (`limitTaper`,
+  since 4.4; `updatePlanFromToday` shortens the stored phases of older plans, `planOutdated` offers it). Long
   run: share of 33 % (5/10 km), 38 % (half marathon), 40 % (marathon) of the actual weekly total, time cap 150/180
   min, in the taper ≤ 75/55 % of the peak. Race week by days to the race (−1 shakeout – also inserted
   when the template has no run that day –, −2 rest, −3…−6 activation/short), race session on any

@@ -1606,6 +1606,7 @@
     "raceDay": "Giorno della gara!",
     "newLogic": "Nuova logica del piano disponibile",
     "newLogicText": "Logica del piano migliorata: ogni settimana rispetta le sue regole di volume, i lunghi e le sedute di qualità non cadono mai accanto a un impegno fisso impegnativo, una corsa il cui giorno è occupato da un impegno fisso passa a un giorno libero invece di saltare, e il giorno prima della gara è uno shakeout breve. Se vuoi, l’app ricalcola il tuo piano da oggi: il passato resta com’è, così come le sedute che hai aggiunto o spostato tu.",
+    "newLogicTaper": "Nel tuo piano lo scarico inizia prima del necessario: la forza e le sedute di ritmo complete finiscono prima che il volume cali. Con il ricalcolo proseguono finché il volume cala davvero, nelle ultime tre settimane. Il passato resta com’è, così come le sedute che hai aggiunto o spostato tu.",
     "newerApp": "Questo piano proviene da una versione più recente dell’app.",
     "newerAppText": "Qui si può ricalcolare solo dopo aver aggiornato l’app su questo dispositivo. Allenarsi e spuntare funziona come sempre.",
     "reloadApp": "Ricarica l’app",

@@ -1606,6 +1606,7 @@
     "raceDay": "Jour de course !",
     "newLogic": "Nouvelle logique de plan disponible",
     "newLogicText": "Logique de plan améliorée : chaque semaine respecte ses règles de volume, les sorties longues et les séances de qualité ne tombent jamais à côté d’un engagement fixe exigeant, une course dont le jour est pris par un engagement fixe passe à un jour libre au lieu de disparaître, et la veille de la course est un court décrassage. Si tu le souhaites, l’app recalcule ton plan à partir d’aujourd’hui – le passé reste tel quel, tout comme les séances que tu as ajoutées ou déplacées toi-même.",
+    "newLogicTaper": "Dans ton plan, l’affûtage commence plus tôt que nécessaire : le renforcement et les séances de tempo complètes s’arrêtent avant que le volume baisse. Une fois recalculé, ils continuent jusqu’à ce que le volume baisse vraiment, dans les trois dernières semaines. Le passé reste tel quel, tout comme les séances que tu as ajoutées ou déplacées toi-même.",
     "newerApp": "Ce plan vient d’une version plus récente de l’app.",
     "newerAppText": "Il ne peut être recalculé ici qu’une fois l’app de cet appareil à jour. S’entraîner et cocher fonctionnent comme d’habitude.",
     "reloadApp": "Recharger l’app",

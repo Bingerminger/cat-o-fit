@@ -23,8 +23,9 @@ import { t, tp } from './i18n.js';
 /** Generator version. Plans without this field or with an earlier number come from earlier versions:
     they stay unchanged until someone chooses "Recalculate from today".
     4 (v4.2.1): fixed commitments no longer stall the plan – runs move to a free day, the runs that
-    remain carry the week, strength is planned as often as chosen. */
-export const PLAN_GEN = 4;
+    remain carry the week, strength is planned as often as chosen.
+    5 (v4.4.0): the taper phase is never longer than the weeks in which the volume falls (limitTaper). */
+export const PLAN_GEN = 5;
 /** Calculated by a newer app than this one (another device is already updated)? Then this app shows the plan, but
     never recalculates or shortens it – its older logic would undo what the newer one fixed. */
 export function planTooNew(plan) { return Number(plan && plan.gen) > PLAN_GEN; }
@@ -177,7 +178,19 @@ export function makePhases(weeks) {
   while (sum < weeks) { counts[0]++; sum++; }
   const phases = []; let wk = 1;
   defs.forEach((d, i) => { if (counts[i] <= 0) return; phases.push({ key: d.key, name: d.name, color: d.color, focus: d.focus, startWeek: wk, endWeek: wk + counts[i] - 1 }); wk += counts[i]; });
-  return phases;
+  return limitTaper(phases);
+}
+
+/** Longest taper phase: the weeks in which the volume falls before a race (see weekVolumes: 85, 70 and 50 %). */
+export const TAPER_MAX_WEEKS = 3;
+/** Shortens a taper phase that is longer than that; the weeks it loses go on in the phase before it, every
+    earlier phase keeps its weeks. As a share of the plan alone the taper took six weeks of a 48-week plan –
+    three of them without strength and with short tempo sessions while the volume had not begun to fall. */
+export function limitTaper(phases, maxWeeks = TAPER_MAX_WEEKS) {
+  const taper = phases[phases.length - 1]; const before = phases[phases.length - 2];
+  if (!before || taper.key !== 'taper' || taper.endWeek - taper.startWeek < maxWeeks) return phases;
+  const startWeek = taper.endWeek - maxWeeks + 1;
+  return [...phases.slice(0, -2), { ...before, endWeek: startWeek - 1 }, { ...taper, startWeek }];
 }
 
 /** Does the last plan week hold nothing but race day? That happens when the race falls on the first
@@ -197,6 +210,20 @@ export function racePlanPhases(weeks, startDate, raceDate, joinsTaper = false) {
   const phases = makePhases(weeks - 1);
   phases[phases.length - 1].endWeek = weeks;
   return phases;
+}
+
+/** The phases of a stored plan with today's taper rule (a race-day-only last week comes on top, see racePlanPhases). */
+export function currentPhases(plan) {
+  return limitTaper(plan.phases, TAPER_MAX_WEEKS + (raceOnlyLastWeek(plan) ? 1 : 0));
+}
+
+/** Would "Recalculate from today" bring this plan newer logic? Generation 5 only changed plans whose taper phase was
+    too long: a plan of generation 4 is asked only while the weeks that would change are still ahead. */
+export function planOutdated(plan, today) {
+  if (plan.gen === PLAN_GEN || planTooNew(plan)) return false;
+  if (plan.gen !== 4) return true;
+  const phases = currentPhases(plan);
+  return phases !== plan.phases && addDays(plan.startDate, phases[phases.length - 2].endWeek * 7 - 1) >= today;
 }
 
 function phasesOf(plan) {
