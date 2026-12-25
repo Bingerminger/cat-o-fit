@@ -42,8 +42,8 @@ the first day of the week, and lab values in SI or conventional units.
   programs without a race – set up by level and running days, volume starting from your history, race
   pace from your goal time, recalculated from today without touching the past. Club sessions are fixed
   appointments the plan works around. Strength and mobility sessions come with 120 animated exercises
-  you can follow along in time – or play the whole session hands-free like a workout video: on a 3D
-  stage, with a trainer you choose, music on the beat and voice cues.
+  you can look at from all sides and follow along in time – or play the whole session hands-free like a
+  workout video: on a 3D stage, with a trainer you choose, music on the beat and voice cues.
 - **Load management you can read.** Session-RPE load (minutes × effort) across all sports, a decoupled
   acute:chronic ratio, fitness/fatigue/form – and **one** coach recommendation per day with its “why”.
   No injury-prevention promises.

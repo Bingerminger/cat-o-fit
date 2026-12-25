@@ -44,9 +44,9 @@ Laborwerte in SI- oder konventionellen Einheiten.
   Hyrox als Beta) oder Programme ganz ohne Wettkampf – eingerichtet nach Niveau und Lauftagen, Umfang ab
   deinem aktuellen Stand, Renntempo aus deiner Zielzeit, ab heute neu berechenbar, ohne die
   Vergangenheit anzufassen. Vereinstraining und Spiele sind feste Termine, um die sich der Plan legt.
-  Zu Kraft- und Mobility-Einheiten gibt es 120 animierte Übungen zum Mitmachen im richtigen Takt –
-  oder die ganze Einheit am Stück wie ein Video: auf einer 3D-Bühne, mit einer Figur deiner Wahl, Musik
-  im Takt und Ansagen.
+  Zu Kraft- und Mobility-Einheiten gibt es 120 animierte Übungen, von allen Seiten anzusehen und zum
+  Mitmachen im richtigen Takt – oder die ganze Einheit am Stück wie ein Video: auf einer 3D-Bühne, mit
+  einer Figur deiner Wahl, Musik im Takt und Ansagen.
 - **Belastung, die man versteht.** Belastungspunkte (Minuten × Anstrengung) über alle Sportarten,
   Lastverhältnis, Fitness/Ermüdung/Form – und **eine** Tagesempfehlung mit „Warum?“. Ohne
   Schutzversprechen, mit Rückgängig.

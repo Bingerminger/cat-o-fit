@@ -7,10 +7,11 @@ Cat-O-Fit was developed privately, in German, up to v3.23.x. This repository and
 with v4.0.0, the first public release. Copies of v3.23.x or earlier that were handed out stay under the
 MIT licence they came with.
 
-## [Unreleased]
+## [4.3.0] – 2026-12-25
 
 Every exercise shown anew: one figure, one stage and one light from the smallest picture to the whole session –
-and movements that are solved on a real skeleton instead of drawn joint by joint.
+and movements that are solved on a real skeleton instead of drawn joint by joint. Updates now arrive by themselves,
+and an older app on another device can no longer undo what a newer one saved.
 
 ### Added
 
@@ -35,7 +36,6 @@ and movements that are solved on a real skeleton instead of drawn joint by joint
   glow in their own shape. The cat was redrawn as well.
 - **Reduced motion:** the session now shows the same stage with a still camera instead of a different figure; in the
   library the picture stays until you tap it.
-
 - **Updates arrive by themselves.** An app that stays open for days – on a home network without HTTPS nothing told it
   about a new version – notices the newer one at its next sync and reloads before it writes anything. Never during a
   workout, with an open sheet or while you are typing; changes that were not sent yet go out afterwards.

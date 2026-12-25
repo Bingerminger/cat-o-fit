@@ -4,13 +4,19 @@ Planned development of Cat-O-Fit, in rough order of priority. What is already do
 [CHANGELOG](../CHANGELOG.md). Suggestions and help are welcome – see [CONTRIBUTING](../CONTRIBUTING.md).
 Deutsch: [Roadmap](de/ROADMAP.md).
 
-**As of:** 19 November 2026, v4.2.1.
+**As of:** 25 December 2026, v4.3.0.
 
 **Where to follow it:** each release has a [milestone](https://github.com/Bingerminger/cat-o-fit/milestones)
 with a tracking issue, and the [board](https://github.com/users/Bingerminger/projects/2) shows what is
 accepted, planned, in progress and released. Ideas go into
 [Discussions › Ideas](https://github.com/Bingerminger/cat-o-fit/discussions/categories/ideas), where
 everyone can vote with 👍; bugs go into an [issue](https://github.com/Bingerminger/cat-o-fit/issues/new/choose).
+
+## Done: v4.3.0 – Exercises shown anew
+
+All 120 movements described anew and solved on a real skeleton, one figure and one stage from the smallest
+picture to the whole session, a view from all sides – and updates that arrive by themselves, without an
+older app on another device undoing anything. Details are in the [CHANGELOG](../CHANGELOG.md).
 
 ## Done: v4.2.0 – Strength, movement and reliability
 
@@ -34,17 +40,17 @@ voice cues in every language, English for developers, the AGPL-3.0-or-later lice
 the import from Strong, Hevy and FitNotes, and templates for Unraid and CasaOS. Details are in the
 [CHANGELOG](../CHANGELOG.md).
 
-## After v4.2
+## After v4.3
 
-### v4.3 – Calendars and routes
+### v4.4 – Calendars and routes
 
 - **Club calendars (.ics)** – take games and training sessions as fixed appointments; a server-side
   fetch only with protection against requests into the local network.
-- **GPX/FIT export** of your own activities. (A full JSON backup, the CSV export and read access for
-  your own tools such as an AI assistant already exist.)
-- **Routes as a simple drawing** without a map service.
+- **GPX export** of the route the app has stored for an activity. (A full JSON backup, the CSV export and
+  read access for your own tools such as an AI assistant already exist.) FIT and the full recording with
+  heart rate and pace may follow.
 
-### v4.4 – Open connections
+### v4.5 – Open connections
 
 - Cycle data from Apple Health.
 - Web Push for installed PWAs (iOS 16.4+) as an optional addition to the `.ics` reminders.

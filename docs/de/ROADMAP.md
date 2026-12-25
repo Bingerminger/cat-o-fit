@@ -4,13 +4,20 @@ Die geplante Entwicklung von Cat-O-Fit, grob nach Priorität. Was schon erledigt
 [CHANGELOG](../../CHANGELOG.md) (Englisch). Vorschläge und Hilfe sind willkommen – siehe
 [CONTRIBUTING](../../CONTRIBUTING.md). English: [Roadmap](../ROADMAP.md).
 
-**Stand:** 19. November 2026, v4.2.1.
+**Stand:** 25. Dezember 2026, v4.3.0.
 
 **Wo du sie verfolgst:** Jedes Release hat einen [Meilenstein](https://github.com/Bingerminger/cat-o-fit/milestones)
 mit einem Sammel-Issue, und das [Board](https://github.com/users/Bingerminger/projects/2) zeigt, was
 angenommen, geplant, in Arbeit und ausgeliefert ist. Ideen gehören in
 [Discussions › Ideas](https://github.com/Bingerminger/cat-o-fit/discussions/categories/ideas), dort
 können alle mit 👍 abstimmen; Fehler in ein [Issue](https://github.com/Bingerminger/cat-o-fit/issues/new/choose).
+
+## Erledigt: v4.3.0 – Übungen neu gezeigt
+
+Alle 120 Bewegungen neu beschrieben und an einem echten Skelett gelöst, eine Figur und eine Bühne vom
+kleinsten Bild bis zur ganzen Einheit, der Blick von allen Seiten – und Aktualisierungen, die von selbst
+ankommen, ohne dass eine ältere App auf einem anderen Gerät etwas zurückdreht. Details im
+[CHANGELOG](../../CHANGELOG.md).
 
 ## Erledigt: v4.2.0 – Kraft, Bewegung und Verlässlichkeit
 
@@ -34,17 +41,17 @@ eingesprochene Ansagen in jeder Sprache, Englisch für Entwicklerinnen und Entwi
 AGPL-3.0-or-later, eine öffentliche Demo, der Import aus Strong, Hevy und FitNotes sowie Vorlagen für
 Unraid und CasaOS. Details im [CHANGELOG](../../CHANGELOG.md).
 
-## Nach v4.2
+## Nach v4.3
 
-### v4.3 – Kalender und Strecken
+### v4.4 – Kalender und Strecken
 
 - **Vereinskalender (.ics)** – Spiele und Trainings als feste Termine übernehmen; ein Abruf durch den
   Server nur mit Schutz gegen Anfragen ins lokale Netz.
-- **GPX/FIT-Export** eigener Aktivitäten. (Ein vollständiges JSON-Backup, der CSV-Export und ein
-  Lesezugang für eigene Werkzeuge wie einen KI-Assistenten gibt es schon.)
-- **Strecken als einfache Zeichnung** ohne Kartendienst.
+- **GPX-Export** der Strecke, die die App zu einer Aktivität gespeichert hat. (Ein vollständiges
+  JSON-Backup, den CSV-Export und einen Lesezugang für eigene Werkzeuge wie einen KI-Assistenten gibt es
+  schon.) FIT und die volle Aufzeichnung mit Puls und Pace können folgen.
 
-### v4.4 – Offene Verbindungen
+### v4.5 – Offene Verbindungen
 
 - Zyklusdaten aus Apple Health.
 - Web Push für installierte PWAs (iOS 16.4+) als optionale Ergänzung zu den `.ics`-Erinnerungen.

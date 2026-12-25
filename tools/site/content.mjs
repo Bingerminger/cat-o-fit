@@ -55,7 +55,7 @@ export const TEXT = {
       {
         id: 'strength', h: 'Follow along',
         points: [
-          { c: 'exercises', t: '{exercises} animated exercises to follow along in time.' },
+          { c: 'exercises', t: '{exercises} exercises shown by a trainer in 3D: look at them from all sides and follow along in time.' },
           { c: 'non-stop', t: 'Or play a whole session hands-free like a workout video – on a 3D stage, with a trainer you choose, music on the beat and recorded voice cues.' },
           { c: 'strength-depth', t: 'Strength in depth: sets with a hint for the next step, estimated one-rep max, personal records and a plate calculator.' },
           { c: 'strength-import', t: 'Your strength history comes along from Strong, Hevy or FitNotes.' },
@@ -159,7 +159,7 @@ export const TEXT = {
       {
         id: 'strength', h: 'Mitmachen',
         points: [
-          { c: 'exercises', t: '{exercises} animierte Übungen zum Mitmachen im Takt.' },
+          { c: 'exercises', t: '{exercises} Übungen, in 3D vorgemacht: von allen Seiten ansehen und im Takt mitmachen.' },
           { c: 'non-stop', t: 'Oder eine ganze Einheit am Stück abspielen wie ein Workout-Video – auf einer 3D-Bühne, mit einer Figur deiner Wahl, Musik im Takt und eingesprochenen Ansagen.' },
           { c: 'strength-depth', t: 'Kraft in der Tiefe: Sätze mit Hinweis für den nächsten Schritt, geschätztes 1RM, Bestleistungen und ein Scheibenrechner.' },
           { c: 'strength-import', t: 'Deine Kraft-Historie kommt aus Strong, Hevy oder FitNotes mit.' },
