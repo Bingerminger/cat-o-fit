@@ -62,6 +62,8 @@ and an older app on another device can no longer undo what a newer one saved.
 
 ### For existing installations
 
+- **This once, reload the app yourself** on devices where it is still open (close it and open it again): noticing an
+  update without help starts with 4.3.
 - **Own scripts that write a profile with `upsert`:** fields you leave out now stay. Send `replace` to set the whole
   profile, `null` to clear a field ([API](docs/API.md)).
 - **Own reverse proxy with a sign-in:** if you exempted the health intake by its query, limit the exception to the path

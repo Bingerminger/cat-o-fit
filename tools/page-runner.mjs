@@ -6,19 +6,22 @@
 
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { dirname, extname, join, normalize } from 'node:path';
+import { dirname, extname, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TYPES = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 
 /** Opens an empty page; `use(page)` works on it: `page.run('/tools/x.page.js', 'name', ...args)` calls an export of that module. */
 export async function withPage(use) {
   const server = http.createServer(async (req, res) => {
-    const path = normalize(decodeURIComponent(req.url.split('?')[0]));
+    let path = '';
+    try { path = normalize(decodeURIComponent(req.url.split('?')[0])); } catch { /* not a valid address: 404 below */ }
     if (path === '/') { res.setHeader('content-type', 'text/html'); res.end('<!doctype html><meta charset="utf-8"><body></body>'); return; }
     if (!/^\/(js|assets|locales|tools|scratch)\//.test(path)) { res.statusCode = 404; res.end(); return; }
-    try { const body = await readFile(join(ROOT, path)); res.setHeader('content-type', TYPES[extname(path)] || 'application/octet-stream'); res.end(body); } catch { res.statusCode = 404; res.end(); }
+    const file = resolve(ROOT, `.${path}`);
+    if (!file.startsWith(ROOT + sep)) { res.statusCode = 404; res.end(); return; }
+    try { const body = await readFile(file); res.setHeader('content-type', TYPES[extname(path)] || 'application/octet-stream'); res.end(body); } catch { res.statusCode = 404; res.end(); }
   });
   await new Promise((ok) => { server.listen(0, '127.0.0.1', ok); });
   const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
