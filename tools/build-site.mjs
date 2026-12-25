@@ -284,6 +284,24 @@ export async function buildSite(out = join(ROOT, 'dist', 'site')) {
 
 /* ------------------------------- Checks ------------------------------- */
 
+/** The text a reader sees: tags become a space, scripts and styles go with their content. Read once from front to
+    back – what is left out can never join up to a new tag. */
+export function visibleText(html) {
+  const lower = html.toLowerCase();
+  let text = ''; let at = 0;
+  while (at < html.length) {
+    const open = html.indexOf('<', at);
+    if (open < 0) return text + html.slice(at);
+    text += `${html.slice(at, open)} `;
+    const skip = ['script', 'style'].find((n) => lower.startsWith(`<${n}`, open));
+    const last = skip ? lower.indexOf(`</${skip}`, open) : open;
+    const end = last < 0 ? -1 : html.indexOf('>', last);
+    if (end < 0) return text;   // a tag that never closes: nothing readable follows
+    at = end + 1;
+  }
+  return text;
+}
+
 /** Checks a built site; returns the problems (empty = all rules hold). */
 export function checkSite(out, { pages, claims, fig }) {
   const problems = [];
@@ -341,7 +359,7 @@ export function checkSite(out, { pages, claims, fig }) {
       }
     }
     // S7: inline scripts
-    for (const s of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    for (const s of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
       if (/\ssrc=/.test(s[1])) continue;
       if (/localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon|import\(|WebSocket/.test(s[2])) bad('S7', `${file}: an inline script stores, sets cookies or makes requests`);
     }
@@ -349,10 +367,10 @@ export function checkSite(out, { pages, claims, fig }) {
     // S5: structure
     if ((html.match(/<h1\b/g) || []).length !== 1) bad('S5', `${file}: not exactly one h1`);
     if (!/<html lang="[a-z-]+">/.test(html)) bad('S5', `${file}: language missing`);
-    for (const l of LANGS) if (!new RegExp(`hreflang="${l}" href="${SITE_URL}${PAGE_PATHS[l]}"`).test(html)) bad('S5', `${file}: language version ${l} not linked`);
+    for (const l of LANGS) if (!html.includes(`hreflang="${l}" href="${SITE_URL}${PAGE_PATHS[l]}"`)) bad('S5', `${file}: language version ${l} not linked`);
     if (!/<link rel="canonical" href="https:\/\//.test(html)) bad('S5', `${file}: canonical address missing`);
     // S6: figures
-    const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+    const text = visibleText(html);
     const crowd = text.match(/\d[\d.,]*\s*(?:downloads?|stars?|Sterne|users?|Nutzer\w*|installs?|Installationen|pulls?)\b/i);
     if (crowd) bad('S6', `${file}: download, star or user figure: ${crowd[0]}`);
     for (const [re, want, what] of [

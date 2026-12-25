@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildSite, checkSite, legacyTarget, RETIRE_WORKER } from '../tools/build-site.mjs';
+import { buildSite, checkSite, legacyTarget, RETIRE_WORKER, visibleText } from '../tools/build-site.mjs';
 
 let out;
 let built;
@@ -50,6 +50,19 @@ test('SITE-02: each rule fires on a broken page', () => {
   broken('S6', body('<p>up to 99 people</p>'));
   broken('S7', body('<script>localStorage.setItem("a", 1)</script>'));
   broken('S7', body('<script>fetch("/x")</script>'));
+});
+
+test('SITE-02b: the checks read a page like a browser, also with unusual tags', () => {
+  const words = (html) => visibleText(html).split(/\s+/).filter(Boolean).join(' ');
+  assert.equal(words('<p>120 <b>exercises</b></p><style>.a{}</style><script>12 stars</script>!'), '120 exercises !');
+  assert.equal(words('a<SCRIPT type="x">9 users</SCRIPT >b'), 'a b', 'capitals and a space in the closing tag');
+  assert.equal(words('a<scr<script>x</script>ipt>9 stars</script>b').includes('<script'), false, 'nothing joins up to a tag');
+  assert.equal(words('text <a href="x"'), 'text', 'a tag that never closes');
+  const page = built.pages['index.html'].replace('</body>', '<SCRIPT>localStorage.x = 1</SCRIPT ></body>');
+  const { claims, fig } = built;
+  assert.ok(checkSite(out, { pages: { ...built.pages, 'index.html': page }, claims, fig }).some((p) => p.startsWith('S7')), 'an inline script in capitals is found as well');
+  const other = built.pages['index.html'].replace(/(hreflang="de" href="https:\/\/bingerminger)\.github/, '$1xgithub');
+  assert.ok(checkSite(out, { pages: { ...built.pages, 'index.html': other }, claims, fig }).some((p) => /S5.*language version de/.test(p)), 'the address of the language version is compared literally');
 });
 
 test('SITE-03: old demo addresses lead on', () => {
