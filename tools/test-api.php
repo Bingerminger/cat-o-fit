@@ -225,7 +225,8 @@ $icsBody = static function () use ($token, $nobody): string {
 };
 $setLang = static function (?string $person, ?string $instance) use ($admin): void {
     $a = $admin;
-    http('POST', '?action=ops&area=profile&user=u-a', ['ops' => [['op' => 'upsert', 'record' => ['id' => 'profile', 'name' => 'Admin', 'settings' => $person ? ['language' => $person] : []]]]], $a);
+    // `replace` sets the whole profile – an `upsert` would keep the language chosen before (v4.3).
+    http('POST', '?action=ops&area=profile&user=u-a', ['ops' => [['op' => 'replace', 'records' => [['id' => 'profile', 'name' => 'Admin', 'settings' => $person ? ['language' => $person] : []]]]]], $a);
     http('POST', '?action=ops&area=family&scope=family', ['ops' => [['op' => 'upsert', 'record' => ['id' => '__settings', '_kind' => 'settings'] + ($instance ? ['language' => $instance] : [])]]], $a);
 };
 http('POST', '?action=ops&area=events&user=u-a', ['ops' => [['op' => 'upsert', 'record' => ['id' => 'e1', 'name' => 'Stadtlauf', 'date' => '2026-10-10', 'location' => 'Dresden', 'distanceType' => 'HM', 'distanceKm' => 21.0975, 'priority' => 'A']]]], $admin);
@@ -409,7 +410,13 @@ check('reset-pin does not run over the web (403, no output)', str_contains((stri
 // --- Field-wise profile writes (op `merge`, v4.2) -------------------------
 $r = http('GET', '?action=ping', null, $nobody);
 check('ping announces merge-ops', in_array('merge-ops', $r['json']['features'] ?? [], true), $r['json']['features'] ?? null);
-http('POST', '?action=ops&area=profile&user=u-a', ['ops' => [['op' => 'upsert', 'record' => ['id' => 'profile', 'name' => 'Admin', 'heightCm' => 179, 'birthYear' => 1990, 'settings' => ['distanceUnit' => 'km', 'accent' => 'teal']]]]], $admin);
+// The version of the app files next to the API (js/version.js, the single source) – older apps reload (v4.3).
+check('ping without readable app files: no version', array_key_exists('appVersion', $r['json'] ?? []) && $r['json']['appVersion'] === null, $r['json']);
+@mkdir($tmp . '/js');
+file_put_contents($tmp . '/js/version.js', "/* APP_VERSION = '0.0.1' in a comment */\nexport const APP_VERSION = '9.8.7';\n");
+$r = http('GET', '?action=ping', null, $nobody);
+check('ping names the app version the server hands out', ($r['json']['appVersion'] ?? null) === '9.8.7', $r['json']);
+http('POST', '?action=ops&area=profile&user=u-a', ['ops' => [['op' => 'replace', 'records' => [['id' => 'profile', 'name' => 'Admin', 'heightCm' => 179, 'birthYear' => 1990, 'settings' => ['distanceUnit' => 'km', 'accent' => 'teal']]]]]], $admin);
 $r = http('POST', '?action=ops&area=profile&user=u-a', ['ops' => [['op' => 'merge', 'record' => ['id' => 'profile', 'weightKg' => 71, 'targetWeightKg' => null, 'settings' => ['showVoice' => false]]]]], $admin);
 $p = $r['json']['records'][0] ?? [];
 check('merge: given fields set, others kept', ($p['weightKg'] ?? null) === 71 && ($p['heightCm'] ?? null) === 179 && ($p['birthYear'] ?? null) === 1990 && ($p['name'] ?? null) === 'Admin', $p);
@@ -423,6 +430,31 @@ $fam = http('GET', '?action=changes&area=family&scope=family&since=0', null, $ad
 $role = null;
 foreach ($fam['json']['records'] ?? [] as $rec) if (($rec['id'] ?? '') === 'u-a') $role = $rec['role'] ?? null;
 check('merge: never on family records (roles stay)', $role === 'admin' && !empty($r['json']['rejected']), ['role' => $role, 'resp' => $r['json']]);
+
+// --- Whole-profile writes of older apps (v4.3) -----------------------------
+// Up to v4.1 the app sent the whole profile as `upsert` – from a device that had not fetched it yet that was
+// only what this device knew. The server keeps every field such a write does not carry.
+$profileOps = static fn(array $ops) => http('POST', '?action=ops&area=profile&user=u-a', ['ops' => $ops], $admin);
+$profileOps([['op' => 'replace', 'records' => [['id' => 'profile', 'name' => 'Admin', 'heightCm' => 179, 'settings' => ['accent' => 'teal', 'distanceUnit' => 'km']]]]]);
+$r = $profileOps([['op' => 'upsert', 'record' => ['id' => 'profile', 'updatedAt' => '2026-01-01T00:00:00Z', 'settings' => ['showVoice' => true]]]]);
+$p = $r['json']['records'][0] ?? [];
+check('older app: a profile it has not fetched wipes nothing', ($p['heightCm'] ?? null) === 179 && ($p['name'] ?? null) === 'Admin', $p);
+check('older app: settings it does not know stay, its own arrive', ($p['settings'] ?? null) === ['accent' => 'teal', 'distanceUnit' => 'km', 'showVoice' => true], $p['settings'] ?? null);
+$r = $profileOps([['op' => 'upsert', 'record' => ['id' => 'profile', 'heightCm' => 180, 'settings' => []]]]);
+$p = $r['json']['records'][0] ?? [];
+check('older app: a changed field arrives, empty settings empty nothing', ($p['heightCm'] ?? null) === 180 && count($p['settings'] ?? []) === 3, $p);
+$r = $profileOps([['op' => 'upsert', 'record' => ['id' => 'a/b', 'heightCm' => 1]]]);
+check('older app: an invalid id is still named as such', (($r['json']['rejected'][0]['code'] ?? '') === 'invalid_id'), $r['json']);
+$r = $profileOps([['op' => 'replace', 'records' => [['id' => 'profile', 'name' => 'Restored']]]]);
+$p = $r['json']['records'][0] ?? [];
+check('replace sets exactly the given profile (restore)', ($p['name'] ?? null) === 'Restored' && !isset($p['heightCm']) && !isset($p['settings']), $p);
+$r = $profileOps([['op' => 'delete', 'id' => 'profile'], ['op' => 'upsert', 'record' => ['id' => 'profile', 'name' => 'Admin']]]);
+$p = $r['json']['records'][1] ?? [];
+check('a deleted profile starts afresh', ($p['name'] ?? null) === 'Admin' && !isset($p['deleted']), $r['json']);
+// Only the profile: every other area keeps `upsert` = the whole record.
+http('POST', '?action=ops&area=diary&user=u-a', ['ops' => [['op' => 'upsert', 'record' => ['id' => 'd-w', 'a' => 1, 'b' => 2]]]], $admin);
+$r = http('POST', '?action=ops&area=diary&user=u-a', ['ops' => [['op' => 'upsert', 'record' => ['id' => 'd-w', 'a' => 3]]]], $admin);
+check('other areas: upsert still replaces the whole record', !array_key_exists('b', $r['json']['records'][0] ?? ['b' => 1]), $r['json']);
 
 // --- One value per parameter (v4.2) ---------------------------------------
 // A rule that reads the raw query string sees the first `action`, PHP the last – both must never

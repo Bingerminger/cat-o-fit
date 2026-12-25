@@ -20,7 +20,7 @@
 export function createFakeServer() {
   const stores = {};
   const requests = [];
-  const DEFAULTS = { latencyMs: 0, offline: false, failStatus: null, failWhen: null, opLimit: 2000, features: [] };
+  const DEFAULTS = { latencyMs: 0, offline: false, failStatus: null, failWhen: null, opLimit: 2000, features: [], appVersion: null };
   const opts = { ...DEFAULTS };
   const key = (area, scope, user) => `${scope}|${user || ''}|${area}`;
   const srv = (k) => (stores[k] ||= { rev: 0, records: {} });
@@ -41,10 +41,12 @@ export function createFakeServer() {
     const now = new Date().toISOString();
     const applied = [];
     for (const op of ops) {
-      if (op.op === 'upsert' && op.record && op.record.id) {
+      // A person's profile is never replaced by an `upsert`: applied like `merge` (v4.3, older apps).
+      const profileUpsert = op.op === 'upsert' && where.area === 'profile' && where.scope === 'user';
+      if (op.op === 'upsert' && !profileUpsert && op.record && op.record.id) {
         const rec = { ...op.record, updatedAt: now, rev: ++s.rev }; delete rec.deleted;
         s.records[rec.id] = rec; applied.push(rec);
-      } else if (op.op === 'merge') {
+      } else if (op.op === 'merge' || profileUpsert) {
         // Field-wise profile write (v4.2): given fields replace, `settings` merge per key.
         const id = op.record && op.record.id;
         if (where.area !== 'profile' || where.scope !== 'user' || !id) {
@@ -194,7 +196,7 @@ export function createFakeServer() {
     if (opts.offline) { entry.status = 0; throw new TypeError('fetch failed (test server offline)'); }
     const failing = opts.failStatus || (typeof opts.failWhen === 'function' ? opts.failWhen(u, init) : null);
     if (failing) { entry.status = failing; return resp({ ok: false, error: 'Test failure' }, failing); }
-    if (action === 'ping') return resp({ ok: true, pong: true, apiVersion: 1, features: opts.features });
+    if (action === 'ping') return resp({ ok: true, pong: true, apiVersion: 1, appVersion: opts.appVersion, features: opts.features });
     // Bulk fetch like api.php: only the named areas, private ones only with the person's own session.
     if (action === 'changes-all' && opts.features.includes('changes-all')) {
       const revs = {}, changes = {}, locked = [];

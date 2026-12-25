@@ -67,6 +67,9 @@ liegen im gebundenen Ordner (z. B. `/volume1/docker/cat-o-fit/data`) und bleiben
 
 - Jedes Gerät holt die neue Version beim **nächsten Öffnen** (bzw. wenn die App wieder in den
   Vordergrund kommt). Erscheint sie nicht: App ganz schließen und neu öffnen.
+- Seit 4.3 bemerkt eine noch offene App die neuere Version beim nächsten Abgleich und lädt sich selbst neu –
+  nie während eines Workouts oder während du etwas eintippst. Noch nicht gesendete Änderungen bleiben auf dem
+  Gerät und gehen danach raus.
 - Bringt ein Update eine neue Anmeldung am Server mit (wie 3.20.0), fragt die App einmal nach der PIN;
   „Später“ verschiebt das bis zum nächsten Öffnen.
 - Offline gemachte Änderungen gehen nach dem Update ganz normal an den Server.

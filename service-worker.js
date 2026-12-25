@@ -68,6 +68,7 @@ const SHELL_ASSETS = [
   './js/units.js',
   './js/unit-prefs.js',
   './js/sw-register.js',
+  './js/app-update.js',
   './js/teamstats.js',
   './js/env.js',
   './js/i18n.js',

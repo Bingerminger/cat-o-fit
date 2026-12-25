@@ -238,6 +238,9 @@ export const REACH_TIMEOUT = 2500;
 let features = [];
 /** Can the server do this (according to the last ping)? E.g. 'changes-all' (bulk fetch), 'ops-since'. */
 export function serverHas(feature) { return features.includes(feature); }
+let appVersion = null;
+/** Version of the app files the server hands out (last ping, since 4.3); null = it does not say. */
+export function serverAppVersion() { return appVersion; }
 
 export async function ping(timeout = 3500) {
   if (!online) return false;
@@ -245,6 +248,7 @@ export async function ping(timeout = 3500) {
     const res = await request(`${API}?action=ping`, {}, { retries: 0, timeout });
     const json = await res.json();
     features = Array.isArray(json.features) ? json.features : [];
+    appVersion = typeof json.appVersion === 'string' ? json.appVersion : null;
     return !!json.ok;
   } catch { return false; }
 }

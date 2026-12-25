@@ -199,10 +199,20 @@ Do **not** break these rules in the store (`storage.js`) and backend (`storage.p
   profile yet, or a second device writing at the same time, therefore no longer wipes fields it did
   not touch. Clear a field with `null`, never by leaving it out. Consecutive merges are folded into
   one op (`foldMerges`); a server without the capability `merge-ops` gets the whole profile
-  (`wireOps`). Automatic profile writes (the region's unit defaults) wait for the first fetch of
+  (`wireOps`). Since v4.3 the server applies an `upsert` of the profile the same way, because apps up to
+  v4.1 send the whole profile as this device knows it; replacing it as a whole (restoring a backup) is an
+  explicit `replace`. `node tools/test-old-client.mjs v4.1.1 current` runs a real older app (from its git
+  tag, in Chrome) against the current server and lists what it would lose – run it before a release that
+  touches the sync. Automatic profile writes (the region's unit defaults) wait for the first fetch of
   the profile in the session (`profileFetched()`); automatic plan writes (volume adjustment) wait
   for plans and sessions (`areaFetched(area)`, since 4.2 – the first fetch of an area is announced
   as `onSync(area, 'fetched')`, without a redraw).
+- **An outdated app reloads before it writes (since v4.3).** `ping` names the version of the app files next
+  to the API (`appVersion`, read from `js/version.js`). `syncNow` announces it as the cancelable event
+  `catofit:server-version`; `js/app-update.js` reloads once per version if that one is newer – never while a
+  workout, a sheet or an input is open or the app was touched in the last seconds; the ops wait in the
+  queue. The service worker's reload waits for the same `isBusy()`. A plan with a higher `gen` than
+  `PLAN_GEN` (`planTooNew`) is shown, but not recalculated, not shortened automatically, and says why.
 - **The pull marker only advances through a pull (since v3.20.0).** The push response carries the
   GLOBAL area `rev` – taken over as the marker, it skipped other people's changes in between
   (second device, health ingest). `pushAreaNow`/`pushFamilyNow` therefore do not touch `revs`.

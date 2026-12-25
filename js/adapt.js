@@ -15,6 +15,7 @@ import { fmtNum } from './format.js';
 import { pushAdaptLog } from './rolling.js';
 import { isOpen } from './planflow.js';
 import { autoVolumeDecision, autoVolumeVariant } from './autovolume.js';
+import { planTooNew } from './plangen.js';
 import { t } from './i18n.js';
 
 /**
@@ -71,6 +72,7 @@ export function ensureAutoVolume(today = todayStr()) {
   const allUnits = plans.flatMap((p) => p.units || []);
   let n = 0;
   plans.forEach((plan) => {
+    if (planTooNew(plan)) return;   // the updated device decides
     const d = autoVolumeDecision({ plan, sessions, today, allUnits });
     if (!d) return;
     const pct = Math.round((1 - d.factor) * 100);

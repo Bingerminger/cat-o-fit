@@ -195,8 +195,17 @@ function require_session(): array
 // ---------------------------------------------------------------------------
 // Special actions ahead of the generic area API.
 // ---------------------------------------------------------------------------
+/** Version of the app files next to this API (js/version.js, the single source) – an app that is still running an
+    older one reloads before it writes (js/app-update.js, v4.3). null: not readable. */
+function app_version(): ?string
+{
+    $file = __DIR__ . '/../js/version.js';
+    $source = is_file($file) ? (string) file_get_contents($file, false, null, 0, 4096) : '';
+    return preg_match("/^export const APP_VERSION = '(\d+\.\d+\.\d+)';/m", $source, $m) === 1 ? $m[1] : null;
+}
+
 if ($action === 'ping') {
-    respond(['ok' => true, 'pong' => true, 'apiVersion' => API_VERSION, 'features' => API_FEATURES, 'time' => date('c'), 'php' => (string) PHP_MAJOR_VERSION]);
+    respond(['ok' => true, 'pong' => true, 'apiVersion' => API_VERSION, 'appVersion' => app_version(), 'features' => API_FEATURES, 'time' => date('c'), 'php' => (string) PHP_MAJOR_VERSION]);
 }
 
 if ($action === 'session') {

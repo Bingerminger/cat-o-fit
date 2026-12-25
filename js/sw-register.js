@@ -17,6 +17,8 @@ export function registerServiceWorker({
   doc = globalThis.document,
   win = globalThis.window,
   reload = () => globalThis.location.reload(),
+  isBusy = () => false,   // js/app-update.js: a workout is running, a sheet is open, something is being typed
+  later = (f) => { setTimeout(f, 5000)?.unref?.(); },
 } = {}) {
   if (!serviceWorker) return Promise.resolve(null);
   const hadController = !!serviceWorker.controller;
@@ -24,7 +26,8 @@ export function registerServiceWorker({
   serviceWorker.addEventListener('controllerchange', () => {
     if (reloaded || !hadController) return;
     reloaded = true;
-    reload();
+    const whenFree = () => { if (isBusy()) later(whenFree); else reload(); };
+    whenFree();
   });
   let swReg = null;
   // When returning to the foreground (tab switch, reactivation of the PWA,

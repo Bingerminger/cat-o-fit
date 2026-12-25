@@ -28,7 +28,7 @@ import { commitmentsSummary, mkCommit, dowLabel, FOOTBALL_INTENSITY } from './co
 import { weekTriage } from './triage.js';
 import { estimateVdot, planPaces, formOptions } from './vdot.js';
 import {
-  PLAN_GEN, PLAN_LEVELS, RUN_DAYS, weekTemplateFor, planCommitments, generatePlanUnits, buildWeekUnits,
+  PLAN_GEN, planTooNew, PLAN_LEVELS, RUN_DAYS, weekTemplateFor, planCommitments, generatePlanUnits, buildWeekUnits,
   trainingHistory, suggestLevel, levelOf, planWindow, planReadiness, racePlanPhases, coveredFixed, clampDays,
   phaseForWeek, sideRacesOf, weekVolumes, volumeConfig, SIDE_RACE_MAX_KM,
 } from './plangen.js';
@@ -126,7 +126,7 @@ export function hostPlanFor(event, plans = store.get('plans'), events = store.ge
 export function ensureGenerated() {
   const plans = store.get('plans');
   plans.forEach((plan) => {
-    if (plan.generated) return;
+    if (plan.generated || planTooNew(plan)) return;
     const event = store.find('events', plan.eventId);
     if (!event) return;
     const units = generatePlanUnits(plan, event, store.profile(), { coveredFixed: coveredFixed(plans, plan.id) });
@@ -200,8 +200,10 @@ export function createPlanForEvent(event, options = {}) {
  * unchanged. The volume starts from the current state (history of the last four
  * weeks, otherwise the most recently planned weekly volume).
  * `options`: { level, daysPerWeek, commitments, today }
+ * A plan from a newer app stays as it is (planTooNew).
  */
 export function updatePlanFromToday(plan, event, options = {}) {
+  if (planTooNew(plan)) return plan;
   const today = options.today || todayStr();
   const sessions = store.get('sessions');
   const profile = store.profile();
@@ -239,6 +241,13 @@ export function updatePlanFromToday(plan, event, options = {}) {
   return store.find('plans', plan.id);
 }
 
+/** Every way to recalculate ends here first: a plan from a newer app is not touched, the person hears why. */
+function refuseNewer(plan) {
+  if (!planTooNew(plan)) return false;
+  toast(`${t('plans.newerApp')} ${t('plans.newerAppText')}`, 'bad', 8000);
+  return true;
+}
+
 /* ===================== Setup (sheet) ===================== */
 
 function noteBox(text, tone = 'info') {
@@ -269,6 +278,7 @@ export function paceText(info, zones, targetTime) {
  * preparation time. Nothing is changed silently – only the button creates the plan.
  */
 export function openPlanSetup(event, { plan = null } = {}) {
+  if (refuseNewer(plan)) return;
   const today = todayStr();
   const update = !!plan;
   const sessions = store.get('sessions');
@@ -468,8 +478,17 @@ export function render(view, eventId) {
   ]);
   view.appendChild(timeline);
 
+  // Plan from a newer app: say why it cannot be recalculated here, and offer the way out.
+  const tooNew = !isProgram && planTooNew(plan);
+  if (tooNew) {
+    view.appendChild(el('div', { class: 'card mt-2', style: { borderLeft: '4px solid var(--warn)' } }, [
+      el('div', { style: { fontWeight: '700', fontSize: '.9rem' }, text: t('plans.newerApp') }),
+      el('div', { class: 'muted', style: { fontSize: '.82rem', marginTop: '2px' }, text: t('plans.newerAppText') }),
+      el('button', { class: 'btn btn--soft btn--block mt-2', onclick: () => location.reload() }, [icon('refresh'), t('plans.reloadApp')]),
+    ]));
+  }
   // Legacy plan: new plan logic as an offer – never silently.
-  if (!isProgram && event && plan.gen !== PLAN_GEN && (plan.endDate || '') >= today) {
+  if (!isProgram && !tooNew && event && plan.gen !== PLAN_GEN && (plan.endDate || '') >= today) {
     view.appendChild(el('div', { class: 'card mt-2', style: { borderLeft: '4px solid var(--accent)' } }, [
       el('div', { style: { fontWeight: '700', fontSize: '.9rem' }, text: t('plans.newLogic') }),
       el('div', { class: 'muted', style: { fontSize: '.82rem', marginTop: '2px' }, text: t('plans.newLogicText') }),
@@ -498,7 +517,7 @@ export function render(view, eventId) {
   // Key facts of the plan: level, run days, paces
   if (!isProgram && event) {
     const lines = [];
-    if (plan.gen === PLAN_GEN) {
+    if (plan.gen === PLAN_GEN || tooNew) {
       const lv = PLAN_LEVELS[levelOf(plan)].label;
       lines.push(t('plans.levelLine', {
         level: lv,
@@ -543,7 +562,7 @@ export function render(view, eventId) {
     const body = el('div', { class: 'cal-day__units', hidden: !open });
     wUnits.forEach((u) => body.appendChild(planUnitRow(u)));
     // Past weeks stay as they are – recalculating only for current/upcoming ones.
-    if (event && !isProgram && weekEnd >= today) body.appendChild(el('button', {
+    if (event && !isProgram && !tooNew && weekEnd >= today) body.appendChild(el('button', {
       class: 'btn btn--ghost btn--block mt-2', style: { fontSize: '.8rem' },
       onclick: () => regenerateWeek(plan, event, w),
     }, [icon('refresh'), t('plans.recalcWeek')]));
@@ -569,6 +588,7 @@ export function render(view, eventId) {
 /** Editor for fixed appointments: football training days + optional games. On
     saving, the plan is recalculated from today (it fits around the fixed appointments). */
 export function openCommitmentsEditor(plan, event) {
+  if (refuseNewer(plan)) return;   // saving recalculates the plan
   const current = planCommitments(plan).map((c) => ({ ...c }));
   const footballDays = new Set(current.filter((c) => c.type === 'cross_football').map((c) => c.dow));
   let footballDur = (current.find((c) => c.type === 'cross_football') || {}).durationMin || 90;
@@ -754,6 +774,7 @@ async function regenerate(plan, event) {
 /** Recalculate only a single week (#10) – e.g. after the season start in the middle of the plan.
     In the current week everything before today stays unchanged. */
 async function regenerateWeek(plan, event, week) {
+  if (refuseNewer(store.find('plans', plan.id) || plan)) return;
   const ws = addDays(plan.startDate, (week - 1) * 7);
   const we = addDays(ws, 6);
   const today = todayStr();

@@ -51,7 +51,8 @@ export function importAll(dump) {
     if (a === 'profile') {
       const prev = state.profile;
       state.profile = { ...val, id: 'profile', updatedAt: nowIso() };
-      if (!commitLocal('profile', [{ op: 'upsert', record: stripRev(state.profile) }], () => { state.profile = prev; })) { skipped.push(a); return; }
+      // `replace`: the backup applies as a whole – with an `upsert` the server keeps what it does not name (v4.3).
+      if (!commitLocal('profile', [{ op: 'replace', records: [stripRev(state.profile)] }], () => { state.profile = prev; })) { skipped.push(a); return; }
       notify('profile', 'local');
     } else if (SEALED_AREAS.includes(a)) {
       // Sealed (certificates/reports): only add what is missing – replace or delete nothing.

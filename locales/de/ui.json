@@ -677,6 +677,7 @@
       "other": "{count} Änderungen an der Familie hat der Server nicht übernommen: {reason}"
     },
     "storageFull": "Gerätespeicher voll – die letzte Änderung wurde nicht gespeichert. Schaffe Platz (z. B. Website-Daten anderer Seiten löschen) und versuche es erneut.",
+    "newerApp": "Auf dem Server liegt eine neuere Version der App (v{version}). Bitte die App schließen und neu öffnen.",
     "opsRejectedReason": "Dafür braucht es eine Admin-Anmeldung mit Serververbindung."
   },
   "reauth": {
@@ -1605,6 +1606,9 @@
     "raceDay": "Wettkampf!",
     "newLogic": "Neue Planlogik verfügbar",
     "newLogicText": "Verbesserte Planlogik: Jede Woche hält ihre Umfangsregeln ein, lange Läufe und Qualitätseinheiten liegen nie neben einem fordernden festen Termin, ein Lauf, dessen Tag ein fester Termin belegt, weicht auf einen freien Tag aus, statt zu entfallen, und der Tag vor dem Rennen ist ein kurzer Shakeout. Auf Wunsch rechnet die App deinen Plan ab heute neu – Vergangenes bleibt unverändert, ebenso Einheiten, die du selbst angelegt oder verschoben hast.",
+    "newerApp": "Dieser Plan stammt aus einer neueren Version der App.",
+    "newerAppText": "Neu berechnen geht hier erst, wenn die App auf diesem Gerät aktualisiert ist. Trainieren und Abhaken klappt wie gewohnt.",
+    "reloadApp": "App neu laden",
     "statRunKm": "Geplante Lauf-{unit}",
     "statSessions": "Einheiten",
     "statDone": "Erledigt",

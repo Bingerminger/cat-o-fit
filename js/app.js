@@ -12,6 +12,7 @@ import { useHrReference } from './load.js';
 import { applyLanguage } from './language.js';
 import { applyUnits, ensureUnitDefaults } from './unit-prefs.js';
 import { registerServiceWorker } from './sw-register.js';
+import { installUpdateCheck } from './app-update.js';
 import { loadLanguages, t, tp } from './i18n.js';
 
 import { render as renderDashboard } from './dashboard.js';
@@ -84,6 +85,10 @@ window.addEventListener('catofit:storage-full', () => toast(
   t('sync.storageFull'),
   'bad', 7000,
 ));
+// The server hands out a newer app: reload before anything is written (js/app-update.js).
+// The first sync answers before the texts are loaded – the hint waits for the finished start.
+const sayNewerApp = (version) => { if (window.__catofitBooted) toast(t('sync.newerApp', { version }), '', 9000); else setTimeout(() => sayNewerApp(version), 500); };
+const isBusy = installUpdateCheck({ hint: sayNewerApp });
 // The server rejected family changes (an admin sign-in is required for that).
 window.addEventListener('catofit:ops-rejected', (e) => {
   const n = (e && e.detail && e.detail.count) || 1;
@@ -444,7 +449,7 @@ async function boot() {
   });
 
   // Service worker (app shell available offline) + reliable updates (js/sw-register.js).
-  registerServiceWorker();
+  registerServiceWorker({ isBusy });
 }
 
 boot();

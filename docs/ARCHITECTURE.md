@@ -277,7 +277,8 @@ library. English is the source language; the other catalogs follow its keys.
   training history and paces: `createPlanForEvent(event, { level, daysPerWeek, commitments })` and
   `updatePlanFromToday` (new from today, the past unchanged via `planflow.mergeFromDate`). The
   paces come from `vdot.planPaces` (target time + form) and are stored per plan in `plan.paces`; every
-  running unit carries its zone key `paceKey`. `plan.gen` marks the generator version.
+  running unit carries its zone key `paceKey`. `plan.gen` marks the generator version; a plan from a
+  newer app is never recalculated here (`planTooNew`, since 4.3).
 - **Weather per session (since 4.2):** `heat.js` (pure) – the one heat rule for the weather hint and the
   form estimate; `indoor`/`tempC` on sessions from imports and the log form.
 - **Performance test (since 4.2):** `perftest.js` (pure) – power zones from FTP, test validity; the
@@ -403,7 +404,8 @@ two imports/exports:
   logical view for debug/`.ics`), plus `ping`, `delete-user`, `ics`, `health-import`,
   `health-ingest`, since v3.20.0 `login`, `logout`, `session`, `set-pin`, `ics-token` and since
   v3.21.0 `changes-all` (all areas of a person in one response) and `read` (read access).
-  `ping` names the features (`features`: `changes-all`, `ops-since`).
+  `ping` names the features (`features`: `changes-all`, `ops-since`, `merge-ops`) and the version of the
+  app files (`appVersion`, since 4.3 – an outdated app reloads, `js/app-update.js`).
   `userId` whitelist (`^[A-Za-z0-9_-]{1,64}$`), record-ID whitelist, writing calls only as
   JSON and not from other sites, optional host list. Errors come as `{ok: false, error, code}` –
   `error` in English, `code` stable (translated by the app, see

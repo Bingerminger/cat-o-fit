@@ -677,6 +677,7 @@
       "other": "Il server non ha accettato {count} modifiche alla famiglia: {reason}"
     },
     "storageFull": "La memoria del dispositivo è piena – l’ultima modifica non è stata salvata. Libera spazio (per esempio elimina i dati di siti web che non usi) e riprova.",
+    "newerApp": "Sul server c’è una versione più recente dell’app (v{version}). Chiudi l’app e riaprila.",
     "opsRejectedReason": "Serve un admin con accesso e connessione al server."
   },
   "reauth": {
@@ -1605,6 +1606,9 @@
     "raceDay": "Giorno della gara!",
     "newLogic": "Nuova logica del piano disponibile",
     "newLogicText": "Logica del piano migliorata: ogni settimana rispetta le sue regole di volume, i lunghi e le sedute di qualità non cadono mai accanto a un impegno fisso impegnativo, una corsa il cui giorno è occupato da un impegno fisso passa a un giorno libero invece di saltare, e il giorno prima della gara è uno shakeout breve. Se vuoi, l’app ricalcola il tuo piano da oggi: il passato resta com’è, così come le sedute che hai aggiunto o spostato tu.",
+    "newerApp": "Questo piano proviene da una versione più recente dell’app.",
+    "newerAppText": "Qui si può ricalcolare solo dopo aver aggiornato l’app su questo dispositivo. Allenarsi e spuntare funziona come sempre.",
+    "reloadApp": "Ricarica l’app",
     "statRunKm": "{unit} di corsa pianificati",
     "statSessions": "Sessioni",
     "statDone": "Svolte",

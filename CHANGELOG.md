@@ -36,9 +36,39 @@ and movements that are solved on a real skeleton instead of drawn joint by joint
 - **Reduced motion:** the session now shows the same stage with a still camera instead of a different figure; in the
   library the picture stays until you tap it.
 
+- **Updates arrive by themselves.** An app that stays open for days – on a home network without HTTPS nothing told it
+  about a new version – notices the newer one at its next sync and reloads before it writes anything. Never during a
+  workout, with an open sheet or while you are typing; changes that were not sent yet go out afterwards.
+- **A plan calculated by a newer version** is shown on a device that has not updated yet, but not recalculated or
+  shortened there; the plan says why and offers to reload the app.
+- **Docker image on PHP 8.6** (before: 8.4).
+
 ### Removed
 
 - The drawn figure and the look “drawn”. Devices without WebGL 2 show the pictures of the exercises.
+
+### Fixed
+
+- **An old app on a new device could still empty a profile.** Apps up to v4.1 save the whole profile as that device
+  knows it – after a first sign-in almost nothing. The server now keeps every field such a write does not name, whatever
+  version the device runs. Restoring a backup still sets the profile exactly as it is in the backup.
+
+### Security
+
+- **Docker image with the built-in sign-in** (`CATOFIT_BASIC_AUTH`): the exception for the health intake applies to the
+  API address only.
+
+### For existing installations
+
+- **Own scripts that write a profile with `upsert`:** fields you leave out now stay. Send `replace` to set the whole
+  profile, `null` to clear a field ([API](docs/API.md)).
+- **Own reverse proxy with a sign-in:** if you exempted the health intake by its query, limit the exception to the path
+  `/api/api.php` ([installation guide](docs/operations/installation.md)).
+
+### Known limits
+
+- An app up to v4.1 that signs in on a new device may still set the units (km or miles, kg or lb) to its own region.
+  Change them back under Settings; from v4.2 on it does not happen.
 
 ## [4.2.1] – 2026-11-19
 

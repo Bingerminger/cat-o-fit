@@ -138,6 +138,36 @@ test('several setting changes before a push go out as one op', async () => {
   assert.deepEqual([p.settings.showMusic, p.settings.showVoice, p.heightCm], ['calm', true, 179]);
 });
 
+test('an older app that sends the whole profile wipes nothing it does not know', async () => {
+  // Up to v4.1 every change went out as `upsert` with everything THIS device knew – on a new device almost nothing.
+  const send = (record) => fetch('http://x/api/api.php?action=ops&area=profile&user=u-1', {
+    method: 'POST', body: JSON.stringify({ ops: [{ op: 'upsert', record: { id: 'profile', ...record } }] }),
+  });
+  await send({ settings: { showMusic: 'calm' } });
+  const p = serverProfile();
+  assert.deepEqual([p.heightCm, p.weightKg, p.birthYear, p.sex], [179, 72, 1990, 'f'], 'nothing lost on the server');
+  assert.deepEqual(p.settings.weeklyGoals, { activeMinutes: 150, trainingDays: 4 });
+  assert.equal(p.settings.showMusic, 'calm', 'and the change arrives');
+});
+
+test('restoring a backup sets the profile exactly as in the backup', async () => {
+  const dump = store.exportAll();
+  store.setProfile({ targetWeightKg: 65 });
+  store.setSetting('accent', 'teal');
+  await store.syncNow();
+  assert.equal(serverProfile().targetWeightKg, 65);
+  store.importAll(dump);
+  await store.syncNow();
+  const p = serverProfile();
+  assert.equal('targetWeightKg' in p, false, 'a field that is not in the backup is gone');
+  assert.equal('accent' in p.settings, false);
+  assert.equal(p.heightCm, 179);
+  assert.equal('targetWeightKg' in store.profile(), false, 'on this device as well');
+  store.setSetting('showMusic', 'pop');
+  await store.syncNow();
+  assert.equal(serverProfile().settings.showMusic, 'pop', 'writes after the restore go on as usual');
+});
+
 test('a server without field-wise profile writes still gets the whole profile', async () => {
   srv.opts.features = ['changes-all', 'ops-since'];
   store.setSetting('accent', 'violet');

@@ -301,6 +301,9 @@ function store_unlock($fp): void
  * Ops: {op:'upsert', record:{…,id}} | {op:'delete', id} | {op:'replace', records:[…]}
  *      | {op:'merge', record:{…,id}} – profile only (v4.2): the given fields replace the stored
  *        ones, `settings` is merged per key; fields that are not given stay.
+ * A person's profile is never replaced by an `upsert` (v4.3): it is applied like `merge`. Apps up to
+ * v4.1 send the whole profile with every change – from a device that has not fetched it yet that is
+ * almost nothing, and it wiped the rest. Whoever means to replace it (a restore) sends `replace`.
  * Optional `$guard(op, store)`: returns the (sanitised) op or a
  * rejection reason (string) – this is how the family, for example, checks roles and
  * PINs under the same lock under which it writes.
@@ -339,6 +342,9 @@ function apply_ops(string $area, string $scope, ?string $userId, array $ops, ?ca
                 $op = $checked;
             }
             $type = $op['op'] ?? '';
+            if ($type === 'upsert' && $area === 'profile' && $scope === 'user' && valid_record_id($op['record']['id'] ?? null)) {
+                $type = 'merge';   // see above: older apps must not wipe what they do not know
+            }
 
             if ($type === 'upsert') {
                 $rec = is_array($op['record'] ?? null) ? $op['record'] : [];

@@ -79,6 +79,25 @@ test('TRAIN-19/offer: update plan from today – the past stays, legacy-plan foo
   assert.match(view.textContent, /Niveau Fortgeschritten/);
 });
 
+test('a plan from a newer app is shown, but never recalculated with the older logic here', () => {
+  const today = todayStr();
+  const ev = { id: 'e-new', name: 'Lauf', date: addDays(today, 60), sport: 'run', distanceKm: 21.1, targetTime: '2:00:00', status: 'aktiv' };
+  store.replaceArea('events', [ev]);
+  store.replaceArea('plans', []);
+  const made = plans.createPlanForEvent(ev, { level: 'fortgeschritten', daysPerWeek: 4 });
+  store.patch('plans', made.id, { gen: PLAN_GEN + 1 });
+  const before = JSON.stringify(store.find('plans', made.id).units);
+  const view = setupShell();
+  plans.render(view, 'e-new');
+  assert.doesNotMatch(view.textContent, /Neue Planlogik verfügbar/, 'the older app offers no "new" logic');
+  assert.match(view.textContent, /neueren Version der App/);
+  assert.match(view.textContent, /Niveau Fortgeschritten/, 'the plan itself is shown as usual');
+  assert.doesNotMatch(view.textContent, /Diese Woche neu berechnen/);
+  const same = plans.updatePlanFromToday(store.find('plans', made.id), ev, { level: 'einsteiger', daysPerWeek: 3 });
+  assert.equal(same.gen, PLAN_GEN + 1, 'the generator refuses as well');
+  assert.equal(JSON.stringify(store.find('plans', made.id).units), before, 'sessions unchanged');
+});
+
 test('TRAIN-06: programme unit from earlier versions shows duration and instructions', () => {
   const today = todayStr();
   store.replaceArea('events', [{ id: 'prog', name: 'Fit', kind: 'program', programType: 'fitness' }]);

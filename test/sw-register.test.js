@@ -54,6 +54,21 @@ test('a new version takes over: reload once, not on the very first install', asy
   assert.equal(reloads, 1, 'update: reloaded exactly once');
 });
 
+test('a new version takes over during a workout: the reload waits until it is over', async () => {
+  let reloads = 0; let busy = true; const waiting = [];
+  const e = fakeEnv('complete');
+  e.sw.controller = {};
+  await registerServiceWorker({ serviceWorker: e.sw, doc: e.doc, win: e.win, reload: () => { reloads++; }, isBusy: () => busy, later: (f) => waiting.push(f) });
+  await e.fire('sw:controllerchange');
+  assert.equal(reloads, 0, 'not into the workout');
+  waiting.shift()();
+  assert.equal(reloads, 0, 'still running');
+  busy = false;
+  waiting.shift()();
+  assert.equal(reloads, 1);
+  assert.equal(waiting.length, 0);
+});
+
 test('without service worker support nothing happens', async () => {
   assert.equal(await registerServiceWorker({ serviceWorker: null }), null);
 });

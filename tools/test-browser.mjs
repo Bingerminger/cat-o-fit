@@ -5,6 +5,7 @@
    - WebKit (the engine of Safari on iPhone and iPad) on phone and tablet;
    - en-US: no metric figure left on screen (miles, pounds, °F by the region's defaults);
    - the admin's full backup against the PHP server: one request per member, nothing private;
+   - a newer app on the server: the open app reloads once, not into a session, and loses nothing;
    - the service worker registers and the app starts without network (Chromium);
    - the built project site: the start page (both languages, phone and desktop, light and dark), old
      demo addresses leading on, and the demo under demo/ – every view, nothing leaves the browser
@@ -14,7 +15,7 @@
 
      npm install --no-save playwright@1.65.0 && npx playwright install --with-deps chromium webkit
      node tools/test-browser.mjs                    # all
-     node tools/test-browser.mjs --only=demo,webkit # parts: langs, webkit, backup, offline, demo
+     node tools/test-browser.mjs --only=demo,webkit # parts: langs, webkit, backup, update, offline, demo
 
    Exit code 0 = all green. Runs in CI (.github/workflows/ci.yml, job "Browser test"). Without an
    installed WebKit (locally) that part is skipped with a note; in CI it is required. */
@@ -204,6 +205,53 @@ if (want('backup')) {
     if (!res.sessions) fail('backup', 'no sessions in the file');
     if (bulk.some((u) => /(?:cycle|labs|supplements)%3A|(?:cycle|labs|supplements):/.test(decodeURIComponent(u)))) fail('backup', 'a private area was asked for');
     if (w.errors.length) fail('backup', w.errors.join(' | ').slice(0, 300));
+    await w.ctx.close();
+  } finally { srv.stop(); }
+}
+
+if (want('update')) {
+  // The server hands out a newer app than the one running (a home network over plain http has no service worker
+  // that would notice): the app reloads once before it writes – never into a workout, and never in a loop.
+  console.log('== a newer app on the server (Chromium)');
+  const srv = await startServer();
+  try {
+    const w = await watchedContext(chromium, 'update', { locale: 'en-GB', viewport: { width: 390, height: 844 }, origin: srv.base });
+    await seed(w.page, srv.base);
+    let version = null; let loads = 0; let written = 0;
+    w.page.on('load', () => { loads++; });
+    w.page.on('request', (r) => { if (r.url().includes('action=ops')) written++; });
+    await w.page.route('**/api/api.php?action=ping', async (route) => {
+      const res = await route.fetch();
+      const json = await res.json();
+      if (!/^\d+\.\d+\.\d+$/.test(json.appVersion || '')) fail('update', `ping names no app version: ${json.appVersion}`);
+      await route.fulfill({ response: res, json: { ...json, ...(version ? { appVersion: version } : {}) } });
+    });
+    const sync = () => w.page.evaluate(async () => { const store = await import('./js/storage.js'); store.syncNow(); }).then(() => w.page.waitForTimeout(1500));
+    await sync();
+    if (loads) fail('update', 'reloaded although the versions are the same');
+    version = '99.0.0';
+    await w.page.evaluate(() => { const show = document.createElement('div'); show.className = 'show'; document.body.append(show); });
+    await sync();
+    if (loads) fail('update', 'reloaded into a running session');
+    await w.page.evaluate(async () => {
+      document.querySelector('.show').remove();
+      const store = await import('./js/storage.js');
+      store.setSetting('accent', 'violet');
+    });
+    written = 0;
+    await sync();
+    await booted(w.page);
+    await sync();
+    await sync();
+    if (loads !== 1) fail('update', `reloaded ${loads} times instead of once`);
+    if (!(await w.page.locator('#toast-root').textContent()).includes('99.0.0')) fail('update', 'no hint although reloading did not help');
+    const accent = await w.page.evaluate(async () => {
+      const store = await import('./js/storage.js');
+      const json = await (await fetch(`api/api.php?action=changes&area=profile&user=${store.activeUserId()}&since=0`)).json();
+      return json.records[0].settings.accent;
+    });
+    if (accent !== 'violet') fail('update', 'the change made before the reload did not arrive');
+    if (w.errors.length) fail('update', w.errors.join(' | ').slice(0, 300));
     await w.ctx.close();
   } finally { srv.stop(); }
 }

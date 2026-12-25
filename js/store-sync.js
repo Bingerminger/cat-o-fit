@@ -3,7 +3,7 @@
    Part of the store behind js/storage.js – import the store from there, not from this file.
    ========================================================================= */
 
-import { REACH_TIMEOUT, isOnline, onStatus, ping, pullAllChanges, pullChanges, serverHas, serverLogout } from './api-client.js';
+import { REACH_TIMEOUT, isOnline, onStatus, ping, pullAllChanges, pullChanges, serverAppVersion, serverHas, serverLogout } from './api-client.js';
 import { scopeKey } from './ui.js';
 import { localFamilyRecord, rebuildFamily, syncFamily } from './store-family.js';
 import { evictUserCache, hasPending, healMarksOnce, isSharedDevice, loadUserFromLS, notify, readFamilyStoreLS, safeSet, setSyncState, wipePersonalData, writeFamilyStoreLS } from './store-local.js';
@@ -77,6 +77,14 @@ export async function syncPass(u) {
   if (full && allOk && vars.activeUser === u) safeSet(fullResyncKey(u), String(Date.now()));
 }
 
+/** The server names a newer app and this one reloads now (app-update.js decides): write nothing any more with the
+    older code – the unsent changes stay in the queue and go out after the reload. */
+function outdatedAppReloads() {
+  const version = serverAppVersion();
+  if (!version) return false;
+  try { return window.dispatchEvent(new CustomEvent('catofit:server-version', { cancelable: true, detail: { version } })) === false; } catch { return false; /* without DOM */ }
+}
+
 /**
  * Fetches all areas from the server and merges them with the local state. If a sync
  * is already running, the call waits for its end plus another round – previously it
@@ -100,6 +108,7 @@ export function syncNow() {
         // If another sync was requested meanwhile, one more attempt follows (while condition).
         if (!(await ping(REACH_TIMEOUT))) { unreachable = true; continue; }
         unreachable = false;
+        if (outdatedAppReloads()) break;
         await catchUpServerLogin();
         await syncFamily();
         if (vars.activeUser) await syncPass(vars.activeUser);

@@ -21,7 +21,7 @@ monitoring, the Docker healthcheck) or by older app versions on devices. The fol
 
 | Call | Used by | Response |
 |---|---|---|
-| `GET ?action=ping` | Docker healthcheck, monitoring | `{ok, pong, apiVersion, features, time, php}` |
+| `GET ?action=ping` | Docker healthcheck, monitoring | `{ok, pong, apiVersion, appVersion, features, time, php}` – `appVersion` (since v4.3): version of the app files next to the API, `null` if they cannot be read |
 | `POST ?action=health-ingest&user=<id>` with header `X-Catofit-Token: <key>` (or, as before, `&token=<key>` in the URL) | Health Auto Export (JSON v2); since v3.21.0 also the lean daily format (Shortcut, own scripts) and Android bridges for Health Connect | `{ok, received, health, sessions, cycle, ignoredMetrics, warnings}` |
 | `GET ?action=read&user=<id>` with header `X-Catofit-Token: <key>`, optionally `&areas=sessions,health&from=YYYY-MM-DD` | your own tools, such as an AI assistant you run yourself – only if the person has switched read access on | `{ok, user, generatedAt, profile, data: {<area>: [...]}}`; read-only, without cycle, labs and supplements |
 | `GET ?action=ics&scope=event\|session\|race&id=<id>&user=<id>&token=<key>` | calendars (iOS and others), also as a subscription | `text/calendar` |
@@ -88,7 +88,7 @@ set up the subscription once more (“Copy subscription link” in the “Export
 | Call | Purpose |
 |---|---|
 | `GET ?action=changes&area=<area>&user=<id>&since=<rev>` | Changes since a given state (`{ok, area, rev, records}`; deletions as `deleted: true`) |
-| `POST ?action=ops&area=<area>&user=<id>` with `{"ops":[…]}` | Operations `upsert` / `delete` / `replace` (optionally with `baseRev`) and – for `area=profile` only, capability `merge-ops` – `merge` (the given fields replace the stored ones, `settings` is merged per key, everything else stays; elsewhere it is rejected with `merge_not_allowed`), at most 2000 per request; response `{ok, area, rev, records, rejected?}`. With `"since": <rev>` in the body (capability `ops-since`), `changes: {rev, records}` also comes back – all changes since that marker |
+| `POST ?action=ops&area=<area>&user=<id>` with `{"ops":[…]}` | Operations `upsert` / `delete` / `replace` (optionally with `baseRev`) and – for `area=profile` only, capability `merge-ops` – `merge` (the given fields replace the stored ones, `settings` is merged per key, everything else stays; elsewhere it is rejected with `merge_not_allowed`). Since v4.3 an `upsert` of the profile is applied like `merge` as well: fields it does not name stay – to replace the whole profile (a restore), send `replace`, to clear a field, send `null`. At most 2000 per request; response `{ok, area, rev, records, rejected?}`. With `"since": <rev>` in the body (capability `ops-since`), `changes: {rev, records}` also comes back – all changes since that marker |
 | `GET ?action=changes-all&user=<id>&since=<area>:<rev>,…` | Bulk fetch (capability `changes-all`): the changes of several areas in one response `{ok, revs, changes, locked}`; private areas without the person's own session are listed under `locked` |
 | `&scope=family` instead of `&user=` | the same calls for the family (members, teams, settings, pantry) |
 

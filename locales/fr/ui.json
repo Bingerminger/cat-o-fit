@@ -677,6 +677,7 @@
       "other": "Le serveur n’a pas accepté {count} modifications de la famille : {reason}"
     },
     "storageFull": "La mémoire de l’appareil est pleine – la dernière modification n’a pas été enregistrée. Libère de la place (par exemple en supprimant les données de sites web que tu n’utilises plus) et réessaie.",
+    "newerApp": "Le serveur propose une version plus récente de l’app (v{version}). Ferme l’app et rouvre-la.",
     "opsRejectedReason": "Il faut un admin connecté avec une connexion au serveur."
   },
   "reauth": {
@@ -1605,6 +1606,9 @@
     "raceDay": "Jour de course !",
     "newLogic": "Nouvelle logique de plan disponible",
     "newLogicText": "Logique de plan améliorée : chaque semaine respecte ses règles de volume, les sorties longues et les séances de qualité ne tombent jamais à côté d’un engagement fixe exigeant, une course dont le jour est pris par un engagement fixe passe à un jour libre au lieu de disparaître, et la veille de la course est un court décrassage. Si tu le souhaites, l’app recalcule ton plan à partir d’aujourd’hui – le passé reste tel quel, tout comme les séances que tu as ajoutées ou déplacées toi-même.",
+    "newerApp": "Ce plan vient d’une version plus récente de l’app.",
+    "newerAppText": "Il ne peut être recalculé ici qu’une fois l’app de cet appareil à jour. S’entraîner et cocher fonctionnent comme d’habitude.",
+    "reloadApp": "Recharger l’app",
     "statRunKm": "{unit} de course prévus",
     "statSessions": "Séances",
     "statDone": "Faites",

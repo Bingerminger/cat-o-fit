@@ -25,6 +25,9 @@ import { t, tp } from './i18n.js';
     4 (v4.2.1): fixed commitments no longer stall the plan – runs move to a free day, the runs that
     remain carry the week, strength is planned as often as chosen. */
 export const PLAN_GEN = 4;
+/** Calculated by a newer app than this one (another device is already updated)? Then this app shows the plan, but
+    never recalculates or shortens it – its older logic would undo what the newer one fixed. */
+export function planTooNew(plan) { return Number(plan && plan.gen) > PLAN_GEN; }
 
 export const PLAN_LEVELS = {
   einsteiger: { get label() { return t('plangen.levels.einsteiger.label'); }, get hint() { return t('plangen.levels.einsteiger.hint'); } },

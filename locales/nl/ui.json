@@ -677,6 +677,7 @@
       "other": "De server heeft {count} wijzigingen aan het gezin niet geaccepteerd: {reason}"
     },
     "storageFull": "De opslag van het apparaat is vol – de laatste wijziging is niet opgeslagen. Maak ruimte vrij (bijvoorbeeld door websitegegevens van andere sites te verwijderen) en probeer het opnieuw.",
+    "newerApp": "Op de server staat een nieuwere versie van de app (v{version}). Sluit de app en open hem opnieuw.",
     "opsRejectedReason": "Hiervoor is een beheerder nodig die is aangemeld met een serververbinding."
   },
   "reauth": {
@@ -1605,6 +1606,9 @@
     "raceDay": "Wedstrijddag!",
     "newLogic": "Nieuwe schemalogica beschikbaar",
     "newLogicText": "Verbeterde planlogica: elke week houdt zich aan zijn omvangsregels, duurlopen en kwaliteitstrainingen liggen nooit naast een zware vaste afspraak, een loop waarvan de dag door een vaste afspraak bezet is verhuist naar een vrije dag in plaats van te vervallen, en de dag voor de wedstrijd is een korte uitloop. Als je wilt, berekent de app je plan vanaf vandaag opnieuw – het verleden blijft zoals het is, net als trainingen die je zelf hebt toegevoegd of verplaatst.",
+    "newerApp": "Dit plan komt uit een nieuwere versie van de app.",
+    "newerAppText": "Opnieuw berekenen kan hier pas als de app op dit apparaat is bijgewerkt. Trainen en afvinken werkt gewoon.",
+    "reloadApp": "App opnieuw laden",
     "statRunKm": "Geplande loopafstand ({unit})",
     "statSessions": "Trainingen",
     "statDone": "Gedaan",

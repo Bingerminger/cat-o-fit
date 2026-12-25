@@ -67,6 +67,9 @@ folder (for example `/volume1/docker/cat-o-fit/data`) and stays.
 
 - Every device picks up the new version the **next time you open the app** (or when the app comes
   back to the foreground). If it does not appear: close the app completely and open it again.
+- Since 4.3 an app that is still open notices the newer version at its next sync and reloads by itself –
+  never during a workout or while you are typing. Changes that were not sent yet stay on the device and go
+  out after the reload.
 - If an update brings a new sign-in at the server, the app asks for your PIN once; “Later” postpones
   that until the next time you open the app.
 - Changes made offline go to the server as usual after the update.

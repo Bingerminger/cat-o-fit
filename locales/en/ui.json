@@ -677,6 +677,7 @@
       "other": "The server did not accept {count} changes to the family: {reason}"
     },
     "storageFull": "Device storage is full – the last change was not saved. Free up space (for example, delete website data of other sites) and try again.",
+    "newerApp": "The server has a newer version of the app (v{version}). Please close the app and open it again.",
     "opsRejectedReason": "This needs an admin signed in with a server connection."
   },
   "reauth": {
@@ -1605,6 +1606,9 @@
     "raceDay": "Race day!",
     "newLogic": "New plan logic available",
     "newLogicText": "Improved plan logic: every week keeps its volume rules, long runs and quality sessions never sit next to a demanding fixed commitment, a run whose day a fixed commitment takes moves to a free day instead of dropping out, and the day before the race is a short shakeout. If you like, the app recalculates your plan from today – the past stays as it is, and so do sessions you added or moved yourself.",
+    "newerApp": "This plan comes from a newer version of the app.",
+    "newerAppText": "It can be recalculated here once the app on this device is up to date. Training and ticking off work as usual.",
+    "reloadApp": "Reload the app",
     "statRunKm": "Planned run {unit}",
     "statSessions": "Sessions",
     "statDone": "Done",
