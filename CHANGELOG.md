@@ -23,7 +23,9 @@ MIT licence they came with.
 - **The long run is the longest run of the week again.** In plans for 5 and 10 km with three run days an easy run was
   longer than the long run in about nine weeks out of ten (22 and 15 km, for example), in half marathon plans in some
   weeks. The easy run now hands kilometres over until both are about the same length. The week's total stays the same, and
-  its longest run gets shorter. Marathon plans hardly change.
+  its longest run gets shorter. Marathon plans hardly change. The time cap of the long run (about 2:30 h for beginners,
+  otherwise 3 h) now holds for easy runs too: slow runners at the advanced levels no longer get easy runs of three to
+  four hours, and there the week does get shorter.
 - For both, the app offers to recalculate a running plan only where this changes something; nothing changes by itself.
 
 ### Fixed

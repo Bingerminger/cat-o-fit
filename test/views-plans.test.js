@@ -159,6 +159,9 @@ test('plan from 4.3 with easy runs longer than the long run: the recalculation i
   const text = render();
   assert.match(text, /In einigen Wochen ist ein lockerer Lauf länger als der Long Run\..* Vergangenes bleibt unverändert/);
   assert.doesNotMatch(text, /Tapering früher als nötig/, 'only the reason that applies');
+  const stored = store.find('plans', old.id);
+  assert.equal(longest(stored, 5, ['easy', 'recovery']) - longest(stored, 5, ['long']), 3, 'showing the offer changes no session');
+  assert.equal(stored.gen, 4);
   const updated = plans.updatePlanFromToday(store.find('plans', old.id), ev, {});
   // (A week without a long run lies within six days of the race – depending on its weekday.)
   const weeks = Array.from({ length: updated.weeks }, (_, i) => i + 1).filter((w) => longest(updated, w, ['long']));

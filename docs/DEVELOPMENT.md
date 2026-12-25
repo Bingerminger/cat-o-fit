@@ -334,7 +334,8 @@ Do **not** break these rules in the store (`storage.js`) and backend (`storage.p
   min, in the taper ≤ 75/55 % of the peak. No easy run is longer than the long run (since 4.4): the longest
   one hands kilometres over until both are level – that alone may lift the long run above its share (to 41 % or so
   with three run days), its distance cap and the taper limits, never above the time cap; the week's total stays
-  (`allocateWith`, checked over 7,344 plans). Race week by days to the race (−1 shakeout – also inserted
+  (`allocateWith`, checked over 7,344 plans). The time cap holds for the easy runs too (`enduranceMax`): only there,
+  for slow runners with a high volume, a week ends below its target. Race week by days to the race (−1 shakeout – also inserted
   when the template has no run that day –, −2 rest, −3…−6 activation/short), race session on any
   weekday. Since 4.2 the rules hold for the **sessions**, not only the targets (`buildWeekUnits`): the
   quality session is shaped first (≤ 40 % of the week, never longer than the long run; else compact
