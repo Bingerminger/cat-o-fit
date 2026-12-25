@@ -30,7 +30,7 @@ import { estimateVdot, planPaces, formOptions } from './vdot.js';
 import {
   PLAN_GEN, planTooNew, planOutdated, currentPhases, PLAN_LEVELS, RUN_DAYS, weekTemplateFor, planCommitments, generatePlanUnits, buildWeekUnits,
   trainingHistory, suggestLevel, levelOf, planWindow, planReadiness, racePlanPhases, coveredFixed, clampDays,
-  phaseForWeek, sideRacesOf, weekVolumes, volumeConfig, SIDE_RACE_MAX_KM,
+  phaseForWeek, sideRacesOf, weekVolumes, volumeConfig, planShortfall, SIDE_RACE_MAX_KM,
 } from './plangen.js';
 
 import { t, tp } from './i18n.js';
@@ -423,6 +423,19 @@ function sideRacesCard(plan, event) {
   ]);
 }
 
+/** What the coming weeks hold less of than chosen, one line each with its reason (see planShortfall). */
+function shortfallLines(plan, event, today) {
+  const s = planShortfall(plan, event, { today, coveredFixed: coveredFixed(store.get('plans'), plan.id) });
+  if (!s) return [];
+  const weeks = (x) => (x.weeks < s.weeks ? t('plans.shortWeeks', { n: x.weeks, total: s.weeks }) : '');
+  const got = (x) => (x.min === x.max ? `${x.min}` : `${x.min}–${x.max}`);
+  return [
+    s.runs && t('plans.shortRuns', { got: got(s.runs), chosen: s.runs.chosen, weeks: weeks(s.runs) }),
+    s.long && t('plans.shortLong', { weeks: weeks(s.long) }),
+    s.strength && t('plans.shortStrength', { got: got(s.strength), chosen: s.strength.chosen, weeks: weeks(s.strength) }),
+  ].filter(Boolean);
+}
+
 /* ===================== Plan view ===================== */
 
 export function render(view, eventId) {
@@ -518,7 +531,7 @@ export function render(view, eventId) {
 
   // Key facts of the plan: level, run days, paces
   if (!isProgram && event) {
-    const lines = [];
+    const lines = [], notFitting = [];
     if (plan.gen >= 4) {   // an older plan shows only what its generator certainly stored
       const lv = PLAN_LEVELS[levelOf(plan)].label;
       lines.push(t('plans.levelLine', {
@@ -527,14 +540,16 @@ export function render(view, eventId) {
         base: plan.baseWeekKm ? t('plans.levelLineBase', { km: fmtKm(plan.baseWeekKm) }) : '',
       }));
       if (plan.strengthDays) lines.push(t('plans.levelLineStrength', { n: plan.strengthDays }));
+      notFitting.push(...shortfallLines(plan, event, today));
+      lines.push(...notFitting);
       lines.push(paceText(plan.paceInfo, plan.paces, event.targetTime));
     } else if (plan.baseLongKm) {
       lines.push(t('plans.adaptedToForm', { km: fmtKmAuto(plan.baseLongKm) }));
     }
     if (lines.length) {
       view.appendChild(el('div', { class: 'card card--flat mt-2 row gap-2', style: { alignItems: 'flex-start' } }, [
-        el('span', { html: iconSvg('activity'), style: { color: plan.paceInfo && plan.paceInfo.ambitious ? 'var(--warn)' : 'var(--accent)', width: '18px', flex: '0 0 auto' } }),
-        el('div', { class: 'muted', style: { fontSize: '.82rem' } }, lines.map((line) => el('div', { text: line }))),
+        el('span', { html: iconSvg('activity'), style: { color: notFitting.length || (plan.paceInfo && plan.paceInfo.ambitious) ? 'var(--warn)' : 'var(--accent)', width: '18px', flex: '0 0 auto' } }),
+        el('div', { class: 'muted', style: { fontSize: '.82rem' } }, lines.map((line) => el('div', { text: line, style: notFitting.includes(line) ? { color: 'var(--text)', margin: '4px 0' } : {} }))),
       ]));
     }
   }

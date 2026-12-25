@@ -30,7 +30,7 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   planWindow, racePlanPhases, weekTemplateFor, generatePlanUnits, buildWeekUnits, volumeConfig, weekVolumes, PLAN_GEN,
-  sideRacesOf, SIDE_RACE_MAX_KM, currentPhases,
+  sideRacesOf, SIDE_RACE_MAX_KM, currentPhases, planShortfall,
 } from '../js/plangen.js';
 import { mkCommit } from '../js/commitments.js';
 import { planPaces } from '../js/vdot.js';
@@ -259,7 +259,7 @@ test('PLAN-C: when a commitment takes the day of a run, the runs that remain car
   const hist = { weekKm: 10, longKm: 6 };
   const full = (plan, event) => { const t = weekVolumes(plan, volumeConfig(plan, event, plan.paces || {})); return (w) => t[w] && !t[w].deload && !t[w].taper; };
   const bad = [];
-  for (const key of Object.keys(LONG)) for (const level of LEVELS) for (const days of [4, 5, 6]) for (const mask of Object.keys(MASKS)) {
+  for (const key of Object.keys(LONG)) for (const level of LEVELS) for (const days of DAYS) for (const mask of Object.keys(MASKS)) {
     if (mask === 'none') continue;
     const { plan, event, units } = makePlan({ key, level, days, hist, commitments: MASKS[mask], weeks: LONG[key] });
     const isFull = full(plan, event);
@@ -295,6 +295,79 @@ test('PLAN-C: when a commitment takes the day of a run, the runs that remain car
     if (peak < refPeak * 0.8) bad.push(`${key}/${level}/${days}d/${mask}: peaks at ${peak} km a week in ${fewest} runs – a plan for that many run days reaches ${refPeak}`);
   }
   report('commitments', bad);
+});
+
+/* ---------------- L: the long run, F: what does not fit ---------------- */
+/** One full build week for every combination of weekdays with fixed commitments (football, light football, and
+    a match on the last of them) and every number of run days. */
+function everyWeekday(check) {
+  const base = makePlan({ key: 'hm', level: 'fortgeschritten', days: 4, hist: { weekKm: 30, longKm: 14 }, weeks: 16 });
+  const week = 10;
+  const targets = weekVolumes(base.plan, volumeConfig(base.plan, base.event, base.plan.paces || {}));
+  assert.ok(!targets[week].deload && !targets[week].taper, 'a full week');
+  const ws = addDays(base.plan.startDate, (week - 1) * 7);
+  for (let bits = 0; bits < 128; bits++) for (const kind of ['football', 'light football', 'football and a match']) {
+    const dows = [1, 2, 3, 4, 5, 6, 7].filter((d) => bits & (1 << (d - 1)));
+    if (!dows.length && kind !== 'football') continue;
+    const commitments = dows.map((d, i) => (kind === 'football and a match' && i === dows.length - 1 ? match(d) : fb(d, kind === 'light football' ? 'leicht' : 'normal')));
+    for (const days of DAYS) {
+      const plan = { ...base.plan, daysPerWeek: days, weekTemplate: weekTemplateFor('run', days), commitments, strengthDays: 2 };
+      const list = buildWeekUnits(plan, base.event, {}, week);
+      check({ plan, event: base.event, ws, list, before: () => buildWeekUnits(plan, base.event, {}, week - 1), days, dows, tag: `${days}d/${kind} on ${dows.join('+') || 'no day'}` });
+    }
+  }
+}
+
+test('PLAN-L: the week has a long run whenever a free day does not directly follow a demanding commitment', () => {
+  const bad = [];
+  everyWeekday(({ event, ws, list, days, tag }) => {
+    const fixed = new Set(list.filter((u) => u.fixed).map((u) => u.date));
+    const hard = hardCommitDates(list);
+    // The same commitments the week before and after: their neighbouring days count as well.
+    if (hard.has(addDays(ws, 6))) hard.add(addDays(ws, -1));
+    if (hard.has(ws)) hard.add(addDays(ws, 7));
+    const open = Array.from({ length: 7 }, (_, i) => addDays(ws, i)).filter((d) => !fixed.has(d) && !hard.has(addDays(d, -1)));
+    const long = list.filter((u) => u.type === 'long');
+    if (open.length && long.length !== 1) bad.push(`${tag}: ${long.length} long runs, ${open.join(', ')} free for one`);
+    // Every chosen run takes place while a day is free for it – the long run alone may find none.
+    const runs = list.filter((u) => (RUN.has(u.type) || u.type === 'walk') && !u.fixed).length;
+    const due = Math.min(days, 7 - fixed.size) - (long.length ? 0 : 1);
+    if (runs < due) bad.push(`${tag}: ${runs} runs, ${days} chosen and ${7 - fixed.size} days free`);
+    const twice = list.filter((u) => RUN.has(u.type) && !u.fixed).map((u) => u.date).filter((d, i, all) => all.indexOf(d) !== i);
+    if (twice.length) bad.push(`${tag}: two runs on ${twice.join(', ')}`);
+    // Making room for the long run costs none of the other rules.
+    for (const u of list.filter((x) => isKey(x))) {
+      if (fixed.has(u.date) || hard.has(addDays(u.date, -1))) bad.push(`${tag}: ${u.type} on or right after a commitment (${u.date})`);
+      if (u.type !== 'long' && hard.has(addDays(u.date, 1))) bad.push(`${tag}: ${u.type} the day before a demanding commitment (${u.date})`);
+    }
+    bad.push(...strengthViolations(list, event, tag));
+  });
+  report('long run', bad);
+});
+
+test('PLAN-F: what the plan cannot fit is named with its reason – all of it, and nothing else', () => {
+  const bad = [];
+  everyWeekday(({ plan, event, ws, list, before, days, dows, tag }) => {
+    const s = planShortfall({ ...plan, units: [...before(), ...list] }, event, { today: ws }) || {};
+    const runs = list.filter((u) => (RUN.has(u.type) || u.type === 'walk') && !u.fixed).length;
+    const strength = list.filter((u) => u.type === 'strength').length;
+    const long = list.some((u) => u.type === 'long');
+    const free = 7 - dows.length;
+    const want = (name, on, got) => { if (!!s[name] !== on) bad.push(`${tag}: ${name} ${on ? 'missing in' : 'claimed by'} the note (${got}, ${free} days free)`); };
+    want('runs', runs < Math.min(days, 7) && !(runs === days - 1 && !long && free >= days), `${runs} of ${days} runs`);
+    want('long', !long && free > 0, long ? 'a long run is planned' : 'no long run');
+    want('strength', strength < 2, `${strength} of 2`);
+    if (s.runs && (s.runs.min !== runs || s.runs.max !== runs || s.runs.chosen !== days)) bad.push(`${tag}: runs ${JSON.stringify(s.runs)}, planned ${runs}`);
+    if (s.strength && (s.strength.min !== strength || s.strength.chosen !== 2)) bad.push(`${tag}: strength ${JSON.stringify(s.strength)}, planned ${strength}`);
+  });
+  // Plans without commitments never claim anything – deload, taper and race week are lighter by design.
+  for (const key of Object.keys(DIST)) for (const level of LEVELS) for (const days of DAYS) for (const hist of HISTORY) {
+    const { plan, event } = makePlan({ key, level, days, hist });
+    const p = { ...plan, strengthDays: 2 };
+    const s = planShortfall({ ...p, units: generatePlanUnits(p, event, {}) }, event, { today: plan.startDate });
+    if (s) bad.push(`${key}/${level}/${days}d/hist ${hist.weekKm || 0} without commitments: ${JSON.stringify(s)}`);
+  }
+  report('what does not fit', bad);
 });
 
 /* ---------------- S: strength that follows the plan phase ---------------- */

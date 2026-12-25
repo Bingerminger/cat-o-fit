@@ -1285,6 +1285,58 @@ function sideTouched(plan, week, sides) {
   return sides.some((r) => addDays(r.date, -Math.max(1, r.taper)) <= we && addDays(r.date, r.recovery) >= ws);
 }
 
+/**
+ * What the coming weeks of a run plan hold less of than the person chose, because of their fixed commitments:
+ * `runs` (fewer days free than runs chosen), `long` (every free day directly follows a demanding commitment) and
+ * `strength` (no further day beside commitments, tempo and long run). Read from the sessions as planned, and only
+ * where the week itself proves the reason – a session the person deleted is not called a conflict. Weeks that are
+ * lighter by design (taper, race week, around a side race) and the current week do not count.
+ * @returns {{weeks:number, runs:?object, long:?object, strength:?object}|null} each with the weeks concerned
+ */
+export function planShortfall(plan, event, { today, coveredFixed: covered = new Set() } = {}) {
+  const sport = (event && event.sport) || plan.sport || 'run';
+  const chosen = plan.daysPerWeek | 0;
+  if (sport !== 'run' || !chosen || !isRunTemplate(plan.weekTemplate || DEFAULT_WEEK_TEMPLATE)) return null;
+  const targets = weekVolumes(plan, volumeConfig(plan, event || {}, plan.paces || {}));
+  const sides = sideRacesOf(plan, targets);
+  const units = plan.units || [];
+  const wanted = Math.max(0, Math.min(2, plan.strengthDays | 0));
+  const found = { runs: [], long: [], strength: [] };
+  let weeks = 0;
+  for (let w = 1; w < plan.weeks; w++) {
+    const from = addDays(plan.startDate, (w - 1) * 7), to = addDays(from, 6);
+    const list = units.filter((u) => (u.week ?? weekOfPlan(plan, u.date)) === w);
+    if (from < today || !list.length || (targets[w] || {}).taper || sideTouched(plan, w, sides)) continue;
+    weeks += 1;
+    // Days with a commitment, the demanding ones and the matches – with the day before and after the week.
+    const near = (d) => d >= addDays(from, -1) && d <= addDays(to, 1);
+    const fixed = new Set(), hard = new Set(), matches = new Set();
+    const take = (type, date, isDemanding) => { fixed.add(date); if (isDemanding) hard.add(date); if (type === 'match') matches.add(date); };
+    for (const u of units) if (u.fixed && near(u.date)) take(u.type, u.date, isHard(u));
+    for (const { date, commitment } of commitmentDates(planCommitments(plan), addDays(from, -1), addDays(to, 1))) take(commitMeta(commitment.type).unitType, date, isHardCommit(commitment));
+    for (const key of covered) { const [type, date] = String(key).split('|'); if (near(date)) take(type, date, true); }
+    const free = Array.from({ length: 7 }, (_, i) => addDays(from, i)).filter((d) => !fixed.has(d));
+
+    const own = list.filter((u) => !u.fixed);
+    const runs = own.filter((u) => RUN_UNIT_TYPES.has(u.type) || u.type === 'walk').length;
+    if (runs < chosen && free.length < chosen) found.runs.push(runs);
+    if (!own.some((u) => u.type === 'long') && free.length && free.every((d) => hard.has(addDays(d, -1)))) found.long.push(0);
+    const strength = own.filter((u) => u.type === 'strength').length;
+    if (strength < wanted) {
+      const hardRuns = new Set(own.filter((u) => u.type !== 'strength' && isHard(u)).map((u) => u.date));
+      let room = 0, last = units.filter((u) => u.type === 'strength' && !u.fixed && u.date === addDays(from, -1)).map((u) => u.date)[0] || null;
+      for (const d of free) {
+        if (hardRuns.has(d) || matches.has(addDays(d, 1)) || (last && diffDays(last, d) <= 1)) continue;
+        room += 1; last = d;
+      }
+      if (room < wanted) found.strength.push(strength);
+    }
+  }
+  const sum = (list, n) => (list.length ? { weeks: list.length, min: Math.min(...list), max: Math.max(...list), chosen: n } : null);
+  const out = { weeks, runs: sum(found.runs, chosen), long: found.long.length ? { weeks: found.long.length } : null, strength: sum(found.strength, wanted) };
+  return out.runs || out.long || out.strength ? out : null;
+}
+
 /** Generates the sessions of exactly one plan week (1-based) – basis for the
     selective weekly recalculation. `opts.coveredFixed`: fixed commitments that another
     plan already enters – they shape the week but do not appear twice. */
@@ -1452,22 +1504,28 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
     }
     // The long run without a calm day: the least affected day – never on a hard commitment or the day
     // after it, rather the day before one than next to the quality session.
-    let best = null;
-    for (let i = 0; i < 7; i++) {
-      const d = addDays(weekStart, i);
-      if (!inPlanWeek(d) || dtr(d) <= 2 || blocked(d) || hardCommit.has(d) || hardCommit.has(addDays(d, -1)) || sideUneasy(d) || keyDates.has(d) || swapRow.has(d)) continue;
-      if (d !== k.wish && rowAt(d) && !rowAt(d).units.every((x) => SWAPPABLE.has(x.role))) continue;
-      const score = (hardCommit.has(addDays(d, 1)) ? 1 : 0) + (nextToKey(d) ? 2 : 0) + Math.abs(diffDays(k.wish, d)) / 10;
-      if (!best || score < best.score) best = { d, score };
-    }
+    const leastAffected = (mayTake) => {
+      let best = null;
+      for (let i = 0; i < 7; i++) {
+        const d = addDays(weekStart, i);
+        if (!inPlanWeek(d) || dtr(d) <= 2 || blocked(d) || hardCommit.has(d) || hardCommit.has(addDays(d, -1)) || sideUneasy(d) || keyDates.has(d) || swapRow.has(d)) continue;
+        if (d !== k.wish && rowAt(d) && !rowAt(d).units.every((x) => mayTake(x.role))) continue;
+        const score = (hardCommit.has(addDays(d, 1)) ? 1 : 0) + (nextToKey(d) ? 2 : 0) + Math.abs(diffDays(k.wish, d)) / 10;
+        if (!best || score < best.score) best = { d, score };
+      }
+      return best;
+    };
+    // Only the quality session's day is left: the long run comes first (since 4.4; before, such a week
+    // had no long run at all). The quality session then finds another calm day or is eased.
+    const best = leastAffected((role) => SWAPPABLE.has(role)) || leastAffected((role) => SWAPPABLE.has(role) || role === 'quality');
     if (!best) { k.drop = true; k.lost = true; continue; }
     k.date = best.d;
     keyDates.add(best.d);
     if (best.d !== k.wish && rowAt(best.d)) swapRow.set(best.d, k.wish);
   }
-  // Sessions of a swapped day move to the key session's day.
+  // Sessions of a swapped day move to the key session's day (an eased quality session is one of them).
   for (const p of place) {
-    if (!keys.includes(p) && swapRow.has(p.wish)) p.date = swapRow.get(p.wish);
+    if ((!keys.includes(p) || p.downgrade) && swapRow.has(p.wish)) p.date = swapRow.get(p.wish);
   }
 
   // A session on a day a commitment takes: the stimuli that carry the goal move to a free day,
@@ -1475,11 +1533,15 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
   // or in the two days before it, not next to a commitment if it can be helped, and for demanding
   // work not next to a key session.
   const usedDates = new Set([...place.filter((p) => !p.drop).map((p) => p.date), ...commitByDate.keys(), ...coveredDates, ...sideHere.map((r) => r.date)]);
-  const findFreeDay = (wishDate, hard) => {
+  // A day that holds nothing but mobility has room for a run – taken only when no other day is free (since
+  // 4.4; before, the run dropped out: with three run days the week shrank to two short runs).
+  const mobilityOnly = (date) => !blocked(date) && place.some((p) => !p.drop && p.date === date)
+    && place.every((p) => p.drop || p.date !== date || p.role === 'mobility');
+  const findFreeDay = (wishDate, hard, shared = false) => {
     const cands = [];
     for (let i = 0; i < 7; i++) {
       const date = addDays(weekStart, i);
-      if (usedDates.has(date) || !inPlanWeek(date) || dtr(date) <= 2) continue;
+      if ((usedDates.has(date) && !(shared && mobilityOnly(date))) || !inPlanWeek(date) || dtr(date) <= 2) continue;
       if (hard && (!calmDay(date) || nextToKey(date))) continue;
       const neighborCommit = blocked(addDays(date, -1)) || blocked(addDays(date, 1));
       cands.push({ date, dist: Math.abs(diffDays(wishDate, date)), neighborCommit });
@@ -1499,7 +1561,7 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
     if (alt) keyDates.add(alt);
     else {
       if (p.role === 'quality') p.downgrade = true;
-      alt = findFreeDay(p.date, false);
+      alt = findFreeDay(p.date, false) || (sport === 'run' && RUN_ROLES.includes(p.role) ? findFreeDay(p.date, false, true) : null);
     }
     if (!alt) { p.drop = true; p.lost = true; continue; }
     p.date = alt;
@@ -1589,15 +1651,15 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
       if (!cands.length) break;
       cands.sort((a, b) => a.score - b.score);
       chosen.push(cands[0].d);
-      strengthAt(cands[0].d);
     }
-    if (chosen.length < wanted) {
+    // The days still missing beside those already chosen, at the lowest cost.
+    const missing = (taken) => {
       const cands = [];
       for (let i = 0; i < 7; i++) {
         const d = addDays(weekStart, i);
         const next = addDays(d, 1);
         if (!inPlanWeek(d) || dtr(d) <= 6 || blocked(d) || sideNoStrength(d) || hardRunDays.has(d) || matchDays.has(next)) continue;
-        if ([...chosen, ...prevStrength].some((c) => Math.abs(diffDays(c, d)) <= 1)) continue;
+        if ([...taken, ...prevStrength].some((c) => Math.abs(diffDays(c, d)) <= 1)) continue;
         // What the day costs: most before a long run or quality session, then before a demanding
         // commitment, then after a demanding day; a day that already carries an easy run is preferred.
         const before = hardRunDays.has(next) || outsideKeys.has(next) ? 4 : hardCommit.has(next) ? 3 : next > weekEnd ? 1 : 0;
@@ -1607,14 +1669,22 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
       }
       // As many days as are still missing (one or two), not next to each other, at the lowest cost –
       // two before one: the best single day must not shut out the only pair.
-      const pairs = wanted - chosen.length >= 2
+      const pairs = wanted - taken.length >= 2
         ? cands.flatMap((x, i) => cands.slice(i + 1).filter((y) => Math.abs(diffDays(x.d, y.d)) > 1).map((y) => [x, y]))
         : [];
       const sets = pairs.length ? pairs : cands.map((c) => [c]);
       const cost = (set) => set.reduce((sum, c) => sum + c.score, 0);
       const best = sets.sort((x, y) => cost(x) - cost(y))[0];
-      for (const c of best || []) { chosen.push(c.d); strengthAt(c.d); }
+      return (best || []).map((c) => c.d);
+    };
+    let days = chosen;
+    if (chosen.length < wanted) {
+      days = [...chosen, ...missing(chosen)];
+      // The calm day in the middle may shut out the only pair (Wednesday and Friday beside Thursday).
+      const anew = chosen.length && days.length < wanted ? missing([]) : [];
+      if (anew.length > days.length) days = anew;
     }
+    days.forEach(strengthAt);
   }
 
   // The race session falls on race day – on any weekday.

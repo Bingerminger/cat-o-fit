@@ -63,7 +63,7 @@ This is how you set your goal:
    **Base → Build → Peak → Taper**:
    - The **weekly volume** starts at your current level (lower if you run little) and rises by at
      most 8–12% per week – every **4th week is easier**, and the last two weeks are the **taper**
-     (about 70% and 50% of the peak). This holds for the sessions you see, not only for a target
+     (about 70% and 50% of the peak; from about 21 plan weeks on three, the first at about 85%). This holds for the sessions you see, not only for a target
      behind them: in a small week the quality session gets a shorter warm-up and cool-down or becomes
      an easy run with strides, and short extra runs turn into brisk walks.
    - The **long run** is capped: as a share of the weekly volume, at about 2:30 h (beginners) or

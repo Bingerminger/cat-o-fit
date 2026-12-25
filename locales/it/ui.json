@@ -1649,6 +1649,10 @@
     "strengthOff": "No",
     "strengthHint": "{n}× ogni settimana fino allo scarico: prima forza generale, poi salti per la potenza, poi sedute brevi per mantenere; niente nello scarico. Di preferenza in un giorno lontano da sedute impegnative e impegni fissi – mai il giorno prima di una partita o di una gara.",
     "levelLineStrength": "Forza fino a {n}× a settimana",
+    "shortRuns": "Corsa {got}× invece di {chosen}× a settimana{weeks}: gli altri giorni sono occupati da impegni fissi.",
+    "shortLong": "Nessun lungo{weeks}: ogni giorno libero segue subito un impegno fisso impegnativo.",
+    "shortStrength": "Forza {got}× invece di {chosen}× a settimana{weeks}: impegni, ritmo e lungo non lasciano un altro giorno.",
+    "shortWeeks": " (settimane interessate: {n} su {total})",
     "sideRaces": {
       "title": "Gare della stagione",
       "lineB": {

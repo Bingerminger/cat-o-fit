@@ -1649,6 +1649,10 @@
     "strengthOff": "Non",
     "strengthHint": "{n}× chaque semaine jusqu’à l’affûtage – d’abord force générale, puis sauts pour la puissance, puis courtes séances d’entretien – rien pendant l’affûtage. De préférence un jour éloigné des séances exigeantes et des engagements fixes – jamais la veille d’un match ou d’une course.",
     "levelLineStrength": "Renforcement jusqu’à {n}× par semaine",
+    "shortRuns": "Course {got}× au lieu de {chosen}× par semaine{weeks} : les autres jours sont pris par des engagements fixes.",
+    "shortLong": "Pas de sortie longue{weeks} : chaque jour libre suit directement un engagement fixe exigeant.",
+    "shortStrength": "Renforcement {got}× au lieu de {chosen}× par semaine{weeks} : engagements, tempo et sortie longue ne laissent pas d’autre jour.",
+    "shortWeeks": " (semaines concernées : {n} sur {total})",
     "sideRaces": {
       "title": "Courses de la saison",
       "lineB": {

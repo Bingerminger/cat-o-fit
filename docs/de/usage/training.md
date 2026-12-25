@@ -63,7 +63,7 @@ So legst du dein Ziel an:
    **Grundlage → Aufbau → Spitze → Tapering**:
    - Der **Wochenumfang** startet bei deinem aktuellen Stand (auch darunter, wenn du wenig läufst) und
      steigt je Woche höchstens um 8–12 % – jede **4. Woche ist leichter**, die letzten zwei Wochen sind
-     **Tapering** (etwa 70 % und 50 % der Spitze). Das gilt für die Einheiten, die du siehst, nicht nur
+     **Tapering** (etwa 70 % und 50 % der Spitze; ab etwa 21 Planwochen drei, die erste mit etwa 85 %). Das gilt für die Einheiten, die du siehst, nicht nur
      für ein Ziel dahinter: In einer kleinen Woche bekommt die Qualitätseinheit ein kürzeres Ein- und
      Auslaufen oder wird ein lockerer Lauf mit Steigerungen, und kurze Zusatzläufe werden zu zügigem Gehen.
    - Der **Long Run** ist gedeckelt: als Anteil am Wochenumfang, auf höchstens ~2:30 h (Einsteiger)

@@ -4,7 +4,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import * as store from '../js/storage.js';
-import { todayStr, addDays } from '../js/ui.js';
+import { todayStr, addDays, isoDow } from '../js/ui.js';
 import * as plans from '../js/plans.js';
 import * as calendar from '../js/calendar.js';
 import * as session from '../js/session.js';
@@ -12,6 +12,7 @@ import * as dashboard from '../js/dashboard.js';
 import * as statistics from '../js/statistics.js';
 import { saveImportedActivity } from '../js/health-import.js';
 import { importedMatches } from '../js/planflow.js';
+import { mkCommit } from '../js/commitments.js';
 import { makePhases, DEFAULT_WEEK_TEMPLATE, LEGACY_COMMITMENT_IDS, PLAN_GEN } from '../js/plangen.js';
 
 const doc = globalThis.document;
@@ -109,10 +110,11 @@ function storePlanOf43(ev) {
   return { id: made.id, phases, taper };
 }
 
-test('long plan from 4.3: recalculating shortens the taper phase, the phases before it keep their weeks', () => {
-  const ev = { id: 'e-long', name: 'Marathon', date: addDays(todayStr(), 48 * 7), sport: 'run', distanceKm: 42.195, targetTime: '4:00:00' };
+// A race on Monday, the first day of a plan week: that last week holds race day only and comes on top of the taper.
+for (const [day, raceDow, taperWeeks] of [['Sunday', 7, 3], ['Monday', 1, 4]]) test(`long plan from 4.3 (race on a ${day}): recalculating shortens the taper phase, the phases before it keep their weeks`, () => {
+  const ev = { id: 'e-long', name: 'Marathon', date: addDays(todayStr(), 48 * 7 + raceDow - isoDow(todayStr())), sport: 'run', distanceKm: 42.195, targetTime: '4:00:00' };
   const old = storePlanOf43(ev);
-  assert.ok(old.taper >= 6, `the stored taper phase is long (${old.taper} weeks)`);
+  assert.ok(old.taper > taperWeeks, `the stored taper phase is long (${old.taper} weeks)`);
   let view = setupShell();
   plans.render(view, ev.id);
   assert.match(view.textContent, /Neue Planlogik verfügbar/, 'the recalculation is offered');
@@ -121,9 +123,9 @@ test('long plan from 4.3: recalculating shortens the taper phase, the phases bef
   const span = (list, key) => { const p = list.find((x) => x.key === key); return [p.startWeek, p.endWeek]; };
   assert.deepEqual(span(updated.phases, 'base'), span(old.phases, 'base'));
   assert.deepEqual(span(updated.phases, 'build'), span(old.phases, 'build'));
-  assert.deepEqual(span(updated.phases, 'peak'), [span(old.phases, 'peak')[0], updated.weeks - 3]);
-  assert.deepEqual(span(updated.phases, 'taper'), [updated.weeks - 2, updated.weeks]);
-  assert.equal(updated.units.filter((u) => u.type === 'strength' && u.week === updated.weeks - 3).length, 2, 'strength until the volume falls');
+  assert.deepEqual(span(updated.phases, 'peak'), [span(old.phases, 'peak')[0], updated.weeks - taperWeeks]);
+  assert.deepEqual(span(updated.phases, 'taper'), [updated.weeks - taperWeeks + 1, updated.weeks]);
+  assert.equal(updated.units.filter((u) => u.type === 'strength' && u.week === updated.weeks - taperWeeks).length, 2, 'strength until the volume falls');
   view = setupShell();
   plans.render(view, ev.id);
   assert.doesNotMatch(view.textContent, /Neue Planlogik verfügbar/);
@@ -149,6 +151,47 @@ test('long plan from 4.3 with only its last weeks left: too late for a change, n
   const view = setupShell();
   plans.render(view, ev.id);
   assert.doesNotMatch(view.textContent, /Neue Planlogik verfügbar/);
+});
+
+test('the plan says what does not fit into the week, and why – and nothing when everything fits', () => {
+  const ev = { id: 'e-fit', name: 'HM', date: addDays(todayStr(), 16 * 7), sport: 'run', distanceKm: 21.0975, targetTime: '1:55:00' };
+  const football = (dow, extra = {}) => mkCommit('cross_football', dow, { id: `c-${dow}`, ...extra });
+  const text = (commitments, options = {}) => {
+    store.replaceArea('events', [ev]);
+    store.replaceArea('plans', []);
+    plans.createPlanForEvent(ev, { level: 'fortgeschritten', daysPerWeek: 5, strengthDays: 2, commitments, ...options });
+    const view = setupShell();
+    plans.render(view, ev.id);
+    return view.textContent;
+  };
+  assert.doesNotMatch(text([]), / statt \d×| Long Run:/);
+  assert.doesNotMatch(text([football(2), football(4)]), / statt \d×| Long Run:/, 'five days are free for five runs');
+  assert.match(text([football(1), football(3), football(5)]), /Laufen 4× statt 5× pro Woche: Die übrigen Tage sind mit festen Terminen belegt\./);
+  // Free are Wednesday, Friday and Sunday – each the day after football.
+  const dense = text([football(1), football(2), football(4), football(6)]);
+  assert.match(dense, /Kein Long Run: Jeder freie Tag folgt direkt auf einen fordernden festen Termin\./);
+  assert.match(text([1, 2, 3, 4, 5].map((d) => football(d))), /Kraft 1× statt 2× pro Woche: Neben Terminen, Tempo und Long Run bleibt kein weiterer Tag\./);
+  // A commitment that ends during the plan: the weeks concerned are named.
+  const some = text([football(1), football(3), football(5, { untilDate: addDays(todayStr(), 6 * 7) })], { daysPerWeek: 5 });
+  assert.match(some, /Laufen 4× statt 5× pro Woche \(in \d+ von \d+ Wochen\): /);
+});
+
+test('a commitment entered by another plan explains the missing run as well; a deleted run is no conflict', () => {
+  const ev = { id: 'e-a', name: 'HM', date: addDays(todayStr(), 16 * 7), sport: 'run', distanceKm: 21.0975, targetTime: '1:55:00' };
+  const other = { id: 'e-b', name: '10 km', date: addDays(todayStr(), 17 * 7), sport: 'run', distanceKm: 10, targetTime: '0:50:00' };
+  store.replaceArea('events', [ev, other]);
+  store.replaceArea('plans', []);
+  plans.createPlanForEvent(other, { daysPerWeek: 3, commitments: [1, 3, 5].map((d) => mkCommit('cross_football', d, { id: `c-${d}` })) });
+  const made = plans.createPlanForEvent(ev, { daysPerWeek: 5 });
+  let view = setupShell();
+  plans.render(view, ev.id);
+  assert.match(view.textContent, /Laufen 4× statt 5× pro Woche/);
+  store.replaceArea('plans', store.get('plans').filter((p) => p.id === made.id));
+  const free = plans.updatePlanFromToday(store.find('plans', made.id), ev, { daysPerWeek: 5 });
+  store.patch('plans', free.id, { units: free.units.filter((u) => u.type !== 'long') });
+  view = setupShell();
+  plans.render(view, ev.id);
+  assert.doesNotMatch(view.textContent, / statt \d×|Kein Long Run/, 'the person took the runs out, no commitment did');
 });
 
 test('TRAIN-06: programme unit from earlier versions shows duration and instructions', () => {

@@ -1649,6 +1649,10 @@
     "strengthOff": "Off",
     "strengthHint": "{n}× in every week up to the taper – general strength first, then jumps for power, then short sessions to keep it; none in the taper. Preferably on a day away from demanding sessions and fixed commitments – never the day before a match or race.",
     "levelLineStrength": "Strength up to {n}× a week",
+    "shortRuns": "Running {got}× instead of {chosen}× a week{weeks}: fixed commitments take the other days.",
+    "shortLong": "No long run{weeks}: every free day directly follows a demanding fixed commitment.",
+    "shortStrength": "Strength {got}× instead of {chosen}× a week{weeks}: commitments, tempo and the long run leave no further day.",
+    "shortWeeks": " (in {n} of {total} weeks)",
     "sideRaces": {
       "title": "Season races",
       "lineB": {

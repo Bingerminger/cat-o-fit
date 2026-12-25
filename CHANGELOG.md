@@ -9,12 +9,26 @@ MIT licence they came with.
 
 ## [Unreleased]
 
+### Added
+
+- **The plan says what does not fit into the week, and why.** If fixed commitments leave fewer days than you chose runs
+  or strength sessions, or no day for the long run, the key facts of the plan name it with the reason and the number of
+  weeks concerned – instead of quietly planning less.
+
 ### Changed
 
 - **Long race plans (30 weeks and more) keep strength and full tempo sessions until the volume really falls.** The
   taper phase was a fixed share of the plan: in a 48-week plan it took six weeks, while the volume only falls in the
   last three. It now never lasts longer than those three weeks. Shorter plans stay exactly as they were. The app offers
   to recalculate a running plan only where this changes something; nothing changes by itself.
+
+### Fixed
+
+- **Weeks full of fixed commitments no longer lose sessions that would have fitted.** The long run dropped out when the
+  only day left for it was the day of the tempo session (demanding commitments on Wednesday, Friday and Sunday, for
+  example); it now takes that day. With three run days, a run dropped out although a day with nothing but mobility was
+  free. And a second strength session was left out when the first one sat on the middle one of three possible days. A
+  running plan gets this with “Recalculate from today”; all other plans stay as they were.
 
 ## [4.3.0] – 2026-12-25
 

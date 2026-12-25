@@ -1649,6 +1649,10 @@
     "strengthOff": "No",
     "strengthHint": "{n}× cada semana hasta la puesta a punto: primero fuerza general, luego saltos para la potencia, luego sesiones cortas para mantener; nada en la puesta a punto. De preferencia en un día alejado de sesiones exigentes y compromisos fijos; nunca el día antes de un partido o una carrera.",
     "levelLineStrength": "Fuerza hasta {n}× por semana",
+    "shortRuns": "Correr {got}× en vez de {chosen}× por semana{weeks}: los demás días están ocupados por compromisos fijos.",
+    "shortLong": "Sin tirada larga{weeks}: cada día libre va justo después de un compromiso fijo exigente.",
+    "shortStrength": "Fuerza {got}× en vez de {chosen}× por semana{weeks}: los compromisos, el ritmo y la tirada larga no dejan otro día.",
+    "shortWeeks": " (semanas afectadas: {n} de {total})",
     "sideRaces": {
       "title": "Carreras de la temporada",
       "lineB": {

@@ -1649,6 +1649,10 @@
     "strengthOff": "Não",
     "strengthHint": "{n}× em todas as semanas até o polimento – primeiro força geral, depois saltos para a potência, depois treinos curtos para manter; nada no polimento. De preferência em um dia longe de treinos exigentes e compromissos fixos – nunca na véspera de um jogo ou de uma prova.",
     "levelLineStrength": "Força até {n}× por semana",
+    "shortRuns": "Corrida {got}× em vez de {chosen}× por semana{weeks}: os outros dias estão ocupados por compromissos fixos.",
+    "shortLong": "Sem longão{weeks}: todo dia livre vem logo depois de um compromisso fixo exigente.",
+    "shortStrength": "Força {got}× em vez de {chosen}× por semana{weeks}: compromissos, ritmo e longão não deixam outro dia.",
+    "shortWeeks": " (semanas afetadas: {n} de {total})",
     "sideRaces": {
       "title": "Provas da temporada",
       "lineB": {
