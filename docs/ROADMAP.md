@@ -16,7 +16,8 @@ everyone can vote with 👍; bugs go into an [issue](https://github.com/Bingermi
 
 All 120 movements described anew and solved on a real skeleton, one figure and one stage from the smallest
 picture to the whole session, a view from all sides – and updates that arrive by themselves, without an
-older app on another device undoing anything. Details are in the [CHANGELOG](../CHANGELOG.md).
+older app on another device undoing anything. Tracking issue:
+[#14](https://github.com/Bingerminger/cat-o-fit/issues/14). Details are in the [CHANGELOG](../CHANGELOG.md).
 
 ## Done: v4.2.0 – Strength, movement and reliability
 

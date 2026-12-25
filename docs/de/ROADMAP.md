@@ -16,8 +16,8 @@ können alle mit 👍 abstimmen; Fehler in ein [Issue](https://github.com/Binger
 
 Alle 120 Bewegungen neu beschrieben und an einem echten Skelett gelöst, eine Figur und eine Bühne vom
 kleinsten Bild bis zur ganzen Einheit, der Blick von allen Seiten – und Aktualisierungen, die von selbst
-ankommen, ohne dass eine ältere App auf einem anderen Gerät etwas zurückdreht. Details im
-[CHANGELOG](../../CHANGELOG.md).
+ankommen, ohne dass eine ältere App auf einem anderen Gerät etwas zurückdreht. Sammel-Issue:
+[#14](https://github.com/Bingerminger/cat-o-fit/issues/14). Details im [CHANGELOG](../../CHANGELOG.md).
 
 ## Erledigt: v4.2.0 – Kraft, Bewegung und Verlässlichkeit
 
