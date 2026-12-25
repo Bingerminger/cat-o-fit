@@ -116,3 +116,14 @@ export function mergeConservative(local, server) {
   if (!server) return { ...local, rev: 0 };
   return String(server.updatedAt || '') >= String(local.updatedAt || '') ? server : { ...local, rev: 0 };
 }
+
+/**
+ * The profile is ONE record: a newer local version wins field by field, not as a whole. A device that
+ * signs in for the first time knows nothing but the setting just changed – everything else comes from
+ * the server (otherwise the units, for one, would count as not chosen yet and be set by the region).
+ */
+export function mergeProfile(local, server) {
+  const m = mergeConservative(local, server);
+  if (!local || !server || server.deleted || m === server) return m;
+  return { ...mergePatch(server, local), rev: 0 };
+}

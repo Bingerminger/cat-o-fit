@@ -52,6 +52,8 @@ and an older app on another device can no longer undo what a newer one saved.
 - **An old app on a new device could still empty a profile.** Apps up to v4.1 save the whole profile as that device
   knows it – after a first sign-in almost nothing. The server now keeps every field such a write does not name, whatever
   version the device runs. Restoring a backup still sets the profile exactly as it is in the backup.
+- **A new device could switch the units** (km or miles, kg or lb) to its own region when you changed a setting in the
+  first moments after signing in. It now takes the whole profile from the server and lays the change on top.
 
 ### Security
 
@@ -67,8 +69,8 @@ and an older app on another device can no longer undo what a newer one saved.
 
 ### Known limits
 
-- An app up to v4.1 that signs in on a new device may still set the units (km or miles, kg or lb) to its own region.
-  Change them back under Settings; from v4.2 on it does not happen.
+- An app up to v4.2.1 that signs in on a new device may still set the units (km or miles, kg or lb) to its own region.
+  Change them back under Settings; from v4.3 on it does not happen.
 
 ## [4.2.1] – 2026-11-19
 

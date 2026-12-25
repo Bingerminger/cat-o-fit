@@ -8,7 +8,7 @@
 import { debounce, scopeKey } from './ui.js';
 import { isOnline, pullChanges, pushOps, serverHas } from './api-client.js';
 import { adoptForeignOps, applyServerRecords, hasPending, mergeIntoUserArea, notify, readMeta, readUserArea, setSyncState, userMetaKey, writeLS, writeMeta, writeUserMeta } from './store-local.js';
-import { compactAppend, mergeConservative, retire, stripRev, withOpId } from './store-merge.js';
+import { compactAppend, mergeConservative, mergeProfile, retire, stripRev, withOpId } from './store-merge.js';
 import { privateAllowed, sessionLost } from './store-session.js';
 import { AREAS, LS, PRIVATE_AREAS, PUSH_CHUNK, family, retired, state, vars } from './store-state.js';
 
@@ -207,7 +207,9 @@ export async function resyncArea(area, user) {
     const sp = full.records.filter((r) => r.id === 'profile')
       .reduce((best, r) => (!best || (r.rev || 0) > (best.rev || 0) ? r : best), null);
     const lp = state.profile && state.profile.id ? state.profile : null;
-    const m = mergeConservative(lp, sp);
+    // A restored backup that has not been sent yet sets the whole profile, also what it leaves out.
+    const restoring = (vars.pendingOps.profile || []).some((o) => o.op === 'replace');
+    const m = (restoring ? mergeConservative : mergeProfile)(lp, sp);
     state.profile = m && !m.deleted ? m : (lp || {});
   } else {
     const serverById = new Map(full.records.map((r) => [r.id, r]));

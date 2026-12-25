@@ -109,6 +109,37 @@ test('a setting changed before the first fetch only writes that setting', async 
   assert.equal(store.profile().heightCm, 179, 'the device gets the whole profile back');
 });
 
+test('a setting changed while the first fetch is running switches no units', async () => {
+  // The first sync of a new device fetches everything; a change made meanwhile is newer than the
+  // person's profile, but this device knows nothing else about them yet.
+  store.setSetting('distanceUnit', 'mi');
+  store.setSetting('weightUnit', 'lb');
+  await store.syncNow();
+  store.clearActiveUser();
+  localStorage.clear();
+  store.saveFamily(FAMILY);
+  const inner = globalThis.fetch;
+  let changed = 0;
+  let known = null;
+  globalThis.fetch = async (url, init) => {
+    const res = await inner(url, init);
+    if (!changed && /action=changes/.test(String(url)) && /area=profile|changes-all/.test(String(url))) {
+      changed += 1;
+      await new Promise((r) => setTimeout(r, 5));   // later than the server's version, not in the same millisecond
+      store.setSetting('showMusic', 'calm');
+      const off = store.onSync((area, origin) => { if (area === 'profile' && origin === 'sync') { known ??= { ...store.profile() }; off(); } });
+    }
+    return res;
+  };
+  await signIn();
+  assert.equal(changed, 1, 'the change fell into the fetch');
+  assert.equal(known.heightCm, 179, 'the device knows the whole profile right after the fetch');
+  assert.deepEqual([known.settings.distanceUnit, known.settings.showMusic], ['mi', 'calm'], 'with the change on top');
+  const s = serverProfile().settings;
+  assert.deepEqual([s.distanceUnit, s.weightUnit, s.showMusic], ['mi', 'lb', 'calm']);
+  assert.equal(serverProfile().heightCm, 179);
+});
+
 test('settings changed on two devices both survive', async () => {
   // Device B changes the accent colour on the server meanwhile …
   const s = srv.store('profile', { user: 'u-1' });
