@@ -41,7 +41,7 @@ certificate names the GitHub workflow that built it, the signature is recorded i
 transparency log). With cosign 3 or newer:
 
 ```bash
-cosign verify ghcr.io/bingerminger/cat-o-fit:4.2 \
+cosign verify ghcr.io/bingerminger/cat-o-fit:4.3 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-identity-regexp '^https://github\.com/Bingerminger/cat-o-fit/\.github/workflows/docker\.yml@refs/'
 ```
@@ -49,8 +49,8 @@ cosign verify ghcr.io/bingerminger/cat-o-fit:4.2 \
 Every image also carries a software bill of materials (SBOM) and a provenance attestation:
 
 ```bash
-docker buildx imagetools inspect ghcr.io/bingerminger/cat-o-fit:4.2 --format '{{ json .SBOM }}'
-docker buildx imagetools inspect ghcr.io/bingerminger/cat-o-fit:4.2 --format '{{ json .Provenance }}'
+docker buildx imagetools inspect ghcr.io/bingerminger/cat-o-fit:4.3 --format '{{ json .SBOM }}'
+docker buildx imagetools inspect ghcr.io/bingerminger/cat-o-fit:4.3 --format '{{ json .Provenance }}'
 ```
 
 ## Security model
