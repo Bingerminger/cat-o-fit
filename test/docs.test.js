@@ -15,7 +15,7 @@ import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SKIP_DIRS = new Set(['.git', '.claude', 'node_modules', 'graphify-out', 'scratch', '.understand-anything', '.playwright-mcp', 'seed']);
+const SKIP_DIRS = new Set(['.git', '.claude', 'node_modules', 'dist', 'graphify-out', 'scratch', '.understand-anything', '.playwright-mcp', 'seed']);
 
 function walk(dir, pred, out = []) {
   for (const name of readdirSync(dir)) {
