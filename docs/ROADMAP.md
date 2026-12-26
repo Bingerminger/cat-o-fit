@@ -4,7 +4,7 @@ Planned development of Cat-O-Fit, in rough order of priority. What is already do
 [CHANGELOG](../CHANGELOG.md). Suggestions and help are welcome – see [CONTRIBUTING](../CONTRIBUTING.md).
 Deutsch: [Roadmap](de/ROADMAP.md).
 
-**As of:** 25 December 2026, v4.3.0.
+**As of:** 26 December 2026, v4.3.0.
 
 **Where to follow it:** each release has a [milestone](https://github.com/Bingerminger/cat-o-fit/milestones)
 with a tracking issue, and the [board](https://github.com/users/Bingerminger/projects/2) shows what is
@@ -45,10 +45,8 @@ the import from Strong, Hevy and FitNotes, and templates for Unraid and CasaOS. 
 
 Tracking issue: [#15](https://github.com/Bingerminger/cat-o-fit/issues/15).
 
-- **Club calendars (.ics)** – take games and training sessions as fixed appointments, from a file with a
-  preview or from a subscription address; a server-side fetch only with protection against requests into
-  the local network. Club dates appear in the calendar even without a run plan; programmes without a race
-  show them but do not plan around them yet.
+- **Single appointments in the run plan** – enter matches and training sessions with a date and time, next to
+  the weekly fixed commitments; the plan arranges itself around them, also when one is moved or cancelled.
 - **Subscribed calendars behind a sign-in** – calendar links of Cat-O-Fit with a personal key also work
   where a sign-in sits in front of the app.
 - **GPX export** of the route the app has stored for an activity, with elevation and estimated times. (A
@@ -68,6 +66,9 @@ Tracking issue: [#15](https://github.com/Bingerminger/cat-o-fit/issues/15).
 
 ### On demand
 
+- Club calendars (`.ics`) as a file with a preview or as a subscription address – as soon as someone wants to
+  use them. Tell us in [Discussions › Ideas](https://github.com/Bingerminger/cat-o-fit/discussions/categories/ideas)
+  which program your club's calendar comes from.
 - More languages (Polish, Swedish, Danish, Czech, Ukrainian …), and a translation platform once
   contributors ask for one.
 

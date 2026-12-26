@@ -4,7 +4,7 @@ Die geplante Entwicklung von Cat-O-Fit, grob nach Priorität. Was schon erledigt
 [CHANGELOG](../../CHANGELOG.md) (Englisch). Vorschläge und Hilfe sind willkommen – siehe
 [CONTRIBUTING](../../CONTRIBUTING.md). English: [Roadmap](../ROADMAP.md).
 
-**Stand:** 25. Dezember 2026, v4.3.0.
+**Stand:** 26. Dezember 2026, v4.3.0.
 
 **Wo du sie verfolgst:** Jedes Release hat einen [Meilenstein](https://github.com/Bingerminger/cat-o-fit/milestones)
 mit einem Sammel-Issue, und das [Board](https://github.com/users/Bingerminger/projects/2) zeigt, was
@@ -45,10 +45,9 @@ Unraid und CasaOS. Details im [CHANGELOG](../../CHANGELOG.md).
 
 Sammel-Issue: [#15](https://github.com/Bingerminger/cat-o-fit/issues/15).
 
-- **Vereinskalender (.ics)** – Spiele und Trainings als feste Termine übernehmen, aus einer Datei mit
-  Vorschau oder über eine Abo-Adresse; ein Abruf durch den Server nur mit Schutz gegen Anfragen ins
-  lokale Netz. Vereinstermine stehen auch ohne Laufplan im Kalender; Programme ohne Wettkampf zeigen sie
-  an, planen aber noch nicht darum herum.
+- **Einzelne Termine im Laufplan** – Spiele und Trainings mit Datum und Uhrzeit eintragen, neben den
+  wöchentlichen festen Terminen; der Plan richtet sich danach, auch wenn ein Termin verlegt wird oder
+  ausfällt.
 - **Abonnierte Kalender hinter einer Anmeldung** – Kalender-Links von Cat-O-Fit mit persönlichem
   Schlüssel funktionieren auch dort, wo eine Anmeldung vor der App sitzt.
 - **GPX-Export** der Strecke, die die App zu einer Aktivität gespeichert hat, mit Höhe und geschätzten
@@ -69,6 +68,9 @@ Sammel-Issue: [#15](https://github.com/Bingerminger/cat-o-fit/issues/15).
 
 ### Auf Nachfrage
 
+- Vereinskalender (`.ics`) als Datei mit Vorschau oder als Abo-Adresse – sobald sie jemand nutzen möchte.
+  Schreib in [Discussions › Ideas](https://github.com/Bingerminger/cat-o-fit/discussions/categories/ideas),
+  aus welchem Programm der Kalender deines Vereins kommt.
 - Weitere Sprachen (Polnisch, Schwedisch, Dänisch, Tschechisch, Ukrainisch …) und eine
   Übersetzungsplattform, sobald Mitwirkende danach fragen.
 
