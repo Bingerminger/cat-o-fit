@@ -151,6 +151,15 @@ test('TRAIN-19b: recalculating from today keeps the person\'s own sessions from 
   const week = mergeFromDate(existing, fresh, T, { keepOwn: false }).map((u) => u.id);
   assert.ok(!week.includes('moved') && week.includes('n-tempo'));
 
+  // A fixed appointment moved to another day: its regenerated copy on the old day goes – and no run instead of it.
+  const fixed = (id, date, extra = {}) => g(id, date, 'cross_football', { fixed: true, commitmentId: 'c-1', ...extra });
+  const club = mergeFromDate(
+    [fixed('club-moved', addDays(T, 3), { movedFrom: addDays(T, 2) }), fixed('match-moved', addDays(T, 6), { type: 'match', commitmentId: 'c-2', movedFrom: addDays(T, 5) })],
+    [g('n-easy', addDays(T, 1), 'easy'), fixed('n-club', addDays(T, 2)), g('n-tempo', addDays(T, 4), 'tempo'), fixed('n-match', addDays(T, 5), { type: 'match', commitmentId: 'c-2' }), fixed('n-club-2', addDays(T, 9), { week: 6 })],
+    T,
+  ).map((u) => u.id);
+  assert.deepEqual(club, ['n-easy', 'club-moved', 'n-tempo', 'match-moved', 'n-club-2']);
+
   // Old programmes carry no `phase` at all: their sessions are not mistaken for added ones.
   const prog = [{ id: 'p1', date: addDays(T, 1), type: 'cross', status: 'geplant' }];
   const progFresh = [{ id: 'p2', date: addDays(T, 1), type: 'cross', status: 'geplant', phase: 'intro' }];

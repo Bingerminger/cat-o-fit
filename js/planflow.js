@@ -121,12 +121,24 @@ export function mergeFromDate(existing = [], fresh = [], fromDate, { keepOwn = t
   const own = keepOwn ? current.filter((u) => !kept.includes(u) && isOpen(u) && isOwnSession(u, tagged)) : [];
   let added = fresh.filter((u) => u.date >= fromDate && !keptDates.has(u.date));
   for (const m of own.filter((u) => !isAddedSession(u, tagged))) {
+    if (m.fixed) {
+      // A fixed appointment moved to another day stands for its copy on the day it came from – never for a run
+      // (until 4.3 football counted as the twin of an easy run: the run went, and the appointment stood there twice).
+      const from = m.movedFrom || m.date;
+      const copy = added.find((f) => f.fixed && f.date === from && f.commitmentId === m.commitmentId)
+        || added.find((f) => f.fixed && f.date === from && f.type === m.type);
+      if (copy) added = added.filter((f) => f !== copy);
+      continue;
+    }
     const twins = added.filter((f) => f.week === m.week && loadClass(f.type) === loadClass(m.type) && !f.fixed && f.type !== 'race');
     if (!twins.length) continue;
     const from = m.movedFrom || m.date;
     const twin = twins.find((f) => f.type === m.type && f.date === from) || twins.find((f) => f.type === m.type) || twins[0];
     added = added.filter((f) => f !== twin);
   }
+  // A fixed appointment that stays on its day keeps its session's id: links to it and calendar entries stay valid.
+  const same = (f) => (f.fixed ? current.find((u) => u.fixed && isOpen(u) && u.commitmentId === f.commitmentId && u.date === f.date) : null);
+  added = added.map((f) => { const u = same(f); return u ? { ...f, id: u.id } : f; });
   return [...past, ...kept, ...own, ...added].sort((a, b) => a.date.localeCompare(b.date));
 }
 
