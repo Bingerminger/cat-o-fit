@@ -209,6 +209,7 @@ commitment is in two plans, it still appears only once per day:
   with date and time, as a match or as training. Only the weeks they affect are planned again; all others keep
   their sessions. If a match is moved or cancelled, move or delete it in the calendar or here: the app then
   asks whether the plan should adapt. With “Leave as is” only the appointment changes.
+  If the same match is in two of your plans, change it in both.
 - **No hard day next to a hard commitment:** The plan never puts a quality session or long run on or
   directly next to a demanding fixed commitment – also one of another plan – (not even on the Monday after
   a Sunday match), nor the two of them on consecutive days. It moves them to a quiet day and may swap

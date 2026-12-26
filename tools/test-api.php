@@ -253,6 +253,14 @@ check('Calendar: unsupported language → the instance default', str_contains($i
 http('POST', '?action=ops&area=profile&user=u-a', ['ops' => [['op' => 'upsert', 'record' => ['id' => 'profile', 'name' => 'Admin', 'settings' => ['language' => 'en', 'distanceUnit' => 'mi']]]]], $admin);
 check('Calendar: person on miles → race distance in miles', str_contains($b = $icsBody(), 'Distance: HM (13.11 mi)'), $b);
 $setLang('xx', 'en');   // back to the state the next checks expect
+// 4.4: the time of a single appointment – local, before and after the clocks change; without a time the default of the type.
+$match = static fn(string $id, string $date, ?string $time): array => ['id' => $id, 'date' => $date, 'time' => $time, 'type' => 'match', 'title' => 'Match', 'targetDurationMin' => 120, 'fixed' => true, 'status' => 'geplant'];
+http('POST', '?action=ops&area=plans&user=u-a', ['ops' => [['op' => 'upsert', 'record' => ['id' => 'p-ics', 'eventId' => 'e1', 'units' => [
+    $match('m1', '2027-03-21', '14:00'), $match('m2', '2027-04-04', '11:30'), $match('m3', '2027-04-11', null)]]]]], $admin);
+$b = http('GET', "?action=ics&scope=event&id=e1&user=u-a&token={$token}", null, $nobody)['body'];
+check('Calendar: a match starts at its time and lasts as planned', str_contains($b, "DTSTART;TZID=Europe/Berlin:20270321T140000\r\nDURATION:PT120M\r\n")
+    && str_contains($b, "DTSTART;TZID=Europe/Berlin:20270404T113000\r\n") && str_contains($b, "DTSTART;TZID=Europe/Berlin:20270411T180000\r\n"), $b);
+http('POST', '?action=ops&area=plans&user=u-a', ['ops' => [['op' => 'delete', 'id' => 'p-ics']]], $admin);
 $r = http('POST', '?action=ics-token', ['user' => 'u-a'], $kid);
 check('Key of another person as a member → 403', $r['status'] === 403 || $r['status'] === 401, $r['json']);
 

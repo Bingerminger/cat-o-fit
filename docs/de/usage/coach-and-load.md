@@ -205,7 +205,7 @@ Termin in zwei Plänen, erscheint er trotzdem nur einmal am Tag:
   mit Datum und Uhrzeit ein, als Spiel oder als Training. Neu geplant werden nur die Wochen, die davon
   betroffen sind; alle anderen behalten ihre Einheiten. Wird ein Spiel verlegt oder abgesagt, verschiebe oder
   lösche es im Kalender oder hier: Die App fragt dann, ob sich der Plan anpassen soll. Mit „So lassen“ ändert
-  sich nur der Termin.
+  sich nur der Termin. Steht dasselbe Spiel in zwei deiner Pläne, ändere es in beiden.
 - **Kein harter Tag neben einem harten Termin:** Der Plan legt Qualitätseinheit und Long Run nie auf oder
   direkt neben einen fordernden festen Termin – auch nicht den eines anderen Plans – (auch nicht auf den
   Montag nach einem Sonntagsspiel) und die beiden nie auf aufeinanderfolgende Tage. Er weicht auf einen

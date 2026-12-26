@@ -195,6 +195,45 @@ test('a deleted match is off: the week gets its runs back, and recalculating doe
   assert.equal(removeUnit(plan.id, plan1().units.find((u) => u.type === 'easy').id), null);
 });
 
+test('a match moved to where the plan has no place for it – race day, later, a season race – never disappears', () => {
+  const { event, plan } = setup((p) => [day(p, 9, 6)]);
+  const side = day(plan, 11, 5);
+  store.upsert('events', { id: 'e2', name: 'Stadtlauf', date: side, sport: 'run', distanceKm: 10, priority: 'C', kind: 'race', status: 'geplant' });
+  const base = plans.updatePlanFromToday(plan1(), event, {});
+  assert.ok(base.sideRaces.some((r) => r.date === side), 'the season race is part of the plan');
+  for (const to of [event.date, addDays(event.date, 3), side]) {
+    store.replaceArea('plans', [JSON.parse(JSON.stringify(base))]);
+    const match = plan1().units.find((u) => u.type === 'match');
+    const at = match.date;
+    saveUnitPatch(plan.id, match.id, { date: to, movedFrom: at });
+    const where = () => plan1().units.filter((u) => u.type === 'match').map((u) => [u.id, u.date]);
+    plans.updatePlanFromToday(plan1(), event, {});
+    assert.deepEqual(where(), [[match.id, to]], `${to}: still there after recalculating`);
+    // The editor leaves such an appointment alone as long as its date is not changed.
+    plans.openCommitmentsEditor(plan1(), event);
+    button(byId('modal-root'), 'Übernehmen & Plan berechnen').click();
+    assert.doesNotMatch(byId('modal-root').textContent, /Möglich ist|steht schon ein Rennen/, `${to}: the editor can be saved`);
+    assert.deepEqual(where(), [[match.id, to]], `${to}: still there after saving the editor`);
+    // Back into the plan: an appointment like any other again.
+    saveUnitPatch(plan.id, match.id, { date: at, movedFrom: to });
+    plans.updatePlanFromToday(plan1(), event, {});
+    assert.deepEqual(plan1().units.filter((u) => u.type === 'match').map((u) => [u.id, u.date, u.movedFrom ?? null]), [[match.id, at, null]]);
+  }
+});
+
+test('the editor offers no day before the plan starts', () => {
+  const { event, plan } = setup();
+  const start = addDays(todayStr(), 5);
+  store.patch('plans', plan.id, { startDate: start });
+  plans.openCommitmentsEditor(plan1(), event);
+  button(byId('modal-root'), 'Termin hinzufügen').click();
+  const date = inputs('date').find((i) => i.getAttribute('max'));
+  assert.equal(date.getAttribute('min'), start);
+  type(date, addDays(start, -1));
+  button(byId('modal-root'), 'Übernehmen & Plan berechnen').click();
+  assert.ok(byId('modal-root').textContent.includes(`Möglich ist ${fmtDate(start)} bis`));
+});
+
 test('a change of title, duration, note or time stays with the appointment when the plan is recalculated', () => {
   const { event, plan } = setup((p) => [day(p, 9, 6)]);
   const match = plan.units.find((u) => u.type === 'match');
@@ -217,7 +256,8 @@ test('the editor: enter, check, store – weekly commitments and past matches st
   const dates = () => inputs('date').filter((i) => i.getAttribute('max'));
   type(dates()[0], event.date);
   save();
-  assert.ok(root.textContent.includes(`Möglich ist ${fmtDate(todayStr())} bis ${fmtDate(addDays(event.date, -1))}.`), 'race day is outside');
+  const first = plan.startDate > todayStr() ? plan.startDate : todayStr();
+  assert.ok(root.textContent.includes(`Möglich ist ${fmtDate(first)} bis ${fmtDate(addDays(event.date, -1))}.`), 'race day is outside');
   type(dates()[0], day(plan, 5, 6));
   type(inputs('time')[0], '14:30');
   button(root, 'Termin hinzufügen').click();

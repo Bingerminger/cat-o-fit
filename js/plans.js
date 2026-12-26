@@ -614,7 +614,7 @@ export function render(view, eventId) {
     the last. `read(weekly)` returns the list to store – or null after marking the field that is wrong.
     Appointments that are over are not shown, but kept: they still shape the current week. */
 function singlesEditor(plan, event, singles, newTraining) {
-  const today = todayStr(), lastDay = addDays(event.date, -1);
+  const today = todayStr(), firstDay = plan.startDate > today ? plan.startDate : today, lastDay = addDays(event.date, -1);
   const over = singles.filter((c) => c.date < today);
   const races = new Set((plan.sideRaces || []).map((r) => r.date));
   const list = el('div', { class: 'col gap-2' });
@@ -625,7 +625,7 @@ function singlesEditor(plan, event, singles, newTraining) {
     const type = c ? c.type : last ? last.type : 'match';
     const row = {
       c, type,
-      date: input({ type: 'date', min: today, max: lastDay, value: c ? c.date : next <= lastDay ? next : '' }),
+      date: input({ type: 'date', min: firstDay, max: lastDay, value: c ? c.date : next <= lastDay ? next : '' }),
       time: input({ type: 'time', value: (c ? c.time : last && last.time.value) || '' }),
     };
     const card = el('div', { class: 'card card--flat' }, [
@@ -656,8 +656,10 @@ function singlesEditor(plan, event, singles, newTraining) {
     for (const { c, type, date, time } of rows) {
       const taken = [...weekly, ...out].some((x) => x.type === type && commitmentActiveOn(x, date.value));
       const wrong = !date.value ? t('plans.singleNoDate')
-        : date.value < today || date.value > lastDay ? t('plans.singleOutside', { from: fmtDate(today), to: fmtDate(lastDay) })
-          : races.has(date.value) ? t('plans.singleRace') : taken ? t('plans.singleTwice') : null;
+        : taken ? t('plans.singleTwice')
+          : c && c.date === date.value ? null   // as it was: moved there in the calendar, on purpose
+            : date.value < firstDay || date.value > lastDay ? t('plans.singleOutside', { from: fmtDate(firstDay), to: fmtDate(lastDay) })
+              : races.has(date.value) ? t('plans.singleRace') : null;
       if (wrong) { fieldError(date, wrong); return null; }
       const same = c && c.type === type;
       out.push(mkCommit(type, isoDow(date.value), {

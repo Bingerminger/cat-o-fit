@@ -27,6 +27,9 @@ export function singleAppointment(plan, unit) {
   return isSingle(c) ? c : null;
 }
 
+/** Does the plan itself place an appointment on this day? Not outside its time span, on race day or on a season race. */
+const placedOn = (plan, date) => date >= plan.startDate && date < plan.endDate && !(plan.sideRaces || []).some((r) => r.date === date);
+
 /** The plan's commitments after the session of a single appointment changed: the appointment goes along – otherwise
     the next recalculation would put it back as it was. null: nothing to carry over. `patch` null: the session was
     deleted, the appointment is off. */
@@ -49,8 +52,9 @@ export function saveUnitPatch(planId, unitId, patch) {
   if (!plan) return null;
   const unit = (plan.units || []).find((u) => u.id === unitId);
   const commitments = commitmentsAfter(plan, unit, patch);
-  // The appointment itself is on the new day – its session is not a "moved" one.
-  const own = commitments && 'movedFrom' in patch ? { ...patch, movedFrom: null } : patch;
+  // The appointment itself is on the new day – its session is not a "moved" one. Except where the plan has no place
+  // for it: there the session has to stay the person's own, or the next recalculation would drop it silently.
+  const own = commitments && 'movedFrom' in patch && placedOn(plan, patch.date || unit.date) ? { ...patch, movedFrom: null } : patch;
   const units = (plan.units || []).map((u) => (u.id === unitId ? { ...u, ...own } : u));
   store.patch('plans', plan.id, commitments ? { units, commitments } : { units });
   return commitments && patch.date && patch.date !== unit.date ? { units: plan.units, commitments: plan.commitments } : null;

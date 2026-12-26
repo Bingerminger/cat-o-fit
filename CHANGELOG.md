@@ -15,7 +15,8 @@ MIT licence they came with.
   matches and training sessions with a date and a time, next to the weekly ones. The plan arranges itself around them like
   around the weekly commitments, and only the weeks they affect are planned again. When you move or delete such an
   appointment in the calendar, the app asks whether the plan should adapt – with “Undo”. The time shows in the plan, in
-  the calendar, on “Today”, in the shared plan and in the calendar export.
+  the calendar, on “Today”, in the shared plan and in the calendar export. The day after a match does not get the longest
+  easy run of the week, unless the other days lie next to the long run or before a match.
 - **The plan says what does not fit into the week, and why.** If fixed commitments leave fewer days than you chose runs
   or strength sessions, or no day for the long run, the key facts of the plan name it with the reason and the number of
   weeks concerned – instead of quietly planning less.
@@ -32,9 +33,6 @@ MIT licence they came with.
   otherwise 3 h) now holds for easy runs too: slow runners at the advanced levels no longer get easy runs of three to
   four hours, and there the week does get shorter.
 - For both, the app offers to recalculate a running plan only where this changes something; nothing changes by itself.
-- **The day after a match gets a shorter run.** After a Saturday match the longest easy run of the week was often due
-  on Sunday, up to the length of the long run. It now moves to another day of the week, unless that day lies next to
-  the long run or before a match.
 - The session type “Practice match” is now just “Match” – it stands for league and cup matches too.
 
 ### Fixed
