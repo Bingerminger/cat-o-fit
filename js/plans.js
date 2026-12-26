@@ -638,7 +638,7 @@ function singlesEditor(plan, event, singles, newTraining) {
           onclick: () => { rows.splice(rows.indexOf(row), 1); card.remove(); addButton.focus(); },
         }, icon('trash')),
       ]),
-      el('div', { class: 'field__row' }, [field(t('plans.singleDate'), row.date), field(t('plans.singleTime'), row.time)]),
+      el('div', { class: 'field__row', style: { flexWrap: 'wrap' } }, [field(t('plans.singleDate'), row.date), field(t('plans.singleTime'), row.time)]),
     ]);
     rows.push(row);
     list.appendChild(card);
