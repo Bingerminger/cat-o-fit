@@ -1633,7 +1633,8 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
   const made = place.filter((p) => !p.drop).map((p) => ({ p, unit: make(p) })).filter((m) => m.unit);
   // Where commitments moved sessions, the easy runs of the week are sorted onto their days: the
   // shortest goes where the day has to be gentlest – the day before a match first, then the days next
-  // to the long run, then the days next to a demanding commitment. The templates keep those days
+  // to the long run, then the day after a match (since 4.4: on most Sundays after a Saturday match the
+  // longest of them was due), then the days next to a demanding commitment. The templates keep those days
   // free or give them the recovery run; a week that had to move sessions would otherwise put the
   // continuous run, the second-longest of the week, right before the long run or a match.
   const easyRun = (m) => (m.unit.type === 'easy' || m.unit.type === 'recovery') && !isHard(m.unit) && m.unit.targetDistanceKm > 0
@@ -1642,6 +1643,7 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
   const longDay = longMade ? longMade.p.date : null;
   const gentle = (d) => (matchDays.has(addDays(d, 1)) ? 4 : 0)
     + (longDay && Math.abs(diffDays(d, longDay)) === 1 ? 2 : 0)
+    + (matchDays.has(addDays(d, -1)) ? 0.5 : 0)
     + (hardCommit.has(addDays(d, 1)) || hardCommit.has(addDays(d, -1)) ? 1 : 0);
   const easyMade = made.filter(easyRun);
   if (easyMade.length > 1 && !sideHere.length && made.some((m) => m.p.date !== m.p.wish)

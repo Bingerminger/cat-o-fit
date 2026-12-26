@@ -32,6 +32,9 @@ MIT licence they came with.
   otherwise 3 h) now holds for easy runs too: slow runners at the advanced levels no longer get easy runs of three to
   four hours, and there the week does get shorter.
 - For both, the app offers to recalculate a running plan only where this changes something; nothing changes by itself.
+- **The day after a match gets a shorter run.** After a Saturday match the longest easy run of the week was often due
+  on Sunday, up to the length of the long run. It now moves to another day of the week, unless that day lies next to
+  the long run or before a match.
 - The session type “Practice match” is now just “Match” – it stands for league and cup matches too.
 
 ### Fixed

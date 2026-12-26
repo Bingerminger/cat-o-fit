@@ -216,7 +216,7 @@ commitment is in two plans, it still appears only once per day:
   day, the quality session becomes “**Easy with strides**” – that week the commitment provides the
   intensity – and the long run takes the least affected day: never the day after a commitment, at most
   the day before. Where sessions had to move, the shortest easy run of the week goes where the day has to
-  be gentlest: the day before a match first, then the days next to the long run.
+  be gentlest: the day before a match first, then the days next to the long run, then the day after a match.
 - **What does not fit is named (since 4.4):** If your commitments leave fewer days than you chose runs or
   strength sessions, or no day for the long run, the key facts of the plan say so with the reason – and in how
   many of the coming weeks. The long run comes first: if only the day of the quality session is left for it, it

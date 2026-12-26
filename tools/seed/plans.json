@@ -144,7 +144,7 @@
     ],
     "commitments": [
       {
-        "id": "c-my50mm14-ifpoa",
+        "id": "c-my50sskx-qcnr3",
         "type": "cross_football",
         "label": "Fußballtraining",
         "dow": 1,
@@ -155,7 +155,7 @@
         "desc": "Mannschaftstraining – zählt als Cross-Training (Antritte, Schnelligkeit, Spielfreude). Gut aufwärmen – etwa mit dem Fußball-Aufwärmen nach FIFA 11+ aus der Übungs-Bibliothek –, danach 5–10 min locker auslaufen. War es intensiv, die nächste Laufeinheit etwas lockerer angehen."
       },
       {
-        "id": "c-my50mm14-qg9rw",
+        "id": "c-my50sskx-0fh1a",
         "type": "cross_football",
         "label": "Fußballtraining",
         "dow": 3,
@@ -227,7 +227,7 @@
     ],
     "units": [
       {
-        "id": "u-my50mm1l-wmptb",
+        "id": "u-my50ssle-09tcc",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-15",
@@ -246,14 +246,14 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-fb19",
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.418Z",
-        "updatedAt": "2026-12-26T22:53:15.418Z"
+        "createdAt": "2026-12-26T22:58:03.842Z",
+        "updatedAt": "2026-12-26T22:58:03.842Z"
       },
       {
-        "id": "u-my50mm1l-wes7n",
+        "id": "u-my50ssld-9ucye",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-16",
@@ -273,11 +273,11 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-pu1",
-        "createdAt": "2026-12-26T22:53:15.417Z",
-        "updatedAt": "2026-12-26T22:53:15.417Z"
+        "createdAt": "2026-12-26T22:58:03.841Z",
+        "updatedAt": "2026-12-26T22:58:03.841Z"
       },
       {
-        "id": "u-my50mm1m-l7tkd",
+        "id": "u-my50ssle-o1gq3",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-17",
@@ -296,14 +296,14 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-fb17",
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.418Z",
-        "updatedAt": "2026-12-26T22:53:15.418Z"
+        "createdAt": "2026-12-26T22:58:03.842Z",
+        "updatedAt": "2026-12-26T22:58:03.842Z"
       },
       {
-        "id": "u-my50mm1l-dhd36",
+        "id": "u-my50ssld-vk1uc",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-18",
@@ -323,11 +323,11 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-pu2",
-        "createdAt": "2026-12-26T22:53:15.417Z",
-        "updatedAt": "2026-12-26T22:53:15.417Z"
+        "createdAt": "2026-12-26T22:58:03.841Z",
+        "updatedAt": "2026-12-26T22:58:03.841Z"
       },
       {
-        "id": "u-my50mm1l-sq5uf",
+        "id": "u-my50ssld-w7qwa",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-20",
@@ -347,11 +347,11 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-pu3",
-        "createdAt": "2026-12-26T22:53:15.417Z",
-        "updatedAt": "2026-12-26T22:53:15.417Z"
+        "createdAt": "2026-12-26T22:58:03.841Z",
+        "updatedAt": "2026-12-26T22:58:03.841Z"
       },
       {
-        "id": "u-my50mm1l-xsfv7",
+        "id": "u-my50ssld-xuzpx",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-21",
@@ -371,11 +371,11 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-pu4",
-        "createdAt": "2026-12-26T22:53:15.417Z",
-        "updatedAt": "2026-12-26T22:53:15.417Z"
+        "createdAt": "2026-12-26T22:58:03.841Z",
+        "updatedAt": "2026-12-26T22:58:03.841Z"
       },
       {
-        "id": "u-my50mm1l-scb7j",
+        "id": "u-my50ssld-heerw",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-21",
@@ -395,11 +395,11 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-pu5",
-        "createdAt": "2026-12-26T22:53:15.417Z",
-        "updatedAt": "2026-12-26T22:53:15.417Z"
+        "createdAt": "2026-12-26T22:58:03.841Z",
+        "updatedAt": "2026-12-26T22:58:03.841Z"
       },
       {
-        "id": "u-my50mm1m-ep2me",
+        "id": "u-my50ssle-gcmes",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-22",
@@ -418,14 +418,14 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-fb12",
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.418Z",
-        "updatedAt": "2026-12-26T22:53:15.418Z"
+        "createdAt": "2026-12-26T22:58:03.842Z",
+        "updatedAt": "2026-12-26T22:58:03.842Z"
       },
       {
-        "id": "u-my50mm1m-c3knp",
+        "id": "u-my50ssle-6kkpt",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-23",
@@ -445,11 +445,11 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-pu6",
-        "createdAt": "2026-12-26T22:53:15.418Z",
-        "updatedAt": "2026-12-26T22:53:15.418Z"
+        "createdAt": "2026-12-26T22:58:03.842Z",
+        "updatedAt": "2026-12-26T22:58:03.842Z"
       },
       {
-        "id": "u-my50mm1m-62ppb",
+        "id": "u-my50ssle-qlccw",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-24",
@@ -468,14 +468,14 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-fb10",
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.418Z",
-        "updatedAt": "2026-12-26T22:53:15.418Z"
+        "createdAt": "2026-12-26T22:58:03.842Z",
+        "updatedAt": "2026-12-26T22:58:03.842Z"
       },
       {
-        "id": "u-my50mm1m-oel6q",
+        "id": "u-my50ssle-xfaur",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-25",
@@ -495,11 +495,11 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-pu7",
-        "createdAt": "2026-12-26T22:53:15.418Z",
-        "updatedAt": "2026-12-26T22:53:15.418Z"
+        "createdAt": "2026-12-26T22:58:03.842Z",
+        "updatedAt": "2026-12-26T22:58:03.842Z"
       },
       {
-        "id": "u-my50mm1m-aqh6i",
+        "id": "u-my50ssle-h83zt",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-27",
@@ -519,11 +519,11 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-pu8",
-        "createdAt": "2026-12-26T22:53:15.418Z",
-        "updatedAt": "2026-12-26T22:53:15.418Z"
+        "createdAt": "2026-12-26T22:58:03.842Z",
+        "updatedAt": "2026-12-26T22:58:03.842Z"
       },
       {
-        "id": "u-my50mm1m-7dttj",
+        "id": "u-my50ssle-8azwt",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-28",
@@ -543,11 +543,11 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-pu9",
-        "createdAt": "2026-12-26T22:53:15.418Z",
-        "updatedAt": "2026-12-26T22:53:15.418Z"
+        "createdAt": "2026-12-26T22:58:03.842Z",
+        "updatedAt": "2026-12-26T22:58:03.842Z"
       },
       {
-        "id": "u-my50mm1m-bf8rf",
+        "id": "u-my50ssle-ozr4o",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-28",
@@ -567,11 +567,11 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-pu10",
-        "createdAt": "2026-12-26T22:53:15.418Z",
-        "updatedAt": "2026-12-26T22:53:15.418Z"
+        "createdAt": "2026-12-26T22:58:03.842Z",
+        "updatedAt": "2026-12-26T22:58:03.842Z"
       },
       {
-        "id": "u-my50mm1n-iwtle",
+        "id": "u-my50sslf-pyush",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-29",
@@ -590,14 +590,14 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-fb5",
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-q7q62",
+        "id": "u-my50sslf-fgvxj",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-06-30",
@@ -617,11 +617,11 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-pu11",
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-bf53d",
+        "id": "u-my50sslf-65eia",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-01",
@@ -640,14 +640,14 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-fb3",
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-pzke4",
+        "id": "u-my50sslf-cdkc6",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-02",
@@ -667,11 +667,11 @@
         "intervals": null,
         "status": "erledigt",
         "executedSessionId": "demo-pu12",
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-a5lp9",
+        "id": "u-my50sslf-7rlcv",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-04",
@@ -691,11 +691,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-1vz4e",
+        "id": "u-my50sslf-kzqzs",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-05",
@@ -715,11 +715,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-xc68c",
+        "id": "u-my50sslf-0unhi",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-05",
@@ -739,11 +739,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-rfxmn",
+        "id": "u-my50sslf-f1r6f",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-06",
@@ -762,14 +762,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-79ise",
+        "id": "u-my50sslf-uzmlf",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-07",
@@ -789,11 +789,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-5wgms",
+        "id": "u-my50sslf-w1o90",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-08",
@@ -812,14 +812,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-o2rud",
+        "id": "u-my50sslf-gg82b",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-09",
@@ -839,11 +839,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-tzkhi",
+        "id": "u-my50sslf-hjk8m",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-11",
@@ -863,11 +863,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-q5t3j",
+        "id": "u-my50sslf-63cmd",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-12",
@@ -887,11 +887,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1n-zufcq",
+        "id": "u-my50sslf-9q93b",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-12",
@@ -911,11 +911,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.419Z",
-        "updatedAt": "2026-12-26T22:53:15.419Z"
+        "createdAt": "2026-12-26T22:58:03.843Z",
+        "updatedAt": "2026-12-26T22:58:03.843Z"
       },
       {
-        "id": "u-my50mm1p-9ffa6",
+        "id": "u-my50sslg-pmvlq",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-13",
@@ -934,14 +934,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.421Z",
-        "updatedAt": "2026-12-26T22:53:15.421Z"
+        "createdAt": "2026-12-26T22:58:03.844Z",
+        "updatedAt": "2026-12-26T22:58:03.844Z"
       },
       {
-        "id": "u-my50mm1p-0shtd",
+        "id": "u-my50sslg-pf1x9",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-15",
@@ -960,14 +960,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.421Z",
-        "updatedAt": "2026-12-26T22:53:15.421Z"
+        "createdAt": "2026-12-26T22:58:03.844Z",
+        "updatedAt": "2026-12-26T22:58:03.844Z"
       },
       {
-        "id": "u-my50mm1p-9n6zm",
+        "id": "u-my50sslg-ypiul",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-16",
@@ -987,11 +987,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.421Z",
-        "updatedAt": "2026-12-26T22:53:15.421Z"
+        "createdAt": "2026-12-26T22:58:03.844Z",
+        "updatedAt": "2026-12-26T22:58:03.844Z"
       },
       {
-        "id": "u-my50mm1p-pqkpd",
+        "id": "u-my50sslg-c507h",
         "planId": "demo-plan1",
         "eventId": "demo-e2",
         "date": "2026-07-18",
@@ -1011,12 +1011,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.421Z",
-        "updatedAt": "2026-12-26T22:53:15.421Z",
+        "createdAt": "2026-12-26T22:58:03.844Z",
+        "updatedAt": "2026-12-26T22:58:03.844Z",
         "sideRace": "C"
       },
       {
-        "id": "u-my50mm1p-6bgmb",
+        "id": "u-my50sslg-dhgb5",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-19",
@@ -1036,11 +1036,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.421Z",
-        "updatedAt": "2026-12-26T22:53:15.421Z"
+        "createdAt": "2026-12-26T22:58:03.844Z",
+        "updatedAt": "2026-12-26T22:58:03.844Z"
       },
       {
-        "id": "u-my50mm1p-1lr6e",
+        "id": "u-my50sslg-9h2hw",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-19",
@@ -1060,11 +1060,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.421Z",
-        "updatedAt": "2026-12-26T22:53:15.421Z"
+        "createdAt": "2026-12-26T22:58:03.844Z",
+        "updatedAt": "2026-12-26T22:58:03.844Z"
       },
       {
-        "id": "u-my50mm1q-xmukd",
+        "id": "u-my50sslh-md0it",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-20",
@@ -1083,14 +1083,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z"
+        "createdAt": "2026-12-26T22:58:03.845Z",
+        "updatedAt": "2026-12-26T22:58:03.845Z"
       },
       {
-        "id": "u-my50mm1q-9a13i",
+        "id": "u-my50sslh-vj560",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-21",
@@ -1110,12 +1110,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z",
+        "createdAt": "2026-12-26T22:58:03.845Z",
+        "updatedAt": "2026-12-26T22:58:03.845Z",
         "relocatedFrom": "2026-07-23"
       },
       {
-        "id": "u-my50mm1q-afv0d",
+        "id": "u-my50sslh-oak25",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-22",
@@ -1134,14 +1134,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z"
+        "createdAt": "2026-12-26T22:58:03.845Z",
+        "updatedAt": "2026-12-26T22:58:03.845Z"
       },
       {
-        "id": "u-my50mm1q-fvjtq",
+        "id": "u-my50sslh-ex1f5",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-23",
@@ -1161,13 +1161,13 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z",
+        "createdAt": "2026-12-26T22:58:03.845Z",
+        "updatedAt": "2026-12-26T22:58:03.845Z",
         "downgradedFrom": "quality",
         "relocatedFrom": "2026-07-21"
       },
       {
-        "id": "u-my50mm1p-54b3o",
+        "id": "u-my50sslh-ddmsc",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-24",
@@ -1187,12 +1187,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.421Z",
-        "updatedAt": "2026-12-26T22:53:15.421Z",
+        "createdAt": "2026-12-26T22:58:03.845Z",
+        "updatedAt": "2026-12-26T22:58:03.845Z",
         "relocatedFrom": "2026-07-25"
       },
       {
-        "id": "u-my50mm1p-f1bvs",
+        "id": "u-my50sslh-fnrco",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-25",
@@ -1212,12 +1212,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.421Z",
-        "updatedAt": "2026-12-26T22:53:15.421Z",
+        "createdAt": "2026-12-26T22:58:03.845Z",
+        "updatedAt": "2026-12-26T22:58:03.845Z",
         "relocatedFrom": "2026-07-26"
       },
       {
-        "id": "u-my50mm1q-hrnkc",
+        "id": "u-my50sslh-snngj",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-26",
@@ -1239,11 +1239,11 @@
         "commitmentId": "demo-match1",
         "fixed": true,
         "intensity": null,
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z"
+        "createdAt": "2026-12-26T22:58:03.845Z",
+        "updatedAt": "2026-12-26T22:58:03.845Z"
       },
       {
-        "id": "u-my50mm1q-3wsbb",
+        "id": "u-my50ssli-mo9gu",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-27",
@@ -1262,14 +1262,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z"
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z"
       },
       {
-        "id": "u-my50mm1q-n9gqj",
+        "id": "u-my50sslh-7wkyh",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-28",
@@ -1289,12 +1289,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z",
+        "createdAt": "2026-12-26T22:58:03.845Z",
+        "updatedAt": "2026-12-26T22:58:03.845Z",
         "downgradedFrom": "quality"
       },
       {
-        "id": "u-my50mm1q-zf20p",
+        "id": "u-my50ssli-sez0w",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-29",
@@ -1313,14 +1313,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z"
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z"
       },
       {
-        "id": "u-my50mm1q-5zroy",
+        "id": "u-my50sslh-vfowd",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-07-30",
@@ -1340,11 +1340,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z"
+        "createdAt": "2026-12-26T22:58:03.845Z",
+        "updatedAt": "2026-12-26T22:58:03.845Z"
       },
       {
-        "id": "u-my50mm1q-9xfmu",
+        "id": "u-my50sslh-w3bq6",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-01",
@@ -1364,11 +1364,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z"
+        "createdAt": "2026-12-26T22:58:03.845Z",
+        "updatedAt": "2026-12-26T22:58:03.845Z"
       },
       {
-        "id": "u-my50mm1q-ry41h",
+        "id": "u-my50sslh-1oxzx",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-02",
@@ -1388,11 +1388,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z"
+        "createdAt": "2026-12-26T22:58:03.845Z",
+        "updatedAt": "2026-12-26T22:58:03.845Z"
       },
       {
-        "id": "u-my50mm1q-bqdu9",
+        "id": "u-my50sslh-eemkz",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-02",
@@ -1412,11 +1412,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z"
+        "createdAt": "2026-12-26T22:58:03.845Z",
+        "updatedAt": "2026-12-26T22:58:03.845Z"
       },
       {
-        "id": "u-my50mm1q-w4ge8",
+        "id": "u-my50ssli-ljbed",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-03",
@@ -1435,14 +1435,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z"
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z"
       },
       {
-        "id": "u-my50mm1q-l83cg",
+        "id": "u-my50ssli-95yb9",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-04",
@@ -1462,12 +1462,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z",
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z",
         "downgradedFrom": "quality"
       },
       {
-        "id": "u-my50mm1r-213y6",
+        "id": "u-my50ssli-dkkhn",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-05",
@@ -1486,14 +1486,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.423Z",
-        "updatedAt": "2026-12-26T22:53:15.423Z"
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z"
       },
       {
-        "id": "u-my50mm1q-ozzsy",
+        "id": "u-my50ssli-g6pyv",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-06",
@@ -1513,11 +1513,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z"
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z"
       },
       {
-        "id": "u-my50mm1q-rgdyx",
+        "id": "u-my50ssli-2bsqf",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-08",
@@ -1537,11 +1537,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z"
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z"
       },
       {
-        "id": "u-my50mm1q-1w03h",
+        "id": "u-my50ssli-3pin7",
         "planId": "demo-plan1",
         "eventId": "demo-e3",
         "date": "2026-08-09",
@@ -1561,12 +1561,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.422Z",
-        "updatedAt": "2026-12-26T22:53:15.422Z",
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z",
         "sideRace": "B"
       },
       {
-        "id": "u-my50mm1r-eu2tz",
+        "id": "u-my50ssli-nx131",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-10",
@@ -1585,14 +1585,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.423Z",
-        "updatedAt": "2026-12-26T22:53:15.423Z"
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z"
       },
       {
-        "id": "u-my50mm1r-it9b9",
+        "id": "u-my50ssli-f8mrd",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-11",
@@ -1612,12 +1612,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.423Z",
-        "updatedAt": "2026-12-26T22:53:15.423Z",
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z",
         "downgradedFrom": "quality"
       },
       {
-        "id": "u-my50mm1r-w664o",
+        "id": "u-my50ssli-wqrja",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-12",
@@ -1636,14 +1636,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.423Z",
-        "updatedAt": "2026-12-26T22:53:15.423Z"
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z"
       },
       {
-        "id": "u-my50mm1r-0bmqq",
+        "id": "u-my50ssli-2v0ef",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-13",
@@ -1663,12 +1663,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.423Z",
-        "updatedAt": "2026-12-26T22:53:15.423Z",
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z",
         "relocatedFrom": "2026-08-16"
       },
       {
-        "id": "u-my50mm1r-s5uat",
+        "id": "u-my50ssli-q7mas",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-14",
@@ -1688,12 +1688,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.423Z",
-        "updatedAt": "2026-12-26T22:53:15.423Z",
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z",
         "relocatedFrom": "2026-08-15"
       },
       {
-        "id": "u-my50mm1r-os0c0",
+        "id": "u-my50ssli-20twf",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-15",
@@ -1715,11 +1715,11 @@
         "commitmentId": "demo-match2",
         "fixed": true,
         "intensity": null,
-        "createdAt": "2026-12-26T22:53:15.423Z",
-        "updatedAt": "2026-12-26T22:53:15.423Z"
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z"
       },
       {
-        "id": "u-my50mm1r-sy2q6",
+        "id": "u-my50ssli-kn8t9",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-16",
@@ -1739,12 +1739,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.423Z",
-        "updatedAt": "2026-12-26T22:53:15.423Z",
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z",
         "relocatedFrom": "2026-08-13"
       },
       {
-        "id": "u-my50mm1r-exp2p",
+        "id": "u-my50ssli-ttuer",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-16",
@@ -1764,11 +1764,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.423Z",
-        "updatedAt": "2026-12-26T22:53:15.423Z"
+        "createdAt": "2026-12-26T22:58:03.846Z",
+        "updatedAt": "2026-12-26T22:58:03.846Z"
       },
       {
-        "id": "u-my50mm1s-1koyu",
+        "id": "u-my50sslj-bxyj3",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-17",
@@ -1787,14 +1787,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z"
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z"
       },
       {
-        "id": "u-my50mm1s-9rzby",
+        "id": "u-my50sslj-b1t8e",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-18",
@@ -1814,12 +1814,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z",
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z",
         "relocatedFrom": "2026-08-20"
       },
       {
-        "id": "u-my50mm1s-9ouui",
+        "id": "u-my50sslj-jiydi",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-19",
@@ -1838,14 +1838,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z"
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z"
       },
       {
-        "id": "u-my50mm1s-762bs",
+        "id": "u-my50sslj-7hwer",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-20",
@@ -1865,13 +1865,13 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z",
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z",
         "downgradedFrom": "quality",
         "relocatedFrom": "2026-08-18"
       },
       {
-        "id": "u-my50mm1s-hr91g",
+        "id": "u-my50sslj-cs2m1",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-21",
@@ -1892,12 +1892,12 @@
         "raceBlockKm": 5.5,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z",
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z",
         "relocatedFrom": "2026-08-22"
       },
       {
-        "id": "u-my50mm1s-a7dj3",
+        "id": "u-my50sslj-u32a8",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-22",
@@ -1917,12 +1917,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z",
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z",
         "relocatedFrom": "2026-08-23"
       },
       {
-        "id": "u-my50mm1s-vntho",
+        "id": "u-my50sslj-3lais",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-23",
@@ -1944,11 +1944,11 @@
         "commitmentId": "demo-match3",
         "fixed": true,
         "intensity": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z"
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z"
       },
       {
-        "id": "u-my50mm1s-4f2r1",
+        "id": "u-my50sslj-bdv34",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-24",
@@ -1967,14 +1967,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z"
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z"
       },
       {
-        "id": "u-my50mm1s-sth22",
+        "id": "u-my50sslj-2m0us",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-25",
@@ -1994,12 +1994,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z",
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z",
         "downgradedFrom": "quality"
       },
       {
-        "id": "u-my50mm1s-23wvl",
+        "id": "u-my50sslj-aontl",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-26",
@@ -2018,14 +2018,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z"
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z"
       },
       {
-        "id": "u-my50mm1s-bdnqe",
+        "id": "u-my50sslj-hl4t2",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-27",
@@ -2045,11 +2045,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z"
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z"
       },
       {
-        "id": "u-my50mm1s-59jgl",
+        "id": "u-my50sslj-3opna",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-29",
@@ -2070,11 +2070,11 @@
         "raceBlockKm": 5.5,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z"
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z"
       },
       {
-        "id": "u-my50mm1s-p3lkh",
+        "id": "u-my50sslj-zsbl4",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-30",
@@ -2094,11 +2094,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z"
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z"
       },
       {
-        "id": "u-my50mm1s-csss8",
+        "id": "u-my50sslj-vngh0",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-30",
@@ -2118,11 +2118,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z"
+        "createdAt": "2026-12-26T22:58:03.847Z",
+        "updatedAt": "2026-12-26T22:58:03.847Z"
       },
       {
-        "id": "u-my50mm1t-0v6s3",
+        "id": "u-my50sslk-dqcou",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-08-31",
@@ -2141,14 +2141,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.425Z",
-        "updatedAt": "2026-12-26T22:53:15.425Z"
+        "createdAt": "2026-12-26T22:58:03.848Z",
+        "updatedAt": "2026-12-26T22:58:03.848Z"
       },
       {
-        "id": "u-my50mm1s-mvaar",
+        "id": "u-my50sslk-nhlhu",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-09-01",
@@ -2168,12 +2168,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z",
+        "createdAt": "2026-12-26T22:58:03.848Z",
+        "updatedAt": "2026-12-26T22:58:03.848Z",
         "downgradedFrom": "quality"
       },
       {
-        "id": "u-my50mm1t-62hzl",
+        "id": "u-my50sslk-vpa2t",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-09-02",
@@ -2192,14 +2192,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.425Z",
-        "updatedAt": "2026-12-26T22:53:15.425Z"
+        "createdAt": "2026-12-26T22:58:03.848Z",
+        "updatedAt": "2026-12-26T22:58:03.848Z"
       },
       {
-        "id": "u-my50mm1s-nkyki",
+        "id": "u-my50sslk-lz6jo",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-09-03",
@@ -2219,11 +2219,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z"
+        "createdAt": "2026-12-26T22:58:03.848Z",
+        "updatedAt": "2026-12-26T22:58:03.848Z"
       },
       {
-        "id": "u-my50mm1s-p3z6s",
+        "id": "u-my50sslk-t0fsd",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-09-05",
@@ -2243,11 +2243,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.424Z",
-        "updatedAt": "2026-12-26T22:53:15.424Z"
+        "createdAt": "2026-12-26T22:58:03.848Z",
+        "updatedAt": "2026-12-26T22:58:03.848Z"
       },
       {
-        "id": "u-my50mm1t-qglje",
+        "id": "u-my50sslk-k43he",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-09-06",
@@ -2267,11 +2267,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.425Z",
-        "updatedAt": "2026-12-26T22:53:15.425Z"
+        "createdAt": "2026-12-26T22:58:03.848Z",
+        "updatedAt": "2026-12-26T22:58:03.848Z"
       },
       {
-        "id": "u-my50mm1t-5q7el",
+        "id": "u-my50sslk-tfjfz",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-09-06",
@@ -2291,11 +2291,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.425Z",
-        "updatedAt": "2026-12-26T22:53:15.425Z"
+        "createdAt": "2026-12-26T22:58:03.848Z",
+        "updatedAt": "2026-12-26T22:58:03.848Z"
       },
       {
-        "id": "u-my50mm1t-7shju",
+        "id": "u-my50ssll-6o4xn",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-09-07",
@@ -2314,14 +2314,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-ifpoa",
+        "commitmentId": "c-my50sskx-qcnr3",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.425Z",
-        "updatedAt": "2026-12-26T22:53:15.425Z"
+        "createdAt": "2026-12-26T22:58:03.849Z",
+        "updatedAt": "2026-12-26T22:58:03.849Z"
       },
       {
-        "id": "u-my50mm1t-rgp2o",
+        "id": "u-my50ssll-v2u1x",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-09-08",
@@ -2341,12 +2341,12 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.425Z",
-        "updatedAt": "2026-12-26T22:53:15.425Z",
+        "createdAt": "2026-12-26T22:58:03.849Z",
+        "updatedAt": "2026-12-26T22:58:03.849Z",
         "downgradedFrom": "quality"
       },
       {
-        "id": "u-my50mm1t-pgt8n",
+        "id": "u-my50ssll-igmr2",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-09-09",
@@ -2365,14 +2365,14 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "commitmentId": "c-my50mm14-qg9rw",
+        "commitmentId": "c-my50sskx-0fh1a",
         "fixed": true,
         "intensity": "normal",
-        "createdAt": "2026-12-26T22:53:15.425Z",
-        "updatedAt": "2026-12-26T22:53:15.425Z"
+        "createdAt": "2026-12-26T22:58:03.849Z",
+        "updatedAt": "2026-12-26T22:58:03.849Z"
       },
       {
-        "id": "u-my50mm1t-kqsxq",
+        "id": "u-my50ssll-228nl",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-09-11",
@@ -2392,11 +2392,11 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.425Z",
-        "updatedAt": "2026-12-26T22:53:15.425Z"
+        "createdAt": "2026-12-26T22:58:03.849Z",
+        "updatedAt": "2026-12-26T22:58:03.849Z"
       },
       {
-        "id": "u-my50mm1t-dscak",
+        "id": "u-my50ssll-f1f57",
         "planId": "demo-plan1",
         "eventId": "demo-e1",
         "date": "2026-09-12",
@@ -2416,8 +2416,8 @@
         "intervals": null,
         "status": "geplant",
         "executedSessionId": null,
-        "createdAt": "2026-12-26T22:53:15.425Z",
-        "updatedAt": "2026-12-26T22:53:15.425Z"
+        "createdAt": "2026-12-26T22:58:03.849Z",
+        "updatedAt": "2026-12-26T22:58:03.849Z"
       }
     ],
     "generated": true,

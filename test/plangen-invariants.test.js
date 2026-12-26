@@ -16,7 +16,7 @@
         to a free day – the person keeps their number of runs while a day is free –, and what finds none
         leaves its kilometres to the runs that remain: the plan gets as far as one built for that many
         run days. Where sessions moved, the shortest easy run sits where the day has to be gentlest
-        (before a match, next to the long run, next to a demanding commitment);
+        (before a match, next to the long run, after a match, next to a demanding commitment);
    - S  strength (run plans): the chosen number in every week up to the taper – first on calm days, then, the person's choice
         coming first, on the day that disturbs least; never on a commitment or a demanding run, never
         the day before a match or race, never in the race week;
@@ -352,7 +352,7 @@ test('PLAN-C: when a commitment takes the day of a run, the runs that remain car
       if (weeks[w].some((u) => u.relocatedFrom)) {
         const long = weeks[w].find((u) => u.type === 'long' && !u.fixed);
         const gentle = (d) => (matches.has(addDays(d, 1)) ? 4 : 0) + (long && Math.abs(diffDays(d, long.date)) === 1 ? 2 : 0)
-          + (hard.has(addDays(d, 1)) || hard.has(addDays(d, -1)) ? 1 : 0);
+          + (matches.has(addDays(d, -1)) ? 0.5 : 0) + (hard.has(addDays(d, 1)) || hard.has(addDays(d, -1)) ? 1 : 0);
         const easy = weeks[w].filter((u) => !u.fixed && (u.type === 'easy' || u.type === 'recovery') && !isHard(u) && u.targetDistanceKm > 0 && diffDays(u.date, event.date) > 6);
         for (const x of easy) for (const y of easy) {
           if (gentle(x.date) > gentle(y.date) && x.targetDistanceKm > y.targetDistanceKm) bad.push(`${key}/${level}/${days}d/${mask} W${w}: ${x.targetDistanceKm} km on ${x.date}, the gentler day, ${y.targetDistanceKm} km on ${y.date}`);
