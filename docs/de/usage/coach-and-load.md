@@ -201,6 +201,11 @@ Termin in zwei Plänen, erscheint er trotzdem nur einmal am Tag:
 - **Wiederkehrende Spiele** mit Startdatum (z. B. „ab 19.08. jeden Sonntag, 2 h“). An einem Spieltag weicht
   der geplante Lauf auf einen freien Tag der Woche aus (nur Mobility entfällt), und die Kilometer eines
   Laufs, der keinen freien Tag findet, gehen an die übrigen Läufe; alles zählt in die Belastung mit.
+- **Einzelne Termine (seit 4.4):** Die meisten Spiele liegen nicht jede Woche am selben Tag. Trage sie einzeln
+  mit Datum und Uhrzeit ein, als Spiel oder als Training. Neu geplant werden nur die Wochen, die davon
+  betroffen sind; alle anderen behalten ihre Einheiten. Wird ein Spiel verlegt oder abgesagt, verschiebe oder
+  lösche es im Kalender oder hier: Die App fragt dann, ob sich der Plan anpassen soll. Mit „So lassen“ ändert
+  sich nur der Termin.
 - **Kein harter Tag neben einem harten Termin:** Der Plan legt Qualitätseinheit und Long Run nie auf oder
   direkt neben einen fordernden festen Termin – auch nicht den eines anderen Plans – (auch nicht auf den
   Montag nach einem Sonntagsspiel) und die beiden nie auf aufeinanderfolgende Tage. Er weicht auf einen

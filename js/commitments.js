@@ -6,13 +6,14 @@
    training plan is built – instead of (as before) hard-wiring it into the weekly
    skeleton. This way the days are configurable and editable:
      - weekly on a weekday (e.g. Mon+Wed football training),
-     - optionally with a validity period (e.g. Sunday games from 19 Aug).
+     - optionally with a validity period (e.g. Sunday games from 19 Aug),
+     - or once, on a date and with a time (`date`, since 4.4) – matches rarely keep one weekday.
    ========================================================================= */
 
-import { uid, isoDow, addDays } from './ui.js';
+import { uid, isoDow, addDays, todayStr, fmtDate } from './ui.js';
 import { weekdayNames } from './format.js';
 
-import { t } from './i18n.js';
+import { t, tp } from './i18n.js';
 
 /** Commitment templates: display name, session type and default duration. */
 export const COMMIT_TYPES = {
@@ -35,7 +36,8 @@ export const FOOTBALL_INTENSITY = [
   { key: 'intensiv', get label() { return t('commitments.intensityIntense'); } },
 ];
 
-/** Builds a commitment. `dow` = ISO weekday (1=Mon … 7=Sun). */
+/** Builds a commitment. `dow` = ISO weekday (1=Mon … 7=Sun). With `extra.date` it is a single appointment
+    on that day (`extra.time` "HH:MM" if known); a weekly one carries neither field. */
 export function mkCommit(type, dow, extra = {}) {
   const meta = commitMeta(type);
   return {
@@ -49,8 +51,12 @@ export function mkCommit(type, dow, extra = {}) {
     fromDate: extra.fromDate || null,
     untilDate: extra.untilDate || null,
     desc: extra.desc || meta.desc,
+    ...(extra.date ? { date: extra.date, time: extra.time || null } : {}),
   };
 }
+
+/** A single appointment with a date (since 4.4) – not one that comes back every week. */
+export function isSingle(c) { return !!(c && c.date); }
 
 /** Football training Mon + Wed (90 min). NO LONGER a default for new plans – new plans
     ask for fixed appointments on creation. Used by the demo and as a
@@ -62,6 +68,7 @@ export function defaultCommitments() {
 /** Does the commitment apply on this date (weekday + date range)? */
 export function commitmentActiveOn(c, dateStr) {
   if (!c || !dateStr) return false;
+  if (isSingle(c)) return dateStr === c.date;
   if (isoDow(dateStr) !== c.dow) return false;
   if (c.fromDate && dateStr < c.fromDate) return false;
   if (c.untilDate && dateStr > c.untilDate) return false;
@@ -86,9 +93,12 @@ export function dowLabel(dow) {
   return Number.isInteger(i) && i >= 1 && i <= 7 ? weekdayNames()[i % 7] : '';
 }
 
-/** Short description for the UI, e.g. "Football Mon, Wed · Games Sun from 19.08.". */
-export function commitmentsSummary(commitments = []) {
-  if (!commitments.length) return t('commitments.none');
+/** Short description for the UI, e.g. "Football Mon, Wed · Games Sun from 19.08. · 6 single appointments, next on
+    Sun, 28.02.". Single appointments that are over do not count. */
+export function commitmentsSummary(all = [], today = todayStr()) {
+  const commitments = all.filter((c) => !isSingle(c));
+  const coming = all.filter((c) => isSingle(c) && c.date >= today).map((c) => c.date).sort();
+  if (!commitments.length && !coming.length) return t('commitments.none');
   const footballCs = commitments.filter((c) => c.type === 'cross_football').sort((a, b) => a.dow - b.dow);
   const training = footballCs.map((c) => dowLabel(c.dow));
   const parts = [];
@@ -105,5 +115,6 @@ export function commitmentsSummary(commitments = []) {
       ? t('commitments.summaryMatchesFrom', { day: dowLabel(m.dow), dd: m.fromDate.slice(8, 10), mm: m.fromDate.slice(5, 7) })
       : t('commitments.summaryMatches', { day: dowLabel(m.dow) }));
   });
+  if (coming.length) parts.push(tp('commitments.summarySingle', coming.length, { date: fmtDate(coming[0]) }));
   return parts.join(' · ');
 }

@@ -320,6 +320,12 @@ Do **not** break these rules in the store (`storage.js`) and backend (`storage.p
   football with stable IDs (`c-legacy-mo/-mi`) – ONLY for running templates (`isRunTemplate`). The same appointment in two plans appears
   once (`coveredFixed`). Recalculation always starts from today only (`planflow.mergeFromDate`).
   Tested in `test/commitments.test.js` and `test/plangen.test.js`.
+  **Single appointments (since 4.4):** a commitment with `date` (and `time`) stands for that one day
+  (`commitments.isSingle`); weekly ones never carry the fields. Its session belongs to it: moving, editing or deleting
+  the session changes the commitment too (`unit-actions.js`). `appointments.js` builds the plan with the commitments
+  before and after and takes over only the weeks that differ – recalculating from today would start the volume anew;
+  in the calendar it asks first (`offerAdjustment`). PLAN-D: a weekly commitment written out as single appointments
+  gives the same plan. Tested in `test/appointments.test.js`.
   **What does not fit (since 4.4):** `plangen.planShortfall` reads from the planned sessions of the coming full weeks
   where commitments leave fewer runs, no long run or less strength than chosen, and only reports what the week itself
   proves (a session the person deleted is no conflict); `plans.js shortfallLines` shows it with the key facts. PLAN-L and

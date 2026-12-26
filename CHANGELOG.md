@@ -11,6 +11,11 @@ MIT licence they came with.
 
 ### Added
 
+- **Single appointments in the run plan.** Matches rarely keep one weekday: under “Fixed commitments” you can now enter
+  matches and training sessions with a date and a time, next to the weekly ones. The plan arranges itself around them like
+  around the weekly commitments, and only the weeks they affect are planned again. When you move or delete such an
+  appointment in the calendar, the app asks whether the plan should adapt – with “Undo”. The time shows in the plan, in
+  the calendar, on “Today”, in the shared plan and in the calendar export.
 - **The plan says what does not fit into the week, and why.** If fixed commitments leave fewer days than you chose runs
   or strength sessions, or no day for the long run, the key facts of the plan name it with the reason and the number of
   weeks concerned – instead of quietly planning less.
@@ -27,9 +32,13 @@ MIT licence they came with.
   otherwise 3 h) now holds for easy runs too: slow runners at the advanced levels no longer get easy runs of three to
   four hours, and there the week does get shorter.
 - For both, the app offers to recalculate a running plan only where this changes something; nothing changes by itself.
+- The session type “Practice match” is now just “Match” – it stands for league and cup matches too.
 
 ### Fixed
 
+- **A fixed commitment moved in the calendar stays moved, and no longer costs a run.** After “Recalculate from today” a
+  football training moved to another day stood in the plan twice, on the old day and on the new one, and an easy run or a
+  tempo session of that week disappeared.
 - **Weeks full of fixed commitments no longer lose sessions that would have fitted.** The long run dropped out when the
   only day left for it was the day of the tempo session (demanding commitments on Wednesday, Friday and Sunday, for
   example); it now takes that day. With three run days, a run dropped out although a day with nothing but mobility was

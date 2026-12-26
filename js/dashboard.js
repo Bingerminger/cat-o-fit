@@ -344,7 +344,7 @@ function startCard() {
 
 function todayCard(u) {
   const m = typeMeta(u.type);
-  const meta = [];
+  const meta = u.time ? [u.time] : [];
   if (u.targetDistanceKm) meta.push(fmtKmAuto(u.targetDistanceKm));
   if (u.targetDurationMin && !u.targetDistanceKm) meta.push(`${u.targetDurationMin} min`);
   if (u.targetPaceSecPerKm) meta.push(`${fmtPace(u.targetPaceSecPerKm)}/${distanceUnit()}`);

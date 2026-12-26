@@ -526,7 +526,7 @@
       "short": "Foot"
     },
     "match": {
-      "label": "Match d’entraînement",
+      "label": "Match",
       "short": "Match"
     },
     "camp": {
@@ -1621,17 +1621,39 @@
     "matchesFrom": "Matchs à partir du (date)",
     "matchDuration": "Durée par match (min)",
     "sundays": "Dimanches",
-    "commitEditorIntro": "Les engagements fixes (p. ex. entraînement en club) sont verrouillés dans le plan – le plan d’entraînement s’organise autour. À l’enregistrement, le plan est recalculé à partir d’aujourd’hui ; le passé reste tel quel.",
+    "commitEditorIntro": "Les engagements fixes (p. ex. entraînement en club) sont verrouillés dans le plan – le plan d’entraînement s’organise autour. Si les engagements hebdomadaires changent, le plan est recalculé à partir d’aujourd’hui à l’enregistrement ; le passé reste tel quel.",
     "weekdays": "Jours de semaine",
     "durationMin": "Durée (min)",
     "intensity": "Intensité",
     "footballIntensityHint": "Le football est particulièrement exigeant – l’intensité détermine combien la séance compte pour la charge & la fraîcheur et si le coach suggère un lendemain plus facile.",
     "footballMatches": "Matchs de football",
-    "planMatches": "Planifier les matchs",
+    "planMatches": "Matchs chaque semaine",
+    "singles": "Engagements ponctuels",
+    "singlesHint": "Pour les matchs et entraînements qui ne tombent pas chaque semaine le même jour. Si l’un d’eux est déplacé, change sa date ici ou dans le calendrier. Seules les semaines concernées sont replanifiées.",
+    "singleAdd": "Ajouter un engagement",
+    "singleType": "Type",
+    "singleDate": "Date",
+    "singleTime": "Heure (facultatif)",
+    "singleRemove": "Supprimer l’engagement",
+    "singleNoDate": "Choisis une date.",
+    "singleOutside": "La date est en dehors du plan. Possible : du {from} au {to}.",
+    "singleTwice": "Cet engagement existe déjà ce jour-là.",
+    "singleRace": "Le plan prévoit déjà une course ce jour-là.",
     "applyAndCalc": "Appliquer et calculer le plan",
     "triagePriority": "Quand des séances se télescopent, l’appli priorise : engagements fixes → sorties clés (objectif de temps) → renforcement → volume facile.",
     "adjust": "Ajuster",
     "commitsSaved": "Engagements fixes enregistrés",
+    "weeksAdjusted": {
+      "one": "Engagements enregistrés, {count} semaine adaptée",
+      "other": "Engagements enregistrés, {count} semaines adaptées"
+    },
+    "adjustTitle": "Adapter le plan ?",
+    "adjustText": {
+      "one": "L’engagement est modifié. {count} semaine du plan s’organiserait autour, tout le reste ne change pas.",
+      "other": "L’engagement est modifié. {count} semaines du plan s’organiseraient autour, tout le reste ne change pas."
+    },
+    "adjustNow": "Adapter le plan",
+    "adjustKeep": "Laisser ainsi",
     "regenProgramTitle": "Recalculer le plan hebdomadaire à partir d’aujourd’hui ?",
     "regenProgramText": "Les séances à partir d’aujourd’hui sont recréées. Les séances passées, terminées et manquées restent telles quelles.",
     "recalc": "Recalculer",
@@ -1683,7 +1705,11 @@
     "summaryFootball": "Football {days}",
     "summaryFootballIntensity": "Football {days} ({intensity})",
     "summaryMatches": "Matchs {day}",
-    "summaryMatchesFrom": "Matchs {day} à partir du {dd}/{mm}"
+    "summaryMatchesFrom": "Matchs {day} à partir du {dd}/{mm}",
+    "summarySingle": {
+      "one": "{count} engagement ponctuel le {date}",
+      "other": "{count} engagements ponctuels, prochain le {date}"
+    }
   },
   "rolling": {
     "reasonAcwr": "Tes 7 derniers jours ont été nettement plus durs que prévu et que ta moyenne des semaines précédentes (ratio {ratio}).",

@@ -591,6 +591,7 @@
         "1": [
           "Choose your football training days (e.g. Mon & Wed) and give the duration and intensity (light/normal/intense).",
           "Add recurring matches with a start date (e.g. “from 19 Aug, every Sunday, 2 h”) – they count as hard load.",
+          "Enter matches or training sessions on changing days under “Single appointments” with date and time. If one is moved or cancelled, move or delete it in the calendar: the app asks whether the plan should adapt, and changes only the weeks affected.",
           "On a match day the planned run moves to a free day (only mobility drops out); the week is planned around the fixed commitments. If not everything fits, the plan’s key facts say what is missing and why."
         ],
         "2": "Football is HIIT-like and costs a lot of energy: from “normal” upwards, a football day counts as a demanding day (it feeds fully into load & form). The plan never puts a quality session or long run directly next to a demanding commitment – if there is no quiet day, the quality session becomes “Easy with strides”. If you played hard and a tough session is still coming up afterwards, the coach suggests taking it more easily."

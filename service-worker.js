@@ -98,6 +98,7 @@ const SHELL_ASSETS = [
   './js/calendar.js',
   './js/session.js',
   './js/unit-actions.js',
+  './js/appointments.js',
   './js/sollist.js',
   './js/settings.js',
   './js/workout-mode.js',

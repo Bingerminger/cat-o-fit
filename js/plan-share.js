@@ -47,7 +47,7 @@ export function planBodyHtml(plan, name) {
     <h2>${esc(t('planShare.week', { n: week }))}${phase && phaseName(plan, phase) ? ` · ${esc(phaseName(plan, phase))}` : ''}</h2>
     <table>${units.map((u) => `
       <tr>
-        <td class="day">${esc(fmtDate(u.date))}</td>
+        <td class="day">${esc([fmtDate(u.date), u.time].filter(Boolean).join(' · '))}</td>
         <td><strong>${esc(localizeUnits(u.title || typeMeta(u.type).label))}</strong>${u.description ? `<br><span class="desc">${esc(localizeUnits(u.description))}</span>` : ''}</td>
         <td class="target">${esc(unitTargetText(u))}</td>
       </tr>`).join('')}

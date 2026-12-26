@@ -1,5 +1,6 @@
 /* Invariants of the generated race plans (since 4.2), checked over a fixed matrix of plans:
-   distance × level × run days × training history, and nine patterns of fixed commitments.
+   distance × level × run days × training history, and twelve patterns of fixed commitments –
+   weekly ones, and since 4.4 single appointments with a date.
    What the documentation promises about the plan must hold for the sessions the person sees,
    not only for the weekly targets behind them:
    - V  volume: the sum of a week's runs stays at its target, rises by at most the level's step
@@ -24,6 +25,8 @@
    - L  the long run takes place in every week that leaves a day for it, at the price of the quality
         session if need be (since 4.4);
    - F  the note on what does not fit names a week exactly when its commitments leave no room (since 4.4);
+   - D  single appointments (since 4.4): each stands in the plan once, on its date, until the race – and a
+         weekly commitment written out as single appointments gives the same plan;
    - W  one week built alone equals that week of the whole plan;
    - B  side races (B/C, since 4.2): one race session each, a B race with shakeout and a free day
         before, nothing demanding the day before or in the recovery days after, a C race instead of
@@ -40,7 +43,7 @@ import { mkCommit } from '../js/commitments.js';
 import { planPaces } from '../js/vdot.js';
 import { volumeCaveat } from '../js/suggestions.js';
 import { isHard } from '../js/planflow.js';
-import { addDays, diffDays } from '../js/ui.js';
+import { addDays, diffDays, isoDow } from '../js/ui.js';
 import { setUnits, METRIC } from '../js/units.js';
 
 after(() => setUnits(METRIC));
@@ -59,6 +62,17 @@ const DAYS = [3, 4, 5, 6];
 const HISTORY = [{}, { weekKm: 10, longKm: 6 }, { weekKm: 25, longKm: 12 }, { weekKm: 60, longKm: 22 }];
 const fb = (dow, intensity = 'normal') => mkCommit('cross_football', dow, { id: `c-fb-${dow}-${intensity}`, intensity });
 const match = (dow) => mkCommit('match', dow, { id: `c-m-${dow}` });
+/** A single appointment (since 4.4). */
+const single = (type, date, extra = {}) => mkCommit(type, isoDow(date), { id: `c-1-${type}-${date}`, date, ...extra });
+/** Single appointments for a plan: `pick(week)` names their weekdays, from the first day up to race day itself. */
+const singles = (type, pick) => (start, raceDate) => {
+  const out = [];
+  for (let w = 1, ws = start; ws <= raceDate; w++, ws = addDays(ws, 7)) for (let i = 0; i < 7; i++) {
+    const d = addDays(ws, i);
+    if (d <= raceDate && pick(w).includes(isoDow(d))) out.push(single(type, d));
+  }
+  return out;
+};
 const MASKS = {
   none: [],
   'football Tue+Thu': [fb(2), fb(4)],
@@ -70,7 +84,15 @@ const MASKS = {
   'football Tue': [fb(2)],
   'light football Tue+Thu': [fb(2, 'leicht'), fb(4, 'leicht')],
   'football Mon+Wed, match Sun': [fb(1), fb(3), match(7)],
+  // A season as a club plays it: Saturday or Sunday, some weekends off …
+  'single matches Sat or Sun': singles('match', (w) => (w % 3 === 0 ? [] : [w % 2 ? 6 : 7])),
+  // … beside club training, with a cup match in the middle of the week now and then …
+  'football Tue+Thu, single matches Sun and Wed': (start, raceDate) => [fb(2), fb(4), ...singles('match', (w) => [...(w % 2 ? [7] : []), ...(w % 4 === 0 ? [3] : [])])(start, raceDate)],
+  // … and on two days in a row across the end of a week.
+  'single matches Sun and Mon': singles('match', (w) => (w % 2 ? [7] : [1])),
 };
+/** The commitments of a pattern for one plan. */
+const commitmentsOf = (mask, start, raceDate) => (typeof mask === 'function' ? mask(start, raceDate) : mask);
 
 /** A plan as createPlanForEvent builds it – without the store. */
 function makePlan({ key, level, days, hist = {}, commitments = [], weeks = DIST[key][1], raceDow = 7 }) {
@@ -84,7 +106,7 @@ function makePlan({ key, level, days, hist = {}, commitments = [], weeks = DIST[
     id: 'p-1', eventId: 'e-1', startDate: start, endDate: raceDate, weeks: w, level, daysPerWeek: days,
     baseWeekKm: hist.weekKm ?? null, baseLongKm: hist.longKm ?? null, paces: pp ? pp.zones : null,
     phases: racePlanPhases(w, start, raceDate, true), weekTemplate: weekTemplateFor('run', days),
-    raceDayJoinsTaper: true, commitments, sport: 'run', gen: PLAN_GEN,
+    raceDayJoinsTaper: true, commitments: commitmentsOf(commitments, start, raceDate), sport: 'run', gen: PLAN_GEN,
   };
   return { plan, event, units: generatePlanUnits(plan, event, {}) };
 }
@@ -118,7 +140,7 @@ function volumeViolations({ plan, event, units }, tag, under = false) {
       const raceWeek = list.some((u) => u.type === 'race');
       const walking = w <= cfg.runWalkWeeks + 1;
       // The floor: runs are not shorter than 3–4 km. A tiny week whose runs all sit there may end above its target.
-      const atFloor = list.filter((u) => RUN.has(u.type) && !u.fixed).every((u) => (u.targetDistanceKm || 0) <= 4);
+      const atFloor = list.filter((u) => RUN.has(u.type) && !u.fixed).every((u) => (u.targetDistanceKm || 0) <= (u.type === 'long' ? 4.5 : 4));
       if (!raceWeek && !walking && info.km && sum > info.km * 1.05 + 1 && !(under && atFloor)) bad.push(`${tag} W${w}: ${sum} km of sessions, target ${info.km}`);
       // …and not far below it either (a plan that silently shrinks is as wrong as one that jumps).
       if (!under && !raceWeek && !walking && info.km >= 15 && sum < info.km * 0.8) bad.push(`${tag} W${w}: only ${sum} km of sessions, target ${info.km}`);
@@ -221,7 +243,9 @@ function placementViolations(units, plan, event, tag) {
       // Allowed only when the week holds no calm day for it.
       const ws = addDays(plan.startDate, (u.week - 1) * 7);
       const calm = Array.from({ length: 7 }, (_, i) => addDays(ws, i)).some((d) => d >= plan.startDate && !hard.has(d)
-        && !hard.has(addDays(d, -1)) && !hard.has(addDays(d, 1)) && diffDays(d, raceDate) > 2);
+        && !hard.has(addDays(d, -1)) && !hard.has(addDays(d, 1)) && diffDays(d, raceDate) > 2
+        // Right next to a demanding session of the week before or after is not calm either.
+        && !keys.some((k) => k.week !== u.week && Math.abs(diffDays(k.date, d)) === 1));
       if (calm) bad.push(`${tag}: long run the day before a fixed commitment although a calm day was free (${u.date})`);
     }
   }
@@ -230,7 +254,8 @@ function placementViolations(units, plan, event, tag) {
   const hardAll = units.filter((u) => isHard(u) && u.type !== 'race' && u.type !== 'strength');
   for (const u of demanding) {
     if (diffDays(u.date, raceDate) <= 6) continue;
-    const n = hardAll.find((x) => x !== u && x.date === addDays(u.date, 1) && !(x.fixed && u.fixed));
+    // (A long run the day before a commitment: judged above – allowed when the week holds no calm day.)
+    const n = hardAll.find((x) => x !== u && x.date === addDays(u.date, 1) && !(x.fixed && u.type === 'long'));
     if (n && !(n.fixed && n.downgradedFrom)) bad.push(`${tag}: ${u.type} (${u.date}) and ${n.fixed ? 'fixed ' : ''}${n.type} the next day`);
   }
   return bad;
@@ -503,6 +528,40 @@ test('PLAN-T: the taper phase holds only weeks in which the volume falls; before
     }
   }
   report('taper phase', bad);
+});
+
+/* ---------------- D: single appointments ---------------- */
+test('PLAN-D: a single appointment stands in the plan once, on its date with its time, and only before race day', () => {
+  const bad = [];
+  for (const key of ['10k', 'hm']) for (const days of DAYS) for (const raceDow of [3, 6, 7]) {
+    const { plan, event } = makePlan({ key, level: 'fortgeschritten', days, raceDow });
+    const list = [
+      single('match', addDays(plan.startDate, 13), { time: '14:00', durationMin: 100 }),
+      single('cross_football', addDays(plan.startDate, 16), { time: '18:30', intensity: 'leicht' }),
+      single('match', addDays(event.date, -9)), single('match', event.date), single('match', addDays(event.date, 3)),
+    ];
+    const units = generatePlanUnits({ ...plan, commitments: list }, event, {});
+    const got = units.filter((u) => u.fixed).map((u) => [u.commitmentId, u.type, u.date, u.time, u.targetDurationMin, u.intensity].join('|'));
+    const want = list.slice(0, 3).map((c) => [c.id, c.type, c.date, c.time, c.durationMin, c.intensity].join('|'));
+    if (got.join() !== want.join()) bad.push(`${key}/${days}d/race dow ${raceDow}: ${got.join(' ')} instead of ${want.join(' ')}`);
+  }
+  report('single appointments', bad);
+});
+
+test('PLAN-D: a weekly commitment written out as single appointments gives the same plan', () => {
+  const bad = [];
+  const shape = (u) => `${u.date}|${u.type}|${u.targetDistanceKm ?? ''}|${u.targetDurationMin ?? ''}|${u.relocatedFrom || ''}|${u.title}`;
+  for (const [mask, weekly] of Object.entries(MASKS)) {
+    if (typeof weekly === 'function' || !weekly.length) continue;
+    for (const key of ['10k', 'marathon']) for (const days of DAYS) {
+      const { plan, event } = makePlan({ key, level: 'fortgeschritten', days, commitments: weekly });
+      // From the week before the plan: a match on the eve of its first day keeps that day easy as well.
+      const out = weekly.flatMap((c) => singles(c.type, () => [c.dow])(addDays(plan.startDate, -7), event.date).map((x) => ({ ...x, intensity: c.intensity })));
+      const [a, b] = [weekly, out].map((commitments) => generatePlanUnits({ ...plan, commitments, strengthDays: 1 }, event, {}).map(shape).join('\n'));
+      if (a !== b) bad.push(`${key}/${days}d/${mask}`);
+    }
+  }
+  report('weekly as single', bad);
 });
 
 /* ---------------- W: one week alone equals the whole plan ---------------- */

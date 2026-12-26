@@ -205,6 +205,10 @@ commitment is in two plans, it still appears only once per day:
 - **Recurring matches** with a start date (e.g. “from 19 Aug, every Sunday, 2 h”). On a match day the
   planned run moves to a free day of the week (only mobility drops out), and the kilometres of a run that
   finds no free day go to the runs that remain; everything counts towards your load.
+- **Single appointments (since 4.4):** Most matches do not fall on the same day every week. Enter them one by one
+  with date and time, as a match or as training. Only the weeks they affect are planned again; all others keep
+  their sessions. If a match is moved or cancelled, move or delete it in the calendar or here: the app then
+  asks whether the plan should adapt. With “Leave as is” only the appointment changes.
 - **No hard day next to a hard commitment:** The plan never puts a quality session or long run on or
   directly next to a demanding fixed commitment – also one of another plan – (not even on the Monday after
   a Sunday match), nor the two of them on consecutive days. It moves them to a quiet day and may swap

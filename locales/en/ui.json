@@ -526,7 +526,7 @@
       "short": "Ball"
     },
     "match": {
-      "label": "Practice match",
+      "label": "Match",
       "short": "Match"
     },
     "camp": {
@@ -1621,17 +1621,39 @@
     "matchesFrom": "Matches from (date)",
     "matchDuration": "Duration per match (min)",
     "sundays": "Sundays",
-    "commitEditorIntro": "Fixed commitments (e.g. club training) are locked into the plan – the training plan works around them. When you save, the plan is recalculated from today; the past stays as it is.",
+    "commitEditorIntro": "Fixed commitments (e.g. club training) are locked into the plan – the training plan works around them. When the weekly ones change, saving recalculates the plan from today; the past stays as it is.",
     "weekdays": "Weekdays",
     "durationMin": "Duration (min)",
     "intensity": "Intensity",
     "footballIntensityHint": "Football is especially demanding – the intensity sets how much the session counts towards load & form and whether the coach suggests an easier next day.",
     "footballMatches": "Football matches",
-    "planMatches": "Plan matches",
+    "planMatches": "Matches every week",
+    "singles": "Single appointments",
+    "singlesHint": "For matches and training sessions that do not fall on the same day every week. If one is moved, change its date here or in the calendar. Only the weeks it affects are planned again.",
+    "singleAdd": "Add appointment",
+    "singleType": "Type",
+    "singleDate": "Date",
+    "singleTime": "Time (optional)",
+    "singleRemove": "Remove appointment",
+    "singleNoDate": "Please choose a date.",
+    "singleOutside": "The date lies outside the plan. Possible is {from} to {to}.",
+    "singleTwice": "This appointment already exists on that day.",
+    "singleRace": "The plan already holds a race on that day.",
     "applyAndCalc": "Apply & calculate plan",
     "triagePriority": "When sessions clash, the app prioritises: fixed commitments → key runs (time goal) → strength → easy volume.",
     "adjust": "Adjust",
     "commitsSaved": "Fixed commitments saved",
+    "weeksAdjusted": {
+      "one": "Appointments saved, {count} week adjusted",
+      "other": "Appointments saved, {count} weeks adjusted"
+    },
+    "adjustTitle": "Adjust the plan?",
+    "adjustText": {
+      "one": "The appointment is changed. {count} week of the plan would be arranged around it, everything else stays.",
+      "other": "The appointment is changed. {count} weeks of the plan would be arranged around it, everything else stays."
+    },
+    "adjustNow": "Adjust plan",
+    "adjustKeep": "Leave as is",
     "regenProgramTitle": "Recalculate weekly plan from today?",
     "regenProgramText": "Sessions from today on are created afresh. Past, completed and missed sessions stay as they are.",
     "recalc": "Recalculate",
@@ -1683,7 +1705,11 @@
     "summaryFootball": "Football {days}",
     "summaryFootballIntensity": "Football {days} ({intensity})",
     "summaryMatches": "Matches {day}",
-    "summaryMatchesFrom": "Matches {day} from {dd}/{mm}"
+    "summaryMatchesFrom": "Matches {day} from {dd}/{mm}",
+    "summarySingle": {
+      "one": "{count} single appointment on {date}",
+      "other": "{count} single appointments, next on {date}"
+    }
   },
   "rolling": {
     "reasonAcwr": "Your last 7 days were clearly harder than planned and than your average over the weeks before (ratio {ratio}).",

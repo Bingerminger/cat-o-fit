@@ -1254,7 +1254,7 @@ function mkCommitUnit(plan, date, c, week, phase) {
     type, title: c.label || typeMeta(type).label,
     targetDistanceKm: null, targetDurationMin: c.durationMin || null,
     targetPaceSecPerKm: null, targetPaceMaxSecPerKm: null, targetHrZone: null,
-    description: c.desc || '', time: null, intervals: null,
+    description: c.desc || '', time: c.time || null, intervals: null,
     status: 'geplant', executedSessionId: null,
     commitmentId: c.id, fixed: true, intensity: c.intensity || null,  // football intensity (#5)
     createdAt: nowIso(), updatedAt: nowIso(),

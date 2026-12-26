@@ -526,7 +526,7 @@
       "short": "Bola"
     },
     "match": {
-      "label": "Jogo-treino",
+      "label": "Jogo",
       "short": "Jogo"
     },
     "camp": {
@@ -1621,17 +1621,39 @@
     "matchesFrom": "Jogos a partir de (data)",
     "matchDuration": "Duração por jogo (min)",
     "sundays": "Domingos",
-    "commitEditorIntro": "Compromissos fixos (p. ex. treino de clube) são travados no plano – o plano de treino se organiza em torno deles. Ao salvar, o plano é recalculado a partir de hoje; o passado fica como está.",
+    "commitEditorIntro": "Compromissos fixos (p. ex. treino de clube) são travados no plano – o plano de treino se organiza em torno deles. Se os semanais mudarem, ao salvar o plano é recalculado a partir de hoje; o passado fica como está.",
     "weekdays": "Dias da semana",
     "durationMin": "Duração (min)",
     "intensity": "Intensidade",
     "footballIntensityHint": "Futebol é especialmente exigente – a intensidade define quanto o treino pesa na carga e na forma e se o coach sugere um dia seguinte mais leve.",
     "footballMatches": "Jogos de futebol",
-    "planMatches": "Planejar jogos",
+    "planMatches": "Jogos toda semana",
+    "singles": "Compromissos avulsos",
+    "singlesHint": "Para jogos e treinos que não caem toda semana no mesmo dia. Se um deles mudar de data, altere aqui ou no calendário. Só as semanas afetadas são planejadas de novo.",
+    "singleAdd": "Adicionar compromisso",
+    "singleType": "Tipo",
+    "singleDate": "Data",
+    "singleTime": "Horário (opcional)",
+    "singleRemove": "Remover compromisso",
+    "singleNoDate": "Escolha uma data.",
+    "singleOutside": "A data está fora do plano. É possível de {from} a {to}.",
+    "singleTwice": "Esse compromisso já existe nesse dia.",
+    "singleRace": "Nesse dia o plano já tem uma prova.",
     "applyAndCalc": "Aplicar e calcular plano",
     "triagePriority": "Quando os treinos se chocam, o app prioriza: compromissos fixos → corridas-chave (meta de tempo) → força → volume leve.",
     "adjust": "Ajustar",
     "commitsSaved": "Compromissos fixos salvos",
+    "weeksAdjusted": {
+      "one": "Compromissos salvos, {count} semana ajustada",
+      "other": "Compromissos salvos, {count} semanas ajustadas"
+    },
+    "adjustTitle": "Ajustar o plano?",
+    "adjustText": {
+      "one": "O compromisso mudou. {count} semana do plano se organizaria em torno dele, todo o resto fica como está.",
+      "other": "O compromisso mudou. {count} semanas do plano se organizariam em torno dele, todo o resto fica como está."
+    },
+    "adjustNow": "Ajustar plano",
+    "adjustKeep": "Deixar assim",
     "regenProgramTitle": "Recalcular o plano semanal a partir de hoje?",
     "regenProgramText": "Os treinos de hoje em diante são criados de novo. Treinos passados, concluídos e perdidos ficam como estão.",
     "recalc": "Recalcular",
@@ -1683,7 +1705,11 @@
     "summaryFootball": "Futebol {days}",
     "summaryFootballIntensity": "Futebol {days} ({intensity})",
     "summaryMatches": "Jogos {day}",
-    "summaryMatchesFrom": "Jogos {day} a partir de {dd}/{mm}"
+    "summaryMatchesFrom": "Jogos {day} a partir de {dd}/{mm}",
+    "summarySingle": {
+      "one": "{count} compromisso avulso em {date}",
+      "other": "{count} compromissos avulsos, próximo em {date}"
+    }
   },
   "rolling": {
     "reasonAcwr": "Os seus últimos 7 dias foram claramente mais pesados do que o planejado e do que a sua média das semanas anteriores (razão {ratio}).",

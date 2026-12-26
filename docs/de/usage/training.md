@@ -87,7 +87,8 @@ unverändert: erledigte, verpasste (samt Grund) und verschobene. Ab heute bleibe
 die du **selbst angelegt oder verschoben** hast (auch über „Nachholen“); eine verschobene Einheit nimmt
 den Platz der Einheit ein, die der Plan in ihre Woche legen würde. Pläne aus früheren Versionen zeigen
 dafür eine Karte „Neue Planlogik verfügbar“; geändert wird nur, wenn du es auslöst. Das Speichern
-fester Termine wirkt genauso. „Diese Woche neu berechnen“ rührt nichts vor heute an und ersetzt die
+geänderter wöchentlicher Termine wirkt genauso; [einzelne Termine](coach-and-load.md#feste-termine-fußball--spiele)
+ändern nur die Wochen, die davon betroffen sind. „Diese Woche neu berechnen“ rührt nichts vor heute an und ersetzt die
 Verschiebungen dieser Woche – das sagt die Rückfrage vorher.
 
 **Eine Saison mit mehreren Rennen.** Der Plan läuft auf sein **A-Rennen** zu. B- und C-Rennen in seinem
@@ -364,7 +365,7 @@ Dein Plan gehört dir – passe ihn jederzeit an:
    **Zielpace**, **HF-Zone**, **Distanz/Dauer**, die **Intervallstruktur** (Runden × Belastung/Pause,
    steuert direkt den Workout-Modus) und die Beschreibung.
 2. Über das **„+“** im Trainingsplan legst du eine **ganz neue Einheit** an. Neben den Lauf- und
-   Kraft-Typen gibt es auch **Testspiel** (⚑) und **Trainingslager** (🔥) – ideal, um ein Spiel oder
+   Kraft-Typen gibt es auch **Spiel** (⚑) und **Trainingslager** (🔥) – ideal, um ein Spiel oder
    ein intensives Wochenende einzutragen. Diese gelten als **fordernd** und
    fließen in Belastungs- und Erholungshinweise ein.
 3. Im Bearbeiten-Dialog kannst du eine Einheit auch **löschen**.

@@ -591,6 +591,7 @@
         "1": [
           "Scegli i tuoi giorni di allenamento di calcio (per esempio lun e mer) e indica durata e intensità (leggera/normale/intensa).",
           "Aggiungi le partite ricorrenti con una data di inizio (per esempio “dal 19 ago, ogni domenica, 2 h”) – contano come carico alto.",
+          "Le partite o gli allenamenti in giorni variabili si inseriscono in “Impegni singoli” con data e ora. Se un impegno viene spostato o annullato, spostalo o eliminalo nel calendario: l’app chiede se il piano deve adattarsi e cambia solo le settimane interessate.",
           "Nel giorno di una partita la corsa pianificata passa a un giorno libero (salta solo la mobilità); la settimana viene pianificata intorno agli impegni fissi. Se non ci sta tutto, i dati chiave del piano dicono che cosa manca e perché."
         ],
         "2": "Il calcio è simile all’HIIT e consuma molta energia: da “normale” in su, un giorno di calcio conta come giorno impegnativo (confluisce per intero in carico e freschezza). Il piano non mette mai una sessione di qualità o un lungo subito accanto a un impegno impegnativo – se non c’è un giorno tranquillo, la sessione di qualità diventa “Facile con allunghi”. Se hai giocato duro e dopo ti aspetta ancora una sessione pesante, il coach propone di affrontarla con più calma."

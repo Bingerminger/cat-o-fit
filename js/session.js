@@ -18,7 +18,8 @@ import {
   units, kmToShown, kgToShown, celsiusToShown, shownToCelsius, temperatureUnit, distanceUnit, paceUnit, weightUnit, toInput, fromInput, paceFromInput,
 } from './units.js';
 import { sessionLoad, sessionRpeInfo, loadMinutes } from './load.js';
-import { findUnit, saveUnitPatch, completeUnit, linkSession, nextFreeDay, MISSED_REASONS } from './unit-actions.js';
+import { findUnit, saveUnitPatch, removeUnit, singleAppointment, completeUnit, linkSession, nextFreeDay, MISSED_REASONS } from './unit-actions.js';
+import { offerAdjustment } from './appointments.js';
 import { setHeader } from './router.js';
 import { openIcsSheet } from './ics-export.js';
 import { openHealthEntry } from './health.js';
@@ -89,7 +90,7 @@ function renderPlanned(view, plan, unit) {
     el('div', { class: 'session-hero__body' }, [
       el('div', { class: 'session-hero__type', text: m.label }),
       el('div', { class: 'session-hero__title', text: localizeUnits(unit.title) }),
-      el('div', { class: 'session-hero__date', text: fmtDateLong(unit.date) }),
+      el('div', { class: 'session-hero__date', text: [fmtDateLong(unit.date), unit.time].filter(Boolean).join(' · ') }),
     ]),
   ]));
 
@@ -608,6 +609,8 @@ export function openActivitySheet({ date = todayStr(), existing = null } = {}) {
 
 export function openReschedule(plan, unit) {
   const dateI = input({ type: 'date', value: unit.date });
+  // A moved match often starts at another time as well.
+  const timeI = singleAppointment(store.find('plans', plan.id), unit) ? input({ type: 'time', value: unit.time || '' }) : null;
   const warnBox = el('div', {});
   // Non-blocking hint: double load / hard session without a recovery day (#3)
   const refresh = () => {
@@ -646,14 +649,24 @@ export function openReschedule(plan, unit) {
   })));
   openSheet({
     title: t('session.rescheduleTitle'),
-    body: el('div', {}, [chips, field(t('session.newDate'), dateI), warnBox]),
+    body: el('div', {}, [chips, field(t('session.newDate'), dateI), timeI ? field(t('plans.singleTime'), timeI) : null, warnBox]),
     footer: [
       el('button', { class: 'btn btn--ghost grow', text: t('common.cancel'), onclick: () => closeSheet() }),
       // IMPORTANT: The status stays "geplant" – the session still takes place, just on
       // a different day. The move is remembered by `movedFrom` (display chip).
       // A status "verschoben" would make the session drop out of weekly load, goal triage,
       // what-if and recovery suggestions.
-      el('button', { class: 'btn btn--primary grow', text: t('session.reschedule'), onclick: () => { saveUnitPatch(plan.id, unit.id, { date: dateI.value, dow: isoDow(dateI.value), status: unit.status === 'erledigt' ? 'erledigt' : 'geplant', movedFrom: unit.movedFrom || unit.date }); closeSheet(); toast(t('session.rescheduled'), 'good'); refreshView(); } }),
+      el('button', { class: 'btn btn--primary grow', text: t('session.reschedule'), onclick: async () => {
+        const before = saveUnitPatch(plan.id, unit.id, {
+          date: dateI.value, dow: isoDow(dateI.value), status: unit.status === 'erledigt' ? 'erledigt' : 'geplant',
+          movedFrom: unit.movedFrom || unit.date, ...(timeI ? { time: timeI.value || null } : {}),
+        });
+        closeSheet();
+        refreshView();
+        // The plan may arrange itself around a moved appointment – asked, never silently.
+        if (await offerAdjustment(plan.id, before, refreshView)) refreshView();
+        else toast(t('session.rescheduled'), 'good');
+      } }),
     ],
   });
 }
@@ -755,7 +768,7 @@ function unitFormSheet(plan, unit, isNew) {
     },
   });
 
-  const save = () => {
+  const save = async () => {
     // Typed per km or per mile, stored per km; an unchanged pace keeps its stored range.
     const paceSec = paceFromInput(parsePaceInput(paceI.value), unit.targetPaceSecPerKm);
     const samePace = paceSec && paceSec === unit.targetPaceSecPerKm && unit.targetPaceMaxSecPerKm;
@@ -785,8 +798,10 @@ function unitFormSheet(plan, unit, isNew) {
     } else {
       // A new date is a move: recalculating from today keeps it (planflow.mergeFromDate).
       if (fields.date !== unit.date && !unit.manual) fields.movedFrom = unit.movedFrom || unit.date;
-      saveUnitPatch(plan.id, unit.id, fields);
-      closeSheet(); toast(t('session.saved'), 'good'); refreshView();
+      const before = saveUnitPatch(plan.id, unit.id, fields);
+      closeSheet(); refreshView();
+      if (await offerAdjustment(plan.id, before, refreshView)) refreshView();
+      else toast(t('session.saved'), 'good');
     }
   };
 
@@ -806,9 +821,10 @@ function unitFormSheet(plan, unit, isNew) {
     footer: [
       !isNew ? el('button', { class: 'btn btn--danger', 'aria-label': t('session.delete'), onclick: async () => {
         if (await confirmDialog({ title: t('session.deleteUnit'), message: localizeUnits(unit.title), confirmLabel: t('session.delete'), danger: true })) {
-          const cur = store.find('plans', plan.id);
-          store.patch('plans', plan.id, { units: (cur.units || []).filter((u) => u.id !== unit.id) });
-          closeSheet(); toast(t('session.deleted')); goOrRefresh(`#/plan/${plan.eventId}`);
+          const before = removeUnit(plan.id, unit.id);
+          closeSheet(); goOrRefresh(`#/plan/${plan.eventId}`);
+          if (await offerAdjustment(plan.id, before, refreshView)) refreshView();
+          else toast(t('session.deleted'));
         }
       } }, icon('trash')) : null,
       el('button', { class: 'btn btn--ghost grow', text: t('common.cancel'), onclick: () => closeSheet() }),

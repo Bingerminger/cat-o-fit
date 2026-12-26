@@ -526,7 +526,7 @@
       "short": "Balón"
     },
     "match": {
-      "label": "Partido de prueba",
+      "label": "Partido",
       "short": "Partido"
     },
     "camp": {
@@ -1621,17 +1621,39 @@
     "matchesFrom": "Partidos desde (fecha)",
     "matchDuration": "Duración por partido (min)",
     "sundays": "Domingos",
-    "commitEditorIntro": "Los compromisos fijos (por ejemplo, el entrenamiento del club) quedan fijados en el plan, y el plan de entrenamiento se organiza en torno a ellos. Al guardar, el plan se recalcula desde hoy; lo pasado se queda como está.",
+    "commitEditorIntro": "Los compromisos fijos (por ejemplo, el entrenamiento del club) quedan fijados en el plan, y el plan de entrenamiento se organiza en torno a ellos. Si cambian los semanales, al guardar el plan se recalcula desde hoy; lo pasado se queda como está.",
     "weekdays": "Días de la semana",
     "durationMin": "Duración (min)",
     "intensity": "Intensidad",
     "footballIntensityHint": "El fútbol es especialmente exigente: la intensidad determina cuánto cuenta la sesión para la carga y la forma, y si el coach sugiere un día siguiente más suave.",
     "footballMatches": "Partidos de fútbol",
-    "planMatches": "Planificar partidos",
+    "planMatches": "Partidos cada semana",
+    "singles": "Compromisos puntuales",
+    "singlesHint": "Para partidos y entrenamientos que no caen cada semana en el mismo día. Si uno cambia de fecha, modifícala aquí o en el calendario. Solo se vuelven a planificar las semanas afectadas.",
+    "singleAdd": "Añadir compromiso",
+    "singleType": "Tipo",
+    "singleDate": "Fecha",
+    "singleTime": "Hora (opcional)",
+    "singleRemove": "Quitar compromiso",
+    "singleNoDate": "Elige una fecha.",
+    "singleOutside": "La fecha queda fuera del plan. Puedes elegir del {from} al {to}.",
+    "singleTwice": "Ese día ya tiene este compromiso.",
+    "singleRace": "Ese día ya hay una carrera en el plan.",
     "applyAndCalc": "Aplicar y calcular plan",
     "triagePriority": "Cuando las sesiones chocan, la app da prioridad así: compromisos fijos → carreras clave (objetivo de tiempo) → fuerza → volumen suave.",
     "adjust": "Ajustar",
     "commitsSaved": "Compromisos fijos guardados",
+    "weeksAdjusted": {
+      "one": "Compromisos guardados, {count} semana ajustada",
+      "other": "Compromisos guardados, {count} semanas ajustadas"
+    },
+    "adjustTitle": "¿Ajustar el plan?",
+    "adjustText": {
+      "one": "El compromiso ha cambiado. {count} semana del plan se organizaría en torno a él; todo lo demás se queda igual.",
+      "other": "El compromiso ha cambiado. {count} semanas del plan se organizarían en torno a él; todo lo demás se queda igual."
+    },
+    "adjustNow": "Ajustar plan",
+    "adjustKeep": "Dejar así",
     "regenProgramTitle": "¿Recalcular el plan semanal desde hoy?",
     "regenProgramText": "Las sesiones a partir de hoy se crean de nuevo. Las sesiones pasadas, completadas y omitidas se quedan como están.",
     "recalc": "Recalcular",
@@ -1683,7 +1705,11 @@
     "summaryFootball": "Fútbol {days}",
     "summaryFootballIntensity": "Fútbol {days} ({intensity})",
     "summaryMatches": "Partidos {day}",
-    "summaryMatchesFrom": "Partidos {day} desde el {dd}/{mm}"
+    "summaryMatchesFrom": "Partidos {day} desde el {dd}/{mm}",
+    "summarySingle": {
+      "one": "{count} compromiso puntual el {date}",
+      "other": "{count} compromisos puntuales, el próximo el {date}"
+    }
   },
   "rolling": {
     "reasonAcwr": "Tus últimos 7 días fueron claramente más duros de lo planificado y de lo que sueles hacer en las semanas anteriores (ratio {ratio}).",

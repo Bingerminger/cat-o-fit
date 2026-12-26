@@ -526,7 +526,7 @@
       "short": "Bal"
     },
     "match": {
-      "label": "Oefenwedstrijd",
+      "label": "Wedstrijd",
       "short": "Match"
     },
     "camp": {
@@ -1621,17 +1621,39 @@
     "matchesFrom": "Wedstrijden vanaf (datum)",
     "matchDuration": "Duur per wedstrijd (min)",
     "sundays": "Zondagen",
-    "commitEditorIntro": "Vaste afspraken (bijv. clubtraining) staan vast in het schema – het trainingsschema werkt eromheen. Bij het opslaan wordt het schema vanaf vandaag herberekend; het verleden blijft zoals het is.",
+    "commitEditorIntro": "Vaste afspraken (bijv. clubtraining) staan vast in het schema – het trainingsschema werkt eromheen. Veranderen de wekelijkse afspraken, dan wordt het schema bij het opslaan vanaf vandaag herberekend; het verleden blijft zoals het is.",
     "weekdays": "Weekdagen",
     "durationMin": "Duur (min)",
     "intensity": "Intensiteit",
     "footballIntensityHint": "Voetbal is bijzonder zwaar – de intensiteit bepaalt hoeveel de training meetelt voor belasting & vorm en of de coach een rustigere volgende dag voorstelt.",
     "footballMatches": "Voetbalwedstrijden",
-    "planMatches": "Wedstrijden plannen",
+    "planMatches": "Wedstrijden elke week",
+    "singles": "Losse afspraken",
+    "singlesHint": "Voor wedstrijden en trainingen die niet elke week op dezelfde dag vallen. Wordt er een verplaatst, pas dan hier of in de agenda de datum aan. Alleen de weken waar het om gaat worden opnieuw gepland.",
+    "singleAdd": "Afspraak toevoegen",
+    "singleType": "Soort",
+    "singleDate": "Datum",
+    "singleTime": "Tijd (optioneel)",
+    "singleRemove": "Afspraak verwijderen",
+    "singleNoDate": "Kies een datum.",
+    "singleOutside": "De datum valt buiten het schema. Mogelijk is {from} tot en met {to}.",
+    "singleTwice": "Deze afspraak staat al op die dag.",
+    "singleRace": "Op die dag staat al een wedstrijd in het schema.",
     "applyAndCalc": "Toepassen & schema berekenen",
     "triagePriority": "Als trainingen botsen, stelt de app prioriteiten: vaste afspraken → kernlopen (tijddoel) → kracht → rustig volume.",
     "adjust": "Aanpassen",
     "commitsSaved": "Vaste afspraken opgeslagen",
+    "weeksAdjusted": {
+      "one": "Afspraken opgeslagen, {count} week aangepast",
+      "other": "Afspraken opgeslagen, {count} weken aangepast"
+    },
+    "adjustTitle": "Schema aanpassen?",
+    "adjustText": {
+      "one": "De afspraak is gewijzigd. {count} week in het schema zou zich daarnaar richten, al het andere blijft.",
+      "other": "De afspraak is gewijzigd. {count} weken in het schema zouden zich daarnaar richten, al het andere blijft."
+    },
+    "adjustNow": "Schema aanpassen",
+    "adjustKeep": "Zo laten",
     "regenProgramTitle": "Weekschema vanaf vandaag herberekenen?",
     "regenProgramText": "Trainingen vanaf vandaag worden opnieuw gemaakt. Verstreken, voltooide en gemiste trainingen blijven zoals ze zijn.",
     "recalc": "Herberekenen",
@@ -1683,7 +1705,11 @@
     "summaryFootball": "Voetbal {days}",
     "summaryFootballIntensity": "Voetbal {days} ({intensity})",
     "summaryMatches": "Wedstrijden {day}",
-    "summaryMatchesFrom": "Wedstrijden {day} vanaf {dd}/{mm}"
+    "summaryMatchesFrom": "Wedstrijden {day} vanaf {dd}/{mm}",
+    "summarySingle": {
+      "one": "{count} losse afspraak op {date}",
+      "other": "{count} losse afspraken, volgende op {date}"
+    }
   },
   "rolling": {
     "reasonAcwr": "Je laatste 7 dagen waren duidelijk zwaarder dan gepland en dan je gemiddelde van de weken ervoor (verhouding {ratio}).",

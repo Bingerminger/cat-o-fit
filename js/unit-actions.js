@@ -8,7 +8,8 @@
    ========================================================================= */
 
 import * as store from './storage.js';
-import { uid, nowIso, addDays } from './ui.js';
+import { uid, nowIso, addDays, isoDow } from './ui.js';
+import { isSingle } from './commitments.js';
 import { sessionWeather } from './heat.js';
 
 import { t } from './i18n.js';
@@ -20,11 +21,49 @@ export function findUnit(id) {
   }
   return null;
 }
+/** The single appointment (with a date, since 4.4) behind a planned session, or null. */
+export function singleAppointment(plan, unit) {
+  const c = unit && unit.fixed && ((plan && plan.commitments) || []).find((x) => x.id === unit.commitmentId);
+  return isSingle(c) ? c : null;
+}
+
+/** The plan's commitments after the session of a single appointment changed: the appointment goes along – otherwise
+    the next recalculation would put it back as it was. null: nothing to carry over. `patch` null: the session was
+    deleted, the appointment is off. */
+function commitmentsAfter(plan, unit, patch) {
+  const c = singleAppointment(plan, unit);
+  if (!c) return null;
+  if (!patch) return plan.commitments.filter((x) => x !== c);
+  const next = {
+    ...c, date: patch.date || c.date, time: 'time' in patch ? patch.time : c.time, label: patch.title ?? c.label,
+    durationMin: patch.targetDurationMin ?? c.durationMin, desc: patch.description ?? c.desc,
+  };
+  next.dow = isoDow(next.date);
+  return ['date', 'time', 'label', 'durationMin', 'desc'].some((k) => next[k] !== c[k]) ? plan.commitments.map((x) => (x === c ? next : x)) : null;
+}
+
+/** Changes a planned session. When a single appointment moves with it, returns what the plan held before
+    (`{ units, commitments }`, for appointments.offerAdjustment), otherwise null. */
 export function saveUnitPatch(planId, unitId, patch) {
   const plan = store.find('plans', planId);
-  if (!plan) return;
-  const units = (plan.units || []).map((u) => (u.id === unitId ? { ...u, ...patch } : u));
-  store.patch('plans', plan.id, { units });
+  if (!plan) return null;
+  const unit = (plan.units || []).find((u) => u.id === unitId);
+  const commitments = commitmentsAfter(plan, unit, patch);
+  // The appointment itself is on the new day – its session is not a "moved" one.
+  const own = commitments && 'movedFrom' in patch ? { ...patch, movedFrom: null } : patch;
+  const units = (plan.units || []).map((u) => (u.id === unitId ? { ...u, ...own } : u));
+  store.patch('plans', plan.id, commitments ? { units, commitments } : { units });
+  return commitments && patch.date && patch.date !== unit.date ? { units: plan.units, commitments: plan.commitments } : null;
+}
+
+/** Deletes a planned session; the return value as for saveUnitPatch. */
+export function removeUnit(planId, unitId) {
+  const plan = store.find('plans', planId);
+  if (!plan) return null;
+  const commitments = commitmentsAfter(plan, (plan.units || []).find((u) => u.id === unitId), null);
+  const units = (plan.units || []).filter((u) => u.id !== unitId);
+  store.patch('plans', plan.id, commitments ? { units, commitments } : { units });
+  return commitments ? { units: plan.units, commitments: plan.commitments } : null;
 }
 
 /** The goal a performed session belongs to: a side race (B/C, since 4.2) to its own race, every other

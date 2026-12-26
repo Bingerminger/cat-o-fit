@@ -14,10 +14,9 @@
      node --import ./test-setup.js tools/gen-demo-seeds.mjs
    ========================================================================= */
 import { writeFileSync } from 'node:fs';
-import { buildDemo, completeDemoUnits, planPeriodSessions } from '../js/demo.js';
+import { buildDemo, completeDemoUnits, demoCommitments, planPeriodSessions } from '../js/demo.js';
 import { addDays, weekStartMonday, diffDays } from '../js/ui.js';
 import { makePhases, generatePlanUnits, DEFAULT_WEEK_TEMPLATE, PLAN_GEN, trainingHistory, suggestLevel } from '../js/plans.js';
-import { defaultCommitments, mkCommit } from '../js/commitments.js';
 import { estimateVdot, planPaces, formOptions } from '../js/vdot.js';
 import { linkDemoSessions } from '../js/planflow.js';
 
@@ -36,7 +35,7 @@ const ev = d.self.events[0];
 const start = addDays(weekStartMonday(REF), -14);
 const weeks = Math.max(1, Math.ceil((diffDays(start, ev.date) + 1) / 7));
 const phases = makePhases(weeks);
-const commitments = [...defaultCommitments(), mkCommit('match', 7, { fromDate: addDays(REF, 12), durationMin: 120 })];
+const commitments = demoCommitments(d.self.events);
 // Like createPlanForEvent: level from the history, paces from target time and form.
 const hist = trainingHistory(d.self.sessions, REF);
 const form = estimateVdot(d.self.sessions, REF, 42, formOptions(d.profile));

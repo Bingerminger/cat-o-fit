@@ -61,7 +61,7 @@ export async function createFirstAdmin({ name, pin } = {}) {
 export async function seedDemo(today = todayStr()) {
   if (!isAdmin()) return false;
   // Needed only for the initial setup – load only now instead of at every start (FE-19).
-  const { buildDemo, completeDemoUnits, planPeriodSessions } = await import('./demo.js');
+  const { buildDemo, completeDemoUnits, demoCommitments, planPeriodSessions } = await import('./demo.js');
   const d = buildDemo(today);
   setProfile(d.profile);
   if (d.settings) for (const [k, v] of Object.entries(d.settings)) setSetting(k, v);
@@ -82,15 +82,12 @@ export async function seedDemo(today = todayStr()) {
   // would only be next week and "Today"/calendar would be empty).
   try {
     const { createPlanForEvent, generatePlanUnits, racePlanPhases } = await import('./plans.js');
-    const { defaultCommitments, mkCommit } = await import('./commitments.js');
     const ev = d.self.events[0];
     const plan = createPlanForEvent(ev);
     const start = addDays(weekStart(today), -14);   // a new plan: it begins on the person's first day of the week
     const weeks = Math.max(plan.weeks, Math.ceil((diffDays(start, ev.date) + 1) / 7));
     const phases = racePlanPhases(weeks, start, ev.date, plan.raceDayJoinsTaper);
-    // Fixed appointments of the demo: Mon/Wed football + Sunday matches from ~2 weeks on – shows
-    // configurable appointments, date range and the weekly check (Sat long run → Sun match).
-    const commitments = [...defaultCommitments(), mkCommit('match', 7, { fromDate: addDays(today, 12), durationMin: 120 })];
+    const commitments = demoCommitments(d.self.events);
     let units = generatePlanUnits({ ...plan, startDate: start, weeks, phases, commitments }, ev, state.profile);
     units = units.map((u) => (u.date < today ? { ...u, status: 'erledigt' } : u));
     // Link demo workouts to the completed sessions (same day, same

@@ -13,6 +13,7 @@ import { distanceUnit } from './units.js';
 import { setHeader } from './router.js';
 import { openActivitySheet, openReschedule } from './session.js';
 import { saveUnitPatch } from './unit-actions.js';
+import { offerAdjustment } from './appointments.js';
 import { rescheduleCheck } from './planflow.js';
 import { weatherBadge } from './weather.js';
 import { cyclePhase, isProtectedDay, PHASE_META } from './cycle.js';
@@ -197,7 +198,7 @@ function drawWeek(view) {
 }
 
 function weekUnit(u) {
-  const meta = [];
+  const meta = u.time ? [u.time] : [];
   if (u.targetDistanceKm) meta.push(fmtKmAuto(u.targetDistanceKm));
   if (u.targetPaceSecPerKm) meta.push(`${fmtPace(u.targetPaceSecPerKm)}/${distanceUnit()}`);
   if (u.targetDurationMin && !u.targetDistanceKm) meta.push(`${u.targetDurationMin} min`);
@@ -336,15 +337,17 @@ export async function reschedule(unit, newDate) {
   const before = { date: unit.date, dow: unit.dow, status: unit.status, movedFrom: unit.movedFrom ?? null };
   // Status stays "geplant" (planned; the session still takes place, just on another day);
   // the move is remembered in `movedFrom`. See session.js openReschedule.
-  saveUnitPatch(unit.planId, unit.id, {
+  const plan0 = saveUnitPatch(unit.planId, unit.id, {
     date: newDate, dow: isoDow(newDate),
     status: unit.status === 'erledigt' ? 'erledigt' : 'geplant',
     movedFrom: unit.movedFrom || unit.date,
   });
+  draw();
+  // A single appointment (a match) was moved: the plan may arrange itself around it – asked, never silently.
+  if (await offerAdjustment(unit.planId, plan0, draw)) { draw(); return; }
   toast(t('calendar.movedTo', { weekday: fmtWeekday(newDate, true) }), 'good', 6000, {
     label: t('common.undo'), onClick: () => { saveUnitPatch(unit.planId, unit.id, before); draw(); },
   });
-  draw();
 }
 
 /* ------------------------------- Weather --------------------------------- */

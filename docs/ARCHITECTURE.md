@@ -328,8 +328,11 @@ Pure logic in argument-based, testable modules; the views only consume it:
 - **hrzones.js:** HR zones (% HRmax, Karvonen or from the threshold HR after Friel, `method: 'lthr'`) and
   HRmax estimate from age (Tanaka).
 - **commitments.js:** fixed appointments – configurable football days (days/duration/**intensity**) + recurring
-  matches with a date range; the generator (`plans.js`) plans **around** them. From “normal” on, football counts as
-  demanding (`fitness.footballRpe`, `planflow.isHard`), goes fully into the load and relieves the following day.
+  matches with a date range, and single appointments with date and time; the generator (`plangen.js`) plans **around**
+  them. From “normal” on, football counts as demanding (`fitness.footballRpe`, `planflow.isHard`), goes fully into the
+  load and relieves the following day.
+- **appointments.js:** what a new, moved or deleted single appointment does to a run plan – only the weeks it affects
+  change (`unitsAfterChange`, pure); after a move in the calendar it asks first (`offerAdjustment`).
 - **rolling.js:** rolling planning – automatic rest day from the load; `gentleVariant`
   (type-aware easing) and `footballFollowupEase`. With two goals, the suggestion takes back the **whole day**
   (`planflow.dayLoadUnits`); `triage.destackSuggestion` spreads stacks onto a free day.

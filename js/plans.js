@@ -13,7 +13,7 @@ import {
   el, icon, iconSvg, uid, nowIso, navigate, typeMeta, typeIcon, fmtKm, fmtPace,
   fmtPaceRange, fmtDate, fmtDayMonth, addDays, diffDays, todayStr, parseHms, fmtNum, fmtInt,
   sectionHead, emptyState, toast, confirmDialog, openSheet, closeSheet,
-  effectiveStatus, STATUS_META, input, field, segmented,
+  effectiveStatus, STATUS_META, input, field, fieldError, select, segmented, isoDow,
   goOrRefresh, actionSheet, localizeUnits, fmtKmAuto, weekDows, infoButton,
 } from './ui.js';
 import { kmToShown, distanceUnit } from './units.js';
@@ -24,7 +24,8 @@ import { openUnitCreator } from './session.js';
 import { MISSED_REASON_LABEL } from './unit-actions.js';
 import { mergeFromDate, clampWeek, weekOfDate, phaseName } from './planflow.js';
 import { buildProgramUnits } from './program.js';
-import { commitmentsSummary, mkCommit, dowLabel, FOOTBALL_INTENSITY } from './commitments.js';
+import { commitmentsSummary, mkCommit, commitMeta, commitmentActiveOn, isSingle, dowLabel, FOOTBALL_INTENSITY } from './commitments.js';
+import { saveAppointments } from './appointments.js';
 import { weekTriage } from './triage.js';
 import { estimateVdot, planPaces, formOptions } from './vdot.js';
 import {
@@ -299,8 +300,10 @@ export function openPlanSetup(event, { plan = null } = {}) {
   let days = sport === 'run' ? clampDays((plan && plan.daysPerWeek) || 4) : null;
   let strengthDays = sport === 'run' ? Math.max(0, Math.min(2, (plan && plan.strengthDays) | 0)) : 0;
   const strengthHint = el('div', { class: 'dim', style: { fontSize: '.76rem', marginTop: '-4px' }, text: t('plans.strengthHint', { n: Math.max(1, strengthDays) }) });
+  // What a new plan can take over from another one: single appointments only while they lie ahead and before its race.
+  const copyable = (p) => planCommitments(p).filter((c) => !isSingle(c) || (c.date >= today && c.date < event.date));
   const others = store.get('plans').filter((p) => p.id !== (plan && plan.id) && p.kind !== 'program'
-    && (p.endDate || '') >= today && planCommitments(p).length);
+    && (p.endDate || '') >= today && copyable(p).length);
   let commitChoice = 'none';
 
   const readinessBox = el('div', {});
@@ -350,7 +353,7 @@ export function openPlanSetup(event, { plan = null } = {}) {
     opts.push({ value: 'edit', label: t('plans.commitEnter') });
     const commitHint = el('div', { class: 'dim', style: { fontSize: '.76rem', marginTop: '-4px' } });
     const setHint = () => {
-      const summary = others.length ? commitmentsSummary(planCommitments(others[0])) : '';
+      const summary = others.length ? commitmentsSummary(copyable(others[0])) : '';
       commitHint.textContent = commitChoice === 'copy'
         ? t('plans.commitCopyHint', { name: others[0].name, summary: summary.endsWith('.') ? summary : `${summary}.` })
         : commitChoice === 'edit' ? t('plans.commitEditHint') : t('plans.commitNoneHint');
@@ -376,7 +379,7 @@ export function openPlanSetup(event, { plan = null } = {}) {
         return;
       }
       const commitments = commitChoice === 'copy' && others.length
-        ? planCommitments(others[0]).map(({ id, ...c }) => mkCommit(c.type, c.dow, c))
+        ? copyable(others[0]).map(({ id, ...c }) => mkCommit(c.type, c.dow, c))
         : [];
       const created = createPlanForEvent(event, { level, daysPerWeek: days, commitments, strengthDays });
       closeSheet();
@@ -607,11 +610,72 @@ export function render(view, eventId) {
   view.appendChild(el('button', { class: 'btn btn--soft btn--block mt-4', onclick: () => openUnitCreator(plan, today) }, [icon('plus'), t('plans.addOwnSession')]));
 }
 
-/** Editor for fixed appointments: football training days + optional games. On
-    saving, the plan is recalculated from today (it fits around the fixed appointments). */
+/** The part of the editor for single appointments (with a date, since 4.4): one card each, a new one a week after
+    the last. `read(weekly)` returns the list to store – or null after marking the field that is wrong.
+    Appointments that are over are not shown, but kept: they still shape the current week. */
+function singlesEditor(plan, event, singles, newTraining) {
+  const today = todayStr(), lastDay = addDays(event.date, -1);
+  const over = singles.filter((c) => c.date < today);
+  const races = new Set((plan.sideRaces || []).map((r) => r.date));
+  const list = el('div', { class: 'col gap-2' });
+  const rows = [];
+  const add = (c, focus = false) => {
+    const last = rows[rows.length - 1];
+    const next = last && last.date.value ? addDays(last.date.value, 7) : '';
+    const type = c ? c.type : last ? last.type : 'match';
+    const row = {
+      c, type,
+      date: input({ type: 'date', min: today, max: lastDay, value: c ? c.date : next <= lastDay ? next : '' }),
+      time: input({ type: 'time', value: (c ? c.time : last && last.time.value) || '' }),
+    };
+    const card = el('div', { class: 'card card--flat' }, [
+      el('div', { class: 'row gap-2', style: { alignItems: 'flex-end' } }, [
+        el('div', { class: 'grow' }, field(t('plans.singleType'), select(
+          ['match', 'cross_football'].map((k) => ({ value: k, label: commitMeta(k).label })), type, { onchange: (e) => { row.type = e.target.value; } },
+        ))),
+        el('button', {
+          class: 'icon-btn', type: 'button', style: { marginBottom: 'var(--sp-3)' }, 'aria-label': t('plans.singleRemove'), title: t('plans.singleRemove'),
+          onclick: () => { rows.splice(rows.indexOf(row), 1); card.remove(); addButton.focus(); },
+        }, icon('trash')),
+      ]),
+      el('div', { class: 'field__row' }, [field(t('plans.singleDate'), row.date), field(t('plans.singleTime'), row.time)]),
+    ]);
+    rows.push(row);
+    list.appendChild(card);
+    if (focus) row.date.focus();
+  };
+  const addButton = el('button', { class: 'btn btn--soft btn--block mt-2', type: 'button', onclick: () => add(null, true) }, [icon('plus'), t('plans.singleAdd')]);
+  singles.filter((c) => c.date >= today).sort((a, b) => a.date.localeCompare(b.date)).forEach((c) => add(c));
+  const node = el('div', {}, [
+    sectionHead(t('plans.singles')),
+    el('div', { class: 'dim mb-3', style: { fontSize: '.76rem' }, text: t('plans.singlesHint') }),
+    list, addButton,
+  ]);
+  const read = (weekly) => {
+    const out = [];
+    for (const { c, type, date, time } of rows) {
+      const taken = [...weekly, ...out].some((x) => x.type === type && commitmentActiveOn(x, date.value));
+      const wrong = !date.value ? t('plans.singleNoDate')
+        : date.value < today || date.value > lastDay ? t('plans.singleOutside', { from: fmtDate(today), to: fmtDate(lastDay) })
+          : races.has(date.value) ? t('plans.singleRace') : taken ? t('plans.singleTwice') : null;
+      if (wrong) { fieldError(date, wrong); return null; }
+      const same = c && c.type === type;
+      out.push(mkCommit(type, isoDow(date.value), {
+        ...(same ? c : { id: c && c.id, ...(type === 'cross_football' ? newTraining() : {}) }), date: date.value, time: time.value,
+      }));
+    }
+    return [...over, ...out.sort((a, b) => a.date.localeCompare(b.date))];
+  };
+  return { node, read };
+}
+
+/** Editor for fixed appointments: football training days, games every Sunday, and single appointments with a
+    date. When the weekly ones change, saving recalculates the plan from today (it fits around the fixed
+    appointments); when only single ones change, only the weeks they affect are planned again. */
 export function openCommitmentsEditor(plan, event) {
   if (refuseNewer(plan)) return;   // saving recalculates the plan
-  const current = planCommitments(plan).map((c) => ({ ...c }));
+  const stored = planCommitments(plan);
+  const current = stored.filter((c) => !isSingle(c));
   const footballDays = new Set(current.filter((c) => c.type === 'cross_football').map((c) => c.dow));
   let footballDur = (current.find((c) => c.type === 'cross_football') || {}).durationMin || 90;
   let footballIntensity = (current.find((c) => c.type === 'cross_football') || {}).intensity || 'normal';
@@ -621,7 +685,7 @@ export function openCommitmentsEditor(plan, event) {
   let matchFrom = matchC ? (matchC.fromDate || '') : '';
   let matchDur = matchC ? matchC.durationMin : 120;
 
-  const dayRow = el('div', { class: 'row', style: { gap: '6px', flexWrap: 'wrap' } });
+  const dayRow = el('div', { class: 'row mb-3', style: { gap: '6px', flexWrap: 'wrap' } });
   for (const d of weekDows()) {   // in the order of the person's week; the values stay ISO (Mon = 1)
     const chip = el('button', {
       class: `chip ${footballDays.has(d) ? 'chip--accent' : ''}`, type: 'button',
@@ -654,6 +718,7 @@ export function openCommitmentsEditor(plan, event) {
     matchOn ? 'on' : 'off',
     (v) => { matchOn = v === 'on'; matchBox.hidden = !matchOn; },
   );
+  const singles = singlesEditor(plan, event, stored.filter(isSingle), () => ({ durationMin: footballDur, intensity: footballIntensity }));
 
   const body = el('div', {}, [
     el('div', { class: 'muted mb-3', style: { fontSize: '.84rem' }, text: t('plans.commitEditorIntro') }),
@@ -665,14 +730,22 @@ export function openCommitmentsEditor(plan, event) {
     sectionHead(t('plans.footballMatches')),
     field(t('plans.planMatches'), matchToggle),
     matchBox,
+    singles.node,
   ]);
 
   const footer = el('button', { class: 'btn btn--primary btn--block', onclick: async () => {
-    const commitments = [];
-    [...footballDays].sort((a, b) => a - b).forEach((d) => commitments.push(mkCommit('cross_football', d, { durationMin: footballDur, intensity: footballIntensity })));
-    if (matchOn) commitments.push(mkCommit('match', matchDow, { fromDate: matchFrom || null, durationMin: matchDur }));
+    // A weekly commitment that stays keeps its id: a session of it moved by hand is recognised again.
+    const idOf = (type, dow) => (current.find((c) => c.type === type && c.dow === dow) || {}).id;
+    const weekly = [];
+    [...footballDays].sort((a, b) => a - b).forEach((d) => weekly.push(mkCommit('cross_football', d, { id: idOf('cross_football', d), durationMin: footballDur, intensity: footballIntensity })));
+    if (matchOn) weekly.push(mkCommit('match', matchDow, { id: idOf('match', matchDow), fromDate: matchFrom || null, durationMin: matchDur }));
+    const key = (list) => JSON.stringify(list.map((c) => [c.type, c.dow, c.durationMin, c.intensity || null, c.fromDate || null]).sort());
+    const sameWeekly = key(weekly) === key(current);
+    const list = singles.read(sameWeekly ? current : weekly);
+    if (!list) return;   // the field that is wrong is marked
+    const changed = JSON.stringify(list) !== JSON.stringify(stored.filter(isSingle));
     closeSheet();
-    await saveCommitments(plan, event, commitments);
+    saveCommitments(plan, event, [...(sameWeekly ? current : weekly), ...list], sameWeekly && changed);
   } }, [icon('check'), t('plans.applyAndCalc')]);
 
   openSheet({ title: t('plans.fixedCommitments'), body, footer });
@@ -714,16 +787,22 @@ function commitmentsCard(plan, event) {
   ]);
 }
 
-/** Save fixed appointments and recalculate the plan from today. Past and
-    completed sessions are retained. */
-async function saveCommitments(plan, event, commitments) {
-  updatePlanFromToday(store.find('plans', plan.id) || plan, event, { commitments });
-  toast(t('plans.commitsSaved'), 'good');
+/** Save fixed appointments and recalculate the plan from today. Past and completed sessions are retained.
+    `onlySingles`: only single appointments changed – a plan of the current logic is adjusted in the weeks they
+    affect (appointments.js), an older one is recalculated as a whole. */
+function saveCommitments(plan, event, commitments, onlySingles = false) {
+  const now = store.find('plans', plan.id) || plan;
+  if (onlySingles && now.gen === PLAN_GEN) {
+    toast(tp('plans.weeksAdjusted', saveAppointments(now.id, event, commitments)), 'good', 4000);
+  } else {
+    updatePlanFromToday(now, event, { commitments });
+    toast(t('plans.commitsSaved'), 'good');
+  }
   goOrRefresh(`#/plan/${event.id}`);
 }
 
 function planUnitRow(u) {
-  const meta = [];
+  const meta = u.time ? [u.time] : [];
   const dur = u.targetDurationMin ?? u.dur ?? null;   // Programmes from older versions: `dur`
   if (u.targetDistanceKm) meta.push(fmtKmAuto(u.targetDistanceKm));
   if (dur && !u.targetDistanceKm) meta.push(`${dur} min`);

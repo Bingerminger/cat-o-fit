@@ -22,6 +22,7 @@ import { addDays, isoDow } from './ui.js';
 import { pacesFromVdot } from './vdot.js';
 import { hrZonesFrom, zoneName } from './hrzones.js';
 import { encodePolyline, simplifyRoute, ascentOf, haversineSum } from './gpx.js';
+import { defaultCommitments, mkCommit } from './commitments.js';
 import { t, tList } from './i18n.js';
 
 const TITLE = {
@@ -346,6 +347,18 @@ export function completeDemoUnits(units = [], sessions = [], today, eventId = nu
   const last = longs.sort((a, b) => a.date.localeCompare(b.date))[longs.length - 1];
   if (last) out[out.indexOf(last)] = { ...last, ...demoRoute(Number(last.distanceKm)) };
   return { units: us, sessions: out };
+}
+
+/**
+ * Fixed commitments of the demo plan: football Mon/Wed every week and three matches on changing days and at changing
+ * times (single appointments, since 4.4): the Sunday a week after the C race, the Saturday after the B race and the
+ * Sunday a week later – never next to a race.
+ */
+export function demoCommitments(events) {
+  const after = (priority, days) => addDays(events.find((e) => e.priority === priority).date, days);   // C: a Saturday, B: a Sunday
+  return [...defaultCommitments(), ...[[after('C', 8), '14:00'], [after('B', 6), '15:30'], [after('B', 14), '11:00']].map(([date, time], i) => {
+    return mkCommit('match', isoDow(date), { id: `demo-match${i + 1}`, date, time });
+  })];
 }
 
 /** Builds the complete demo set relative to today's date. */

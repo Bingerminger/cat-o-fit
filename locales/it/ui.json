@@ -526,7 +526,7 @@
       "short": "Calcio"
     },
     "match": {
-      "label": "Partita amichevole",
+      "label": "Partita",
       "short": "Partita"
     },
     "camp": {
@@ -1621,17 +1621,39 @@
     "matchesFrom": "Partite dal (data)",
     "matchDuration": "Durata per partita (min)",
     "sundays": "Domeniche",
-    "commitEditorIntro": "Gli impegni fissi (per esempio gli allenamenti di squadra) sono bloccati nel piano – il piano di allenamento li aggira. Quando salvi, il piano viene ricalcolato da oggi; il passato resta com’è.",
+    "commitEditorIntro": "Gli impegni fissi (per esempio gli allenamenti di squadra) sono bloccati nel piano – il piano di allenamento li aggira. Se cambiano quelli settimanali, quando salvi il piano viene ricalcolato da oggi; il passato resta com’è.",
     "weekdays": "Giorni della settimana",
     "durationMin": "Durata (min)",
     "intensity": "Intensità",
     "footballIntensityHint": "Il calcio è particolarmente impegnativo – l’intensità stabilisce quanto la sessione conta per carico e forma e se il coach suggerisce un giorno dopo più leggero.",
     "footballMatches": "Partite di calcio",
-    "planMatches": "Pianifica partite",
+    "planMatches": "Partite ogni settimana",
+    "singles": "Impegni singoli",
+    "singlesHint": "Per partite e allenamenti che non cadono ogni settimana nello stesso giorno. Se uno viene spostato, cambia la data qui o nel calendario. Vengono ripianificate solo le settimane interessate.",
+    "singleAdd": "Aggiungi impegno",
+    "singleType": "Tipo",
+    "singleDate": "Data",
+    "singleTime": "Ora (facoltativa)",
+    "singleRemove": "Rimuovi impegno",
+    "singleNoDate": "Scegli una data.",
+    "singleOutside": "La data è fuori dal piano. Puoi scegliere dal {from} al {to}.",
+    "singleTwice": "Questo impegno c’è già in quel giorno.",
+    "singleRace": "In quel giorno il piano prevede già una gara.",
     "applyAndCalc": "Applica e calcola il piano",
     "triagePriority": "Quando le sessioni si sovrappongono, l’app dà la priorità così: impegni fissi → corse chiave (obiettivo di tempo) → forza → volume facile.",
     "adjust": "Modifica",
     "commitsSaved": "Impegni fissi salvati",
+    "weeksAdjusted": {
+      "one": "Impegni salvati, {count} settimana adattata",
+      "other": "Impegni salvati, {count} settimane adattate"
+    },
+    "adjustTitle": "Adattare il piano?",
+    "adjustText": {
+      "one": "L’impegno è cambiato. {count} settimana del piano si adatterebbe, tutto il resto rimane.",
+      "other": "L’impegno è cambiato. {count} settimane del piano si adatterebbero, tutto il resto rimane."
+    },
+    "adjustNow": "Adatta il piano",
+    "adjustKeep": "Lascia così",
     "regenProgramTitle": "Ricalcolare il piano settimanale da oggi?",
     "regenProgramText": "Le sessioni da oggi in poi vengono create di nuovo. Quelle passate, completate e saltate restano come sono.",
     "recalc": "Ricalcola",
@@ -1683,7 +1705,11 @@
     "summaryFootball": "Calcio {days}",
     "summaryFootballIntensity": "Calcio {days} ({intensity})",
     "summaryMatches": "Partite {day}",
-    "summaryMatchesFrom": "Partite {day} dal {dd}/{mm}"
+    "summaryMatchesFrom": "Partite {day} dal {dd}/{mm}",
+    "summarySingle": {
+      "one": "{count} impegno singolo il {date}",
+      "other": "{count} impegni singoli, il prossimo il {date}"
+    }
   },
   "rolling": {
     "reasonAcwr": "Gli ultimi 7 giorni sono stati chiaramente più duri del previsto e della tua media delle settimane precedenti (rapporto {ratio}).",

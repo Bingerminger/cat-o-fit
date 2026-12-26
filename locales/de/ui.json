@@ -526,7 +526,7 @@
       "short": "Ball"
     },
     "match": {
-      "label": "Testspiel",
+      "label": "Spiel",
       "short": "Spiel"
     },
     "camp": {
@@ -1621,17 +1621,39 @@
     "matchesFrom": "Spiele ab (Datum)",
     "matchDuration": "Dauer je Spiel (min)",
     "sundays": "Sonntags",
-    "commitEditorIntro": "Feste Termine (z. B. Vereinstraining) werden fix eingeplant – der Trainingsplan legt sich darum herum. Beim Speichern wird der Plan ab heute neu berechnet; Vergangenes bleibt unverändert.",
+    "commitEditorIntro": "Feste Termine (z. B. Vereinstraining) werden fix eingeplant – der Trainingsplan legt sich darum herum. Ändern sich die wöchentlichen Termine, wird der Plan beim Speichern ab heute neu berechnet; Vergangenes bleibt unverändert.",
     "weekdays": "Wochentage",
     "durationMin": "Dauer (min)",
     "intensity": "Intensität",
     "footballIntensityHint": "Fußball ist besonders fordernd – die Intensität steuert, wie stark der Termin in Belastung & Form zählt und ob der Coach den Folgetag lockerer vorschlägt.",
     "footballMatches": "Fußballspiele",
-    "planMatches": "Spiele einplanen",
+    "planMatches": "Spiele jede Woche",
+    "singles": "Einzelne Termine",
+    "singlesHint": "Für Spiele und Trainings, die nicht jede Woche am selben Tag liegen. Wird ein Termin verlegt, ändere hier oder im Kalender das Datum. Nur die betroffenen Wochen werden neu geplant.",
+    "singleAdd": "Termin hinzufügen",
+    "singleType": "Art",
+    "singleDate": "Datum",
+    "singleTime": "Uhrzeit (optional)",
+    "singleRemove": "Termin entfernen",
+    "singleNoDate": "Bitte ein Datum wählen.",
+    "singleOutside": "Das Datum liegt außerhalb des Plans. Möglich ist {from} bis {to}.",
+    "singleTwice": "Diesen Termin gibt es an dem Tag schon.",
+    "singleRace": "An diesem Tag steht schon ein Rennen im Plan.",
     "applyAndCalc": "Übernehmen & Plan berechnen",
     "triagePriority": "Bei Kollisionen priorisiert die App so: feste Termine → Schlüssel-Laufeinheiten (Zeitziel) → Kraft → lockerer Umfang.",
     "adjust": "Anpassen",
     "commitsSaved": "Feste Termine übernommen",
+    "weeksAdjusted": {
+      "one": "Termine übernommen, {count} Woche angepasst",
+      "other": "Termine übernommen, {count} Wochen angepasst"
+    },
+    "adjustTitle": "Plan anpassen?",
+    "adjustText": {
+      "one": "Der Termin ist geändert. {count} Woche im Plan würde sich danach richten, alles andere bleibt.",
+      "other": "Der Termin ist geändert. {count} Wochen im Plan würden sich danach richten, alles andere bleibt."
+    },
+    "adjustNow": "Plan anpassen",
+    "adjustKeep": "So lassen",
     "regenProgramTitle": "Wochenplan ab heute neu berechnen?",
     "regenProgramText": "Die Einheiten ab heute werden neu erzeugt. Vergangene, erledigte und verpasste Einheiten bleiben unverändert.",
     "recalc": "Neu berechnen",
@@ -1683,7 +1705,11 @@
     "summaryFootball": "Fußball {days}",
     "summaryFootballIntensity": "Fußball {days} ({intensity})",
     "summaryMatches": "Spiele {day}",
-    "summaryMatchesFrom": "Spiele {day} ab {dd}.{mm}."
+    "summaryMatchesFrom": "Spiele {day} ab {dd}.{mm}.",
+    "summarySingle": {
+      "one": "{count} einzelner Termin am {date}",
+      "other": "{count} einzelne Termine, nächster am {date}"
+    }
   },
   "rolling": {
     "reasonAcwr": "Deine letzten 7 Tage waren deutlich fordernder als geplant und als dein Schnitt der Wochen davor (Verhältnis {ratio}).",

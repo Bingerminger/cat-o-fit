@@ -87,8 +87,9 @@ plan with the current plan logic – with your level and run days, **from today*
 unchanged: completed, missed (including the reason) and rescheduled ones. From today on, sessions
 you **added or moved yourself** stay as well (also those moved with “Make up”); a moved session takes
 the place of the one the plan would put in its week. Plans from earlier versions show a card “New plan
-logic available” for this; nothing changes unless you trigger it. Saving fixed commitments works the
-same way. “Recalculate this week” leaves everything before today untouched and replaces that week’s
+logic available” for this; nothing changes unless you trigger it. Saving changed weekly commitments works the
+same way; [single appointments](coach-and-load.md#fixed-commitments-football--matches) only change the weeks they
+affect. “Recalculate this week” leaves everything before today untouched and replaces that week’s
 moves – it says so before.
 
 **A season with several races.** The plan builds up to its **A race**. B and C races within its time span
@@ -358,7 +359,7 @@ Your plan belongs to you – adjust it whenever you like:
    Tempo), **target pace**, **HR zone**, **distance/duration**, the **interval structure** (rounds ×
    work/rest, which directly drives workout mode) and the description.
 2. With the **“+”** in the training plan you create a **brand-new session**. Besides the running and
-   strength types there are also **Practice match** (⚑) and **Training camp** (🔥) – ideal for
+   strength types there are also **Match** (⚑) and **Training camp** (🔥) – ideal for
    entering a match or an intense weekend. These count as **demanding** and feed into the load and
    recovery notices.
 3. In the edit dialog you can also **delete** a session.
