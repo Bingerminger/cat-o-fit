@@ -71,8 +71,8 @@
 }
 .cal-day.drag-over { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .cal-day__head {
-  display: flex; align-items: center; gap: var(--sp-3);
-  flex-wrap: wrap; row-gap: 4px;   /* narrow screens: count and "+" on the second line */
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap; row-gap: 4px;   /* narrow screens: count and "+" on the second line, together */
   padding: var(--sp-3) var(--sp-4);
   background: var(--surface-2);
   text-align: left;   /* also as a button (weeks of a plan) */
@@ -82,7 +82,8 @@
 .cal-day__head.is-today { background: var(--accent-soft); }
 .cal-day__dow { font-weight: 750; }
 .cal-day__date { color: var(--text-2); font-size: 0.84rem; }
-.cal-day__count { margin-left: auto; color: var(--text-3); font-size: 0.78rem; white-space: nowrap; }
+.cal-day__end { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+.cal-day__count { color: var(--text-3); font-size: 0.78rem; white-space: nowrap; }
 .cal-day__units { padding: var(--sp-2) var(--sp-4) var(--sp-3); display: flex; flex-direction: column; }
 .cal-unit {
   display: flex; align-items: center; gap: var(--sp-3);
@@ -113,7 +114,7 @@
 /* Free workouts (without a plan): dot with a light ring */
 .cal-dot--free { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px currentColor; color: var(--text-3); }
 /* "+ Log training" in the day header */
-.cal-day__add { width: 32px; height: 32px; flex: 0 0 auto; margin-left: -4px; }
+.cal-day__add { width: 32px; height: 32px; margin-right: -8px; }
 .cal-day__add svg { width: 16px; height: 16px; }
 .cal-unit--task { padding-left: 2px; }
 .cal-task__icon { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 26px; }

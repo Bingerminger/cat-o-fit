@@ -178,8 +178,8 @@ function drawWeek(view) {
       el('span', { class: 'cal-day__date', text: fmtDayMonth(date) }),
       cycleDayTag(date),
       weatherDay(date),
-      el('span', { class: 'cal-day__count', text: counts.join(' · ') }),
-      date <= today ? el('button', { class: 'icon-btn cal-day__add', 'aria-label': t('calendar.logOnDay', { weekday: fmtWeekday(date, true) }), title: t('calendar.logActivity'), onclick: () => openActivitySheet({ date }) }, icon('plus')) : null,
+      el('span', { class: 'cal-day__end' }, [el('span', { class: 'cal-day__count', text: counts.join(' · ') }),
+        date <= today ? el('button', { class: 'icon-btn cal-day__add', 'aria-label': t('calendar.logOnDay', { weekday: fmtWeekday(date, true) }), title: t('calendar.logActivity'), onclick: () => openActivitySheet({ date }) }, icon('plus')) : null]),
     ]));
 
     if (!runUnits.length && !termine.length && !free.length) {
