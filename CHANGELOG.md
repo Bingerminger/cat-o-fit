@@ -54,6 +54,9 @@ the volume really falls.
 - **A fixed commitment moved in the calendar stays moved, and no longer costs a run.** After “Recalculate from today” a
   football training moved to another day stood in the plan twice, on the old day and on the new one, and an easy run or a
   tempo session of that week disappeared.
+- **Changing your commitments in the middle of a week no longer adds sessions to what you have done.** After a long run
+  on Saturday, a plan recalculated on Sunday could ask for the next one the same day, and a week could end up with a run
+  or a strength session too many. What is done in the current week now counts.
 - **Weeks full of fixed commitments no longer lose sessions that would have fitted.** The long run dropped out when the
   only day left for it was the day of the tempo session (demanding commitments on Wednesday, Friday and Sunday, for
   example); it now takes that day. With three run days, a run dropped out although a day with nothing but mobility was

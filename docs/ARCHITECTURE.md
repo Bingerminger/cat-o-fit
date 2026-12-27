@@ -275,7 +275,8 @@ library. English is the source language; the other catalogs follow its keys.
   sport and running days, volume model `volumeConfig`/`weekVolumes`, units `buildWeekUnits`,
   race week by day distance, readiness check `planReadiness`). `plans.js` connects store,
   training history and paces: `createPlanForEvent(event, { level, daysPerWeek, commitments })` and
-  `updatePlanFromToday` (new from today, the past unchanged via `planflow.mergeFromDate`). The
+  `updatePlanFromToday` (new from today, the past unchanged via `planflow.mergeFromDate`, which also
+  counts what is done in the current week). The
   paces come from `vdot.planPaces` (target time + form) and are stored per plan in `plan.paces`; every
   running unit carries its zone key `paceKey`. `plan.gen` marks the generator version; a plan from a
   newer app is never recalculated here (`planTooNew`, since 4.3).

@@ -31,7 +31,8 @@
    - B  side races (B/C, since 4.2): one race session each, a B race with shakeout and a free day
         before, nothing demanding the day before or in the recovery days after, a C race instead of
         the week's quality session, no strength in the short taper; weeks around them keep W, and
-        the other weeks keep V.
+        the other weeks keep V;
+   - N  new commitments mid-week: nothing on top of what is done.
    Every violation is counted; the message lists the first ones. */
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -42,7 +43,7 @@ import {
 import { mkCommit } from '../js/commitments.js';
 import { planPaces } from '../js/vdot.js';
 import { volumeCaveat } from '../js/suggestions.js';
-import { isHard } from '../js/planflow.js';
+import { isHard, mergeFromDate } from '../js/planflow.js';
 import { addDays, diffDays, isoDow } from '../js/ui.js';
 import { setUnits, METRIC } from '../js/units.js';
 
@@ -448,6 +449,31 @@ test('PLAN-F: what the plan cannot fit is named with its reason – all of it, a
     if (blamed) bad.push(`${key}/${level}/${days}d/hist ${hist.weekKm || 0} without commitments, ${blamed.date}: ${blamed.description.slice(0, 60)}`);
   }
   report('what does not fit', bad);
+});
+
+/* ---------------- N: new commitments in the middle of a week ---------------- */
+test('PLAN-N: changing the commitments mid-week never adds a second long run, quality or strength session to what is done', () => {
+  const bad = [];
+  const CLUB = [[], [fb(2), fb(4)], [fb(1), fb(3)], [fb(1), fb(3), fb(5)], [fb(3), fb(5)], [fb(2), fb(4), match(7)], [fb(1), fb(3), match(6)]];
+  const w = 10;
+  for (const days of [3, 4, 5]) {
+    const plans = CLUB.map((commitments) => {
+      const { plan, event } = makePlan({ key: 'hm', level: 'fortgeschritten', days, hist: { weekKm: 30, longKm: 14 }, weeks: 16, commitments });
+      return { start: plan.startDate, units: generatePlanUnits({ ...plan, strengthDays: 2 }, event, {}).filter((u) => u.week === w) };
+    });
+    plans.forEach((from, a) => plans.forEach((to, b) => {
+      for (let i = 1; i < 7; i++) {
+        const today = addDays(from.start, (w - 1) * 7 + i);
+        const week = mergeFromDate(from.units.map((u) => (u.date < today ? { ...u, status: 'erledigt' } : u)), to.units, today).filter((u) => !u.fixed);
+        const done = week.filter((u) => u.status === 'erledigt'), due = to.units.filter((u) => !u.fixed);
+        const n = (list, types) => list.filter((u) => types.includes(u.type)).length;
+        const tag = `${days}d, commitments ${a} → ${b} on day ${i + 1}`;
+        for (const types of [['long'], ['tempo', 'interval'], ['strength']]) if (n(week, types) > Math.max(n(due, types), n(done, types))) bad.push(`${tag}: ${n(week, types)}× ${types[0]}`);
+        if (n(week, [...RUN]) > Math.max(days, n(done, [...RUN]))) bad.push(`${tag}: ${n(week, [...RUN])} runs, ${days} chosen`);
+      }
+    }));
+  }
+  report('new commitments mid-week', bad);
 });
 
 /* ---------------- S: strength that follows the plan phase ---------------- */

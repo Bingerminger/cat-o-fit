@@ -100,13 +100,34 @@ export function mergeRegeneratedWeek(existing = [], fresh = []) {
   return [...kept, ...added];
 }
 
+/** What a session is in its week: the long run, the quality session (or the easy run in its place), an easy run, strength. */
+function weekRole(u) {
+  if (u.type === 'long' || u.type === 'strength') return u.type;
+  if (['tempo', 'interval'].includes(u.type) || u.downgradedFrom === 'quality') return 'quality';
+  return ['easy', 'recovery', 'run', 'walk'].includes(u.type) ? 'easy' : null;
+}
+
+/** The freshly planned sessions of a week that is under way, less what the person has already done in it: when the
+    days of a week change after half of it (new fixed commitments), the long run done on Saturday must not be planned
+    once more for Sunday. `fresh`: the new plan's sessions, whole weeks; `added`: those still to come. */
+function withoutDone(added, fresh, done) {
+  const drop = new Set();
+  const count = (list, week, role) => list.filter((u) => u.week === week && !u.fixed && weekRole(u) === role).length;
+  for (const week of new Set(done.map((u) => u.week))) for (const role of ['long', 'quality', 'easy', 'strength']) {
+    const due = Math.max(0, count(fresh, week, role) - count(done, week, role));
+    const open = added.filter((u) => u.week === week && !u.fixed && weekRole(u) === role).sort((a, b) => a.date.localeCompare(b.date));
+    open.slice(0, Math.max(0, open.length - due)).forEach((u) => drop.add(u));   // the earliest: it follows what was done
+  }
+  return drop.size ? added.filter((u) => !drop.has(u)) : added;
+}
+
 /**
  * Regenerate from a cut-off date (usually today): everything BEFORE `fromDate` stays
  * exactly as it is – done, missed (with reason), moved, manually
  * created. From the cut-off date on, the weekly rule of `mergeRegeneratedWeek` applies,
  * and sessions already marked as missed stay there too. Previously,
  * regenerating also rebuilt the past: reasons for absence were lost and
- * past days suddenly became overdue.
+ * past days suddenly became overdue. What is done in the current week counts for it (since 4.4, withoutDone).
  */
 export function mergeFromDate(existing = [], fresh = [], fromDate, { keepOwn = true } = {}) {
   const past = existing.filter((u) => u.date < fromDate);
@@ -120,6 +141,7 @@ export function mergeFromDate(existing = [], fresh = [], fromDate, { keepOwn = t
   const tagged = existing.some((u) => u && u.phase);
   const own = keepOwn ? current.filter((u) => !kept.includes(u) && isOpen(u) && isOwnSession(u, tagged)) : [];
   let added = fresh.filter((u) => u.date >= fromDate && !keptDates.has(u.date));
+  added = withoutDone(added, fresh, existing.filter((u) => u.status === 'erledigt' && !u.fixed && u.week != null && !isAddedSession(u, tagged)));
   for (const m of own.filter((u) => !isAddedSession(u, tagged))) {
     if (m.fixed) {
       // A fixed appointment moved to another day stands for its copy on the day it came from – never for a run

@@ -85,7 +85,8 @@ jederzeit anpassbar.
 der aktuellen Planlogik neu – mit Niveau und Lauftagen, **ab heute**. Vergangene Einheiten bleiben
 unverändert: erledigte, verpasste (samt Grund) und verschobene. Ab heute bleiben außerdem Einheiten,
 die du **selbst angelegt oder verschoben** hast (auch über „Nachholen“); eine verschobene Einheit nimmt
-den Platz der Einheit ein, die der Plan in ihre Woche legen würde. Pläne aus früheren Versionen zeigen
+den Platz der Einheit ein, die der Plan in ihre Woche legen würde. Was du in der laufenden Woche schon erledigt hast,
+zählt mit: Nach dem Long Run am Samstag kommt am Sonntag kein zweiter. Pläne aus früheren Versionen zeigen
 dafür eine Karte „Neue Planlogik verfügbar“; geändert wird nur, wenn du es auslöst. Das Speichern
 geänderter wöchentlicher Termine wirkt genauso; [einzelne Termine](coach-and-load.md#feste-termine-fußball--spiele)
 ändern nur die Wochen, die davon betroffen sind. „Diese Woche neu berechnen“ rührt nichts vor heute an und ersetzt die

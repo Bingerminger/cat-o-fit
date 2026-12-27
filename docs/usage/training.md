@@ -86,7 +86,8 @@ adjusted at any time.
 plan with the current plan logic – with your level and run days, **from today**. Past sessions stay
 unchanged: completed, missed (including the reason) and rescheduled ones. From today on, sessions
 you **added or moved yourself** stay as well (also those moved with “Make up”); a moved session takes
-the place of the one the plan would put in its week. Plans from earlier versions show a card “New plan
+the place of the one the plan would put in its week. What you have already done in the current week counts: after
+a long run on Saturday, the week gets no second one on Sunday. Plans from earlier versions show a card “New plan
 logic available” for this; nothing changes unless you trigger it. Saving changed weekly commitments works the
 same way; [single appointments](coach-and-load.md#fixed-commitments-football--matches) only change the weeks they
 affect. “Recalculate this week” leaves everything before today untouched and replaces that week’s

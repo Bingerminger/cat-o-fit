@@ -124,6 +124,22 @@ test('TRAIN-19: regenerating from today leaves the past untouched (missed, moved
   assert.ok(ids.includes('n4') && !ids.includes('e'), 'future is planned anew');
 });
 
+test('TRAIN-19c: what is done in the current week counts for it – no second long run on Sunday after the one on Saturday', () => {
+  const u = (id, day, type, extra = {}) => ({ id, date: addDays(T, day), type, status: 'geplant', phase: 'build', week: 5, ...extra });
+  const done = { status: 'erledigt' };
+  const existing = [u('d-tempo', -4, 'tempo', done), u('d-easy', -2, 'easy', done), u('d-long', -1, 'long', done), u('old', 0, 'recovery')];
+  const fresh = [u('n1', -3, 'easy'), u('n2', -1, 'recovery'), u('n-long', 0, 'long'), u('n-strides', 0, 'easy', { downgradedFrom: 'quality' }),
+    u('n-strength', 0, 'strength'), u('next-long', 7, 'long', { week: 6 })];
+  const ids = (list, plan = fresh) => mergeFromDate(list, plan, T).map((x) => x.id);
+  assert.deepEqual(ids(existing), ['d-tempo', 'd-easy', 'd-long', 'n-strength', 'next-long'], 'long run and quality are done, strength is not');
+  // Two easy runs are due, one is done: the other one stays. A missed session is not done.
+  assert.deepEqual(ids([u('d-easy', -2, 'easy', done), u('m-long', -1, 'long', { status: 'verpasst' })], [u('n1', -3, 'easy'), u('n-easy', 0, 'easy'), u('n-long', 0, 'long')]),
+    ['d-easy', 'm-long', 'n-easy', 'n-long']);
+  // A session the person added on top of the plan takes none away, and neither does a done football training.
+  assert.deepEqual(ids([u('extra', -1, 'long', { ...done, manual: true, phase: undefined }), u('gen', -3, 'easy'), u('club', -2, 'long', { ...done, fixed: true })], [u('n-long', 0, 'long')]),
+    ['gen', 'club', 'extra', 'n-long']);
+});
+
 test('TRAIN-19b: recalculating from today keeps the person\'s own sessions from today on (added, moved, made up)', () => {
   const g = (id, date, type, extra = {}) => ({ id, date, type, status: 'geplant', phase: 'build', week: 5, ...extra });
   const existing = [
