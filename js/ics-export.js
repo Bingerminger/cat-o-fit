@@ -6,21 +6,29 @@
 
 import { icsUrl, icsToken } from './api-client.js';
 import * as store from './storage.js';
-import { el, icon, iconSvg, openSheet, closeSheet, toast, localizeUnits, todayStr, fmtDateLong } from './ui.js';
+import { el, icon, iconSvg, openSheet, closeSheet, confirmDialog, toast, localizeUnits, todayStr, fmtDateLong } from './ui.js';
 
 import { t } from './i18n.js';
 
 // Calendar links open outside the app (Safari/Calendar, without a session cookie) and
-// therefore carry the person's calendar key (since v3.20.0). Fetch once per session.
+// therefore carry the person's calendar key (since v3.20.0). Asked for every time, because it can have been
+// renewed on another device (v4.4); without an answer the last known one of this session.
 const tokens = new Map();
 async function tokenFor(user) {
   if (!user) return null;
-  if (!tokens.has(user)) {
-    const token = await icsToken(user);
-    if (!token) return null;
-    tokens.set(user, token);
-  }
-  return tokens.get(user);
+  const token = await icsToken(user);
+  if (token) tokens.set(user, token);
+  return tokens.get(user) ?? null;
+}
+
+/** A new key for the person's calendar links: whoever has an old link no longer sees the plan (v4.4 – with a
+    sign-in in front of the app, the key is what protects the link). `reopen` shows the new links. */
+async function renewLinks(user, reopen) {
+  const yes = await confirmDialog({ title: t('icsExport.renewQ'), message: t('icsExport.renewText'), confirmLabel: t('icsExport.renew'), danger: true });
+  const token = yes ? await icsToken(user, { rotate: true }) : null;
+  if (token) tokens.set(user, token);
+  if (yes) toast(token ? t('icsExport.renewed') : t('icsExport.needsServer'), token ? 'good' : 'bad', 5000);
+  reopen();
 }
 
 function optionRow(title, sub, url) {
@@ -58,6 +66,7 @@ export async function openIcsSheet({ scope = 'event', id, event = null, unit = n
   if (unit) list.appendChild(optionRow(t('icsExport.thisSession'), t('icsExport.thisSessionSub', { title: localizeUnits(unit.title) }), icsUrl('session', unit.id, u, token)));
   let subscribe = null;
   let guide = null;
+  let renew = null;
   if (event) {
     const planUrl = icsUrl('event', event.id, u, token);
     list.appendChild(optionRow(t('icsExport.fullPlan'), t('icsExport.fullPlanSub'), planUrl));
@@ -66,6 +75,7 @@ export async function openIcsSheet({ scope = 'event', id, event = null, unit = n
     if (token) subscribe = el('button', { class: 'btn btn--soft btn--block mt-3', type: 'button', onclick: () => copySubscription(planUrl) }, [icon('link'), t('icsExport.copyLink')]);
     // The steps per calendar (iPhone, Mac, Google, Outlook, home network) are maintained only by the help.
     if (token) guide = el('button', { class: 'btn btn--ghost btn--block mt-2', type: 'button', onclick: () => import('./help.js').then((m) => m.openHelpArticle('kalender-abo')) }, [icon('info'), t('icsExport.howTo')]);
+    if (token) renew = el('button', { class: 'btn btn--ghost btn--block mt-2', type: 'button', onclick: () => renewLinks(u, () => openIcsSheet({ scope, id, event, unit })) }, [icon('refresh'), t('icsExport.renew')]);
   }
 
   const hint = el('div', { class: 'card card--flat mt-4' }, [
@@ -78,7 +88,7 @@ export async function openIcsSheet({ scope = 'event', id, event = null, unit = n
   const legacy = subscribe ? legacyLinkNote() : null;
   if (legacy) hint.appendChild(el('div', { class: 'muted mt-2', style: { fontSize: '0.84rem', fontWeight: '600' }, text: legacy }));
 
-  openSheet({ title: t('icsExport.title'), body: [list, subscribe, guide, hint].filter(Boolean) });
+  openSheet({ title: t('icsExport.title'), body: [list, subscribe, guide, hint, renew].filter(Boolean) });
 }
 
 /** Subscription link as a full address to the clipboard; without clipboard access, to copy by hand. */

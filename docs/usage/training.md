@@ -422,16 +422,20 @@ app’s calendar:
 > **Only reachable on your home network?** iCloud, Google and Outlook fetch subscriptions over the
 > internet – they cannot subscribe to a server they cannot reach. In that case set the subscription up
 > directly on the device: on the iPhone via iOS Settings → Apps → Calendar → Calendar Accounts → Add
-> Account → Other → “Add Subscribed Calendar”, on the Mac with “Location: On My Mac”. If a sign-in is
-> placed in front (Basic Auth), on the iPhone you enter the username and password there; Google and
-> Outlook cannot do that.
+> Account → Other → “Add Subscribed Calendar”, on the Mac with “Location: On My Mac”.
+>
+> **Is there a sign-in in front (Basic Auth)?** With the built-in sign-in of the Docker image the
+> subscription link gets through since v4.4, because it carries its own key. Any other reverse proxy needs
+> an exception, see [Installation](../operations/installation.md#running-outside-your-home-network);
+> without one you enter the username and password on the iPhone, Google and Outlook cannot do that.
 
 The link points to the server you copy it from and contains your **personal calendar key** – everyone
 gets their own. Anyone who knows it can read the appointments, so share it only with people who are
-allowed to see your plan. Calendars poll subscriptions on their own schedule; with Outlook a change
-can take over 24 hours, according to Microsoft. Links from versions before 3.20.0 (without a key)
-remain valid until 30 November 2026; after that, set the subscription up once more (the export
-dialog says so too).
+allowed to see your plan. If a link has got into the wrong hands, tap **“Renew subscription links”** in the
+same window (since v4.4): every old link stops working, and you set your own subscription up once more with
+the new one. Calendars poll subscriptions on their own schedule; with Outlook a change can take over
+24 hours, according to Microsoft. Links from versions before 3.20.0 (without a key) stopped working after
+30 November 2026; set the subscription up once more (the export dialog says so too).
 
 ### Share a plan as a file or PDF
 

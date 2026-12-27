@@ -14,8 +14,9 @@ monitoring, the Docker healthcheck) or by older app versions on devices. The fol
   `error` is English and only a fallback – the app translates the code (`server.<code>` in its
   language catalogs). Further values of an error (for example `retryAfter`, `left`, `action`,
   `area`) arrive as additional fields of the same response. Clients should therefore branch on the
-  HTTP status and `code`, not on the wording of `error`. One exception: `?action=ics` answers errors
-  as `text/plain` in the person's language (the link opens in a browser or calendar, not in the app).
+  HTTP status and `code`, not on the wording of `error`. One exception: `?action=ics` answers its
+  own errors as `text/plain`, in the instance's language until the key is checked, then in the person's
+  (the link opens in a browser or calendar, not in the app).
 
 ## For external programs
 

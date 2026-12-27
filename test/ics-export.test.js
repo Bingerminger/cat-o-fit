@@ -56,3 +56,50 @@ test('with a calendar key: subscription link, instructions from the help, no out
   assert.match(root.textContent, /Vom Web abonnieren/);
   assert.match(root.textContent, /Kalenderabonnement hinzufügen/);
 });
+
+test('renewing the links: only after the question, then the window shows links with the new key (4.4)', async () => {
+  // The server keeps one key per person; `rotate` replaces it (null: the server refuses).
+  let key = 'b'.repeat(48); let next = 'c'.repeat(48);
+  const rotations = [];
+  globalThis.fetch = async (url, init = {}) => {
+    let json = { ok: true };
+    if (String(url).includes('action=ics-token')) {
+      if (JSON.parse(init.body).rotate) { rotations.push(JSON.parse(init.body)); key = next; }
+      json = key ? { ok: true, token: key } : { ok: false, code: 'session', error: 'Please sign in.' };
+    }
+    return { ok: json.ok, status: json.ok ? 200 : 401, json: async () => json };
+  };
+  await store.login('u-1', '');
+  const links = () => root.querySelectorAll('a').map((a) => a.getAttribute('href')).filter((h) => h.includes('action=ics'));
+  const press = (text) => root.querySelectorAll('button').filter((b) => b.textContent.includes(text)).at(-1).click();
+  await openIcsSheet({ event: EVENT });
+  const before = links();
+  assert.equal(before.length, 2);
+
+  press('Abo-Links erneuern');
+  await wait(() => /funktionieren dann nicht mehr/.test(root.textContent));
+  assert.deepEqual(rotations, [], 'nothing happens before the answer');
+  press('Abbrechen');
+  await wait(() => links().length === 2);
+  assert.deepEqual([rotations, links()], [[], before], 'cancelled: the same links as before');
+
+  press('Abo-Links erneuern');
+  await wait(() => /funktionieren dann nicht mehr/.test(root.textContent));
+  press('Abo-Links erneuern');
+  await wait(() => links().some((h) => h.includes(next)));
+  assert.deepEqual(rotations, [{ user: 'u-1', rotate: true }]);
+  assert.ok(links().length === 2 && links().every((h) => h.endsWith(`&token=${next}`)), 'both links carry the new key');
+  assert.match(globalThis.document.body.textContent, /die alten Links gelten nicht mehr/);
+
+  next = null;
+  press('Abo-Links erneuern');
+  await wait(() => /funktionieren dann nicht mehr/.test(root.textContent));
+  press('Abo-Links erneuern');
+  await wait(() => rotations.length === 2 && links().length === 2);
+  assert.ok(links().every((h) => h.includes('c'.repeat(48))), 'refused: the links stay as they were');
+  assert.match(globalThis.document.body.textContent, /Verbindung zum Server/);
+
+  key = 'd'.repeat(48);
+  await openIcsSheet({ event: EVENT });
+  assert.ok(links().every((h) => h.includes(key)), 'renewed on another device: this one shows the new links too');
+});

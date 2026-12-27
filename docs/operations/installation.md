@@ -181,7 +181,7 @@ All optional (Docker; with Option 3 through the server configuration):
 |---|---|
 | `TZ` | Time zone, for example `Europe/Vienna` or `America/New_York`. Applies to PHP and to the times in the calendar files. Without it: `Europe/Berlin`. |
 | `CATOFIT_TZ` | Like `TZ`, but only for the calendar files and the calendar day of Health Connect values – it takes precedence if `TZ` means something else on the host. |
-| `CATOFIT_BASIC_AUTH=1` with `CATOFIT_AUTH_USER` and `CATOFIT_AUTH_PASSWORD` | Sign-in (basic auth) in front of the whole app. The health ingest endpoint (with its own key) and the health check stay reachable. |
+| `CATOFIT_BASIC_AUTH=1` with `CATOFIT_AUTH_USER` and `CATOFIT_AUTH_PASSWORD` | Sign-in (basic auth) in front of the whole app. The health ingest endpoint and calendar links (each with its own key) and the health check stay reachable. |
 | `CATOFIT_ALLOWED_HOSTS` | Comma-separated host names, for example `fit.example.org` – the API rejects requests to other names (protection against DNS rebinding). |
 
 On [Unraid](#unraid) and [CasaOS](#casaos) the same variables are fields in the template (the login
@@ -217,6 +217,13 @@ files; they are stored unencrypted (see [Privacy](privacy.md)).
   `?action=health-ingest` is protected by its own key and should be exempted from the sign-in – only for
   the path `/api/api.php`, not for every address with that query (the built-in basic auth does exactly
   that).
+- **Calendar links:** calendars such as Google and Outlook cannot sign in at all. `?action=ics` with the
+  person's calendar key (`&token=…`) shows that person's plan and races and nothing else, so it can be
+  exempted as well. The built-in basic auth does this since v4.4. In your own proxy, let a request
+  through only if all of this is true: the path is exactly `/api/api.php`, the method is GET or HEAD,
+  one parameter of the query is exactly `action=ics` (not merely text somewhere in it) and another is
+  `token=` followed by 48 characters from `0-9a-f`. If the proxy cannot check that precisely, leave the
+  exception out.
 
 ---
 

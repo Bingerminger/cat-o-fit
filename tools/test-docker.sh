@@ -83,6 +83,31 @@ req "$B/api/api.php?action=changes&area=sessions&user=u-1&since=0" -u "$USER_:$P
 req "$B/api/api.php?action=health-ingest&user=u-1" -X POST -H 'Content-Type: application/json' -H 'X-Catofit-Token: wrong' --data '{"data":{}}'
 printf '%s' "$BODY" | grep -q '^{' && ! printf '%s' "$BODY" | grep -q 'basic_auth'; check "the health intake itself is reached (its key decides)" $? "$STATUS"
 
+# Calendar links carry a personal key, calendars cannot sign in (v4.4): the key opens the calendar, and nothing else.
+KEY="$(printf '0123456789abcdef%.0s' 1 2 3)"
+NOKEY="$(printf 'f%.0s' $(seq 1 48))"
+LINK="action=ics&scope=race&id=e1&user=u-1"
+docker exec "$NAME-auth" sh -c "mkdir -p data/users/u-1 && printf %s $KEY > data/users/u-1/.ics-token && chown -R www-data:www-data data/users"
+req "$B/api/api.php?action=ops&area=events&user=u-1" -u "$USER_:$PASS" -X POST -H 'Content-Type: application/json' --data '{"ops":[{"op":"upsert","record":{"id":"e1","name":"Smoke Run","date":"2030-05-05"}}]}'
+[ "$STATUS" = 200 ]; check "calendar: a race for the test is stored" $? "$STATUS"
+is_cal() { printf '%s' "$BODY" | grep -q 'BEGIN:VCALENDAR'; }
+req "$B/api/api.php?$LINK&token=$KEY"; [ "$STATUS" = 200 ] && is_cal; check "calendar link with its key, without sign-in: the calendar" $? "$STATUS"
+req "$B/api/api.php?$LINK&token=$KEY" -I; [ "$STATUS" = 200 ]; check "… also when a calendar only asks for the headers" $? "$STATUS"
+req "$B/api/api.php?$LINK&token=$KEY" -u "$USER_:$PASS"; [ "$STATUS" = 200 ] && is_cal; check "… also with sign-in" $? "$STATUS"
+req "$B/api/api.php?$LINK&token=$NOKEY"; [ "$STATUS" = 403 ] && ! is_cal && ! grep -qi '^WWW-Authenticate' "$HEAD"; check "wrong key: 403, no calendar, no question for a password" $? "$STATUS"
+for q in "$LINK" "$LINK&token=" "$LINK&token=${KEY%?}" "$LINK&xtoken=$KEY" "xaction=ics&scope=race&id=e1&user=u-1&token=$KEY" "action=changes-all&user=u-1&since=events:0&token=$KEY" "action=changes-all&user=u-1&since=events:0&x=action=ics&token=$KEY"; do
+  req "$B/api/api.php?$q"; [ "$STATUS" = 401 ] && ! is_cal; check "?$(printf '%s' "$q" | sed "s/$KEY/KEY/"), without sign-in: 401" $? "$STATUS"
+done
+req "$B/api/api.php?$LINK" -u "$USER_:$PASS"; [ "$STATUS" = 403 ]; check "with sign-in, without a key: the calendar itself answers (403)" $? "$STATUS"
+req "$B/api/api.php?$LINK&token=$KEY" -X POST -H 'Content-Type: application/json' --data '{}'; [ "$STATUS" = 401 ]; check "the key only fetches: POST needs the sign-in" $? "$STATUS"
+for p in / /index.html /js/version.js /manifest.webmanifest /api/ics.php /api/storage.php /api/api.php/x /API/api.php /data/users/u-1/events.json; do
+  req "$B$p?$LINK&token=$KEY" --path-as-is; [ "$STATUS" = 401 ] || [ "$STATUS" = 403 ]; check "$p with the calendar link's query, without sign-in: not served" $? "$STATUS"
+done
+for q in 'action=changes-all&since=events:0' '%61ction=changes-all&since=events:0' 'action%5B%5D=changes-all' '+action=changes-all&since=events:0' 'user=u-2' "token=$NOKEY"; do
+  req "$B/api/api.php?$LINK&token=$KEY&$q"; [ "$STATUS" != 200 ] && ! is_cal && ! printf '%s' "$BODY" | grep -q '"changes"' && clean_body
+  check "calendar link plus a second value (${q%%=*}): rejected, no data" $? "$STATUS"
+done
+
 echo
 echo "docker: $pass ok, $fail failed"
 [ "$fail" = 0 ]

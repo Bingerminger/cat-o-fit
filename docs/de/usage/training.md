@@ -428,14 +428,21 @@ Kalender der App:
 > **Nur im Heimnetz erreichbar?** iCloud, Google und Outlook holen Abos über das Internet ab – einen
 > Server, den sie nicht erreichen, können sie nicht abonnieren. Leg das Abo dann direkt aufs Gerät: am
 > iPhone über iOS-Einstellungen → Apps → Kalender → Kalender-Accounts → Account hinzufügen → Andere →
-> „Kalenderabo hinzufügen“, am Mac mit „Ort: Auf meinem Mac“. Ist eine Anmeldung vorgeschaltet (Basic
-> Auth), trägst du am iPhone dort Benutzername und Passwort ein; Google und Outlook können das nicht.
+> „Kalenderabo hinzufügen“, am Mac mit „Ort: Auf meinem Mac“.
+>
+> **Ist eine Anmeldung vorgeschaltet (Basic Auth)?** Bei der eingebauten Anmeldung des Docker-Images
+> kommt der Abo-Link seit v4.4 durch, weil er seinen eigenen Schlüssel trägt. Bei einem anderen
+> Reverse-Proxy braucht es dort eine Ausnahme, siehe
+> [Installation](../operations/installation.md#betrieb-außerhalb-des-heimnetzes); ohne sie trägst du am
+> iPhone Benutzername und Passwort ein, Google und Outlook können das nicht.
 
 Der Link zeigt auf den Server, von dem du ihn kopierst, und enthält deinen **persönlichen
 Kalender-Schlüssel** – jede Person holt sich ihren eigenen. Wer ihn kennt, kann die Termine lesen; teile
-ihn also nur mit Menschen, die deinen Plan sehen dürfen. Kalender fragen Abos in ihrem eigenen Takt ab,
-bei Outlook kann eine Änderung laut Microsoft über 24 Stunden brauchen. Links aus Versionen vor 3.20.0
-(ohne Schlüssel) gelten noch bis 30.11.2026; danach das Abo einmal neu einrichten (das sagt auch der
+ihn also nur mit Menschen, die deinen Plan sehen dürfen. Ist ein Link in falsche Hände geraten, tippe im
+selben Fenster auf **„Abo-Links erneuern“** (seit v4.4): Alle alten Links gelten dann nicht mehr, und du
+richtest dein eigenes Abo mit dem neuen einmal neu ein. Kalender fragen Abos in ihrem eigenen Takt ab, bei
+Outlook kann eine Änderung laut Microsoft über 24 Stunden brauchen. Links aus Versionen vor 3.20.0 (ohne
+Schlüssel) gelten seit dem 30.11.2026 nicht mehr; richte das Abo dann einmal neu ein (das sagt auch der
 Export-Dialog).
 
 ### Plan als Datei oder PDF teilen

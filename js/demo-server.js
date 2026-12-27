@@ -171,6 +171,7 @@ export function createFakeServer() {
     }
     if (action === 'ics-token') {
       if (auth.session !== body.user && sessionRole() !== 'admin') return resp({ ok: false, error: 'Only an admin can create calendar links for other people.', code: 'admin' }, 403);
+      if (body.rotate) auth.icsTokens[body.user] = Array.from({ length: 48 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
       auth.icsTokens[body.user] ||= 'a'.repeat(48);
       return resp({ ok: true, token: auth.icsTokens[body.user] });
     }

@@ -3897,7 +3897,11 @@
     "legacyEnded": "Configurou uma assinatura de calendário antes da versão 3.20? Esses links sem chave deixaram de funcionar em {date} – o calendário não mostra mais nada novo. Copie de novo o link de assinatura acima e substitua a assinatura antiga por ele.",
     "legacyUntil": "Configurou uma assinatura de calendário antes da versão 3.20? Esses links sem chave só funcionam até {date}. Copie de novo o link de assinatura acima e substitua a assinatura antiga por ele.",
     "title": "Exportar para o calendário",
-    "linkCopied": "Link da assinatura copiado – adicione-o ao seu calendário como assinatura"
+    "linkCopied": "Link da assinatura copiado – adicione-o ao seu calendário como assinatura",
+    "renew": "Renovar os links de assinatura",
+    "renewQ": "Renovar os links de assinatura?",
+    "renewText": "Todos os links que você copiou ou compartilhou até agora deixam de funcionar, inclusive as suas próprias assinaturas. Depois, copie o novo link e configure-as de novo uma vez.",
+    "renewed": "Novo link de assinatura pronto – os antigos não funcionam mais"
   },
   "suggestions": {
     "basisEasy": "corridas leves de treino (VDOT {v}) – do lado cauteloso; uma prova ou um tempo run melhora a estimativa",

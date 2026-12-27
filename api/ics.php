@@ -31,16 +31,15 @@ require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/icstz.php';
 require_once __DIR__ . '/i18n.php';
 
-$scope = isset($_GET['scope']) ? (string) $_GET['scope'] : 'event';
-$id    = isset($_GET['id']) ? (string) $_GET['id'] : '';
-$user  = isset($_GET['user']) ? (string) $_GET['user'] : null;
-// Texts in the person's language (without a valid person: the instance default).
-$lang  = person_language($user !== null && is_valid_user($user) ? $user : null);
-// Distances and paces in the person's units (km or miles).
-$units = person_units($user !== null && is_valid_user($user) ? $user : null);
+$scope = query_param('scope') ?? 'event';
+$id    = query_param('id') ?? '';
+$user  = query_param('user');
+// Until the access is checked the texts are in the instance's language: a link can be opened without any
+// sign-in, and the answer to a wrong key must not tell anything about the person.
+$lang  = person_language(null);
 
 /** Plain-text error – the link opens in a browser or calendar, not in the app. */
-$icsError = static function (int $status, string $key) use ($lang): never {
+$icsError = static function (int $status, string $key) use (&$lang): never {
     http_response_code($status);
     header('Content-Type: text/plain; charset=utf-8');
     echo server_text($lang, $key);
@@ -60,7 +59,7 @@ if ($user === null || !is_valid_user($user)) {
 // admin person) is enough as well. Links without a key from older versions remain valid until
 // ICS_LEGACY_UNTIL; after that the appointment has to be exported from the app once more.
 const ICS_LEGACY_UNTIL = '2026-11-30';
-$token = isset($_GET['token']) ? (string) $_GET['token'] : '';
+$token = query_param('token') ?? '';
 if ($token !== '') {
     $stored = ics_token_read($user);
     if ($stored === null || !hash_equals($stored, $token)) {
@@ -74,6 +73,9 @@ if ($token !== '') {
     }
 }
 
+// From here on in the person's language, distances and paces in their units (km or miles).
+$lang   = person_language($user);
+$units  = person_units($user);
 $events = load_area('events', 'user', $user);
 $plans  = load_area('plans', 'user', $user);
 

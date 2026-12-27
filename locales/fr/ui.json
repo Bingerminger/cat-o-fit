@@ -3897,7 +3897,11 @@
     "legacyEnded": "Abonnement au calendrier créé avant la version 3.20 ? Ces liens sans clé ne fonctionnent plus depuis le {date} – le calendrier n’affiche alors plus rien de nouveau. Copie à nouveau le lien d’abonnement ci-dessus et remplace l’ancien abonnement.",
     "legacyUntil": "Abonnement au calendrier créé avant la version 3.20 ? Ces liens sans clé ne fonctionnent que jusqu’au {date}. Copie à nouveau le lien d’abonnement ci-dessus et remplace l’ancien abonnement.",
     "title": "Exporter vers le calendrier",
-    "linkCopied": "Lien d’abonnement copié – ajoute-le dans ton calendrier comme abonnement"
+    "linkCopied": "Lien d’abonnement copié – ajoute-le dans ton calendrier comme abonnement",
+    "renew": "Renouveler les liens d’abonnement",
+    "renewQ": "Renouveler les liens d’abonnement ?",
+    "renewText": "Tous les liens que tu as copiés ou transmis jusqu’ici cesseront de fonctionner, y compris tes propres abonnements. Copie ensuite le nouveau lien et reconfigure-les une fois.",
+    "renewed": "Nouveau lien d’abonnement prêt – les anciens ne fonctionnent plus"
   },
   "suggestions": {
     "basisEasy": "sorties d’entraînement faciles (VDOT {v}) – plutôt prudent ; une course ou une sortie tempo améliore l’estimation",

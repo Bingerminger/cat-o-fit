@@ -3897,7 +3897,11 @@
     "legacyEnded": "Kalender-Abo vor Version 3.20 eingerichtet? Solche Links ohne Schlüssel gelten seit {date} nicht mehr – der Kalender zeigt dann nichts Neues an. Kopiere den Abo-Link oben neu und ersetze damit das alte Abo.",
     "legacyUntil": "Kalender-Abo vor Version 3.20 eingerichtet? Solche Links ohne Schlüssel gelten nur bis {date}. Kopiere den Abo-Link oben neu und ersetze damit das alte Abo.",
     "title": "In Kalender exportieren",
-    "linkCopied": "Abo-Link kopiert – im Kalender als Abonnement hinzufügen"
+    "linkCopied": "Abo-Link kopiert – im Kalender als Abonnement hinzufügen",
+    "renew": "Abo-Links erneuern",
+    "renewQ": "Abo-Links erneuern?",
+    "renewText": "Alle Links, die du bisher kopiert oder weitergegeben hast, funktionieren dann nicht mehr, auch deine eigenen Abos. Kopiere danach den neuen Link und richte sie einmal neu ein.",
+    "renewed": "Neuer Abo-Link bereit – die alten Links gelten nicht mehr"
   },
   "suggestions": {
     "basisEasy": "lockeren Trainingsläufen (VDOT {v}) – eher zu vorsichtig, ein Wettkampf oder Tempolauf verbessert die Schätzung",

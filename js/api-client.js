@@ -223,11 +223,11 @@ export async function serverSetPin(user, pin, old = null) {
   try { return actionResult(await postAction('set-pin', old == null ? { user, pin } : { user, pin, old }), () => true); } catch { return null; }
 }
 
-/** Key for a member's calendar links (or null). */
-export async function icsToken(user) {
+/** Key for a member's calendar links (or null). `rotate`: a new one – every link with the old key stops working. */
+export async function icsToken(user, { rotate = false } = {}) {
   if (!online) return null;
   try {
-    const r = actionResult(await postAction('ics-token', { user }), (j) => typeof j.token === 'string');
+    const r = actionResult(await postAction('ics-token', rotate ? { user, rotate } : { user }), (j) => typeof j.token === 'string');
     return r && r.ok ? r.token : null;
   } catch { return null; }
 }

@@ -20,6 +20,12 @@ MIT licence they came with.
 - **The plan says what does not fit into the week, and why.** If fixed commitments leave fewer days than you chose runs
   or strength sessions, or no day for the long run, the key facts of the plan name it with the reason and the number of
   weeks concerned – instead of quietly planning less.
+- **Subscribed calendars work behind the sign-in of the Docker image.** Google and Outlook cannot enter a user name and
+  password, so with `CATOFIT_BASIC_AUTH` they never got to the plan. A calendar link with its personal key now gets
+  through – fetching the calendar only, everything else still needs the sign-in. The installation guide says which
+  exception your own reverse proxy needs.
+- **Renew subscription links.** “Export to calendar” can now replace your calendar key: every link you have passed on
+  stops working, and you set up your own subscription once more with the new one.
 
 ### Changed
 

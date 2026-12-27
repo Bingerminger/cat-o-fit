@@ -3897,7 +3897,11 @@
     "legacyEnded": "¿Configuraste una suscripción de calendario antes de la versión 3.20? Esos enlaces sin clave dejaron de funcionar el {date}: el calendario ya no muestra nada nuevo. Vuelve a copiar el enlace de suscripción de arriba y sustituye con él la suscripción antigua.",
     "legacyUntil": "¿Configuraste una suscripción de calendario antes de la versión 3.20? Esos enlaces sin clave solo funcionan hasta el {date}. Vuelve a copiar el enlace de suscripción de arriba y sustituye con él la suscripción antigua.",
     "title": "Exportar al calendario",
-    "linkCopied": "Enlace de suscripción copiado: añádelo en tu calendario como suscripción"
+    "linkCopied": "Enlace de suscripción copiado: añádelo en tu calendario como suscripción",
+    "renew": "Renovar los enlaces de suscripción",
+    "renewQ": "¿Renovar los enlaces de suscripción?",
+    "renewText": "Todos los enlaces que hayas copiado o compartido hasta ahora dejarán de funcionar, también tus propias suscripciones. Después, copia el enlace nuevo y vuelve a configurarlas una vez.",
+    "renewed": "Nuevo enlace de suscripción listo: los anteriores ya no funcionan"
   },
   "suggestions": {
     "basisEasy": "carreras suaves de entrenamiento (VDOT {v}): del lado prudente; una competición o una sesión de tempo mejoran la estimación",

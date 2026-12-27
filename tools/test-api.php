@@ -263,6 +263,13 @@ check('Calendar: a match starts at its time and lasts as planned', str_contains(
 http('POST', '?action=ops&area=plans&user=u-a', ['ops' => [['op' => 'delete', 'id' => 'p-ics']]], $admin);
 $r = http('POST', '?action=ics-token', ['user' => 'u-a'], $kid);
 check('Key of another person as a member → 403', $r['status'] === 403 || $r['status'] === 401, $r['json']);
+$r = http('POST', '?action=ics-token', ['user' => 'u-a', 'rotate' => true], $admin);
+$renewed = (string) ($r['json']['token'] ?? '');
+check('Renewed key: a different one', preg_match('/^[0-9a-f]{48}$/', $renewed) === 1 && $renewed !== $token, $r['json']);
+$r = http('GET', "?action=ics&scope=race&id=e1&user=u-a&token={$token}", null, $nobody);
+check('… the old link no longer works', $r['status'] === 403 && !str_contains($r['body'], 'VCALENDAR'), $r['status']);
+$r = http('GET', "?action=ics&scope=race&id=e1&user=u-a&token={$renewed}", null, $nobody);
+check('… the new one does', $r['status'] === 200 && str_contains($r['body'], 'BEGIN:VCALENDAR'), $r['status']);
 
 // --- Host list (DNS rebinding) ---
 $r = http('GET', '?action=ping', null, $nobody, ['Host: evil.example']);
@@ -506,6 +513,39 @@ $r = http('GET', '?action=health-ingest&action=changes-all&user=u-a&since=sessio
 check('sign-in active: health-ingest plus a second action → 400, no data', $r['status'] === 400 && !isset($r['json']['changes']), [$r['status'], $r['json']]);
 $r = http('POST', '?action=health-ingest&user=u-a', ['data' => []], $none, ['X-Catofit-Token: wrong']);
 check('sign-in active: the health intake itself is reached (its key decides)', in_array($r['status'], [400, 401, 403], true) && ($r['json']['code'] ?? '') !== 'basic_auth', [$r['status'], $r['json']]);
+// Calendar links carry a personal key, calendars cannot sign in (v4.4): the key opens the calendar, and nothing else.
+$link = '?action=ics&scope=race&id=e1&user=u-a';
+$lang = static function (string $code) use (&$base, $base1, $admin): void {   // u-a's language, set through the server without the sign-in
+    [$here, $base, $jar] = [$base, $base1, $admin];
+    http('POST', '?action=ops&area=profile&user=u-a', ['ops' => [['op' => 'upsert', 'record' => ['id' => 'profile', 'settings' => ['language' => $code]]]]], $jar);
+    $base = $here;
+};
+$lang('fr');
+$key = trim((string) file_get_contents($tmp . '/data/users/u-a/.ics-token'));
+$r = http('GET', "{$link}&token={$key}", null, $none);
+check('sign-in active: a calendar link with its key → the calendar', $r['status'] === 200 && str_contains($r['body'], 'BEGIN:VCALENDAR'), [$r['status'], substr($r['body'], 0, 120)]);
+$wrong = http('GET', "{$link}&token=" . str_repeat('0', 48), null, $none);
+check('sign-in active: a wrong key → 403, no calendar', $wrong['status'] === 403 && !str_contains($wrong['body'], 'VCALENDAR'), [$wrong['status'], $wrong['body']]);
+$other = http('GET', '?action=ics&scope=race&id=e1&user=u-nobody&token=' . str_repeat('0', 48), null, $none);
+check('sign-in active: the answer to a wrong key does not say whether the person exists', $other['status'] === $wrong['status'] && $other['body'] === $wrong['body'], [$wrong['body'], $other['body']]);
+$r = http('GET', "{$link}&token={$key}", null, $none);
+check('sign-in active: … with the right key the calendar is in the person\'s language', str_contains($r['body'], "CATEGORIES:Course\r\n"), substr($r['body'], 0, 400));
+$lang('en');
+foreach (['' => 'without a key', '&token=' => 'with an empty key'] as $q => $what) {
+    $r = http('GET', $link . $q, null, $none);
+    check("sign-in active: a calendar link {$what} → 401", $r['status'] === 401 && ($r['json']['code'] ?? '') === 'basic_auth', [$r['status'], $r['body']]);
+    $cookie = $admin;
+    $r = http('GET', $link . $q, null, $cookie);
+    check("sign-in active: … {$what}, also with a session of the app → 401", $r['status'] === 401 && ($r['json']['code'] ?? '') === 'basic_auth', [$r['status'], $r['body']]);
+}
+foreach (['?action=changes-all&user=u-a&since=events:0', '?action=ICS&scope=race&id=e1&user=u-a', '?area=events&user=u-a', '?action=read&user=u-a'] as $q) {
+    $r = http('GET', "{$q}&token={$key}", null, $none);
+    check("sign-in active: the calendar key opens nothing else ({$q}) → 401", $r['status'] === 401 && ($r['json']['code'] ?? '') === 'basic_auth', [$r['status'], $r['body']]);
+}
+foreach (['&action=changes-all&since=events:0', '&%61ction=changes-all', '&user=u-k', '&token=' . str_repeat('0', 48), '&token[]=x', '&id=e2'] as $q) {
+    $r = http('GET', "{$link}&token={$key}{$q}", null, $none);
+    check("sign-in active: calendar link with a second value ({$q}) → 400, no data", $r['status'] === 400 && ($r['json']['code'] ?? '') === 'invalid_parameter' && !str_contains($r['body'], 'VCALENDAR'), [$r['status'], $r['body']]);
+}
 $base = $base1;
 proc_terminate($proc2); proc_close($proc2);
 

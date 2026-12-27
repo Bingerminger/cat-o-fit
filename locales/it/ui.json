@@ -3897,7 +3897,11 @@
     "legacyEnded": "Abbonamento al calendario creato prima della versione 3.20? Questi link senza chiave non valgono più dal {date} – il calendario non mostra più nulla di nuovo. Copia di nuovo il link di abbonamento qui sopra e sostituisci con esso il vecchio abbonamento.",
     "legacyUntil": "Abbonamento al calendario creato prima della versione 3.20? Questi link senza chiave valgono solo fino al {date}. Copia di nuovo il link di abbonamento qui sopra e sostituisci con esso il vecchio abbonamento.",
     "title": "Esporta nel calendario",
-    "linkCopied": "Link di iscrizione copiato – aggiungilo al tuo calendario come iscrizione"
+    "linkCopied": "Link di iscrizione copiato – aggiungilo al tuo calendario come iscrizione",
+    "renew": "Rinnova i link di iscrizione",
+    "renewQ": "Rinnovare i link di iscrizione?",
+    "renewText": "Tutti i link che hai copiato o condiviso finora smetteranno di funzionare, comprese le tue iscrizioni. Poi copia il nuovo link e configurale di nuovo una volta.",
+    "renewed": "Nuovo link di iscrizione pronto – quelli vecchi non funzionano più"
   },
   "suggestions": {
     "basisEasy": "corse di allenamento facili (VDOT {v}) – sul lato prudente; una gara o un allenamento di soglia migliora la stima",

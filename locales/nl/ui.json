@@ -3897,7 +3897,11 @@
     "legacyEnded": "Agenda-abonnement ingesteld vóór versie 3.20? Zulke links zonder sleutel werken sinds {date} niet meer – de agenda toont dan niets nieuws. Kopieer de abonnementslink hierboven opnieuw en vervang daarmee het oude abonnement.",
     "legacyUntil": "Agenda-abonnement ingesteld vóór versie 3.20? Zulke links zonder sleutel werken alleen tot {date}. Kopieer de abonnementslink hierboven opnieuw en vervang daarmee het oude abonnement.",
     "title": "Exporteren naar agenda",
-    "linkCopied": "Abonnementslink gekopieerd – voeg hem in je agenda toe als abonnement"
+    "linkCopied": "Abonnementslink gekopieerd – voeg hem in je agenda toe als abonnement",
+    "renew": "Abonnementslinks vernieuwen",
+    "renewQ": "Abonnementslinks vernieuwen?",
+    "renewText": "Alle links die je tot nu toe hebt gekopieerd of doorgegeven werken dan niet meer, ook je eigen abonnementen niet. Kopieer daarna de nieuwe link en stel ze eenmalig opnieuw in.",
+    "renewed": "Nieuwe abonnementslink klaar – de oude links werken niet meer"
   },
   "suggestions": {
     "basisEasy": "rustige looptrainingen (VDOT {v}) – aan de voorzichtige kant; een wedstrijd of tempoloop maakt de schatting beter",

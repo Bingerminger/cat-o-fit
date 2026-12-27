@@ -3897,7 +3897,11 @@
     "legacyEnded": "Set up a calendar subscription before version 3.20? Such links without a key stopped working on {date} – the calendar then shows nothing new. Copy the subscription link above again and replace the old subscription with it.",
     "legacyUntil": "Set up a calendar subscription before version 3.20? Such links without a key only work until {date}. Copy the subscription link above again and replace the old subscription with it.",
     "title": "Export to calendar",
-    "linkCopied": "Subscription link copied – add it in your calendar as a subscription"
+    "linkCopied": "Subscription link copied – add it in your calendar as a subscription",
+    "renew": "Renew subscription links",
+    "renewQ": "Renew the subscription links?",
+    "renewText": "Every link you have copied or passed on so far then stops working, your own subscriptions included. After that, copy the new link and set them up again once.",
+    "renewed": "New subscription link ready – the old links no longer work"
   },
   "suggestions": {
     "basisEasy": "easy training runs (VDOT {v}) – on the cautious side; a race or tempo run improves the estimate",

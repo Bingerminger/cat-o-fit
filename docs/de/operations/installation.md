@@ -180,7 +180,7 @@ Alle optional (Docker; bei Weg 3 über die Server-Konfiguration):
 |---|---|
 | `TZ` | Zeitzone, z. B. `Europe/Vienna` oder `America/New_York`. Gilt für PHP und für die Zeiten in den Kalender-Dateien. Ohne Angabe: `Europe/Berlin`. |
 | `CATOFIT_TZ` | wie `TZ`, nur für die Kalender-Dateien und den Kalendertag der Health-Connect-Werte – hat Vorrang, falls `TZ` auf dem Host etwas anderes bedeutet. |
-| `CATOFIT_BASIC_AUTH=1` mit `CATOFIT_AUTH_USER` und `CATOFIT_AUTH_PASSWORD` | Anmeldung (Basic Auth) vor der ganzen App. Der Health-Eingang (eigener Schlüssel) und der Healthcheck bleiben erreichbar. |
+| `CATOFIT_BASIC_AUTH=1` mit `CATOFIT_AUTH_USER` und `CATOFIT_AUTH_PASSWORD` | Anmeldung (Basic Auth) vor der ganzen App. Der Health-Eingang und Kalender-Links (jeweils mit eigenem Schlüssel) und der Healthcheck bleiben erreichbar. |
 | `CATOFIT_ALLOWED_HOSTS` | kommagetrennte Hostnamen, z. B. `fit.example.org` – Anfragen an andere Namen lehnt die API ab (Schutz vor DNS-Rebinding). |
 
 Bei [Unraid](#unraid) und [CasaOS](#casaos) sind dieselben Variablen Felder der Vorlage (die Anmelde-
@@ -217,6 +217,13 @@ den Server betreibt, kann alle Dateien lesen; sie liegen unverschlüsselt (siehe
   `?action=health-ingest` ist durch seinen eigenen Schlüssel geschützt und sollte von der Anmeldung
   ausgenommen werden – nur für den Pfad `/api/api.php`, nicht für jede Adresse mit dieser Abfrage (die
   eingebaute Basic Auth macht genau das).
+- **Kalender-Links:** Kalender wie Google und Outlook können sich gar nicht anmelden. `?action=ics` mit dem
+  Kalender-Schlüssel der Person (`&token=…`) zeigt den Plan und die Wettkämpfe dieser Person und sonst
+  nichts, kann also ebenfalls ausgenommen werden. Die eingebaute Basic Auth macht das seit v4.4. Im eigenen
+  Proxy nur durchlassen, wenn alles davon zutrifft: Der Pfad ist genau `/api/api.php`, die Methode GET oder
+  HEAD, ein Parameter der Abfrage lautet genau `action=ics` (nicht nur irgendwo als Text darin) und ein
+  weiterer `token=` mit 48 Zeichen aus `0-9a-f`. Kann der Proxy das nicht so genau prüfen, lass die Ausnahme
+  weg.
 
 ---
 

@@ -28,11 +28,13 @@ case "${CATOFIT_BASIC_AUTH:-}" in
     php -r 'echo getenv("CATOFIT_AUTH_USER"), ":", password_hash(getenv("CATOFIT_AUTH_PASSWORD"), PASSWORD_BCRYPT), "\n";' > "$PASSWD"
     chown root:www-data "$PASSWD"
     chmod 640 "$PASSWD"
-    # Exceptions: the container health check (local) and the health intake, which is protected
-    # by its own key (Health Auto Export) – only at the API itself, the same query on any other address
-    # needs the sign-in. CATOFIT_BASIC_AUTH_ACTIVE tells api.php that the sign-in is in front of the
-    # app: it checks the action it really runs again, so the exception for the health intake can never
-    # cover another action.
+    # Exceptions: the container health check (local), the health intake, which is protected by its
+    # own key (Health Auto Export), and fetching a calendar link, which carries the person's calendar
+    # key (calendars cannot sign in) – only at the API itself, the same query on any other address
+    # needs the sign-in. The key has to be in the address: Apache does not evaluate the sign-in of a
+    # request an exception covers, so without a key the sign-in must stay in charge.
+    # CATOFIT_BASIC_AUTH_ACTIVE tells api.php that the sign-in is in front of the app: it checks the
+    # action it really runs again, so an exception can never cover another action.
     cat > "$AUTH_CONF" <<'EOF'
 SetEnv CATOFIT_BASIC_AUTH_ACTIVE 1
 <Location />
@@ -43,6 +45,7 @@ SetEnv CATOFIT_BASIC_AUTH_ACTIVE 1
     <RequireAny>
         Require ip 127.0.0.1 ::1
         Require expr "%{REQUEST_URI} == '/api/api.php' && %{QUERY_STRING} =~ /(^|&)action=health-ingest(&|$)/"
+        Require expr "%{REQUEST_URI} == '/api/api.php' && %{REQUEST_METHOD} =~ /^(GET|HEAD)$/ && %{QUERY_STRING} =~ /(^|&)action=ics(&|$)/ && %{QUERY_STRING} =~ /(^|&)token=[0-9a-f]{48}(&|$)/"
         Require valid-user
     </RequireAny>
 </Location>
