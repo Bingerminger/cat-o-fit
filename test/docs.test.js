@@ -126,10 +126,11 @@ test('DOC-12: numbers in the documentation match the code', async () => {
 test('DOC-27: the test count in the README is a lower bound that is correct', () => {
   const count = walk(join(ROOT, 'test'), (p) => p.endsWith('.test.js'))
     .reduce((n, f) => n + (read(f).match(/^\s*test\(/gm) || []).length, 0);
-  const en = read(join(ROOT, 'README.md')).match(/(\d+)\+ automated tests/);
-  const de = read(join(ROOT, 'README.de.md')).match(/über (\d+) automatisierte Tests/);
+  const en = read(join(ROOT, 'README.md')).match(/([\d,]+)\+ automated tests/);
+  const de = read(join(ROOT, 'README.de.md')).match(/über ([\d.]+) automatisierte Tests/);
   assert.ok(en && de, 'README states the test count');
-  assert.ok(count >= Number(en[1]) && count >= Number(de[1]), `${count} tests, README promises ${en[1]}+ / more than ${de[1]}`);
+  const number = (m) => Number(m[1].replace(/[.,]/g, ''));   // 1,200 and 1.200
+  assert.ok(count >= number(en) && count >= number(de), `${count} tests, README promises ${en[1]}+ / more than ${de[1]}`);
   assert.doesNotMatch(read(join(ROOT, 'README.md')), /badge\/Tests-\d+/, 'no static test badge any more');
 });
 

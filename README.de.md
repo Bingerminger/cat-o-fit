@@ -43,7 +43,8 @@ Laborwerte in SI- oder konventionellen Einheiten.
 - **Pläne, die passen.** Periodisierte Wettkampfpläne vom 5-km-Lauf bis zum Marathon (Triathlon und
   Hyrox als Beta) oder Programme ganz ohne Wettkampf – eingerichtet nach Niveau und Lauftagen, Umfang ab
   deinem aktuellen Stand, Renntempo aus deiner Zielzeit, ab heute neu berechenbar, ohne die
-  Vergangenheit anzufassen. Vereinstraining und Spiele sind feste Termine, um die sich der Plan legt.
+  Vergangenheit anzufassen. Vereinstraining und Spiele sind feste Termine, um die sich der Plan legt,
+  wöchentlich oder mit eigenem Datum – und er sagt, was nicht passt.
   Zu Kraft- und Mobility-Einheiten gibt es 120 animierte Übungen, von allen Seiten anzusehen und zum
   Mitmachen im richtigen Takt – oder die ganze Einheit am Stück wie ein Video: auf einer 3D-Bühne, mit
   einer Figur deiner Wahl, Musik im Takt und Ansagen.
@@ -59,9 +60,9 @@ Laborwerte in SI- oder konventionellen Einheiten.
   sportlichen Zielkorridor und eine Einschätzung der Energieversorgung.
 - **Die Küche gehört dazu.** Rezepte, Kalorienbilanz, Ess-Tagebuch mit Strichcode-Suche und eine
   gemeinsame Einkaufsliste mit Vorrat.
-- **Wirklich deins.** JSON-Dateien auf deinem Server, Export als Tabelle und Import deines
-  Krafttraining-Verlaufs aus Strong, Hevy oder FitNotes, offline-fähig auf jedem
-  Gerät, keine Abhängigkeiten, kein Build-Schritt, keine Datenbank, über 850 automatisierte Tests,
+- **Wirklich deins.** JSON-Dateien auf deinem Server, Export als Tabelle, dein Plan als Kalender, Strecken
+  als GPX und Import deines Krafttraining-Verlaufs aus Strong, Hevy oder FitNotes, offline-fähig auf jedem
+  Gerät, keine Abhängigkeiten, kein Build-Schritt, keine Datenbank, über 1.100 automatisierte Tests,
   AGPL-3.0-or-later.
 
 <p align="center">
@@ -261,7 +262,7 @@ Zutatennamen bzw. Strichcode; für neue Profile anfangs aus; Daten unter ODbL). 
 
 ## Tests und Qualität
 
-Logik **und** Ansichten sind durch über 850 automatisierte Tests abgesichert – mit dem Node-eigenen
+Logik **und** Ansichten sind durch über 1.100 automatisierte Tests abgesichert – mit dem Node-eigenen
 Test-Runner, ohne Abhängigkeiten (`npm test`), dazu PHP-Tests für Speicherung, Schnittstelle,
 Health-Import und Kalender. Die Sprachkataloge prüft die Testsuite mit: jeder Schlüssel, jeder
 Platzhalter und jede Pluralform in allen sieben Sprachen, dazu Trainingspläne und Rezepte je Sprache. Die CI führt alles bei jedem Push aus; ein Lasttest der PHP-Persistenz ist

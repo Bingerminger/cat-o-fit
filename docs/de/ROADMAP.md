@@ -4,13 +4,21 @@ Die geplante Entwicklung von Cat-O-Fit, grob nach Priorität. Was schon erledigt
 [CHANGELOG](../../CHANGELOG.md) (Englisch). Vorschläge und Hilfe sind willkommen – siehe
 [CONTRIBUTING](../../CONTRIBUTING.md). English: [Roadmap](../ROADMAP.md).
 
-**Stand:** 26. Dezember 2026, v4.3.0.
+**Stand:** 27. Dezember 2026, v4.4.0.
 
 **Wo du sie verfolgst:** Jedes Release hat einen [Meilenstein](https://github.com/Bingerminger/cat-o-fit/milestones)
 mit einem Sammel-Issue, und das [Board](https://github.com/users/Bingerminger/projects/2) zeigt, was
 angenommen, geplant, in Arbeit und ausgeliefert ist. Ideen gehören in
 [Discussions › Ideas](https://github.com/Bingerminger/cat-o-fit/discussions/categories/ideas), dort
 können alle mit 👍 abstimmen; Fehler in ein [Issue](https://github.com/Bingerminger/cat-o-fit/issues/new/choose).
+
+## Erledigt: v4.4.0 – Kalender und Strecken
+
+Spiele und Trainings mit Datum und Uhrzeit im Laufplan, der nur die betroffenen Wochen anpasst; ein Plan, der
+sagt, was nicht in die Woche passt; lange Pläne, die Kraft und Tempo behalten, bis der Umfang wirklich sinkt;
+Kalender-Links, die auch hinter einer Anmeldung funktionieren; und die gespeicherte Strecke einer Aktivität als
+GPX-Datei. Sammel-Issue: [#15](https://github.com/Bingerminger/cat-o-fit/issues/15). Details im
+[CHANGELOG](../../CHANGELOG.md).
 
 ## Erledigt: v4.3.0 – Übungen neu gezeigt
 
@@ -41,22 +49,6 @@ eingesprochene Ansagen in jeder Sprache, Englisch für Entwicklerinnen und Entwi
 AGPL-3.0-or-later, eine öffentliche Demo, der Import aus Strong, Hevy und FitNotes sowie Vorlagen für
 Unraid und CasaOS. Details im [CHANGELOG](../../CHANGELOG.md).
 
-## In Arbeit: v4.4.0 – Kalender und Strecken
-
-Sammel-Issue: [#15](https://github.com/Bingerminger/cat-o-fit/issues/15).
-
-- **Einzelne Termine im Laufplan** – Spiele und Trainings mit Datum und Uhrzeit eintragen, neben den
-  wöchentlichen festen Terminen; der Plan richtet sich danach, auch wenn ein Termin verlegt wird oder
-  ausfällt.
-- **Abonnierte Kalender hinter einer Anmeldung** – Kalender-Links von Cat-O-Fit mit persönlichem
-  Schlüssel funktionieren auch dort, wo eine Anmeldung vor der App sitzt.
-- **GPX-Export** der Strecke, die die App zu einer Aktivität gespeichert hat, mit Höhe und geschätzten
-  Zeiten. (Ein vollständiges JSON-Backup, den CSV-Export und einen Lesezugang für eigene Werkzeuge wie
-  einen KI-Assistenten gibt es schon.) FIT und die volle Aufzeichnung mit Puls und Pace können folgen.
-- **Laufpläne** – lange Pläne (ab 30 Wochen) behalten Kraft und volle Tempoeinheiten, bis der Umfang
-  wirklich sinkt, und der Plan sagt, wenn weniger Läufe oder Krafteinheiten in die Woche passen, als du
-  gewählt hast.
-
 ## Nach v4.4
 
 ### v4.5 – Offene Verbindungen
@@ -65,6 +57,7 @@ Sammel-Issue: [#15](https://github.com/Bingerminger/cat-o-fit/issues/15).
 - Web Push für installierte PWAs (iOS 16.4+) als optionale Ergänzung zu den `.ics`-Erinnerungen.
 - Eine echte Nährwert-Datenbank neben den kuratierten Werten und Open Food Facts.
 - Laborkatalog mit LOINC-Codes, sorgfältig je Einheit zugeordnet; neue Werte wie Glukose und Cholesterin.
+- Der FIT-Export und die volle Aufzeichnung mit Puls und Pace können dem GPX-Export aus v4.4 folgen.
 
 ### Auf Nachfrage
 

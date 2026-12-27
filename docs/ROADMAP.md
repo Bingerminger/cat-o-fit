@@ -4,13 +4,20 @@ Planned development of Cat-O-Fit, in rough order of priority. What is already do
 [CHANGELOG](../CHANGELOG.md). Suggestions and help are welcome – see [CONTRIBUTING](../CONTRIBUTING.md).
 Deutsch: [Roadmap](de/ROADMAP.md).
 
-**As of:** 26 December 2026, v4.3.0.
+**As of:** 27 December 2026, v4.4.0.
 
 **Where to follow it:** each release has a [milestone](https://github.com/Bingerminger/cat-o-fit/milestones)
 with a tracking issue, and the [board](https://github.com/users/Bingerminger/projects/2) shows what is
 accepted, planned, in progress and released. Ideas go into
 [Discussions › Ideas](https://github.com/Bingerminger/cat-o-fit/discussions/categories/ideas), where
 everyone can vote with 👍; bugs go into an [issue](https://github.com/Bingerminger/cat-o-fit/issues/new/choose).
+
+## Done: v4.4.0 – Calendars and routes
+
+Matches and training sessions with a date and time in the run plan, which adapts only the weeks they affect; a
+plan that says what does not fit into the week; long plans that keep strength and tempo until the volume really
+falls; calendar links that also work behind a sign-in; and the stored route of an activity as a GPX file. Tracking
+issue: [#15](https://github.com/Bingerminger/cat-o-fit/issues/15). Details are in the [CHANGELOG](../CHANGELOG.md).
 
 ## Done: v4.3.0 – Exercises shown anew
 
@@ -41,20 +48,6 @@ voice cues in every language, English for developers, the AGPL-3.0-or-later lice
 the import from Strong, Hevy and FitNotes, and templates for Unraid and CasaOS. Details are in the
 [CHANGELOG](../CHANGELOG.md).
 
-## In progress: v4.4.0 – Calendars and routes
-
-Tracking issue: [#15](https://github.com/Bingerminger/cat-o-fit/issues/15).
-
-- **Single appointments in the run plan** – enter matches and training sessions with a date and time, next to
-  the weekly fixed commitments; the plan arranges itself around them, also when one is moved or cancelled.
-- **Subscribed calendars behind a sign-in** – calendar links of Cat-O-Fit with a personal key also work
-  where a sign-in sits in front of the app.
-- **GPX export** of the route the app has stored for an activity, with elevation and estimated times. (A
-  full JSON backup, the CSV export and read access for your own tools such as an AI assistant already
-  exist.) FIT and the full recording with heart rate and pace may follow.
-- **Run plans** – long plans (30 weeks and more) keep strength and full tempo sessions until the volume
-  really falls, and the plan says when fewer runs or strength sessions fit into the week than you chose.
-
 ## After v4.4
 
 ### v4.5 – Open connections
@@ -63,6 +56,7 @@ Tracking issue: [#15](https://github.com/Bingerminger/cat-o-fit/issues/15).
 - Web Push for installed PWAs (iOS 16.4+) as an optional addition to the `.ics` reminders.
 - A real nutrition database next to the curated values and Open Food Facts.
 - Lab catalogue with LOINC codes, mapped carefully per unit; new analytes such as glucose and cholesterol.
+- FIT export and the full recording with heart rate and pace may follow the GPX export of v4.4.
 
 ### On demand
 

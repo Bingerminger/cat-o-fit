@@ -40,8 +40,9 @@ the first day of the week, and lab values in SI or conventional units.
 
 - **Plans that fit.** Periodized race plans from 5 km to the marathon (triathlon and Hyrox in beta) or
   programs without a race – set up by level and running days, volume starting from your history, race
-  pace from your goal time, recalculated from today without touching the past. Club sessions are fixed
-  appointments the plan works around. Strength and mobility sessions come with 120 animated exercises
+  pace from your goal time, recalculated from today without touching the past. Club sessions and matches
+  are fixed appointments the plan works around, weekly or with a date of their own – and it says what does
+  not fit. Strength and mobility sessions come with 120 animated exercises
   you can look at from all sides and follow along in time – or play the whole session hands-free like a
   workout video: on a 3D stage, with a trainer you choose, music on the beat and voice cues.
 - **Load management you can read.** Session-RPE load (minutes × effort) across all sports, a decoupled
@@ -56,9 +57,9 @@ the first day of the week, and lab values in SI or conventional units.
   and an energy-availability estimate – for documentation and general information, not diagnosis.
 - **Kitchen included.** Recipes, calorie balance, a food diary with barcode lookup and a shared shopping
   list with pantry.
-- **Truly yours.** JSON files on your own server, CSV export and an import of your strength history
-  from Strong, Hevy or FitNotes, offline-first on every device, zero
-  dependencies, no build step, no database, 850+ automated tests, AGPL-3.0-or-later.
+- **Truly yours.** JSON files on your own server, CSV export, your plan as a calendar, routes as GPX and an
+  import of your strength history from Strong, Hevy or FitNotes, offline-first on every device, zero
+  dependencies, no build step, no database, 1,100+ automated tests, AGPL-3.0-or-later.
 
 <div align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/en/ipad-01-dashboard-dark.png" /><img src="docs/assets/en/ipad-01-dashboard.png" width="390" alt="“Today” on iPad: countdown, today's session, coach and load & form" /></picture>

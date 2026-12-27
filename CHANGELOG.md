@@ -7,7 +7,11 @@ Cat-O-Fit was developed privately, in German, up to v3.23.x. This repository and
 with v4.0.0, the first public release. Copies of v3.23.x or earlier that were handed out stay under the
 MIT licence they came with.
 
-## [Unreleased]
+## [4.4.0] – 2026-12-27
+
+Matches with a date of their own in the run plan, routes that go out as GPX, and calendars that also arrive behind a
+sign-in. The plan now says openly what fixed commitments cost it, and long marathon plans keep strength and tempo until
+the volume really falls.
 
 ### Added
 
@@ -63,6 +67,24 @@ MIT licence they came with.
   very narrow phones also those of races, nutrition and training load; tasks, dishes and lab values that ended in “…”;
   the open tab of “Progress” that lay outside the screen. On a tablet the labels of the elevation profile were twice the
   size of the text. Forms keep an even distance between their fields.
+
+### For existing installations
+
+- Your plans stay as they are. Where the new rules would change something, the plan offers to recalculate from today;
+  your fixed commitments and matches are entered under “Fixed commitments” on the page of the plan.
+- With `CATOFIT_BASIC_AUTH`, whoever holds a calendar link with its key can fetch that calendar without the sign-in in
+  front. If you have passed links on more freely than you like, replace the key with “Renew subscription links”.
+- If your own reverse proxy asks for a sign-in, subscribed calendars need one exception there; the
+  [installation guide](docs/operations/installation.md) has it.
+- A device that still runs an older version shows plans calculated by this one, but does not recalculate them.
+  Reloading the app updates it.
+
+### Known limits
+
+- The GPX file holds the simplified route the app keeps, not the recording of your watch: no heart rate, times estimated
+  from your splits, and on winding paths a noticeably shorter line. The app says how much shorter.
+- Club calendars cannot be read in; matches are entered by hand. If you would use an import, tell us in
+  [Discussions › Ideas](https://github.com/Bingerminger/cat-o-fit/discussions/categories/ideas).
 
 ## [4.3.0] – 2026-12-25
 

@@ -25,7 +25,7 @@ figures, images – is read against this register (see “Project site” in `do
 | Id | Claim | Evidence |
 |---|---|---|
 | `plans` | Periodized race plans from 5 km to the marathon or programmes without a race, set up by level and running days, volume starting from your history. | `README.md` “Why Cat-O-Fit?” › Plans that fit; `docs/usage/training.md` |
-| `plans-today` | Recalculated from today without touching the past; club sessions are fixed appointments the plan works around. | `README.md` “Plans that fit”; `docs/usage/coach-and-load.md` “Fixed commitments (football & matches)” |
+| `plans-today` | Recalculated from today without touching the past; club sessions and matches are fixed appointments the plan works around, weekly or with a date of their own. | `README.md` “Plans that fit”; `docs/usage/coach-and-load.md` “Fixed commitments (football & matches)”; `test/appointments.test.js`, PLAN-D in `test/plangen-invariants.test.js`; CHANGELOG 4.4.0 |
 | `plans-beta` | Triathlon and Hyrox plans are in beta. | `README.md` “Plans that fit” and the comparison notes |
 | `load` | Session-RPE load (minutes × effort) across all sports, an acute:chronic ratio and fitness, fatigue and form. | `README.md` “Load management you can read”; `docs/usage/coach-and-load.md`; `js/load.js`, `js/fitness.js` |
 | `coach` | One coach recommendation per day with its “why”, no injury-prevention promises. | `README.md` “Load management you can read”; `docs/usage/coach-and-load.md` |
@@ -45,6 +45,7 @@ figures, images – is read against this register (see “Project site” in `do
 | Id | Claim | Evidence |
 |---|---|---|
 | `own-server` | JSON files on your own server – no database, no account, no telemetry. | `README.md` “Truly yours” and “Privacy and external services” (“No account, no telemetry”) |
+| `take-out` | A backup as JSON, the training as a table (CSV), the plan as a calendar, routes as GPX. | `README.md` “Truly yours”; `docs/usage/areas.md` (backup, “Export as a spreadsheet”); `js/csv-export.js`, `js/ics-export.js`, `js/gpx-export.js` with `test/gpx-export.test.js`; `docs/usage/training.md` “Save the route as GPX” |
 | `offline` | Offline-first on every device, installable from the browser as an app. | `README.md` “Truly yours” and “Requirements” (PWA); `service-worker.js`; `tools/test-browser.mjs` part “offline” |
 | `languages` | {languages} languages, one per person, with their names. | `locales/languages.json` (count and names are taken from there); `README.md` “Languages” |
 | `units` | Units per person: km or miles, kg or pounds, °C or °F, first day of the week, lab values in SI or conventional units. | `README.md` “Languages” (last paragraph); CHANGELOG 4.1.0 |

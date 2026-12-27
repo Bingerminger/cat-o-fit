@@ -39,7 +39,7 @@ export const TEXT = {
         id: 'plans', h: 'Plans that fit',
         points: [
           { c: 'plans', t: 'Periodized race plans from 5 km to the marathon, or programmes without a race – set up by level and running days, volume starting from your history.' },
-          { c: 'plans-today', t: 'Recalculated from today without touching the past; club sessions are fixed appointments the plan works around.' },
+          { c: 'plans-today', t: 'Recalculated from today without touching the past; club sessions and matches are fixed appointments the plan works around, weekly or with a date of their own.' },
           { c: 'plans-beta', t: 'Triathlon and Hyrox plans are in beta.' },
         ],
         image: { file: '04-plan.png', alt: 'Training plan with phases' },
@@ -91,6 +91,7 @@ export const TEXT = {
       h: 'Truly yours',
       points: [
         { c: 'own-server', t: 'JSON files on your own server – no database, no account, no telemetry.' },
+        { c: 'take-out', t: 'Take it with you: a backup as JSON, your training as a table (CSV), your plan as a calendar, routes as GPX.' },
         { c: 'offline', t: 'Offline-first on every device, installable from the browser as an app.' },
         { c: 'languages', t: '{languages} languages, one per person: {languageList}.' },
         { c: 'units', t: 'Units per person: kilometres or miles, kilograms or pounds, °C or °F, the first day of the week, lab values in SI or conventional units.' },
@@ -143,7 +144,7 @@ export const TEXT = {
         id: 'plans', h: 'Pläne, die passen',
         points: [
           { c: 'plans', t: 'Periodisierte Wettkampfpläne von 5 km bis zum Marathon oder Programme ohne Rennen – eingerichtet nach Niveau und Lauftagen, der Umfang beginnt bei deiner Vorgeschichte.' },
-          { c: 'plans-today', t: 'Neu berechnet ab heute, ohne die Vergangenheit anzufassen; Vereinstrainings sind feste Termine, um die der Plan herum plant.' },
+          { c: 'plans-today', t: 'Neu berechnet ab heute, ohne die Vergangenheit anzufassen; Vereinstrainings und Spiele sind feste Termine, um die der Plan herum plant – wöchentlich oder mit eigenem Datum.' },
           { c: 'plans-beta', t: 'Pläne für Triathlon und Hyrox sind in der Beta.' },
         ],
         image: { file: '04-plan.png', alt: 'Trainingsplan mit Phasen' },
@@ -195,6 +196,7 @@ export const TEXT = {
       h: 'Wirklich deins',
       points: [
         { c: 'own-server', t: 'JSON-Dateien auf deinem eigenen Server – keine Datenbank, kein Konto, keine Telemetrie.' },
+        { c: 'take-out', t: 'Zum Mitnehmen: ein Backup als JSON, dein Training als Tabelle (CSV), dein Plan als Kalender, Strecken als GPX.' },
         { c: 'offline', t: 'Offline-first auf jedem Gerät, aus dem Browser als App installierbar.' },
         { c: 'languages', t: '{languages} Sprachen, eine je Person: {languageList}.' },
         { c: 'units', t: 'Einheiten je Person: Kilometer oder Meilen, Kilogramm oder Pfund, °C oder °F, der erste Tag der Woche, Laborwerte in SI- oder konventionellen Einheiten.' },
