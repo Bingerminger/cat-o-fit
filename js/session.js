@@ -282,12 +282,14 @@ function renderEvaluation(view, plan, unit, ex) {
   }
 
   // Key figures
-  view.appendChild(el('div', { class: 'stat-grid mt-4' }, [
-    ex.distanceKm != null ? bigStat(fmtNum(kmToShown(ex.distanceKm), 1), distanceUnit()) : null,
-    ex.durationSec != null ? bigStat(fmtDuration(ex.durationSec), t('session.time')) : null,
-    ex.paceSecPerKm != null ? bigStat(fmtPace(ex.paceSecPerKm), paceUnit()) : null,
-    ex.avgHr != null ? bigStat(String(ex.avgHr), t('session.avgHrShort')) : null,
-  ].filter(Boolean)));
+  const figures = [
+    ex.distanceKm != null ? [fmtNum(kmToShown(ex.distanceKm), 1), distanceUnit()] : null,
+    ex.durationSec != null ? [fmtDuration(ex.durationSec), t('session.time')] : null,
+    ex.paceSecPerKm != null ? [fmtPace(ex.paceSecPerKm), paceUnit()] : null,
+    ex.avgHr != null ? [String(ex.avgHr), t('session.avgHrShort')] : null,
+  ].filter(Boolean);
+  // Four side by side are too narrow for a time like 1:51:38 on a phone: two by two there; three in smaller type.
+  view.appendChild(el('div', { class: `stat-grid mt-4${figures.length > 3 ? ' stat-grid--pairs' : ''}` }, figures.map(([val, label]) => bigStat(val, label, figures.length === 3))));
 
   // Target vs. actual comparison (two-sided for easy sessions, no pace verdict for intervals)
   if (unit) {
@@ -588,7 +590,7 @@ export function openActivitySheet({ date = todayStr(), existing = null } = {}) {
     body: el('div', {}, [
       el('div', { class: 'field__row' }, [field(t('session.sport'), typeSel), field(t('session.date'), dateI)]),
       field(t('session.titleLabel'), titleI),
-      el('div', { class: 'field__row' }, [
+      el('div', { class: 'field__row field__row--wide' }, [
         field(t('session.duration'), dur.node),
         distField,
       ]),
@@ -867,8 +869,8 @@ function offerOffset(plan, newUnit, offset) {
 }
 
 /* ------------------------------- Building blocks ------------------------------ */
-function bigStat(val, label) {
-  return el('div', { class: 'stat' }, [el('div', { class: 'stat__val num', text: val }), el('div', { class: 'stat__label', text: label })]);
+function bigStat(val, label, small = false) {
+  return el('div', { class: 'stat' }, [el('div', { class: `stat__val num${small ? ' stat__val--sm' : ''}`, text: val }), el('div', { class: 'stat__label', text: label })]);
 }
 
 function zonesCard(tiz) {

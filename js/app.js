@@ -4,7 +4,7 @@
 
 import * as store from './storage.js';
 import * as router from './router.js';
-import { el, icon, iconSvg, navigate, openSheet, closeSheet, debounce, toast, safeAccent, setRefreshHandler, goOrRefresh, scopeKey } from './ui.js';
+import { el, icon, iconSvg, navigate, openSheet, closeSheet, debounce, toast, safeAccent, setRefreshHandler, goOrRefresh, scopeKey, trackInput } from './ui.js';
 import { TAB_ITEMS, MORE_GROUPS, navMatches, visibleGroups, inMore, navLink, accountBlock } from './nav.js';
 import { openCaptureSheet } from './capture.js';
 import { accentPalette } from './contrast.js';
@@ -373,6 +373,7 @@ const refreshSoon = debounce(() => {
 }, 180);
 
 async function boot() {
+  trackInput();
   // Public demo build only (index.html carries data-demo, see demo-mode.js): every visit starts
   // over, with the API answered in the browser. Normal instances never load the module.
   const demo = document.documentElement.hasAttribute('data-demo') ? await import('./demo-mode.js') : null;

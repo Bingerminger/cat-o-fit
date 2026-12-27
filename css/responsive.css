@@ -119,6 +119,11 @@
 @media (max-width: 360px) {
   :root { --sp-4: 14px; }
   .app-header__title { font-size: 1.2rem; }
+  .btn { padding: 0 var(--sp-3); }
+  .stat-grid { gap: var(--sp-2); }
+  .stat { padding: var(--sp-3) 10px; }
+  .stat__val--sm { font-size: 1rem; }
+  .bottom-nav__item { font-size: 0.6rem; letter-spacing: 0; }
   .hero__title { font-size: 1.3rem; }
 }
 
@@ -159,8 +164,10 @@
 
 /* "Today" in two columns from 1180 px: the day on the left, load, week and goals on the right. */
 .dash-col { min-width: 0; }
+.dash-col + .dash-col { margin-top: var(--sp-6); }
 @media (min-width: 1180px) {
   .view:has(> .dash-cols) { max-width: 1080px; }
   .dash-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+  .dash-col + .dash-col { margin-top: 0; }
   .dash-col > :first-child { margin-top: 0; }
 }

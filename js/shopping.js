@@ -43,7 +43,7 @@ export function render(view) {
     el('div', { style: { opacity: '.9', fontSize: '.84rem', marginTop: '2px' }, text: t('shopping.needsMinusPantry') }),
   ]));
 
-  const planSlot = el('div');
+  const planSlot = el('div', { style: { marginTop: 'var(--sp-5)' } });
   const listSlot = el('div');
   view.appendChild(planSlot);
   view.appendChild(listSlot);

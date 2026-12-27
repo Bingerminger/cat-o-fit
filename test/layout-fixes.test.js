@@ -11,7 +11,10 @@ import * as store from '../js/storage.js';
 import * as events from '../js/events.js';
 import * as health from '../js/health.js';
 import * as calendar from '../js/calendar.js';
-import { todayStr, addDays } from '../js/ui.js';
+import { render as renderSession } from '../js/session.js';
+import { routeMap } from '../js/charts.js';
+import { encodePolyline, decodePolyline } from '../js/gpx.js';
+import { todayStr, addDays, trackInput } from '../js/ui.js';
 
 const read = (f) => readFileSync(new URL(`../css/${f}`, import.meta.url), 'utf8');
 /** Declaration block of a selector (first match). */
@@ -84,4 +87,62 @@ test('Calendar: weather slips below the date in narrow cells', () => {
   calendar.render(view);
   const cell = view.querySelectorAll('.cal-cell')[0];
   assert.ok(cell.querySelector('.cal-cell__head'), 'header row of the cell carries the class');
+});
+
+/* UI review 4.4: photographed at 320, 390, 1024 and 1280 px in seven languages. */
+test('Key figures of a finished session: four in pairs, three in smaller type – "1:51:38" never breaks', () => {
+  const full = { id: 's1', date: '2026-12-20', type: 'run', title: 'Lauf', distanceKm: 17, durationSec: 6698, paceSecPerKm: 394, avgHr: 146 };
+  const show = (session) => {
+    store.replaceArea('sessions', [session]);
+    const view = setupShell();
+    renderSession(view, session.id);
+    return view.querySelector('.stat-grid');
+  };
+  const four = show(full);
+  assert.equal(four.querySelectorAll('.stat').length, 4);
+  assert.ok(four.className.includes('stat-grid--pairs'));
+  const three = show({ ...full, avgHr: null });
+  assert.equal(three.querySelectorAll('.stat__val--sm').length, 3);
+  assert.ok(!three.className.includes('stat-grid--pairs'));
+});
+
+test('Lists: a title may take two lines, a task even more; icons and round buttons keep their size', () => {
+  const css = read('cards.css');
+  assert.doesNotMatch(rule(css, '.list-item__title'), /nowrap/);
+  assert.match(rule(css, '.list-item__title'), /-webkit-line-clamp:\s*2/);
+  assert.match(rule(css, '.list-item__btn .list-item__title'), /-webkit-line-clamp:\s*5/);
+  assert.match(rule(css, '.ring-wrap'), /flex:\s*0 0 auto/);
+  assert.match(rule(css, '.compare__arrow svg'), /width:\s*16px/, 'an icon without a size is not drawn at all');
+  assert.match(rule(read('style.css'), '.icon-btn'), /flex:\s*0 0 auto/);
+});
+
+test('Elevation profile: drawn at the real width, so its labels keep their size on a tablet', () => {
+  const had = globalThis.ResizeObserver;
+  const seen = [];
+  globalThis.ResizeObserver = class { constructor(cb) { this.cb = cb; } observe(host) { seen.push([this.cb, host]); } disconnect() {} };
+  try {
+    const box = routeMap({ poly: encodePolyline([[51, 13], [51.01, 13.01]]), ele: [100, 120, 110] }, { distanceKm: 5, decode: decodePolyline });
+    doc.body.appendChild(box);
+    const svg = box.querySelector('.route-map__ele');
+    assert.equal(svg.getAttribute('viewBox'), '0 0 320 72');
+    Object.defineProperty(box, 'isConnected', { value: true, configurable: true });
+    seen[0][0]([{ contentRect: { width: 694 } }]);
+    assert.equal(svg.getAttribute('viewBox'), '0 0 694 72');
+    assert.equal(svg.querySelectorAll('text').length, 4, 'redrawn, not drawn twice');
+  } finally { globalThis.ResizeObserver = had; }
+});
+
+test('Focus ring: only for the keyboard – a tap hides it, Tab brings it back, typing in a field changes nothing', () => {
+  const classes = new Set(), on = {};
+  const root = { classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c) } };
+  trackInput(root, { addEventListener: (type, fn) => { on[type] = fn; } });
+  assert.ok(!classes.has('by-pointer'), 'until the first tap a keyboard is possible');
+  on.pointerdown();
+  assert.ok(classes.has('by-pointer'));
+  on.keydown({ key: 'Enter', target: { tagName: 'INPUT' } });
+  assert.ok(classes.has('by-pointer'), 'the PIN typed on a phone');
+  on.keydown({ key: 'Tab', target: { tagName: 'INPUT' } });
+  assert.ok(!classes.has('by-pointer'));
+  const css = read('style.css');
+  assert.match(css, /:where\(html:not\(\.by-pointer\)\) :focus-visible, :where\(input, select, textarea\):focus-visible \{\s*outline: 2px solid/);
 });

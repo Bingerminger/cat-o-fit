@@ -698,23 +698,27 @@ export function routeMap(route, { distanceKm = null, ascentM = null, decode } = 
   const ele = route && Array.isArray(route.ele) ? route.ele : null;
   const vals = ele ? ele.filter((e) => e != null) : [];
   if (vals.length >= 2) {
-    const W = 320, H = 72, TOP = 6, BOT = 18;
+    const H = 72, TOP = 6, BOT = 18;
     const min = Math.min(...vals), max = Math.max(...vals), rng = Math.max(max - min, 10);
-    const x = (i) => Math.round(((i / (ele.length - 1)) * W) * 10) / 10;
     const y = (v) => Math.round((TOP + (1 - (v - min) / rng) * (H - TOP - BOT)) * 10) / 10;
-    let last = vals[0];
-    const line = ele.map((e, i) => { if (e != null) last = e; return `${x(i)},${y(last)}`; });
     // Elevations in metres, labelled in the person's unit (m, or ft alongside miles).
-    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'route-map__ele', role: 'img', 'aria-label': ascentM
+    const svg = s('svg', { class: 'route-map__ele', style: `width:100%;height:${H}px`, role: 'img', 'aria-label': ascentM
       ? tr('charts.elevationAscent', { min: fmtElevation(min), max: fmtElevation(max), ascent: fmtElevation(ascentM) })
       : tr('charts.elevation', { min: fmtElevation(min), max: fmtElevation(max) }) });
-    svg.appendChild(s('polygon', { points: `0,${H - BOT} ${line.join(' ')} ${W},${H - BOT}`, style: paint('fill', 'color-mix(in srgb, var(--accent) 18%, transparent)') }));
-    svg.appendChild(s('polyline', { points: line.join(' '), fill: 'none', style: paint('stroke', ACCENT), 'stroke-width': 2, 'stroke-linejoin': 'round' }));
-    svg.appendChild(txt(fmtElevation(max), { class: 'chart-axis', x: 2, y: TOP + 8, 'font-size': AXIS_FS }));
-    svg.appendChild(txt(fmtElevation(min), { class: 'chart-axis', x: 2, y: H - BOT - 3, 'font-size': AXIS_FS }));
-    svg.appendChild(txt(tr('charts.start'), { class: 'chart-axis', x: 0, y: H - 4, 'font-size': AXIS_FS }));
-    if (distanceKm) svg.appendChild(txt(fmtKm(distanceKm, 1), { class: 'chart-axis', x: W, y: H - 4, 'text-anchor': 'end', 'font-size': AXIS_FS }));
     wrap.appendChild(svg);
+    // At the actual width, like the other charts: scaled up on a tablet, the labels were twice the size of the text.
+    fitWidth(wrap, (W) => {
+      svg.textContent = '';
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      let last = vals[0];
+      const line = ele.map((e, i) => { if (e != null) last = e; return `${Math.round((i / (ele.length - 1)) * W * 10) / 10},${y(last)}`; });
+      svg.appendChild(s('polygon', { points: `0,${H - BOT} ${line.join(' ')} ${W},${H - BOT}`, style: paint('fill', 'color-mix(in srgb, var(--accent) 18%, transparent)') }));
+      svg.appendChild(s('polyline', { points: line.join(' '), fill: 'none', style: paint('stroke', ACCENT), 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      svg.appendChild(txt(fmtElevation(max), { class: 'chart-axis', x: 2, y: TOP + 8, 'font-size': AXIS_FS }));
+      svg.appendChild(txt(fmtElevation(min), { class: 'chart-axis', x: 2, y: H - BOT - 3, 'font-size': AXIS_FS }));
+      svg.appendChild(txt(tr('charts.start'), { class: 'chart-axis', x: 0, y: H - 4, 'font-size': AXIS_FS }));
+      if (distanceKm) svg.appendChild(txt(fmtKm(distanceKm, 1), { class: 'chart-axis', x: W, y: H - 4, 'text-anchor': 'end', 'font-size': AXIS_FS }));
+    });
   }
   return wrap;
 }

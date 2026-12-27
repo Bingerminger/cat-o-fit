@@ -78,7 +78,7 @@ export function render(view) {
       !managing && store.pinIsWeak()
         ? el('div', { class: 'pin-err mt-3', text: t('settings.weakPin') })
         : null,
-      el('div', { class: 'row gap-2 mt-3' }, [
+      el('div', { class: 'row wrap gap-2 mt-3' }, [
         managing
           ? el('button', { class: 'btn btn--ghost grow', onclick: () => openPinSheet(acct) }, `🔒 ${t('settings.pin.setFor', { name: acct.name })}`)
           : el('button', { class: 'btn btn--ghost grow', onclick: () => openPinSheet(ident) }, `🔒 ${store.memberHasPin(ident.id) ? t('settings.pin.change') : t('settings.pin.set')}`),
@@ -106,7 +106,7 @@ export function render(view) {
         toggle(s.shareMetrics !== false, (v) => store.setSetting('shareMetrics', v), t('settings.visibility.metricsAria')),
       ]),
       el('div', { class: 'row row--between', style: { padding: '8px 0', borderTop: '1px solid var(--border)', gap: '12px' } }, [
-        el('span', {}, [el('span', { text: t('settings.visibility.load') }), el('br'), el('span', { class: 'dim', style: { fontSize: '.76rem' }, text: t('settings.visibility.loadHint') })]),
+        el('div', {}, [el('div', { text: t('settings.visibility.load') }), el('div', { class: 'dim', style: { fontSize: '.76rem' }, text: t('settings.visibility.loadHint') })]),
         toggle(s.shareLoad === true, (v) => store.setSetting('shareLoad', v), t('settings.visibility.load')),
       ]),
     ]));

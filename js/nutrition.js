@@ -302,7 +302,7 @@ function diaryList({ hide = false, showComplete = true } = {}) {
 
 function kcalStat(val, label) {
   return el('div', { class: 'stat' }, [
-    el('div', { class: 'stat__val num', style: { fontSize: '1.2rem' }, text: typeof val === 'number' ? fmtInt(val) : val }),
+    el('div', { class: 'stat__val stat__val--sm num', text: typeof val === 'number' ? fmtInt(val) : val }),
     el('div', { class: 'stat__label', text: label }),
   ]);
 }
@@ -507,9 +507,9 @@ function mealCard(m, isRec = false) {
     ]),
     m.ingredients?.length ? el('div', { class: 'muted mt-2', style: { fontSize: '.84rem' }, text: m.ingredients.join(' · ') }) : null,
     m.note ? el('div', { class: 'dim mt-2', style: { fontSize: '.8rem' }, text: m.note }) : null,
-    el('div', { class: 'row row--between mt-3', style: { alignItems: 'center' } }, [
+    el('div', { class: 'row row--between wrap mt-3', style: { alignItems: 'center' } }, [
       el('div', { class: 'row gap-2', style: { alignItems: 'center' } }, [
-        el('span', { class: 'dim', style: { fontSize: '.76rem' }, html: iconSvg('cart'), title: t('nutrition.servingsForWeek') }),
+        el('span', { class: 'dim', style: { width: '18px', flex: '0 0 auto' }, html: iconSvg('cart'), title: t('nutrition.servingsForWeek') }),
         stepper(m.plannedServings || 0, { min: 0, max: 14, onChange: (v) => { store.patch('nutrition', m.id, { plannedServings: v }); } }),
       ]),
       el('button', { class: 'btn btn--soft', onclick: () => markCooked(m) }, [icon('check'), t('nutrition.cooked')]),

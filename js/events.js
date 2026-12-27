@@ -582,7 +582,7 @@ function statusChip(s) {
   return s;
 }
 function miniStat(val, label) {
-  return el('div', { class: 'stat' }, [el('div', { class: 'stat__val num', style: { fontSize: '1.1rem' }, text: val }), el('div', { class: 'stat__label', text: label })]);
+  return el('div', { class: 'stat' }, [el('div', { class: 'stat__val stat__val--sm num', text: val }), el('div', { class: 'stat__label', text: label })]);
 }
 /** Target time "h:mm:ss" or "mm:ss" (also separated by dot or comma) → "hh:mm:ss";
     unreadable → null. "75:30" becomes 01:15:30 (previously "00:75:30" resulted). */

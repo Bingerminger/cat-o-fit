@@ -869,3 +869,10 @@ export function sectionHead(title, action = null, { help = null } = {}) {
     action ? el('button', { class: 'section-head__action', text: action.label, onclick: action.onClick }) : null,
   ]);
 }
+
+/** Keyboard or pointer? The focus ring shows only for the keyboard (style.css). Typing in a field does not count. */
+export function trackInput(root = document.documentElement, target = window) {
+  const field = (n) => !!n && /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName || '');
+  target.addEventListener('pointerdown', () => root.classList.add('by-pointer'), { capture: true, passive: true });
+  target.addEventListener('keydown', (e) => { if (e.key === 'Tab' || !field(e.target)) root.classList.remove('by-pointer'); }, true);
+}

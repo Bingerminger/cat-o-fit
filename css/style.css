@@ -12,8 +12,12 @@ input, select, textarea { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
 img, svg { display: block; max-width: 100%; }
 /* Two-tone focus ring: text colour inside (≥ 3:1 on any background), an outer
-   accent glow – the accent colour alone reached only ≈ 2.3:1 on a light background (UI-20). */
-:focus-visible {
+   accent glow – the accent colour alone reached only ≈ 2.3:1 on a light background (UI-20).
+   Not while somebody taps or clicks (`by-pointer`, set by ui.js trackInput): the app itself puts the focus on the page
+   title after a page change and back on the button that opened a sheet, and Safari counts that as keyboard
+   focus – every tap on the iPhone left a ring. Fields to type in always show it. */
+:focus-visible { outline: none; }
+:where(html:not(.by-pointer)) :focus-visible, :where(input, select, textarea):focus-visible {
   outline: 2px solid var(--text); outline-offset: 2px;
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 45%, transparent);
 }
@@ -182,7 +186,7 @@ small { font-size: 0.82em; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.app-header__title:focus-visible { outline-offset: 3px; border-radius: 6px; box-shadow: none; }
+.app-header__title:focus-visible { outline-offset: 1px; border-radius: 6px; box-shadow: none; }   /* clear of the line below */
 .app-header__title:focus:not(:focus-visible) { outline: none; }
 .app-header__subtitle {
   font-size: 0.78rem;
@@ -236,6 +240,7 @@ small { font-size: 0.82em; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;   /* a long title next to it wraps; the target keeps its size */
   width: 44px;
   height: 44px;
   border-radius: var(--r-pill);
@@ -245,7 +250,7 @@ small { font-size: 0.82em; }
 }
 .icon-btn:active { transform: scale(0.92); }
 .icon-btn:hover { background: var(--surface-2); }
-.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn svg { width: 22px; height: 22px; flex: 0 0 auto; }
 
 /* ---------- Bottom navigation ---------- */
 .bottom-nav {
@@ -361,7 +366,7 @@ body.is-anon .view { padding-bottom: calc(env(safe-area-inset-bottom) + var(--sp
   background: var(--accent-soft); color: var(--accent-text);
 }
 .capture-tile__icon svg { width: 20px; height: 20px; }
-.capture-tile__label { font-weight: 700; }
+.capture-tile__label { font-weight: 700; max-width: 100%; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
 .capture-tile__hint { font-size: 0.78rem; color: var(--text-2); line-height: 1.3; }
 
 /* ---------- "Progress" tab (Training · Body · Badges · Reports) ---------- */
@@ -409,6 +414,10 @@ body.is-anon .view { padding-bottom: calc(env(safe-area-inset-bottom) + var(--sp
 }
 .field__row { display: flex; gap: var(--sp-3); }
 .field__row > .field { flex: 1; margin-bottom: 0; }
+.field__row + .field, .field__row + .field__row { margin-top: var(--sp-4); }
+/* Duration (two fields with units) next to a distance: one below the other where both would be too narrow for a number. */
+.field__row--wide { flex-wrap: wrap; row-gap: var(--sp-4); }
+.field__row--wide > .field { flex: 1 1 165px; }
 
 /* Segmented control */
 .segmented {
@@ -628,6 +637,7 @@ button.chip { min-height: 32px; }
 .gap-1 { gap: var(--sp-1); } .gap-2 { gap: var(--sp-2); } .gap-3 { gap: var(--sp-3); } .gap-4 { gap: var(--sp-4); }
 .wrap { flex-wrap: wrap; }
 .grow { flex: 1 1 auto; min-width: 0; }
+.btn.grow { min-width: min-content; }   /* its words stay inside, the button next to it wraps */
 .muted { color: var(--text-2); }
 .dim { color: var(--text-3); }
 .center { text-align: center; }

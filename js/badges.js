@@ -413,6 +413,7 @@ export function render(view) {
 const WRAP_PARTS = [
   'bummler', 'meister', 'st\u00fcrmer', 'sammler', 'champion', 'sieger', 'ratte',
   'paket', 'k\u00e4mpfer', 'fahrer', 'geher', 'probe', 'liebe', 'sassa', 'rounder', 'held',
+  'training', 'programm',
 ];
 export function softWrap(text) {
   if (locale() !== 'de') return text;   // the word parts below are German

@@ -91,7 +91,7 @@ export function inMore(path, isVisible = navVisible) {
 /** Tabs "Training · Body · Badges · Reports" at the top of the progress views. */
 export function progressTabs(activeHash) {
   const path = activeHash || (typeof location !== 'undefined' ? location.hash : '');
-  return el('nav', { class: 'progress-tabs segmented', 'aria-label': t('nav.progressAria') },
+  const bar = el('nav', { class: 'progress-tabs segmented', 'aria-label': t('nav.progressAria') },
     PROGRESS_TABS.map((tab) => {
       const active = navMatches(tab, path);
       return el('a', {
@@ -99,6 +99,12 @@ export function progressTabs(activeHash) {
         ...(active ? { 'aria-current': 'page' } : {}),
       }, tab.label);
     }));
+  // On a narrow phone the bar scrolls sideways: the tab that is open must be in view.
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => {
+    const on = bar.querySelector('.is-active');
+    if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+  });
+  return bar;
 }
 
 /** Small helper block: menu entry as a link with an icon (sidebar/More sheet).

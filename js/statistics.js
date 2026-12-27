@@ -129,7 +129,7 @@ export function render(view) {
     view.appendChild(sectionHead(t('statistics.missedHeading')));
     view.appendChild(el('div', { class: 'card' }, [
       el('div', { class: 'stat-grid' }, MR.map(([k, e, l]) => el('div', { class: 'stat' }, [
-        el('div', { class: 'stat__val num', style: { fontSize: '1.2rem' }, text: `${e} ${st.missed.byReason[k]}` }),
+        el('div', { class: 'stat__val stat__val--sm num', text: `${e} ${st.missed.byReason[k]}` }),
         el('div', { class: 'stat__label', text: l }),
       ]))),
       (st.missed.byReason.injured + st.missed.byReason.sick > 0)
@@ -241,7 +241,7 @@ export function render(view) {
   }
 }
 
-function miniStat(val, label) { return el('div', { class: 'stat' }, [el('div', { class: 'stat__val num', style: { fontSize: '1.2rem' }, text: val }), el('div', { class: 'stat__label', text: label })]); }
+function miniStat(val, label) { return el('div', { class: 'stat' }, [el('div', { class: 'stat__val stat__val--sm num', text: val }), el('div', { class: 'stat__label', text: label })]); }
 function ringWith(pct) {
   return el('div', { class: 'ring-wrap' }, [
     progressRing(pct / 100, { size: 96 }),

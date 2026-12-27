@@ -75,7 +75,10 @@
   flex-wrap: wrap; row-gap: 4px;   /* narrow screens: count and "+" on the second line */
   padding: var(--sp-3) var(--sp-4);
   background: var(--surface-2);
+  text-align: left;   /* also as a button (weeks of a plan) */
 }
+.cal-day__head .list-item__chev { transition: transform 0.25s ease; }
+.cal-day__head[aria-expanded="true"] .list-item__chev { transform: rotate(180deg); }
 .cal-day__head.is-today { background: var(--accent-soft); }
 .cal-day__dow { font-weight: 750; }
 .cal-day__date { color: var(--text-2); font-size: 0.84rem; }
