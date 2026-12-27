@@ -302,6 +302,8 @@ export function buildActivity(pts = [], { type = null, totals = {}, hrZones = nu
       }
       if (ele.some((e) => e != null)) route.ele = ele;
     }
+    // The moment it started (v4.4) – only with the route, because only its GPX export needs it (gpx-export.js).
+    route.start = new Date(start).toISOString();
   }
 
   return {

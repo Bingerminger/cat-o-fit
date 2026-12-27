@@ -62,12 +62,13 @@ privacy policies.
 | other members | in the team/family dashboard only what the person shares there (main goal, key figures) |
 | any device that reaches the server | training, plans, body values, nutrition – the shared areas are **not** protected by the PIN. That is why the app belongs in your own network or behind a sign-in. |
 | whoever operates the server | all files, including the private areas – they lie unencrypted on the disk |
-| whoever knows a calendar link | the appointments of that plan (the link contains a personal key) |
+| whoever knows a calendar link | the plans and races of that person as a calendar (the link contains their personal key) – with the Docker image's built-in sign-in or an exception in your proxy also without signing in. “Renew subscription links” in the export window ends all links given out so far |
 | a tool with a person's read key | read-only access to their training, plans, body values and nutrition – **never** cycle, labs or supplements. Only if the person has switched on “Read access for your own tools” (off by default); switching it off invalidates the key immediately |
 
-**Routes** from GPS files (a simplified line) are stored with the training. They show where someone
-has been – often also where the round starts. Anyone who does not want that stored switches off “Save
-the route too” when importing the file.
+**Routes** from GPS files (a simplified line, since v4.4 with the start time) are stored with the training. They
+show where someone has been and when – often also where the round starts. Anyone who does not want that stored
+switches off “Save the route too” when importing the file; then the start time is not stored either. A route saved
+as a GPX file contains the same and leaves the device only when you pass the file on.
 
 The key of the health ingest and of the read access belongs in the `X-Catofit-Token` header, not in the
 URL – URLs end up in the access logs of server and proxy. Older setups with the key in the URL keep

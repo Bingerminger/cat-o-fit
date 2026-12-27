@@ -286,7 +286,7 @@
       "q": "Session (view)",
       "aliases": "session|evaluation|review|planned vs actual|target vs actual|analysis|splits",
       "blocks": {
-        "0": "A single session in three states: planned (the target, with “Start · Log as done” at the bottom), in progress (workout mode) and completed (review with a planned-vs-actual comparison; from GPX/TCX also splits and time in HR zones)."
+        "0": "A single session in three states: planned (the target, with “Start · Log as done” at the bottom), in progress (workout mode) and completed (review with a planned-vs-actual comparison; from GPX/TCX also splits and time in HR zones). For sessions from a file you can also save the route there as a GPX file for other programs – simplified and with estimated times."
       }
     },
     "workout-modus": {

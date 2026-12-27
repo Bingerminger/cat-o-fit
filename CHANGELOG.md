@@ -24,6 +24,10 @@ MIT licence they came with.
   password, so with `CATOFIT_BASIC_AUTH` they never got to the plan. A calendar link with its personal key now gets
   through – fetching the calendar only, everything else still needs the sign-in. The installation guide says which
   exception your own reverse proxy needs.
+- **Save a route as GPX.** The evaluation of a session imported from a file can save its route for other programs: the
+  simplified line the app keeps, with elevation and estimated times that follow your splits. The file and the app both say
+  that it is not the full recording, and the app names how much shorter the line is. For the times the import now also
+  stores when you started, together with the route; sessions imported earlier give a file without times.
 - **Renew subscription links.** “Export to calendar” can now replace your calendar key: every link you have passed on
   stops working, and you set up your own subscription once more with the new one.
 

@@ -106,6 +106,7 @@ const SHELL_ASSETS = [
   './js/health.js',
   './js/health-import.js',
   './js/gpx.js',
+  './js/gpx-export.js',
   './js/fit.js',
   './js/zip.js',
   './js/activity-import.js',

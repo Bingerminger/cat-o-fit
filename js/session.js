@@ -12,7 +12,7 @@ import {
   select, FEELINGS, segmented, TYPE_OPTIONS, effectiveStatus, STATUS_META, isoDow, fmtInt,
   rpeScale, feelingPicker, durationFields, addDays, fmtWeekday,
   refreshView, goOrRefresh,
-  fmtDec, fmtNum, fmtMinSec, fmtTemp, fmtElevation, localizeUnits, fmtKmAuto,
+  fmtDec, fmtNum, fmtMinSec, fmtTemp, fmtElevation, localizeUnits, fmtKmAuto, saveFile, savedFileMessage,
 } from './ui.js';
 import {
   units, kmToShown, kgToShown, celsiusToShown, shownToCelsius, temperatureUnit, distanceUnit, paceUnit, weightUnit, toInput, fromInput, paceFromInput,
@@ -38,6 +38,7 @@ import { programForPlanned, buildShow } from './show-program.js';
 import { findWorkout } from './my-library.js';
 import { routeMap } from './charts.js';
 import { decodePolyline } from './gpx.js';
+import { gpxKind, lineKm, sessionGpx } from './gpx-export.js';
 
 import { t, tp } from './i18n.js';
 
@@ -365,6 +366,7 @@ function renderEvaluation(view, plan, unit, ex) {
     view.appendChild(el('div', { class: 'card' }, [
       routeMap(ex.route, { distanceKm: ex.distanceKm, ascentM: ex.ascentM, decode: decodePolyline }),
       el('div', { class: 'dim mt-2', style: { fontSize: '.76rem' }, text: `${ex.ascentM ? `${t('session.ascent', { elevation: fmtElevation(ex.ascentM) })} · ` : ''}${t('session.routeNoMap')}` }),
+      gpxSave(ex, localizeUnits(ex.title || unit?.title || m.label)),
     ]));
   }
   if ((ex.splits && ex.splits.length) || (ex.splitsMi && ex.splitsMi.length)) view.appendChild(splitsCard(ex));
@@ -563,6 +565,8 @@ export function openActivitySheet({ date = todayStr(), existing = null } = {}) {
       if (!('tempC' in weather) && existing.tempC != null) data.tempC = null;
     }
     if (existing) {
+      // On another day the start time from the file is no longer true – the GPX export then goes without times.
+      if (existing.route?.start && dateI.value !== existing.date) data.route = { ...existing.route, start: null };
       store.patch('sessions', existing.id, { ...data, type, date: dateI.value, title: textFromField(titleI.value, ex.title) || typeMeta(type).label });
     } else if (linkTo && linkOn) {
       completeUnit(linkTo.plan, linkTo.unit, { ...data, source: 'manual' });
@@ -882,6 +886,29 @@ function zonesCard(tiz) {
   });
   const wrap = el('div', {}, [sectionHead(t('session.timeInZones')), el('div', { class: 'card' }, [bar, legend])]);
   return wrap;
+}
+
+/** The stored route as a GPX file for other programs (since 4.4). It is an estimate (gpx-export.js), and both the
+    text here and the file say so; the text also names what the file gives away. */
+function gpxSave(ex, title) {
+  const kind = gpxKind(ex);
+  if (!kind) return null;
+  const line = lineKm(ex);
+  const hint = [
+    kind === 'times' ? t('session.gpxTimes') : t('session.gpxNoTimes'),
+    ex.distanceKm - line >= 0.1 ? t('session.gpxShorter', { line: fmtKm(line, 1), distance: fmtKm(ex.distanceKm, 1) }) : null,
+    t('session.gpxHome'),
+  ].filter(Boolean).join(' ');
+  const save = async () => {
+    const name = `catofit-${t('session.gpxFile')}-${ex.date}.gpx`;
+    const text = sessionGpx(ex, { name: title, desc: kind === 'times' ? t('session.gpxDescTimes') : t('session.gpxDescNoTimes'), run: typeMeta(ex.type).cat === 'run' });
+    const res = await saveFile(name, new Blob([text], { type: 'application/gpx+xml' }));
+    toast(res === 'cancelled' ? t('session.gpxCancelled') : savedFileMessage(res, name), res === 'cancelled' ? '' : 'good', 5000);
+  };
+  return el('div', { class: 'mt-3' }, [
+    el('button', { class: 'btn btn--soft btn--block', type: 'button', onclick: save }, [icon('download'), t('session.gpxSave')]),
+    el('div', { class: 'dim mt-2', style: { fontSize: '.76rem' }, text: hint }),
+  ]);
 }
 
 /** Mile splits for a person on miles when the file gave them, otherwise the km splits – the header

@@ -286,7 +286,7 @@
       "q": "Séance (vue)",
       "aliases": "séance|bilan|analyse|prévu et réel|objectif et réel|temps au kilomètre|splits",
       "blocks": {
-        "0": "Une séance dans trois états : prévue (l’objectif, avec « Démarrer · Enregistrer comme faite » en bas), en cours (mode séance) et terminée (bilan avec comparaison prévu et réel ; avec un GPX/TCX, aussi les temps au kilomètre et le temps dans les zones de FC)."
+        "0": "Une séance dans trois états : prévue (l’objectif, avec « Démarrer · Enregistrer comme faite » en bas), en cours (mode séance) et terminée (bilan avec comparaison prévu et réel ; avec un GPX/TCX, aussi les temps au kilomètre et le temps dans les zones de FC). Pour les séances issues d’un fichier, tu peux aussi y enregistrer le parcours en fichier GPX pour d’autres programmes – simplifié et avec des temps estimés."
       }
     },
     "workout-modus": {

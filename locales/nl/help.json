@@ -286,7 +286,7 @@
       "q": "Training (weergave)",
       "aliases": "training|evaluatie|terugblik|gepland vs werkelijk|doel vs werkelijk|analyse|kilometertijden|splits",
       "blocks": {
-        "0": "Eén training in drie toestanden: gepland (het doel, met “Start · Als gedaan vastleggen” onderaan), bezig (workoutmodus) en voltooid (terugblik met een vergelijking van gepland en werkelijk; bij GPX/TCX ook kilometertijden en tijd in hartslagzones)."
+        "0": "Eén training in drie toestanden: gepland (het doel, met “Start · Als gedaan vastleggen” onderaan), bezig (workoutmodus) en voltooid (terugblik met een vergelijking van gepland en werkelijk; bij GPX/TCX ook kilometertijden en tijd in hartslagzones). Bij trainingen uit een bestand kun je de route daar ook als GPX-bestand opslaan voor andere programma’s – vereenvoudigd en met geschatte tijden."
       }
     },
     "workout-modus": {

@@ -286,7 +286,7 @@
       "q": "Treino (visualização)",
       "aliases": "treino|sessão|sessao|avaliação|avaliacao|análise|analise|planejado x realizado|planejado vs realizado|parciais|splits|revisão|revisao",
       "blocks": {
-        "0": "Um único treino em três estados: planejado (a meta, com “Iniciar · Registrar como feito” embaixo), em andamento (modo treino) e concluído (revisão com comparação entre planejado e realizado; a partir de GPX/TCX também parciais e tempo nas zonas de FC)."
+        "0": "Um único treino em três estados: planejado (a meta, com “Iniciar · Registrar como feito” embaixo), em andamento (modo treino) e concluído (revisão com comparação entre planejado e realizado; a partir de GPX/TCX também parciais e tempo nas zonas de FC). Nos treinos importados de um arquivo, você também pode salvar ali o percurso como arquivo GPX para outros programas – simplificado e com tempos estimados."
       }
     },
     "workout-modus": {

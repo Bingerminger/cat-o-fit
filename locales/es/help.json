@@ -286,7 +286,7 @@
       "q": "Sesión (vista)",
       "aliases": "sesión|sesion|evaluación|evaluacion|revisión|revision|planificado frente a real|objetivo frente a real|análisis|analisis|parciales",
       "blocks": {
-        "0": "Una sola sesión en tres estados: planificada (el objetivo, con “Empezar · Registrar como hecha” abajo), en curso (modo de entrenamiento) y completada (revisión con una comparación entre lo planificado y lo real; con GPX/TCX, también parciales y tiempo en zonas de FC)."
+        "0": "Una sola sesión en tres estados: planificada (el objetivo, con “Empezar · Registrar como hecha” abajo), en curso (modo de entrenamiento) y completada (revisión con una comparación entre lo planificado y lo real; con GPX/TCX, también parciales y tiempo en zonas de FC). En los entrenamientos importados de un archivo también puedes guardar ahí la ruta como archivo GPX para otros programas, simplificada y con tiempos estimados."
       }
     },
     "workout-modus": {

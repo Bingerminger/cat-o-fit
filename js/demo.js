@@ -345,7 +345,10 @@ export function completeDemoUnits(units = [], sessions = [], today, eventId = nu
   // The most recent long run gets a route and elevation gain (as a new object – the input stays untouched).
   const longs = out.filter((s) => s.type === 'long' && s.date < today && Number(s.distanceKm) > 0);
   const last = longs.sort((a, b) => a.date.localeCompare(b.date))[longs.length - 1];
-  if (last) out[out.indexOf(last)] = { ...last, ...demoRoute(Number(last.distanceKm)) };
+  if (last) {
+    const { route, ascentM } = demoRoute(Number(last.distanceKm));
+    out[out.indexOf(last)] = { ...last, ascentM, route: { ...route, start: new Date(`${last.date}T09:12:00`).toISOString() } };
+  }
   return { units: us, sessions: out };
 }
 

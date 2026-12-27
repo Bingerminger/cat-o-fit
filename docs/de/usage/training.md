@@ -265,6 +265,20 @@ Ohne Sportart in der Datei schätzt die App sie am Tempo (ab 18 km/h Rad).
 Dienstes. Gespeichert wird eine vereinfachte Linie (höchstens 150 Punkte); beim Massenimport nur für
 die letzten 90 Tage, damit der Gerätespeicher nicht vollläuft.
 
+**Strecke als GPX speichern** (seit v4.4): Unter der Linie speichert ein Knopf die Strecke als GPX-Datei für
+andere Programme. Sie enthält, was die App gespeichert hat, nicht die volle Aufzeichnung deiner Uhr:
+
+- **die vereinfachte Linie** – auf Straßen und Wegen meist ein paar Prozent kürzer als aufgezeichnet, auf
+  kurvigen Trails deutlich mehr; die App nennt beide Längen;
+- **die Höhe** entlang der Strecke;
+- **geschätzte Zeiten**: Sie beginnen mit deiner Startzeit, dauern so lange wie deine Bewegungszeit und folgen der
+  Zeit je Kilometer oder Meile (beim Radfahren gleichmäßig). Pausen fehlen;
+- **keine Herzfrequenz**, denn die App behält davon nur den Durchschnitt.
+
+Die Startzeit speichert die App seit v4.4, zusammen mit der Strecke. Früher importierte Trainings – und solche,
+die du von Hand auf einen anderen Tag legst – ergeben eine Datei **ohne Zeiten**, für Karten und zum Nachlaufen.
+Die Datei zeigt Start und Ziel, oft also auch, wo du wohnst.
+
 **Wie hart war's?** Dateien und Uhren kennen dein Empfinden nicht. Fehlt die Anstrengung, schätzt die
 App sie aus deiner Herzfrequenz, und „Heute“ fragt bei frisch importierten Trainings kurz nach – ein
 Tipp auf „leicht“, „mittel“, „hart“ oder „sehr hart“ genügt (siehe

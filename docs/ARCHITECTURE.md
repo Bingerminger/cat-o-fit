@@ -387,6 +387,10 @@ Pure logic in argument-based, testable modules; the views only consume it:
   `sameActivity` against duplicates, `guessType`). Everything runs in the browser; `health-import.js`
   saves in a single write, routes only on request (`settings.activityRoutes`).
   `charts.js routeMap` draws route and elevation profile without a map service.
+  `gpx-export.js` (since v4.4) turns the stored route back into a GPX file, marked as an estimate: the line with
+  points added at elevation values and splits, times that follow the splits and last exactly the moving time
+  (`sectionTimes` takes pauses off the slowest sections). The start is `route.start` (UTC, written by
+  `buildActivity`); without it the file has no times.
 - **strength.js:** strength sets (repetitions × kg), volume, last sets per exercise and
   an increase hint (double progression); recorded in workout mode, stored as
   `strengthSets` on the unit.

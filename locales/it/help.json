@@ -286,7 +286,7 @@
       "q": "Sessione (vista)",
       "aliases": "sessione|valutazione|resoconto|previsto vs effettivo|obiettivo vs effettivo|analisi|parziali|split",
       "blocks": {
-        "0": "Una singola sessione in tre stati: pianificata (l’obiettivo, con “Avvia · Segna come svolta” in basso), in corso (modalità allenamento) e conclusa (resoconto con confronto previsto vs effettivo; da GPX/TCX anche parziali e tempo nelle zone FC)."
+        "0": "Una singola sessione in tre stati: pianificata (l’obiettivo, con “Avvia · Segna come svolta” in basso), in corso (modalità allenamento) e conclusa (resoconto con confronto previsto vs effettivo; da GPX/TCX anche parziali e tempo nelle zone FC). Per gli allenamenti importati da un file puoi anche salvare lì il percorso come file GPX per altri programmi – semplificato e con tempi stimati."
       }
     },
     "workout-modus": {

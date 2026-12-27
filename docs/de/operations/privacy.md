@@ -62,12 +62,13 @@ eigene Datenschutzerklärung.
 | andere Mitglieder | im Team-Dashboard nur, was die Person dort freigibt (Hauptziel, Kennzahlen) |
 | jedes Gerät, das den Server erreicht | Trainings, Pläne, Körperwerte, Ernährung – die gemeinsamen Bereiche sind **nicht** durch die PIN geschützt. Deshalb gehört die App ins eigene Netz oder hinter eine Anmeldung. |
 | wer den Server betreibt | alle Dateien, auch die privaten Bereiche – sie liegen unverschlüsselt auf der Platte |
-| wer einen Kalender-Link kennt | die Termine dieses Plans (der Link enthält einen persönlichen Schlüssel) |
+| wer einen Kalender-Link kennt | die Pläne und Wettkämpfe dieser Person als Kalender (der Link enthält ihren persönlichen Schlüssel) – mit der eingebauten Anmeldung des Docker-Images oder einer Ausnahme im eigenen Proxy auch ohne Anmeldung. „Abo-Links erneuern“ im Export-Fenster beendet alle bisher weitergegebenen Links |
 | ein Werkzeug mit dem Lese-Schlüssel einer Person | nur lesend deren Trainings, Pläne, Körperwerte und Ernährung – **nie** Zyklus, Labor, Ergänzungen. Nur, wenn die Person den „Lesezugang für eigene Werkzeuge“ eingeschaltet hat (standardmäßig aus); Ausschalten macht den Schlüssel sofort ungültig |
 
-**Strecken** aus GPS-Dateien (eine vereinfachte Linie) liegen bei den Trainings. Sie zeigen, wo jemand
-unterwegs war – oft auch, wo die Runde beginnt. Wer das nicht mitspeichern möchte, schaltet beim
-Datei-Import „Strecke mitspeichern“ aus.
+**Strecken** aus GPS-Dateien (eine vereinfachte Linie, seit v4.4 mit der Startzeit) liegen bei den Trainings. Sie
+zeigen, wo und wann jemand unterwegs war – oft auch, wo die Runde beginnt. Wer das nicht mitspeichern möchte,
+schaltet beim Datei-Import „Strecke mitspeichern“ aus; dann wird auch die Startzeit nicht gespeichert. Eine als
+GPX-Datei gespeicherte Strecke enthält dasselbe und verlässt das Gerät nur, wenn du die Datei weitergibst.
 
 Der Schlüssel des Health-Eingangs und des Lesezugangs gehört in den Header `X-Catofit-Token`, nicht in
 die URL – URLs landen in Zugriffsprotokollen von Server und Proxy. Ältere Einrichtungen mit dem

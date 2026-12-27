@@ -264,6 +264,20 @@ If the file has no sport, the app estimates it from the speed (from 18 km/h, cyc
 third-party service. A simplified line is stored (at most 150 points); with bulk imports only for
 the last 90 days, so the device storage does not fill up.
 
+**Save the route as GPX** (since v4.4): below the line, a button saves the route as a GPX file for other
+programs. It contains what the app has stored, not the full recording from your watch:
+
+- **the simplified line** – on roads and paths usually a few per cent shorter than recorded, on trails with many
+  bends considerably more; the app names both lengths;
+- **the elevation** along the way;
+- **estimated times**: they start when you started, last as long as your moving time and follow the time per
+  kilometre or mile (for rides: evenly). Pauses are left out;
+- **no heart rate**, because the app only keeps its average.
+
+The app stores the start time since v4.4, together with the route. Sessions imported earlier – and sessions you
+move to another day by hand – give a file **without times**, for maps and for running the route again. The file
+shows start and finish, so often where you live, too.
+
 **How hard was it?** Files and watches do not know how it felt. If the effort is missing, the app
 estimates it from your heart rate, and “Today” briefly asks about freshly imported trainings – one
 tap on “light”, “medium”, “hard” or “very hard” is enough (see

@@ -286,7 +286,7 @@
       "q": "Einheit (Ansicht)",
       "aliases": "Session|Auswertung|Soll-Ist",
       "blocks": {
-        "0": "Eine einzelne Einheit in drei Zuständen: geplant (Soll, unten „Starten · Erledigt erfassen“), in Ausführung (Workout-Modus) und absolviert (Auswertung mit Soll-Ist-Vergleich; aus GPX/TCX auch Splits und Zeit in HF-Zonen)."
+        "0": "Eine einzelne Einheit in drei Zuständen: geplant (Soll, unten „Starten · Erledigt erfassen“), in Ausführung (Workout-Modus) und absolviert (Auswertung mit Soll-Ist-Vergleich; aus GPX/TCX auch Splits und Zeit in HF-Zonen). Bei Trainings aus einer Datei speicherst du die Strecke dort auch als GPX-Datei für andere Programme – vereinfacht und mit geschätzten Zeiten."
       }
     },
     "workout-modus": {
