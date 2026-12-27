@@ -51,20 +51,25 @@ Unraid und CasaOS. Details im [CHANGELOG](../../CHANGELOG.md).
 
 ## Nach v4.4
 
-### v4.5 – Offene Verbindungen
+### v4.5 – Pläne, Essen und Gesundheitswerte
 
-- Ein kurzer Tempolauf in Wochen ohne Spiel, auch wenn zwei Vereinstrainings keinen ruhigen Tag dafür lassen.
-- Zyklusdaten aus Apple Health.
-- Web Push für installierte PWAs (iOS 16.4+) als optionale Ergänzung zu den `.ics`-Erinnerungen.
-- Eine echte Nährwert-Datenbank neben den kuratierten Werten und Open Food Facts.
-- Laborkatalog mit LOINC-Codes, sorgfältig je Einheit zugeordnet; neue Werte wie Glukose und Cholesterin.
-- Der FIT-Export und die volle Aufzeichnung mit Puls und Pace können dem GPX-Export aus v4.4 folgen.
+- Ein kurzer Tempolauf in Wochen ohne Spiel, auch wenn zwei Vereinstrainings keinen ruhigen Tag dafür lassen –
+  und auf Wunsch Krafttraining an den Tagen des Vereinstrainings, damit sich die harten Tage nicht aneinanderreihen.
+- Zyklusdaten, die automatisch aus Apple Health oder Health Connect ankommen: das aktuelle Format von Health Auto
+  Export und eine Periode, die Tag für Tag mitwächst.
+- Nährwerte von rund 7.000 Lebensmitteln aus dem Bundeslebensmittelschlüssel (BLS 4.0), offline und auf Deutsch und
+  Englisch durchsuchbar, neben den kuratierten Werten und Open Food Facts.
+- Neue Laborwerte: HbA1c, Nüchternglukose, Cholesterin (gesamt, LDL und HDL) und Triglyceride.
 
 ### Auf Nachfrage
 
 - Vereinskalender (`.ics`) als Datei mit Vorschau oder als Abo-Adresse – sobald sie jemand nutzen möchte.
   Schreib in [Discussions › Ideas](https://github.com/Bingerminger/cat-o-fit/discussions/categories/ideas),
   aus welchem Programm der Kalender deines Vereins kommt.
+- Web Push für installierte PWAs (iOS 16.4+) neben den `.ics`-Erinnerungen. Das geht nur über HTTPS und braucht einen
+  Server, der von selbst Nachrichten schickt.
+- FIT-Export und die volle Aufzeichnung mit Puls und Pace, neben dem GPX-Export.
+- LOINC-Codes für Laborwerte, sobald es Labordateien zu importieren gibt.
 - Weitere Sprachen (Polnisch, Schwedisch, Dänisch, Tschechisch, Ukrainisch …) und eine
   Übersetzungsplattform, sobald Mitwirkende danach fragen.
 

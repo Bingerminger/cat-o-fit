@@ -50,20 +50,25 @@ the import from Strong, Hevy and FitNotes, and templates for Unraid and CasaOS. 
 
 ## After v4.4
 
-### v4.5 – Open connections
+### v4.5 – Plans, food and health values
 
-- A short tempo run in weeks without a match, also when two club training sessions leave no calm day for it.
-- Cycle data from Apple Health.
-- Web Push for installed PWAs (iOS 16.4+) as an optional addition to the `.ics` reminders.
-- A real nutrition database next to the curated values and Open Food Facts.
-- Lab catalogue with LOINC codes, mapped carefully per unit; new analytes such as glucose and cholesterol.
-- FIT export and the full recording with heart rate and pace may follow the GPX export of v4.4.
+- A short tempo run in weeks without a match, also when two club training sessions leave no calm day for it –
+  and, if you like, strength on the days of club training, so that the demanding days do not line up.
+- Cycle data that arrive automatically from Apple Health or Health Connect: the current format of Health Auto
+  Export, and a period that grows day by day.
+- Nutrition values of about 7,000 foods from the German Nutrient Database (BLS 4.0), offline and searchable in
+  German and English, next to the curated values and Open Food Facts.
+- New lab values: HbA1c, fasting glucose, cholesterol (total, LDL and HDL) and triglycerides.
 
 ### On demand
 
 - Club calendars (`.ics`) as a file with a preview or as a subscription address – as soon as someone wants to
   use them. Tell us in [Discussions › Ideas](https://github.com/Bingerminger/cat-o-fit/discussions/categories/ideas)
   which program your club's calendar comes from.
+- Web Push for installed PWAs (iOS 16.4+) next to the `.ics` reminders. It only works over HTTPS and needs a server
+  that sends messages on its own.
+- FIT export and the full recording with heart rate and pace, next to the GPX export.
+- LOINC codes for lab values, once there are lab files to import.
 - More languages (Polish, Swedish, Danish, Czech, Ukrainian …), and a translation platform once
   contributors ask for one.
 
