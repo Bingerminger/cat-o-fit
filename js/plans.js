@@ -331,7 +331,7 @@ export function openPlanSetup(event, { plan = null } = {}) {
     field(t('plans.level'), segmented(Object.entries(PLAN_LEVELS).map(([k, v]) => ({ value: k, label: v.label })), level,
       (v) => { level = v; levelHint.textContent = PLAN_LEVELS[v].hint; refreshReadiness(); })),
     levelHint,
-    el('div', { class: 'dim mt-2', style: { fontSize: '.76rem' }, text: histText }),
+    el('div', { class: 'dim mt-2 mb-4', style: { fontSize: '.76rem' }, text: histText }),
     sport === 'run'
       ? field(t('plans.runDaysPerWeek'), segmented(RUN_DAYS.map((n) => ({ value: String(n), label: `${n}×` })), String(days), (v) => { days = parseInt(v, 10); }))
       : noteBox(sport === 'triathlon'
@@ -435,6 +435,7 @@ function shortfallLines(plan, event, today) {
   return [
     s.runs && t('plans.shortRuns', { got: got(s.runs), chosen: s.runs.chosen, weeks: weeks(s.runs) }),
     s.long && t('plans.shortLong', { weeks: weeks(s.long) }),
+    s.tempo && t('plans.shortTempo', { weeks: weeks(s.tempo) }),
     s.strength && t('plans.shortStrength', { got: got(s.strength), chosen: s.strength.chosen, weeks: weeks(s.strength) }),
   ].filter(Boolean);
 }
@@ -593,8 +594,8 @@ export function render(view, eventId) {
     }, [icon('refresh'), t('plans.recalcWeek')]));
 
     const head = el('button', {
-      class: 'cal-day__head', style: { width: '100%' },
-      onclick: () => { body.hidden = !body.hidden; },
+      class: 'cal-day__head', type: 'button', style: { width: '100%' }, 'aria-expanded': String(open),
+      onclick: () => { body.hidden = !body.hidden; head.setAttribute('aria-expanded', String(!body.hidden)); },
     }, [
       el('span', { class: 'phase-pill', style: { background: phase.color, color: onAccent(phase.color) }, text: t('plans.weekShort', { week: w }) }),
       el('div', { class: 'grow' }, [

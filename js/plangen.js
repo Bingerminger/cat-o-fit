@@ -756,12 +756,12 @@ function qualityUnit(ctx) {
   // and building it gives the same session.
   const room = Math.min(info.km * QUALITY_MAX_SHARE, longTarget(cfg, info) + 0.5);
   // A very small week has no room for a structured session: an easy run with strides instead.
-  if (room < 4) return stridesUnit(ctx, Math.max(3, Math.floor(room * 2) / 2));
+  if (room < 4) return stridesUnit(ctx, { dist: Math.max(3, Math.floor(room * 2) / 2), why: 'smallWeek' });
   const limit = room;
   if (u.targetDistanceKm <= limit) return u;
   const compact = qualitySession({ ...ctx, compact: true });
   if (compact && compact.targetDistanceKm <= limit) return compact;
-  return stridesUnit({ ...ctx, alloc: { ...alloc, quality: Math.min(qualityBudget(alloc), limit) } });
+  return stridesUnit({ ...ctx, alloc: { ...alloc, quality: Math.min(qualityBudget(alloc), limit) } }, { why: 'smallWeek' });
 }
 
 /** Key session of the week – depends on phase, distance and level. */
@@ -1231,8 +1231,9 @@ function runStrengthUnit(ctx) {
 /** Longest easy run with strides that stands in for a quality session (km). */
 const STRIDES_MAX_KM = 12;
 /** Substitute for a quality session that would otherwise sit directly next to a hard commitment,
-    or that does not fit a small week (`dist`: its length then). */
-function stridesUnit(ctx, dist = null) {
+    to a side race, or that does not fit a small week (`dist`: its length then) – the description names which
+    (`why`: 'commitment', 'sideRace' or 'smallWeek'). */
+function stridesUnit(ctx, { dist = null, why = 'commitment' } = {}) {
   const raceWeek = ctx.daysToRace <= 6;
   const short = ctx.cfg.level === 'einsteiger' ? 3 : ctx.cfg.level === 'leistung' ? 5 : 4;
   const unit = mkUnit(ctx, 'easy', {
@@ -1240,7 +1241,8 @@ function stridesUnit(ctx, dist = null) {
     title: t('plangen.strides.title'),
     desc: raceWeek
       ? t('plangen.strides.raceWeekDesc')
-      : t('plangen.strides.desc'),
+      : why === 'smallWeek' ? t('plangen.strides.smallWeekDesc')
+        : why === 'sideRace' ? t('plangen.strides.sideRaceDesc') : t('plangen.strides.desc'),
   });
   if (unit) unit.downgradedFrom = 'quality';
   return unit;
@@ -1322,11 +1324,12 @@ function sideTouched(plan, week, sides) {
 
 /**
  * What the coming weeks of a run plan hold less of than the person chose, because of their fixed commitments:
- * `runs` (fewer days free than runs chosen), `long` (every free day directly follows a demanding commitment) and
- * `strength` (no further day beside commitments, tempo and long run). Read from the sessions as planned, and only
+ * `runs` (fewer days free than runs chosen), `long` (every free day directly follows a demanding commitment),
+ * `tempo` (build and peak weeks without a calm day for the quality session) and `strength` (no further day beside
+ * commitments, tempo and long run). Read from the sessions as planned, and only
  * where the week itself proves the reason – a session the person deleted is not called a conflict. Weeks that are
  * lighter by design (taper, race week, around a side race) and the current week do not count.
- * @returns {{weeks:number, runs:?object, long:?object, strength:?object}|null} each with the weeks concerned
+ * @returns {{weeks:number, runs:?object, long:?object, tempo:?object, strength:?object}|null} each with the weeks concerned
  */
 export function planShortfall(plan, event, { today, coveredFixed: covered = new Set() } = {}) {
   const sport = (event && event.sport) || plan.sport || 'run';
@@ -1336,7 +1339,7 @@ export function planShortfall(plan, event, { today, coveredFixed: covered = new 
   const sides = sideRacesOf(plan, targets);
   const units = plan.units || [];
   const wanted = Math.max(0, Math.min(2, plan.strengthDays | 0));
-  const found = { runs: [], long: [], strength: [] };
+  const found = { runs: [], long: [], tempo: [], strength: [] };
   let weeks = 0;
   for (let w = 1; w < plan.weeks; w++) {
     const from = addDays(plan.startDate, (w - 1) * 7), to = addDays(from, 6);
@@ -1356,6 +1359,9 @@ export function planShortfall(plan, event, { today, coveredFixed: covered = new 
     const runs = own.filter((u) => RUN_UNIT_TYPES.has(u.type) || u.type === 'walk').length;
     if (runs < chosen && free.length < chosen) found.runs.push(runs);
     if (!own.some((u) => u.type === 'long') && free.length && free.every((d) => hard.has(addDays(d, -1)))) found.long.push(0);
+    // Eased because of a commitment – or dropped with the runs that found no day.
+    if (['build', 'peak'].includes(phaseForWeek(plan, w).key) && !own.some((u) => u.type === 'tempo' || u.type === 'interval')
+        && (own.some((u) => u.easedFor === 'commitment') || (runs < chosen && free.length < chosen))) found.tempo.push(0);
     const strength = own.filter((u) => u.type === 'strength').length;
     if (strength < wanted) {
       const hardRuns = new Set(own.filter((u) => u.type !== 'strength' && isHard(u)).map((u) => u.date));
@@ -1368,8 +1374,9 @@ export function planShortfall(plan, event, { today, coveredFixed: covered = new 
     }
   }
   const sum = (list, n) => (list.length ? { weeks: list.length, min: Math.min(...list), max: Math.max(...list), chosen: n } : null);
-  const out = { weeks, runs: sum(found.runs, chosen), long: found.long.length ? { weeks: found.long.length } : null, strength: sum(found.strength, wanted) };
-  return out.runs || out.long || out.strength ? out : null;
+  const none = (list) => (list.length ? { weeks: list.length } : null);
+  const out = { weeks, runs: sum(found.runs, chosen), long: none(found.long), tempo: none(found.tempo), strength: sum(found.strength, wanted) };
+  return out.runs || out.long || out.tempo || out.strength ? out : null;
 }
 
 /** Generates the sessions of exactly one plan week (1-based) – basis for the
@@ -1624,9 +1631,11 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
     alloc = allocate(cfg, info, left, phase.key, easedKm ?? qKm, true);
   }
 
+  const easedBy = commitByDate.size || coveredDates.size || hardCommit.size ? 'commitment' : 'sideRace';
   const make = (p) => {
     const ctx = ctxAt(p.date, p.dow);
-    const unit = p.downgrade ? stridesUnit(ctx) : resolveRole(p.role, ctx);
+    const unit = p.downgrade ? stridesUnit(ctx, { why: easedBy }) : resolveRole(p.role, ctx);
+    if (unit && p.downgrade) unit.easedFor = easedBy;   // planShortfall names the commitments
     if (unit && p.date !== p.wish) unit.relocatedFrom = p.wish;
     return unit;
   };

@@ -1684,6 +1684,7 @@
     "levelLineStrength": "Strength up to {n}× a week",
     "shortRuns": "Running {got}× instead of {chosen}× a week{weeks}: fixed commitments take the other days.",
     "shortLong": "No long run{weeks}: every free day directly follows a demanding fixed commitment.",
+    "shortTempo": "No tempo run{weeks}: fixed commitments and the long run leave no calm day for it. You get easy runs with strides instead.",
     "shortStrength": "Strength {got}× instead of {chosen}× a week{weeks}: commitments, tempo and the long run leave no further day.",
     "shortWeeks": " (in {n} of {total} weeks)",
     "sideRaces": {
@@ -2388,6 +2389,8 @@
     "strides": {
       "title": "Easy with strides",
       "raceWeekDesc": "The activation run would sit right next to a hard fixed appointment – that appointment already wakes your legs up. So just easy in Z2 with 4 strides of ~20 s at the end. Stay fresh for the race.",
+      "smallWeekDesc": "This week’s volume is too small for a quality session: with warm-up and cool-down it would take up too much of it. So an easy run in Z2 with 4–6 strides of ~20 s at the end (brisk, no sprinting; jog easily in between).",
+      "sideRaceDesc": "A race of your season is too close for a quality session – the race provides the intensity. So an easy run in Z2 with 4–6 strides of ~20 s at the end (brisk, no sprinting; jog easily in between).",
       "desc": "This week your quality session would sit right next to a hard fixed appointment – the appointment provides the intensity. So an easy run in Z2 with 4–6 strides of ~20 s at the end (brisk, no sprinting; jog easily in between). That keeps your speed without two hard days in a row."
     },
     "runStrength": {

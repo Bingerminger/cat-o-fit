@@ -431,6 +431,7 @@ test('PLAN-F: what the plan cannot fit is named with its reason – all of it, a
     const want = (name, on, got) => { if (!!s[name] !== on) bad.push(`${tag}: ${name} ${on ? 'missing in' : 'claimed by'} the note (${got}, ${free} days free)`); };
     want('runs', runs < Math.min(days, 7) && !(runs === days - 1 && !long && free >= days), `${runs} of ${days} runs`);
     want('long', !long && free > 0, long ? 'a long run is planned' : 'no long run');
+    want('tempo', !list.some((u) => u.type === 'tempo' || u.type === 'interval'), 'the quality session of a build week');
     want('strength', strength < 2, `${strength} of 2`);
     if (s.runs && (s.runs.min !== runs || s.runs.max !== runs || s.runs.chosen !== days)) bad.push(`${tag}: runs ${JSON.stringify(s.runs)}, planned ${runs}`);
     if (s.strength && (s.strength.min !== strength || s.strength.chosen !== 2)) bad.push(`${tag}: strength ${JSON.stringify(s.strength)}, planned ${strength}`);
@@ -439,8 +440,12 @@ test('PLAN-F: what the plan cannot fit is named with its reason – all of it, a
   for (const key of Object.keys(DIST)) for (const level of LEVELS) for (const days of DAYS) for (const hist of HISTORY) {
     const { plan, event } = makePlan({ key, level, days, hist });
     const p = { ...plan, strengthDays: 2 };
-    const s = planShortfall({ ...p, units: generatePlanUnits(p, event, {}) }, event, { today: plan.startDate });
+    const units = generatePlanUnits(p, event, {});
+    const s = planShortfall({ ...p, units }, event, { today: plan.startDate });
     if (s) bad.push(`${key}/${level}/${days}d/hist ${hist.weekKm || 0} without commitments: ${JSON.stringify(s)}`);
+    // A week too small for a quality session says so (until 4.3 it blamed a fixed commitment nobody had entered).
+    const blamed = units.find((u) => u.downgradedFrom && !/^Der Umfang dieser Woche ist zu klein/.test(u.description));
+    if (blamed) bad.push(`${key}/${level}/${days}d/hist ${hist.weekKm || 0} without commitments, ${blamed.date}: ${blamed.description.slice(0, 60)}`);
   }
   report('what does not fit', bad);
 });

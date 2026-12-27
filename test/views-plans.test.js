@@ -194,8 +194,12 @@ test('the plan says what does not fit into the week, and why – and nothing whe
     plans.render(view, ev.id);
     return view.textContent;
   };
-  assert.doesNotMatch(text([]), / statt \d×| Long Run:/);
-  assert.doesNotMatch(text([football(2), football(4)]), / statt \d×| Long Run:/, 'five days are free for five runs');
+  assert.doesNotMatch(text([]), / statt \d×| Long Run:|Kein Tempolauf/);
+  const two = text([football(2), football(4)]);
+  assert.doesNotMatch(two, / statt \d×| Long Run:/, 'five days are free for five runs');
+  // … but none of them is calm: the base weeks have no tempo run anyway, from the build phase on one is missing.
+  assert.match(two, /Kein Tempolauf \(in \d+ von \d+ Wochen\): Neben festen Terminen und Long Run bleibt dafür kein ruhiger Tag\./);
+  assert.doesNotMatch(text([football(3)], { daysPerWeek: 4 }), /Kein Tempolauf/, 'one training a week leaves a calm day');
   assert.match(text([football(1), football(3), football(5)]), /Laufen 4× statt 5× pro Woche: Die übrigen Tage sind mit festen Terminen belegt\./);
   // Free are Wednesday, Friday and Sunday – each the day after football.
   const dense = text([football(1), football(2), football(4), football(6)]);

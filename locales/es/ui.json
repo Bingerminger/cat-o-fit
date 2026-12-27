@@ -1684,6 +1684,7 @@
     "levelLineStrength": "Fuerza hasta {n}× por semana",
     "shortRuns": "Correr {got}× en vez de {chosen}× por semana{weeks}: los demás días están ocupados por compromisos fijos.",
     "shortLong": "Sin tirada larga{weeks}: cada día libre va justo después de un compromiso fijo exigente.",
+    "shortTempo": "Sin sesión de ritmo{weeks}: los compromisos fijos y la tirada larga no dejan un día tranquilo para ella. En su lugar tienes carreras suaves con progresivos.",
     "shortStrength": "Fuerza {got}× en vez de {chosen}× por semana{weeks}: los compromisos, el ritmo y la tirada larga no dejan otro día.",
     "shortWeeks": " (semanas afectadas: {n} de {total})",
     "sideRaces": {
@@ -2388,6 +2389,8 @@
     "strides": {
       "title": "Suave con progresivos",
       "raceWeekDesc": "La carrera de activación caería justo al lado de una cita fija intensa, y esa cita ya despierta tus piernas. Así que solo suave en Z2 con 4 progresivos de ~20 s al final. Mantén la frescura para la carrera.",
+      "smallWeekDesc": "El volumen de esta semana es demasiado pequeño para una sesión de calidad: con el calentamiento y la vuelta a la calma se llevaría demasiado. Por eso, una carrera suave en Z2 con 4–6 progresivos de ~20 s al final (a buen ritmo, sin esprintar; trota suave entre medias).",
+      "sideRaceDesc": "Una carrera de tu temporada está demasiado cerca para una sesión de calidad: la carrera ya aporta la intensidad. Por eso, un rodaje suave en Z2 con 4–6 progresivos de ~20 s al final (a buen ritmo, sin esprintar; trota suave entre medias).",
       "desc": "Esta semana tu sesión de calidad caería justo al lado de una cita fija intensa: la cita ya aporta la intensidad. Por eso, una carrera suave en Z2 con 4–6 progresivos de ~20 s al final (a buen ritmo, sin esprintar; trota suave entre medias). Así conservas la velocidad sin dos días intensos seguidos."
     },
     "runStrength": {

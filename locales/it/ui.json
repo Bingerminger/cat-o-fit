@@ -1684,6 +1684,7 @@
     "levelLineStrength": "Forza fino a {n}× a settimana",
     "shortRuns": "Corsa {got}× invece di {chosen}× a settimana{weeks}: gli altri giorni sono occupati da impegni fissi.",
     "shortLong": "Nessun lungo{weeks}: ogni giorno libero segue subito un impegno fisso impegnativo.",
+    "shortTempo": "Nessuna corsa a ritmo{weeks}: impegni fissi e lungo non lasciano un giorno tranquillo. Al suo posto trovi corse facili con allunghi.",
     "shortStrength": "Forza {got}× invece di {chosen}× a settimana{weeks}: impegni, ritmo e lungo non lasciano un altro giorno.",
     "shortWeeks": " (settimane interessate: {n} su {total})",
     "sideRaces": {
@@ -2388,6 +2389,8 @@
     "strides": {
       "title": "Facile con allunghi",
       "raceWeekDesc": "La corsa di attivazione cadrebbe proprio accanto a un impegno fisso intenso – quell’impegno sveglia già le tue gambe. Quindi solo facile in Z2 con 4 allunghi di ~20 s alla fine. Conserva la freschezza per la gara.",
+      "smallWeekDesc": "Il volume di questa settimana è troppo piccolo per una sessione di qualità: con riscaldamento e defaticamento ne prenderebbe troppo. Quindi una corsa facile in Z2 con 4–6 allunghi di ~20 s alla fine (sostenuti, senza scattare; trotta piano in mezzo).",
+      "sideRaceDesc": "Una gara della tua stagione è troppo vicina per una sessione di qualità – è la gara a fornire l’intensità. Quindi una corsa facile in Z2 con 4–6 allunghi di ~20 s alla fine (sostenuti, senza scattare; trotta piano in mezzo).",
       "desc": "Questa settimana la tua sessione di qualità cadrebbe proprio accanto a un impegno fisso intenso – è l’impegno a fornire l’intensità. Quindi una corsa facile in Z2 con 4–6 allunghi di ~20 s alla fine (sostenuti, senza scattare; trotta piano in mezzo). Così mantieni la velocità senza due giorni intensi di fila."
     },
     "runStrength": {

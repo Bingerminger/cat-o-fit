@@ -216,8 +216,9 @@ Termin in zwei Plänen, erscheint er trotzdem nur einmal am Tag:
   mussten, kommt der kürzeste lockere Lauf der Woche dorthin, wo der Tag am schonendsten sein muss: zuerst
   auf den Tag vor einem Spiel, dann auf die Tage neben dem Long Run, dann auf den Tag nach einem Spiel.
 - **Was nicht passt, wird benannt (seit 4.4):** Lassen deine Termine weniger Tage übrig, als du Läufe oder
-  Krafteinheiten gewählt hast, oder keinen Tag für den Long Run, steht das mit dem Grund bei den Eckdaten des
-  Plans – und in wie vielen der kommenden Wochen. Der Long Run geht vor: Bleibt für ihn nur der Tag der
+  Krafteinheiten gewählt hast, keinen Tag für den Long Run oder keinen ruhigen Tag für einen Tempolauf, steht das
+  mit dem Grund bei den Eckdaten des Plans – und in wie vielen der kommenden Wochen. (Zwei fordernde Trainings pro
+  Woche, etwa Dienstag und Donnerstag, lassen meist keinen ruhigen Tag für einen Tempolauf.) Der Long Run geht vor: Bleibt für ihn nur der Tag der
   Qualitätseinheit, nimmt er diesen. Ein Lauf teilt sich eher den Tag mit Mobility, als dass er entfällt.
 
 ### Rollierende Planung & automatischer Erholungstag

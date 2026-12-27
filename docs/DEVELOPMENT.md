@@ -327,8 +327,8 @@ Do **not** break these rules in the store (`storage.js`) and backend (`storage.p
   in the calendar it asks first (`offerAdjustment`). PLAN-D: a weekly commitment written out as single appointments
   gives the same plan. Tested in `test/appointments.test.js`.
   **What does not fit (since 4.4):** `plangen.planShortfall` reads from the planned sessions of the coming full weeks
-  where commitments leave fewer runs, no long run or less strength than chosen, and only reports what the week itself
-  proves (a session the person deleted is no conflict); `plans.js shortfallLines` shows it with the key facts. PLAN-L and
+  where commitments leave fewer runs, no long run, no tempo run (`easedFor: 'commitment'` on the easy run in its place)
+  or less strength than chosen, and only reports what the week itself proves (a session the person deleted is no conflict); `plans.js shortfallLines` shows it with the key facts. PLAN-L and
   PLAN-F check every combination of weekdays (1,528 weeks) in both directions.
 - **Plan generator (`plangen.js`, pure).** Volume by level (beginner/intermediate/advanced) and
   running days (3–6): starting point from `trainingHistory` (also downwards), +8/10/12 % per week over the

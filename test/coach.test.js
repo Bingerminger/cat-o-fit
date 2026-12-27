@@ -172,6 +172,7 @@ test('TRAIN-03: generator places no quality session and no long run next to hard
     && (hardFixed.has(addDays(u.date, -1)) || hardFixed.has(addDays(u.date, 1))));
   assert.deepEqual(keyNextToFixed.map((u) => `${u.date} ${u.title}`), []);
   assert.ok(units.some((u) => u.downgradedFrom === 'quality'), 'without a calm day: easy with progressions');
+  assert.ok(units.filter((u) => u.downgradedFrom).every((u) => u.easedFor === 'commitment' && /harten festen Termin/.test(u.description)));
   // No appointment → no rebuilds (positive control: quality stays quality).
   const free = createPlanForEvent(ev, { level: 'fortgeschritten', daysPerWeek: 4, commitments: [], today: '2026-09-28' });
   const freeUnits = generatePlanUnits(free, ev, {});

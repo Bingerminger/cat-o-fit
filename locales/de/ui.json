@@ -1684,6 +1684,7 @@
     "levelLineStrength": "Kraft bis {n}× pro Woche",
     "shortRuns": "Laufen {got}× statt {chosen}× pro Woche{weeks}: Die übrigen Tage sind mit festen Terminen belegt.",
     "shortLong": "Kein Long Run{weeks}: Jeder freie Tag folgt direkt auf einen fordernden festen Termin.",
+    "shortTempo": "Kein Tempolauf{weeks}: Neben festen Terminen und Long Run bleibt dafür kein ruhiger Tag. Stattdessen gibt es lockere Läufe mit Steigerungen.",
     "shortStrength": "Kraft {got}× statt {chosen}× pro Woche{weeks}: Neben Terminen, Tempo und Long Run bleibt kein weiterer Tag.",
     "shortWeeks": " (in {n} von {total} Wochen)",
     "sideRaces": {
@@ -2388,6 +2389,8 @@
     "strides": {
       "title": "Locker mit Steigerungen",
       "raceWeekDesc": "Die Aktivierung läge direkt neben einem harten festen Termin – der Termin weckt die Beine schon. Deshalb nur locker in Z2 mit 4 Steigerungen à ~20 s am Ende. Frisch bleiben fürs Rennen.",
+      "smallWeekDesc": "Der Umfang dieser Woche ist zu klein für eine Tempoeinheit: Mit Ein- und Auslaufen würde sie zu viel davon nehmen. Deshalb ein lockerer Dauerlauf in Z2 mit 4–6 Steigerungen à ~20 s am Ende (zügig, nicht sprinten; dazwischen locker traben).",
+      "sideRaceDesc": "Ein Rennen deiner Saison liegt zu nah für eine Tempoeinheit – das Rennen liefert die Intensität. Deshalb ein lockerer Dauerlauf in Z2 mit 4–6 Steigerungen à ~20 s am Ende (zügig, nicht sprinten; dazwischen locker traben).",
       "desc": "Diese Woche läge die Qualitätseinheit direkt neben einem harten festen Termin – die Intensität liefert der Termin. Deshalb ein lockerer Dauerlauf in Z2 mit 4–6 Steigerungen à ~20 s am Ende (zügig, nicht sprinten; dazwischen locker traben). So bleibt die Spritzigkeit, ohne zwei harte Tage hintereinander."
     },
     "runStrength": {

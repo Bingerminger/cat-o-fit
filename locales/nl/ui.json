@@ -1684,6 +1684,7 @@
     "levelLineStrength": "Kracht tot {n}× per week",
     "shortRuns": "Lopen {got}× in plaats van {chosen}× per week{weeks}: de andere dagen zijn bezet door vaste afspraken.",
     "shortLong": "Geen lange duurloop{weeks}: elke vrije dag volgt direct op een zware vaste afspraak.",
+    "shortTempo": "Geen tempoloop{weeks}: vaste afspraken en de lange duurloop laten er geen rustige dag voor over. In plaats daarvan krijg je rustige lopen met versnellingen.",
     "shortStrength": "Kracht {got}× in plaats van {chosen}× per week{weeks}: afspraken, tempo en de lange duurloop laten geen andere dag over.",
     "shortWeeks": " (in {n} van {total} weken)",
     "sideRaces": {
@@ -2388,6 +2389,8 @@
     "strides": {
       "title": "Rustig met versnellingen",
       "raceWeekDesc": "De activeringsloop zou vlak naast een zware vaste afspraak vallen – die afspraak maakt je benen al wakker. Dus gewoon rustig in Z2 met aan het eind 4 versnellingen van ~20 s. Blijf fris voor de wedstrijd.",
+      "smallWeekDesc": "De omvang van deze week is te klein voor een kwaliteitstraining: met warming-up en cooling-down zou die er te veel van opmaken. Dus een rustige loop in Z2 met aan het eind 4–6 versnellingen van ~20 s (flink, geen sprint; jog rustig tussendoor).",
+      "sideRaceDesc": "Een wedstrijd van je seizoen ligt te dichtbij voor een kwaliteitstraining – de wedstrijd zorgt voor de intensiteit. Dus een rustige loop in Z2 met aan het eind 4–6 versnellingen van ~20 s (flink, geen sprint; jog rustig tussendoor).",
       "desc": "Deze week zou je kwaliteitstraining vlak naast een zware vaste afspraak vallen – de afspraak zorgt voor de intensiteit. Dus een rustige loop in Z2 met aan het eind 4–6 versnellingen van ~20 s (flink, geen sprint; jog rustig tussendoor). Zo behoud je je snelheid zonder twee zware dagen achter elkaar."
     },
     "runStrength": {

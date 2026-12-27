@@ -1684,6 +1684,7 @@
     "levelLineStrength": "Força até {n}× por semana",
     "shortRuns": "Corrida {got}× em vez de {chosen}× por semana{weeks}: os outros dias estão ocupados por compromissos fixos.",
     "shortLong": "Sem longão{weeks}: todo dia livre vem logo depois de um compromisso fixo exigente.",
+    "shortTempo": "Sem treino de ritmo{weeks}: os compromissos fixos e o longão não deixam um dia tranquilo para ele. No lugar, você tem corridas leves com acelerações.",
     "shortStrength": "Força {got}× em vez de {chosen}× por semana{weeks}: compromissos, ritmo e longão não deixam outro dia.",
     "shortWeeks": " (semanas afetadas: {n} de {total})",
     "sideRaces": {
@@ -2388,6 +2389,8 @@
     "strides": {
       "title": "Leve com acelerações",
       "raceWeekDesc": "A corrida de ativação cairia bem ao lado de um compromisso fixo pesado – esse compromisso já acorda as suas pernas. Então só leve em Z2, com 4 acelerações de ~20 s no final. Mantenha o frescor para a prova.",
+      "smallWeekDesc": "O volume desta semana é pequeno demais para um treino de qualidade: com aquecimento e desaquecimento, ele tomaria uma parte grande demais. Então uma corrida leve em Z2 com 4–6 acelerações de ~20 s no final (rápidas, sem sprint; trote leve entre elas).",
+      "sideRaceDesc": "Uma prova da sua temporada está perto demais para um treino de qualidade – a prova fornece a intensidade. Então uma corrida leve em Z2 com 4–6 acelerações de ~20 s no final (rápidas, sem sprint; trote leve entre elas).",
       "desc": "Nesta semana o seu treino de qualidade cairia bem ao lado de um compromisso fixo pesado – o compromisso fornece a intensidade. Então uma corrida leve em Z2 com 4–6 acelerações de ~20 s no final (rápidas, sem sprint; trote leve entre elas). Assim você mantém a velocidade sem dois dias fortes seguidos."
     },
     "runStrength": {

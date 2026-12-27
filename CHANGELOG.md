@@ -18,8 +18,8 @@ MIT licence they came with.
   the calendar, on “Today”, in the shared plan and in the calendar export. The day after a match does not get the longest
   easy run of the week, unless the other days lie next to the long run or before a match.
 - **The plan says what does not fit into the week, and why.** If fixed commitments leave fewer days than you chose runs
-  or strength sessions, or no day for the long run, the key facts of the plan name it with the reason and the number of
-  weeks concerned – instead of quietly planning less.
+  or strength sessions, no day for the long run or no calm day for a tempo run, the key facts of the plan name it with the
+  reason and the number of weeks concerned – instead of quietly planning less.
 - **Subscribed calendars work behind the sign-in of the Docker image.** Google and Outlook cannot enter a user name and
   password, so with `CATOFIT_BASIC_AUTH` they never got to the plan. A calendar link with its personal key now gets
   through – fetching the calendar only, everything else still needs the sign-in. The installation guide says which
@@ -55,6 +55,14 @@ MIT licence they came with.
   example); it now takes that day. With three run days, a run dropped out although a day with nothing but mobility was
   free. And a second strength session was left out when the first one sat on the middle one of three possible days. A
   running plan gets this with “Recalculate from today”; all other plans stay as they were.
+- **An easy run in place of a tempo session names the right reason.** In a week too small for a tempo session, or next to
+  a race of the season, the description blamed a “hard fixed appointment” – in plans without any appointment too.
+- **No ring around the page title after a tap.** Safari on the iPhone and iPad drew the focus ring for keyboard users
+  after every change of page.
+- **Figures and words that broke or were cut off on phones:** the key figures of a finished session (“1:5|1:3|8”), on
+  very narrow phones also those of races, nutrition and training load; tasks, dishes and lab values that ended in “…”;
+  the open tab of “Progress” that lay outside the screen. On a tablet the labels of the elevation profile were twice the
+  size of the text. Forms keep an even distance between their fields.
 
 ## [4.3.0] – 2026-12-25
 

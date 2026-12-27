@@ -1684,6 +1684,7 @@
     "levelLineStrength": "Renforcement jusqu’à {n}× par semaine",
     "shortRuns": "Course {got}× au lieu de {chosen}× par semaine{weeks} : les autres jours sont pris par des engagements fixes.",
     "shortLong": "Pas de sortie longue{weeks} : chaque jour libre suit directement un engagement fixe exigeant.",
+    "shortTempo": "Pas de séance de tempo{weeks} : les engagements fixes et la sortie longue ne laissent pas de jour calme pour elle. À la place, tu as des footings faciles avec accélérations.",
     "shortStrength": "Renforcement {got}× au lieu de {chosen}× par semaine{weeks} : engagements, tempo et sortie longue ne laissent pas d’autre jour.",
     "shortWeeks": " (semaines concernées : {n} sur {total})",
     "sideRaces": {
@@ -2388,6 +2389,8 @@
     "strides": {
       "title": "Facile avec accélérations",
       "raceWeekDesc": "La séance d’activation tomberait juste à côté d’un rendez-vous fixe dur – ce rendez-vous réveille déjà tes jambes. Donc juste du facile en Z2 avec 4 accélérations d’environ 20 s à la fin. Reste frais pour la course.",
+      "smallWeekDesc": "Le volume de cette semaine est trop petit pour une séance de qualité : avec l’échauffement et le retour au calme, elle en prendrait une trop grande part. Donc un footing facile en Z2 avec 4–6 accélérations d’environ 20 s à la fin (soutenues, sans sprinter ; trottine tranquillement entre les deux).",
+      "sideRaceDesc": "Une course de ta saison est trop proche pour une séance de qualité – la course apporte l’intensité. Donc un footing facile en Z2 avec 4–6 accélérations d’environ 20 s à la fin (soutenues, sans sprinter ; trottine tranquillement entre les deux).",
       "desc": "Cette semaine, ta séance de qualité tomberait juste à côté d’un rendez-vous fixe dur – le rendez-vous apporte l’intensité. Donc un footing facile en Z2 avec 4–6 accélérations d’environ 20 s à la fin (soutenues, sans sprinter ; trottine tranquillement entre les deux). Tu gardes ta vitesse sans deux jours durs d’affilée."
     },
     "runStrength": {
