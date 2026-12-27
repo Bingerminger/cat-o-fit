@@ -52,6 +52,7 @@ the import from Strong, Hevy and FitNotes, and templates for Unraid and CasaOS. 
 
 ### v4.5 – Open connections
 
+- A short tempo run in weeks without a match, also when two club training sessions leave no calm day for it.
 - Cycle data from Apple Health.
 - Web Push for installed PWAs (iOS 16.4+) as an optional addition to the `.ics` reminders.
 - A real nutrition database next to the curated values and Open Food Facts.

@@ -53,6 +53,7 @@ Unraid und CasaOS. Details im [CHANGELOG](../../CHANGELOG.md).
 
 ### v4.5 – Offene Verbindungen
 
+- Ein kurzer Tempolauf in Wochen ohne Spiel, auch wenn zwei Vereinstrainings keinen ruhigen Tag dafür lassen.
 - Zyklusdaten aus Apple Health.
 - Web Push für installierte PWAs (iOS 16.4+) als optionale Ergänzung zu den `.ics`-Erinnerungen.
 - Eine echte Nährwert-Datenbank neben den kuratierten Werten und Open Food Facts.
