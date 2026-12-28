@@ -18,19 +18,22 @@ MIT licence they came with.
 - **Strength on the days of club training.** Strength used to get days of its own, and beside two training sessions and a
   match that made up to eight demanding days in a row. It now shares the day with a demanding training session, never on a
   match day or the day before one. The week’s load stays the same, but the days in between are easier. If you prefer other
-  days, choose so when you set up or recalculate the plan.
+  days, choose so when you set up or recalculate the plan, or under “Fixed commitments”. In the calendar export such a
+  session starts at 12:30, hours before a training in the evening.
 
 ### Changed
 
 - **The week check and the coach no longer object to what the plan put together on purpose.** Beside two training sessions
   the week check used to warn almost every week, and the coach kept suggesting to ease strength after football. Sessions
   you move yourself are judged as before.
-- The app offers to recalculate a running plan only where this changes something; nothing changes by itself.
+- The app offers to recalculate a running plan only where this changes something; nothing changes by itself. New single
+  appointments still change only the weeks they affect, also in a plan from 4.4.
 
 ### Fixed
 
 - **No tempo run right after the long run any more.** With training on Wednesday and Friday the long run goes on Sunday –
-  and the tempo run followed on Monday, every week.
+  and the full tempo run followed on Monday, every week. Such a plan now has the short tempo run on Tuesday; deload weeks
+  have none, and weeks with a high volume get a few kilometres shorter.
 - **Recalculating on a day with two sessions keeps the open one.** When one session of a day was done, a fixed commitment
   still to come on that day dropped out of the plan.
 - The note “ideally straight after the easy run” only stands on strength sessions of days that have an easy run.

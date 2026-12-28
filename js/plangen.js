@@ -27,6 +27,9 @@ import { t, tp } from './i18n.js';
     5 (v4.4.0): the taper phase is never longer than the weeks in which the volume falls (limitTaper).
     6 (v4.5.0): beside club training a short tempo run in weeks without a match, and strength on the training days. */
 export const PLAN_GEN = 6;
+/** Since this generation the weekly volume is calculated the same way: a change of single appointments still adjusts
+    such a plan in the weeks it affects (appointments.js) instead of calculating it anew as a whole. */
+export const PLAN_GEN_VOLUME = 5;
 /** Calculated by a newer app than this one (another device is already updated)? Then this app shows the plan, but
     never recalculates or shortens it – its older logic would undo what the newer one fixed. */
 export function planTooNew(plan) { return Number(plan && plan.gen) > PLAN_GEN; }

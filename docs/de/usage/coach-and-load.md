@@ -225,12 +225,15 @@ Termin in zwei Plänen, erscheint er trotzdem nur einmal am Tag:
 - **Kraft an Trainingstagen (seit 4.5):** Enthält dein Plan Kraft, teilt sie sich den Tag mit einem fordernden
   Training, nie am Spieltag und nie am Tag davor. Das Harte fällt so auf weniger Tage, und die Tage dazwischen
   bleiben leichter; an eigenen Tagen wurden aus Kraft, zwei Trainings und einem Tempolauf leicht sechs harte Tage am
-  Stück. **Die Belastung der Woche wird dadurch nicht kleiner**, sie ist nur gebündelt, und das Bündeln selbst ist
-  ein Trainingsprinzip, kein belegter Vorteil. Was Studien zeigen: Lass Zeit dazwischen. In einer Untersuchung
-  brachten mindestens sechs Stunden Abstand mehr als gar keiner
-  ([Robineau et al. 2016](https://pubmed.ncbi.nlm.nih.gov/25546450/)); zum Training am Abend passt also Kraft am
-  Morgen. Im Kalender-Export beginnt Kraft an so einem Tag um 12:30 Uhr. Möchtest du lieber andere Tage, wähle
-  „An anderen Tagen“ unter **„…“ → Plan ab heute neu berechnen**. Leichtes Training zählt hier nicht mit.
+  Stück. **Die Belastung der Woche wird dadurch nicht kleiner**, sie ist nur gebündelt, und das Bündeln ist ein
+  Trainingsprinzip, kein belegter Vorteil. Lass Zeit dazwischen: In einer Studie mit 58 Rugby-Amateuren über sieben
+  Wochen wuchs die Kraft ohne Pause dazwischen weniger als mit sechs Stunden, und die Ausdauer verbesserte sich am
+  meisten mit einem ganzen Tag dazwischen
+  ([Robineau et al. 2016](https://doi.org/10.1519/JSC.0000000000000798)). Die Autoren raten zu mindestens sechs
+  Stunden; zum Training am Abend passt also Kraft am Morgen. Im Kalender-Export beginnt Kraft an so einem Tag um
+  12:30 Uhr, bei einem früheren Training um 18:00 Uhr. Hat deine Woche den Platz und sind dir andere Tage lieber,
+  wähle „An anderen Tagen“ – unter **„…“ → Plan ab heute neu berechnen** oder **Feste Termine**. Leichtes Training
+  zählt hier nicht mit.
 - **Was nicht passt, wird benannt (seit 4.4):** Lassen deine Termine weniger Tage übrig, als du Läufe oder
   Krafteinheiten gewählt hast, keinen Tag für den Long Run oder keinen ruhigen Tag für einen Tempolauf, steht das
   mit dem Grund bei den Eckdaten des Plans – und in wie vielen der kommenden Wochen. (Neben zwei fordernden Trainings

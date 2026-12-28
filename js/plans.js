@@ -29,7 +29,7 @@ import { saveAppointments } from './appointments.js';
 import { weekTriage } from './triage.js';
 import { estimateVdot, planPaces, formOptions } from './vdot.js';
 import {
-  PLAN_GEN, planTooNew, planOutdated, currentPhases, PLAN_LEVELS, RUN_DAYS, weekTemplateFor, planCommitments, generatePlanUnits, buildWeekUnits,
+  PLAN_GEN, PLAN_GEN_VOLUME, planTooNew, planOutdated, currentPhases, PLAN_LEVELS, RUN_DAYS, weekTemplateFor, planCommitments, generatePlanUnits, buildWeekUnits,
   trainingHistory, suggestLevel, levelOf, planWindow, planReadiness, racePlanPhases, coveredFixed, clampDays,
   phaseForWeek, sideRacesOf, weekVolumes, volumeConfig, planShortfall, SIDE_RACE_MAX_KM,
 } from './plangen.js';
@@ -276,6 +276,20 @@ export function paceText(info, zones, targetTime) {
   return t('plans.paceFromZones', { base });
 }
 
+/** "Strength beside football training": on its days or on others (since 4.5). Asked only where the plan has both –
+    `node.hidden` is the caller's. `value()` is true for the training days. */
+function strengthWhere(plan) {
+  let onClubDays = !(plan && plan.strengthOnClubDays === false);
+  const hintText = () => (onClubDays ? t('plans.strengthOnTrainingHint') : t('plans.strengthOwnDaysHint'));
+  const hint = el('div', { class: 'dim', style: { fontSize: '.76rem', marginTop: '-4px' }, text: hintText() });
+  const node = el('div', { class: 'mt-3' }, [
+    field(t('plans.strengthWhere'), segmented([{ value: 'club', label: t('plans.strengthOnTraining') }, { value: 'own', label: t('plans.strengthOwnDays') }], onClubDays ? 'club' : 'own',
+      (v) => { onClubDays = v === 'club'; hint.textContent = hintText(); })),
+    hint,
+  ]);
+  return { node, value: () => onClubDays };
+}
+
 /**
  * Setup of a race plan (new) or "Recalculate plan from today" (with
  * `plan`): level, run days, fixed appointments, paces and an honest look at the
@@ -302,15 +316,7 @@ export function openPlanSetup(event, { plan = null } = {}) {
   let days = sport === 'run' ? clampDays((plan && plan.daysPerWeek) || 4) : null;
   let strengthDays = sport === 'run' ? Math.max(0, Math.min(2, (plan && plan.strengthDays) | 0)) : 0;
   const strengthHint = el('div', { class: 'dim', style: { fontSize: '.76rem', marginTop: '-4px' }, text: t('plans.strengthHint', { n: Math.max(1, strengthDays) }) });
-  // Beside club training: strength on its days or on others (since 4.5) – asked only when the plan has both.
-  let strengthOnClubDays = !(plan && plan.strengthOnClubDays === false);
-  const clubHintText = () => (strengthOnClubDays ? t('plans.strengthOnTrainingHint') : t('plans.strengthOwnDaysHint'));
-  const clubHint = el('div', { class: 'dim', style: { fontSize: '.76rem', marginTop: '-4px' }, text: clubHintText() });
-  const clubBox = el('div', { class: 'mt-3' }, [
-    field(t('plans.strengthWhere'), segmented([{ value: 'club', label: t('plans.strengthOnTraining') }, { value: 'own', label: t('plans.strengthOwnDays') }], strengthOnClubDays ? 'club' : 'own',
-      (v) => { strengthOnClubDays = v === 'club'; clubHint.textContent = clubHintText(); })),
-    clubHint,
-  ]);
+  const where = strengthWhere(plan);
   // What a new plan can take over from another one: single appointments only while they lie ahead and before its race.
   const copyable = (p) => planCommitments(p).filter((c) => !isSingle(c) || (c.date >= today && c.date < event.date));
   const others = store.get('plans').filter((p) => p.id !== (plan && plan.id) && p.kind !== 'program'
@@ -318,7 +324,7 @@ export function openPlanSetup(event, { plan = null } = {}) {
   let commitChoice = 'none';
   const trains = (list) => list.some((c) => c.type === 'cross_football' && c.intensity !== 'leicht');
   const refreshClubBox = () => {
-    clubBox.hidden = !strengthDays || !(update ? trains(planCommitments(plan)) : commitChoice === 'edit' || (commitChoice === 'copy' && trains(copyable(others[0]))));
+    where.node.hidden = !strengthDays || !(update ? trains(planCommitments(plan)) : commitChoice === 'edit' || (commitChoice === 'copy' && trains(copyable(others[0]))));
   };
   refreshClubBox();
 
@@ -358,7 +364,7 @@ export function openPlanSetup(event, { plan = null } = {}) {
         (v) => { strengthDays = parseInt(v, 10); strengthHint.textContent = t('plans.strengthHint', { n: Math.max(1, strengthDays) }); refreshClubBox(); }))
       : null,
     sport === 'run' ? strengthHint : null,
-    sport === 'run' ? clubBox : null,
+    sport === 'run' ? where.node : null,
     ...setupSideRaces(event, plan, today),
     sectionHead(t('plans.targetPaces')),
     el('div', { class: 'muted', style: { fontSize: '.84rem' }, text: paceText(paceInfoOf(pp), pp && pp.zones, event.targetTime) }),
@@ -389,7 +395,7 @@ export function openPlanSetup(event, { plan = null } = {}) {
     class: 'btn btn--primary btn--block',
     onclick: () => {
       if (update) {
-        updatePlanFromToday(plan, event, { level, daysPerWeek: days, strengthDays, strengthOnClubDays });
+        updatePlanFromToday(plan, event, { level, daysPerWeek: days, strengthDays, strengthOnClubDays: where.value() });
         closeSheet();
         toast(t('plans.updatedFromToday'), 'good');
         goOrRefresh(`#/plan/${event.id}`);
@@ -398,7 +404,7 @@ export function openPlanSetup(event, { plan = null } = {}) {
       const commitments = commitChoice === 'copy' && others.length
         ? copyable(others[0]).map(({ id, ...c }) => mkCommit(c.type, c.dow, c))
         : [];
-      const created = createPlanForEvent(event, { level, daysPerWeek: days, commitments, strengthDays, strengthOnClubDays });
+      const created = createPlanForEvent(event, { level, daysPerWeek: days, commitments, strengthDays, strengthOnClubDays: where.value() });
       closeSheet();
       if (!created) { toast(t('plans.cannotCreate'), 'bad'); return; }
       toast(t('plans.created'), 'good');
@@ -706,6 +712,10 @@ export function openCommitmentsEditor(plan, event) {
   let matchFrom = matchC ? (matchC.fromDate || '') : '';
   let matchDur = matchC ? matchC.durationMin : 120;
 
+  const where = strengthWhere(plan);
+  const refreshWhere = () => { where.node.hidden = !plan.strengthDays || !footballDays.size || footballIntensity === 'leicht'; };
+  refreshWhere();
+
   const dayRow = el('div', { class: 'row mb-3', style: { gap: '6px', flexWrap: 'wrap' } });
   for (const d of weekDows()) {   // in the order of the person's week; the values stay ISO (Mon = 1)
     const chip = el('button', {
@@ -714,6 +724,7 @@ export function openCommitmentsEditor(plan, event) {
       onclick: () => {
         if (footballDays.has(d)) { footballDays.delete(d); chip.classList.remove('chip--accent'); }
         else { footballDays.add(d); chip.classList.add('chip--accent'); }
+        refreshWhere();
       },
     });
     dayRow.appendChild(chip);
@@ -723,7 +734,7 @@ export function openCommitmentsEditor(plan, event) {
   const intensitySeg = segmented(
     FOOTBALL_INTENSITY.map((i) => ({ value: i.key, label: i.label })),
     footballIntensity,
-    (v) => { footballIntensity = v; },
+    (v) => { footballIntensity = v; refreshWhere(); },
   );
 
   const matchFromI = input({ type: 'date', value: matchFrom });
@@ -748,6 +759,7 @@ export function openCommitmentsEditor(plan, event) {
     field(t('plans.durationMin'), durI),
     field(t('plans.intensity'), intensitySeg),
     el('div', { class: 'dim', style: { fontSize: '.76rem', marginTop: '-4px' }, text: t('plans.footballIntensityHint') }),
+    where.node,
     sectionHead(t('plans.footballMatches')),
     field(t('plans.planMatches'), matchToggle),
     matchBox,
@@ -765,8 +777,11 @@ export function openCommitmentsEditor(plan, event) {
     const list = singles.read(sameWeekly ? current : weekly);
     if (!list) return;   // the field that is wrong is marked
     const changed = JSON.stringify(list) !== JSON.stringify(stored.filter(isSingle));
+    const sameWhere = where.node.hidden || where.value() === (plan.strengthOnClubDays !== false);
     closeSheet();
-    saveCommitments(plan, event, [...(sameWeekly ? current : weekly), ...list], sameWeekly && changed);
+    saveCommitments(plan, event, [...(sameWeekly ? current : weekly), ...list], {
+      onlySingles: sameWeekly && sameWhere && changed, strengthOnClubDays: where.node.hidden ? undefined : where.value(),
+    });
   } }, [icon('check'), t('plans.applyAndCalc')]);
 
   openSheet({ title: t('plans.fixedCommitments'), body, footer });
@@ -809,14 +824,14 @@ function commitmentsCard(plan, event) {
 }
 
 /** Save fixed appointments and recalculate the plan from today. Past and completed sessions are retained.
-    `onlySingles`: only single appointments changed – a plan of the current logic is adjusted in the weeks they
+    `onlySingles`: only single appointments changed – a plan with today's volume is adjusted in the weeks they
     affect (appointments.js), an older one is recalculated as a whole. */
-function saveCommitments(plan, event, commitments, onlySingles = false) {
+function saveCommitments(plan, event, commitments, { onlySingles = false, strengthOnClubDays } = {}) {
   const now = store.find('plans', plan.id) || plan;
-  if (onlySingles && now.gen === PLAN_GEN) {
+  if (onlySingles && now.gen >= PLAN_GEN_VOLUME) {
     toast(tp('plans.weeksAdjusted', saveAppointments(now.id, event, commitments)), 'good', 4000);
   } else {
-    updatePlanFromToday(now, event, { commitments });
+    updatePlanFromToday(now, event, { commitments, strengthOnClubDays });
     toast(t('plans.commitsSaved'), 'good');
   }
   goOrRefresh(`#/plan/${event.id}`);

@@ -97,6 +97,16 @@ check('Number: decimal comma (de, fr), decimal point (en), no trailing zeros', s
     && server_number(21.0975, 2, 'en') === '21.1' && server_number(10.0, 1, 'fr') === '10' && server_number(8.25, 2, 'nl') === '8,25',
     [server_number(21.0975, 2, 'de'), server_number(21.0975, 2, 'en'), server_number(10.0, 1, 'fr')]);
 
+// --- Start times (4.5) -------------------------------------------------------
+$strength = (object) ['type' => 'strength', 'withClub' => true];
+$training = static fn(?string $time): object => (object) ['type' => 'cross_football', 'fixed' => true, 'time' => $time];
+check('start time: its own, else the default of the type', session_time((object) ['type' => 'long']) === '09:00'
+    && session_time((object) ['type' => 'long', 'time' => '07:15']) === '07:15' && session_time((object) ['type' => 'strength']) === '18:00');
+check('strength on a training day: hours before a training in the evening', session_time($strength, [$training(null)]) === '12:30'
+    && session_time($strength, [$training('18:30'), (object) ['type' => 'easy']]) === '12:30', session_time($strength, [$training(null)]));
+check('strength on a training day: after a training in the morning, or when the training is gone', session_time($strength, [$training('10:00')]) === '18:00'
+    && session_time($strength, []) === '18:00' && session_time((object) ['type' => 'strength', 'withClub' => true, 'time' => '06:30'], [$training(null)]) === '06:30');
+
 // --- Line folding and control characters (4.2) ------------------------------
 $maxOctets = function (string $folded): int { return max(array_map('strlen', explode("\r\n", $folded))); };
 $worst = 0; $broken = false;

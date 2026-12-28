@@ -52,6 +52,44 @@ function ics_fold(string $line): string
     return $out;
 }
 
+/** Default start time per training type (HH:MM, local time). */
+function default_time(string $type): string
+{
+    return match ($type) {
+        'race'           => '10:00',
+        'long'           => '09:00',
+        'cross_bike'     => '09:30',
+        'cross_football' => '19:30',
+        'cross'          => '18:30',
+        'strength'       => '18:00',
+        'mobility'       => '20:00',
+        default          => '18:00',   // easy, recovery, tempo, interval ...
+    };
+}
+
+/**
+ * Start time of a planned session: its own, else the default of its type. Strength the plan put on a day of club
+ * training (plangen.js `withClub`) keeps its distance from it: at 12:30 before an evening training, at 18:00 when the
+ * training starts by noon. `$sameDay`: the other sessions of that day.
+ */
+function session_time(object $u, array $sameDay = []): string
+{
+    $type = (string) ($u->type ?? 'easy');
+    if (!empty($u->time)) {
+        return (string) $u->time;
+    }
+    if (empty($u->withClub)) {
+        return default_time($type);
+    }
+    $starts = [];
+    foreach ($sameDay as $o) {
+        if (!empty($o->fixed)) {
+            $starts[] = !empty($o->time) ? (string) $o->time : default_time((string) ($o->type ?? ''));
+        }
+    }
+    return $starts !== [] && min($starts) >= '15:00' ? '12:30' : default_time($type);
+}
+
 /** Time zone for DTSTART;TZID=… and the VTIMEZONE. */
 function ics_timezone(): string
 {

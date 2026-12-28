@@ -321,7 +321,8 @@ Do **not** break these rules in the store (`storage.js`) and backend (`storage.p
   replaces, so the week keeps its kilometres. Strength goes on the training days (`withClub: true`) unless
   `plan.strengthOnClubDays` is `false` (missing = on). `planflow.plannedWithClub(unit, units)` tells the week check, the
   “spread out” suggestion and the coach's hint after football that the plan stacked them on purpose – only while the session
-  still sits where the plan put it. Two sessions now share a day: `mergeFromDate` keeps the training when strength is
+  still sits where the plan put it, and only for the pair with the training: beside any other session it counts as ever.
+  The volume did not change, so a plan of generation 5 still takes single appointments week by week (`PLAN_GEN_VOLUME`). Two sessions now share a day: `mergeFromDate` keeps the training when strength is
   done, and the other way round (`dayTaken`). `outsideKeys` holds the demanding runs of the week before as really planned
   (`opts._weekKeys`): with training on Wednesday and Friday a tempo run used to follow the long run of Sunday.
   Tested in `test/plangen-club.test.js`.

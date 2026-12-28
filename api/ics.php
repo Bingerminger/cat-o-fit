@@ -123,19 +123,20 @@ function dt_utc_now(): string
     return gmdate('Ymd\THis\Z');
 }
 
-/** Default start time per training type (HH:MM, local time). */
-function default_time(string $type): string
+// default_time() and session_time() live in icstz.php (pure, tested in tools/test-ics.php).
+
+/** The other sessions on the day of `$u`, across all plans. */
+function same_day(array $plans, object $u): array
 {
-    return match ($type) {
-        'race'           => '10:00',
-        'long'           => '09:00',
-        'cross_bike'     => '09:30',
-        'cross_football' => '19:30',
-        'cross'          => '18:30',
-        'strength'       => '18:00',
-        'mobility'       => '20:00',
-        default          => '18:00',   // easy, recovery, tempo, interval ...
-    };
+    $out = [];
+    foreach ($plans as $p) {
+        foreach (($p->units ?? []) as $o) {
+            if (($o->date ?? '') === ($u->date ?? '') && ($o->id ?? '') !== ($u->id ?? '') && ($o->status ?? '') !== 'verpasst') {
+                $out[] = $o;
+            }
+        }
+    }
+    return $out;
 }
 
 /** Estimated duration (minutes) of a session from distance/pace, or the default. */
@@ -177,12 +178,10 @@ function targettime_minutes(?string $t): int
 // Create the VEVENT building blocks.
 // ---------------------------------------------------------------------------
 
-/** Builds a VEVENT for a planned training session. */
-function vevent_unit(object $u, ?object $event, string $appUrl, string $host, string $lang, array $units = []): array
+/** Builds a VEVENT for a planned training session; `$plans`: all plans, for the sessions it shares its day with. */
+function vevent_unit(object $u, ?object $event, string $appUrl, string $host, string $lang, array $units = [], array $plans = []): array
 {
-    $type = $u->type ?? 'easy';
-    // Strength on a day of club training (plangen.js `withClub`): early enough for some hours of rest before it.
-    $time = !empty($u->time) ? (string) $u->time : (!empty($u->withClub) ? '12:30' : default_time($type));
+    $time = session_time($u, !empty($u->withClub) ? same_day($plans, $u) : []);
     $mins = estimate_minutes($u);
 
     $title = $u->title ?? server_text($lang, 'ics.training');
@@ -309,7 +308,7 @@ if ($scope === 'session') {
     if ($unit === null) {
         $icsError(404, 'ics.error.unitNotFound');
     }
-    $body = vevent_unit($unit, $event, $appUrl, $host, $lang, $units);
+    $body = vevent_unit($unit, $event, $appUrl, $host, $lang, $units, $plans);
     $filename = $fileName('session');
 } elseif ($scope === 'race') {
     $event = find_event($events, $id);
@@ -328,7 +327,7 @@ if ($scope === 'session') {
                 if (($u->type ?? '') === 'rest') {
                     continue;
                 }
-                $body = array_merge($body, vevent_unit($u, $event, $appUrl, $host, $lang, $units));
+                $body = array_merge($body, vevent_unit($u, $event, $appUrl, $host, $lang, $units, $plans));
             }
         }
     }

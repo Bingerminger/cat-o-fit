@@ -8,7 +8,7 @@ import * as plans from '../js/plans.js';
 import * as calendar from '../js/calendar.js';
 import * as session from '../js/session.js';
 import { mkCommit, isSingle } from '../js/commitments.js';
-import { PLAN_GEN } from '../js/plangen.js';
+import { PLAN_GEN, PLAN_GEN_VOLUME } from '../js/plangen.js';
 import { saveUnitPatch, removeUnit } from '../js/unit-actions.js';
 import { offerAdjustment, saveAppointments, unitsAfterChange } from '../js/appointments.js';
 import { planBodyHtml } from '../js/plan-share.js';
@@ -283,9 +283,39 @@ test('the editor: enter, check, store – weekly commitments and past matches st
   assert.deepEqual(plan1().units.filter((u) => u.type === 'match').map((u) => u.date), [day(plan, 7, 5)]);
 });
 
+test('the editor: a plan of 4.4 keeps the weeks a new match does not affect, sessions and generation included', () => {
+  const { event, plan } = setup();
+  store.patch('plans', plan.id, { gen: PLAN_GEN_VOLUME });
+  plans.openCommitmentsEditor(plan1(), event);
+  button(byId('modal-root'), 'Termin hinzufügen').click();
+  type(inputs('date').find((i) => i.getAttribute('max')), day(plan, 9, 6));
+  button(byId('modal-root'), 'Übernehmen & Plan berechnen').click();
+  const now = plan1(), wk = weekOf(plan);
+  assert.equal(now.gen, PLAN_GEN_VOLUME, 'still offered the new logic');
+  assert.equal(now.units.filter((u) => u.type === 'match').length, 1);
+  assert.deepEqual(sessions(now.units, (u) => wk(u) < 9), sessions(plan.units, (u) => wk(u) < 9));
+  assert.equal(now.anchorWeek, plan.anchorWeek, 'the volume does not start anew');
+});
+
+test('the editor asks where strength goes as soon as there is demanding training, and stores the answer', () => {
+  const { event } = setup();
+  plans.openCommitmentsEditor(plan1(), event);
+  const root = byId('modal-root');
+  const box = () => root.querySelectorAll('div').filter((x) => /^Kraft neben Fußballtraining/.test(x.textContent) && /Belastung der Woche|Kraft bekommt Tage/.test(x.textContent)).at(-1);
+  assert.equal(box().hidden, false);
+  button(root, 'leicht').click();
+  assert.equal(box().hidden, true, 'light training is no demanding day');
+  button(root, 'normal').click();
+  button(root, 'An anderen Tagen').click();
+  button(root, 'Übernehmen & Plan berechnen').click();
+  const now = plan1(), fixed = new Set(now.units.filter((u) => u.fixed).map((u) => u.date));
+  assert.equal(now.strengthOnClubDays, false);
+  assert.ok(!now.units.some((u) => u.type === 'strength' && fixed.has(u.date)), 'strength moved off the training days');
+});
+
 test('the editor: a plan of an older logic is recalculated as a whole, a match on a side race\'s day is refused', () => {
   const { event, plan } = setup();
-  store.patch('plans', plan.id, { gen: PLAN_GEN - 1, sideRaces: [{ eventId: 'e2', date: day(plan, 8, 6), priority: 'C', name: 'Stadtlauf', distanceKm: 10 }] });
+  store.patch('plans', plan.id, { gen: PLAN_GEN_VOLUME - 1, sideRaces: [{ eventId: 'e2', date: day(plan, 8, 6), priority: 'C', name: 'Stadtlauf', distanceKm: 10 }] });
   plans.openCommitmentsEditor(plan1(), event);
   button(byId('modal-root'), 'Termin hinzufügen').click();
   const date = () => inputs('date').find((i) => i.getAttribute('max'));

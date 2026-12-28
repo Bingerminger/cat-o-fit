@@ -55,8 +55,8 @@ export function unitPriority(u) {
 /**
  * Detects collisions/risks of a week. Every collision carries a suggestion
  * that touches the lower-priority session (key sessions/fixed commitments stay).
- * What the plan itself put beside club training is no collision (plannedWithClub): the person chose it, and it
- * would be reported every week.
+ * What the plan itself put beside club training (plannedWithClub) is no collision with that training: the person chose
+ * it, and it would be reported every week. Beside any other session it counts like every demanding one.
  * @returns {Array<{kind, severity, text, suggest, date?}>}
  */
 export function weekCollisions(units = [], dateStr, planStart = null) {
@@ -64,7 +64,10 @@ export function weekCollisions(units = [], dateStr, planStart = null) {
   const out = [];
   const ws = blockStart(dateStr, planStart), we = addDays(ws, 6);
   const inWeek = (d) => d >= ws && d <= we;
-  const demanding = (u) => isHard(u) && !plannedWithClub(u, units);
+  const planned = (u) => plannedWithClub(u, units);
+  /** Did the plan put these two next to each other on purpose? Strength on a training day never makes a pair of its own:
+      the training of that day makes the same one. The short tempo run may border on its training, on nothing else. */
+  const stacked = (a, b) => [[a, b], [b, a]].some(([x, y]) => planned(x) && (x.type === 'strength' || (y.fixed && y.type === 'cross_football')));
 
   // 1) Hard sessions on consecutive days (recovery missing between the stimuli) –
   //    including the day before and the day after the week: a match on Sunday → training on Monday
@@ -75,7 +78,7 @@ export function weekCollisions(units = [], dateStr, planStart = null) {
     : d > we ? t('triage.dayNextWeek', { day: dowShort(d) }) : dowShort(d));
   for (let i = 0; i < ext.length; i++) {
     for (let j = i + 1; j < ext.length; j++) {
-      if (ext[j].date === addDays(ext[i].date, 1) && demanding(ext[i]) && demanding(ext[j]) && (inWeek(ext[i].date) || inWeek(ext[j].date))) {
+      if (ext[j].date === addDays(ext[i].date, 1) && isHard(ext[i]) && isHard(ext[j]) && !stacked(ext[i], ext[j]) && (inWeek(ext[i].date) || inWeek(ext[j].date))) {
         const lower = PRIORITY_RANK[unitPriority(ext[i])] <= PRIORITY_RANK[unitPriority(ext[j])] ? ext[i] : ext[j];
         out.push({
           kind: 'hard-b2b', severity: 'warn', date: ext[j].date,
@@ -91,8 +94,8 @@ export function weekCollisions(units = [], dateStr, planStart = null) {
   }
 
   // 2) Too many hard sessions in the week
-  const hard = list.filter(demanding);
-  if (hard.length > 3) {
+  const hard = list.filter(isHard);
+  if (hard.filter((u) => !planned(u)).length > 3) {
     const softest = hard.filter((u) => !u.fixed).sort((a, b) => PRIORITY_RANK[unitPriority(a)] - PRIORITY_RANK[unitPriority(b)])[0];
     out.push({
       kind: 'too-many-hard', severity: 'warn',
@@ -116,7 +119,7 @@ export function weekCollisions(units = [], dateStr, planStart = null) {
   const byDate = new Map();
   list.forEach((u) => { if (!byDate.has(u.date)) byDate.set(u.date, []); byDate.get(u.date).push(u); });
   byDate.forEach((us, date) => {
-    if (us.filter(demanding).length >= 2) {
+    if (us.filter((u) => isHard(u) && !planned(u)).length >= 2) {
       out.push({
         kind: 'double-hard', severity: 'warn', date,
         text: t('triage.doubleHard', { day: dowShort(date) }),

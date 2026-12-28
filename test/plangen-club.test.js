@@ -53,7 +53,7 @@ const buildFrom = (start) => addDays(start, 15 * 7);
 const kmOf = (list) => list.filter((u) => RUN.has(u.type) && !u.fixed).reduce((a, u) => a + (u.targetDistanceKm || 0), 0);
 const none = (bad, what) => assert.equal(bad.length, 0, `${what}: ${bad.length}, e.g.\n  ${bad.slice(0, 10).join('\n  ')}`);
 
-const CLUBS = { 'Tue+Thu': [2, 4], 'Mon+Wed': [1, 3], 'Tue+Fri': [2, 5], 'Mon+Thu': [1, 4], 'Wed+Fri': [3, 5], 'Tue+Wed': [2, 3] };
+const CLUBS = { 'Tue+Thu': [2, 4], 'Mon+Wed': [1, 3], 'Tue+Fri': [2, 5], 'Mon+Thu': [1, 4], 'Wed+Fri': [3, 5], 'Tue+Wed': [2, 3], 'Wed+Thu': [3, 4] };
 const SEASONS = {
   'no matches': () => [],
   '12 Sundays in a row': (s) => matches(buildFrom(s), 7, 1, 12),
@@ -125,9 +125,15 @@ test('CLUB-T: only weeks without a match, a deload and a side race get one – a
   assert.ok(!raced.some((u) => u.week === w.week && u.besideClub));
 });
 
-test('CLUB-T: the tempo run costs no kilometres – the week still reaches its target, and nothing jumps', () => {
+test('CLUB-T: the short tempo run is as long as the easy run a match week has in its place, and the week stays near its target', () => {
   const bad = [];   // (at the top of a plan the runs sit at their longest, and a Saturday match takes a run: a week may then stay under its target)
-  for (const club of ['Tue+Thu', 'Mon+Wed']) for (const name of ['no matches', '12 Sundays in a row', 'every other Saturday']) for (const days of [4, 5]) {
+  // The same week of the same plan, without a match (short tempo run) and with one (easy run with strides).
+  for (const days of [3, 4, 5]) {
+    const free = season({ days }).key, busy = season({ extra: SEASONS['every Sunday'], days }).key;
+    const quality = (k) => k.list.find((u) => u.besideClub || u.downgradedFrom === 'quality').targetDistanceKm;
+    free.forEach((k, i) => { if (!k.deload && Math.abs(quality(k) - quality(busy[i])) > 0.5) bad.push(`${days}d W${k.week}: ${quality(k)} and ${quality(busy[i])} km`); });
+  }
+  for (const club of Object.keys(CLUBS)) for (const name of ['no matches', '12 Sundays in a row', 'every other Saturday']) for (const days of [4, 5]) {
     const { key, plan } = season({ club: CLUBS[club], extra: SEASONS[name], days });
     let last = null;
     for (const k of key) {
@@ -143,8 +149,11 @@ test('CLUB-T: the tempo run costs no kilometres – the week still reaches its t
 test('CLUB-T: a week too small for a tempo run keeps the easy run with strides', () => {
   const { units, targets } = season({ level: 'einsteiger', km: 10, targetSec: 4500, weeks: 16, weekKm: 8, days: 3 });
   const short = units.filter((u) => u.besideClub);
-  for (const u of short) assert.ok(u.targetDistanceKm <= targets[u.week].km * 0.4 + 0.25, `${u.targetDistanceKm} of ${targets[u.week].km} km`);
-  assert.ok(units.some((u) => u.downgradedFrom === 'quality'), 'some weeks are too small');
+  for (const u of short) {
+    assert.ok(u.targetDistanceKm <= targets[u.week].km * 0.4 + 0.25, `${u.targetDistanceKm} of ${targets[u.week].km} km`);
+    assert.ok(u.intervals.warmupKm >= 1.5 && u.intervals.cooldownKm >= 1, `${u.targetDistanceKm} km leave ${u.intervals.warmupKm} km to warm up`);
+  }
+  assert.ok(units.some((u) => ['build', 'peak'].includes(u.phase) && !targets[u.week].deload && u.downgradedFrom === 'quality'), 'some weeks are too small');
 });
 
 test('CLUB-T: other sports and plans with a calm day do not change', () => {
@@ -257,6 +266,13 @@ test('CLUB-C: a session the person moved is judged like any other', () => {
   const tempo = k.list.find((u) => u.besideClub), long = k.list.find((u) => u.type === 'long');
   assert.ok(kinds(move((u) => u === tempo, addDays(k.from, 2))).includes('hard-b2b'), 'tempo between the two trainings');
   assert.ok(kinds(move((u) => u === tempo, addDays(k.from, 1))).includes('double-hard'), 'tempo on the day of a training');
+  assert.ok(kinds(move((u) => u === long, addDays(tempo.date, -1))).includes('hard-b2b'), 'the long run right before the tempo run');
+  const more = [...units, { id: 'x', planId: 'p', date: addDays(k.from, 4), type: 'interval', title: 'Intervalle', status: 'geplant' }];
+  const crowded = weekCollisions(more, k.from, plan.startDate).filter((c) => c.kind === 'too-many-hard');
+  assert.equal(crowded.length, 1, 'one more demanding session is one too many');
+  assert.match(crowded[0].text, /^7 /, 'and the note counts all of them');
+  const third = [...units, { id: 'x', planId: 'p', date: addDays(k.from, 1), type: 'interval', title: 'Intervalle', status: 'geplant' }];
+  assert.ok(weekCollisions(third, k.from, plan.startDate).some((c) => c.kind === 'double-hard'), 'a third demanding session on a training day');
   const eve = kinds(move((u) => u.withClub && isoDow(u.date) === 4, addDays(long.date, -1)));
   assert.ok(eve.includes('hard-b2b') && eve.includes('too-many-hard'), 'strength the day before the long run');
 });
@@ -266,6 +282,10 @@ test('CLUB-C: nobody suggests moving the strength session off the training day',
   const k = key.find((x) => !x.deload);
   const day = k.list.find((u) => u.withClub).date;
   assert.equal(destackSuggestion(units, addDays(day, -1)), null);
+  // Also with a free day in reach: strength shares the day on purpose.
+  const alone = k.list.filter((u) => u.date === day);
+  assert.equal(destackSuggestion(alone, addDays(day, -1)), null);
+  assert.equal(destackSuggestion(alone.map(({ withClub, ...u }) => u), addDays(day, -1)).move.type, 'strength', 'without the mark it would be moved');
   // Another session on that day still is a stack – and the other session is the one to move.
   const extra = { id: 'x', planId: 'p2', date: day, type: 'easy', title: 'Locker', targetDistanceKm: 6, status: 'geplant' };
   const s = destackSuggestion([...units, extra], addDays(day, -1));
@@ -279,6 +299,9 @@ test('CLUB-C: after club training the coach leaves alone what the plan put besid
   const done = (type) => units.map((u) => (u.date === training ? { ...u, type: u.fixed ? type : u.type, status: 'erledigt' } : u));
   assert.equal(footballFollowupEase({ units: done('cross_football'), sessions: [], today: training }), null);
   assert.equal(footballFollowupEase({ units: done('match'), sessions: [], today: training }).unit.id, tempo.id);
+  // A match nobody had planned, logged on the day of the training.
+  const played = [{ id: 's', date: training, type: 'match', durationSec: 5400 }];
+  assert.equal(footballFollowupEase({ units: done('cross_football'), sessions: played, today: training }).unit.id, tempo.id);
   // The strength session of the training day itself, the training done before it.
   const strength = k.list.find((u) => u.withClub);
   const only = units.filter((u) => u.date <= strength.date).map((u) => (u.fixed && u.date === strength.date ? { ...u, status: 'erledigt' } : u));
@@ -299,7 +322,7 @@ test('CLUB-C: whoever follows the plan hears nothing about it from the coach', (
       if (c.primary) heard[c.primary.kind] = (heard[c.primary.kind] || 0) + 1;
       assert.ok(!c.primary || !['destack', 'rest'].includes(c.primary.kind), `${club} ${today}: ${c.primary && c.primary.kind}`);
       const hit = c.primary && c.primary.kind === 'football' && c.primary.fb.unit;
-      assert.ok(!hit || !(hit.besideClub || hit.withClub), `${club} ${today}: football → ${hit && hit.type}`);
+      assert.ok(!hit || hit.type === 'long', `${club} ${today}: football → ${hit && hit.type}`);
     }
     assert.equal(event.id, 'e');
   }
@@ -333,6 +356,16 @@ test('CLUB-M: a run done on a training day does not push the training out, and n
   const swapped = units.map((u) => (u === k.list.find((x) => x.besideClub) ? { ...u, date: day, status: 'erledigt' } : u));
   const list = mergeFromDate(swapped, season().units, day).filter((u) => u.date === day);
   assert.deepEqual(list.map((u) => u.type).sort(), ['cross_football', 'tempo']);
+});
+
+/* ---------------- The week before counts as it really is ---------------- */
+test('CLUB-T: with training on Wednesday and Friday the tempo run no longer follows the long run of Sunday', () => {
+  for (const days of [3, 4, 5, 6]) {
+    const { units, key } = season({ club: CLUBS['Wed+Fri'], days });
+    const runs = new Set(units.filter((u) => !u.fixed && ['long', 'tempo', 'interval'].includes(u.type)).map((u) => u.date));
+    assert.ok(![...runs].some((d) => runs.has(addDays(d, 1))), `${days} days`);
+    for (const k of key.filter((x) => !x.deload)) assert.equal(isoDow(k.list.find(isTempo).date), 2, `W${k.week}: on Tuesday, beside one training`);
+  }
 });
 
 /* ---------------- Plans made before ---------------- */

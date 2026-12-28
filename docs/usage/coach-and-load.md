@@ -228,11 +228,13 @@ commitment is in two plans, it still appears only once per day:
   training session, never on a match day or the day before one. The demanding work then falls on fewer days and
   the days in between stay easier; on days of its own, strength next to two training sessions and a tempo run
   easily made six demanding days in a row. **The load of the week does not get smaller by this**, it is only
-  bundled, and that bundling itself is a training principle, not a proven advantage. What studies do show: leave
-  time between the two. In one study people gained more with at least six hours in between than with none
-  ([Robineau et al. 2016](https://pubmed.ncbi.nlm.nih.gov/25546450/)), so strength in the morning suits training
-  in the evening. In the calendar export, strength on such a day starts at 12:30. If you prefer other days, choose
-  “On other days” under **“…” → Recalculate plan from today**. Light training does not count here.
+  bundled, and that bundling is a training principle, not a proven advantage. Leave time between the two: in a
+  study with 58 amateur rugby players over seven weeks, strength grew less with no break in between than with six
+  hours, and endurance improved most with a whole day in between
+  ([Robineau et al. 2016](https://doi.org/10.1519/JSC.0000000000000798)). The authors advise at least six hours, so
+  strength in the morning suits training in the evening. In the calendar export strength starts at 12:30 on such a
+  day, or at 18:00 when the training is earlier. If your week has the room and you prefer other days, choose “On
+  other days” – under **“…” → Recalculate plan from today** or **Fixed commitments**. Light training does not count here.
 - **What does not fit is named (since 4.4):** If your commitments leave fewer days than you chose runs or
   strength sessions, no day for the long run or no calm day for a tempo run, the key facts of the plan say so
   with the reason – and in how many of the coming weeks. (Beside two demanding training sessions, those are the weeks
