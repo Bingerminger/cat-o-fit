@@ -1614,9 +1614,10 @@
     "recalcPlan": "Recalculate plan",
     "raceDay": "Race day!",
     "newLogic": "New plan logic available",
-    "newLogicText": "Improved plan logic: every week keeps its volume rules, long runs and quality sessions never sit next to a demanding fixed commitment, a run whose day a fixed commitment takes moves to a free day instead of dropping out, and the day before the race is a short shakeout. If you like, the app recalculates your plan from today – the past stays as it is, and so do sessions you added or moved yourself.",
+    "newLogicText": "Improved plan logic: every week keeps its volume rules, long runs and quality sessions keep their distance from demanding fixed commitments wherever possible, a run whose day a fixed commitment takes moves to a free day instead of dropping out, and the day before the race is a short shakeout. If you like, the app recalculates your plan from today – the past stays as it is, and so do sessions you added or moved yourself.",
     "newLogicTaper": "In your plan the taper starts earlier than it needs to: strength and full tempo sessions end before the volume falls. Recalculated, they go on until it really falls in the last three weeks.",
     "newLogicLong": "In some weeks an easy run is longer than the long run. Recalculated, it hands distance over to the long run until both are about the same length.",
+    "newLogicClub": "Beside football training there is now a short tempo run in weeks without a match, and strength, if your plan has it, goes on the training days, so that demanding days do not pile up. You can keep strength on other days when you recalculate.",
     "newLogicKeeps": "The past stays as it is, and so do sessions you added or moved yourself.",
     "newerApp": "This plan comes from a newer version of the app.",
     "newerAppText": "It can be recalculated here once the app on this device is up to date. Training and ticking off work as usual.",
@@ -1680,7 +1681,12 @@
     },
     "regenWeekLost": "Moves and manual changes in this week will be lost.",
     "strengthOff": "Off",
-    "strengthHint": "{n}× in every week up to the taper – general strength first, then jumps for power, then short sessions to keep it; none in the taper. Preferably on a day away from demanding sessions and fixed commitments – never the day before a match or race.",
+    "strengthHint": "{n}× in every week up to the taper – general strength first, then jumps for power, then short sessions to keep it; none in the taper. Preferably away from the tempo run and the long run, never the day before a match or race.",
+    "strengthWhere": "Strength beside football training",
+    "strengthOnTraining": "On training days",
+    "strengthOwnDays": "On other days",
+    "strengthOnTrainingHint": "Demanding sessions share a day, so the days in between stay easier. The week’s load does not get smaller. Light training does not count here.",
+    "strengthOwnDaysHint": "Strength gets days without football. With two trainings a week, many demanding days can then follow each other.",
     "levelLineStrength": "Strength up to {n}× a week",
     "shortRuns": "Running {got}× instead of {chosen}× a week{weeks}: fixed commitments take the other days.",
     "shortLong": "No long run{weeks}: every free day directly follows a demanding fixed commitment.",
@@ -2235,7 +2241,8 @@
       "title": "Threshold run {n}×{min} min",
       "marathonDesc": "Marathon-specific: {warm} easy warm-up. Then {n}×12 min at threshold (Z4, “comfortably hard”) with 3 min easy jogging after each – long, steady efforts instead of short peaks. {cool} cool-down. In a marathon, endurance at the upper end of your pace range is what counts.",
       "desc6": "{warm} easy warm-up (Z2). Then {n}×6 min at threshold (Z4, “comfortably hard” – you could still speak short sentences) at your target pace, with 2 min very easy jogging in between. Finish with {cool} cool-down. Stay even – don’t overdo the first interval.",
-      "desc8": "{warm} easy, {n}×8 min at threshold (Z4) with 2 min jog recovery, {cool} cool-down. Keeps your speed endurance without draining your legs the way VO₂max intervals do."
+      "desc8": "{warm} easy, {n}×8 min at threshold (Z4) with 2 min jog recovery, {cool} cool-down. Keeps your speed endurance without draining your legs the way VO₂max intervals do.",
+      "clubDesc": "{warm} very easy warm-up (Z2). Then {n}×6 min at threshold (Z4, “comfortably hard”) with 2 min of easy jogging in between, and {cool} easy to finish. Only the middle is fast, because there is football training the day before or after. If your legs feel heavy, run the whole distance easy."
     },
     "fartlek": {
       "title": "Fartlek {n}×(1 min fast / 1 min easy)",
@@ -2396,7 +2403,7 @@
     "runStrength": {
       "base": {
         "title": "Strength – base",
-        "desc": "3 rounds: Squats 10× · Lunges 8×/leg · Single-leg deadlift 8×/leg · Calf raises 15× · Plank 40 s. Heavy enough that the last two reps are hard – ideally straight after the easy run."
+        "desc": "3 rounds: Squats 10× · Lunges 8×/leg · Single-leg deadlift 8×/leg · Calf raises 15× · Plank 40 s. Heavy enough that the last two reps are hard."
       },
       "build": {
         "title": "Strength – power",
@@ -2405,7 +2412,9 @@
       "peak": {
         "title": "Strength – maintain",
         "desc": "2 rounds, easy: Squats 10× · Step-ups 8×/leg · Calf raises 15× · Plank 30 s. Short and fresh – the quality session comes first."
-      }
+      },
+      "afterRun": "Ideally straight after the easy run.",
+      "clubDay": "There is football training today as well, on purpose: that keeps the other days easier. Leave six hours in between if you can, for example with strength in the morning. If it gets too much, skip the strength session."
     }
   },
   "program": {

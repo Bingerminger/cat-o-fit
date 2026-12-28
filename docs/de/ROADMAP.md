@@ -54,7 +54,7 @@ Unraid und CasaOS. Details im [CHANGELOG](../../CHANGELOG.md).
 ### v4.5 – Pläne, Essen und Gesundheitswerte
 
 - Ein kurzer Tempolauf in Wochen ohne Spiel, auch wenn zwei Vereinstrainings keinen ruhigen Tag dafür lassen –
-  und auf Wunsch Krafttraining an den Tagen des Vereinstrainings, damit sich die harten Tage nicht aneinanderreihen.
+  und Krafttraining an den Tagen des Vereinstrainings (oder an anderen, wenn dir das lieber ist), damit sich die harten Tage nicht aneinanderreihen.
 - Zyklusdaten, die automatisch aus Apple Health oder Health Connect ankommen: das aktuelle Format von Health Auto
   Export und eine Periode, die Tag für Tag mitwächst.
 - Nährwerte von rund 7.000 Lebensmitteln aus dem Bundeslebensmittelschlüssel (BLS 4.0), offline und auf Deutsch und

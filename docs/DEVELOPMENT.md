@@ -315,7 +315,16 @@ Do **not** break these rules in the store (`storage.js`) and backend (`storage.p
   key sessions move aside, easy ones drop out; games with a date range (`commitmentDates`).
   Quality and long run are never placed directly next to a hard fixed appointment (also the Sunday before/Monday
   after, and appointments of other plans): they move to a calm day, otherwise “Easy with strides”
-  (`downgradedFrom: 'quality'`).
+  (`downgradedFrom: 'quality'`). **Beside club training (since 4.5, `PLAN_GEN` 6):** in a build or peak week without a
+  match, deload or side race, `placeBesideClub` looks for a calm day once more with the long run on another calm day, then
+  for a day next to exactly one training – there goes `clubTempoUnit` (`besideClub: true`), as long as the easy run it
+  replaces, so the week keeps its kilometres. Strength goes on the training days (`withClub: true`) unless
+  `plan.strengthOnClubDays` is `false` (missing = on). `planflow.plannedWithClub(unit, units)` tells the week check, the
+  “spread out” suggestion and the coach's hint after football that the plan stacked them on purpose – only while the session
+  still sits where the plan put it. Two sessions now share a day: `mergeFromDate` keeps the training when strength is
+  done, and the other way round (`dayTaken`). `outsideKeys` holds the demanding runs of the week before as really planned
+  (`opts._weekKeys`): with training on Wednesday and Friday a tempo run used to follow the long run of Sunday.
+  Tested in `test/plangen-club.test.js`.
   If `plan.commitments` is missing (plans from before v3.7.0), `plangen.planCommitments` reads Mon/Wed
   football with stable IDs (`c-legacy-mo/-mi`) – ONLY for running templates (`isRunTemplate`). The same appointment in two plans appears
   once (`coveredFixed`). Recalculation always starts from today only (`planflow.mergeFromDate`).
@@ -327,7 +336,7 @@ Do **not** break these rules in the store (`storage.js`) and backend (`storage.p
   in the calendar it asks first (`offerAdjustment`). PLAN-D: a weekly commitment written out as single appointments
   gives the same plan. Tested in `test/appointments.test.js`.
   **What does not fit (since 4.4):** `plangen.planShortfall` reads from the planned sessions of the coming full weeks
-  where commitments leave fewer runs, no long run, no tempo run (`easedFor: 'commitment'` on the easy run in its place)
+  where commitments leave fewer runs, no long run, no tempo run (`easedFor: 'commitment'` on the easy run in its place; not in deload weeks)
   or less strength than chosen, and only reports what the week itself proves (a session the person deleted is no conflict); `plans.js shortfallLines` shows it with the key facts. PLAN-L and
   PLAN-F check every combination of weekdays (1,528 weeks) in both directions.
 - **Plan generator (`plangen.js`, pure).** Volume by level (beginner/intermediate/advanced) and

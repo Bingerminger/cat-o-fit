@@ -1614,9 +1614,10 @@
     "recalcPlan": "Schema herberekenen",
     "raceDay": "Wedstrijddag!",
     "newLogic": "Nieuwe schemalogica beschikbaar",
-    "newLogicText": "Verbeterde planlogica: elke week houdt zich aan zijn omvangsregels, duurlopen en kwaliteitstrainingen liggen nooit naast een zware vaste afspraak, een loop waarvan de dag door een vaste afspraak bezet is verhuist naar een vrije dag in plaats van te vervallen, en de dag voor de wedstrijd is een korte uitloop. Als je wilt, berekent de app je plan vanaf vandaag opnieuw – het verleden blijft zoals het is, net als trainingen die je zelf hebt toegevoegd of verplaatst.",
+    "newLogicText": "Verbeterde planlogica: elke week houdt zich aan zijn omvangsregels, duurlopen en kwaliteitstrainingen houden zo veel mogelijk afstand tot zware vaste afspraken, een loop waarvan de dag door een vaste afspraak bezet is verhuist naar een vrije dag in plaats van te vervallen, en de dag voor de wedstrijd is een korte uitloop. Als je wilt, berekent de app je plan vanaf vandaag opnieuw – het verleden blijft zoals het is, net als trainingen die je zelf hebt toegevoegd of verplaatst.",
     "newLogicTaper": "In je plan begint de taper eerder dan nodig: kracht en volledige tempotrainingen stoppen voordat de omvang daalt. Na het herberekenen gaan ze door tot de omvang in de laatste drie weken echt daalt.",
     "newLogicLong": "In sommige weken is een rustige loop langer dan de lange duurloop. Na het herberekenen staat hij afstand af aan de lange duurloop, tot beide ongeveer even lang zijn.",
+    "newLogicClub": "Naast voetbaltraining is er nu een korte tempoloop in weken zonder wedstrijd. Kracht valt, als die in je plan staat, op de trainingsdagen, zodat zware dagen zich niet opstapelen. Bij het herberekenen kun je kracht ook op andere dagen laten.",
     "newLogicKeeps": "Het verleden blijft zoals het is, net als trainingen die je zelf hebt toegevoegd of verplaatst.",
     "newerApp": "Dit plan komt uit een nieuwere versie van de app.",
     "newerAppText": "Opnieuw berekenen kan hier pas als de app op dit apparaat is bijgewerkt. Trainen en afvinken werkt gewoon.",
@@ -1680,7 +1681,12 @@
     },
     "regenWeekLost": "Verplaatsingen en handmatige wijzigingen in deze week gaan verloren.",
     "strengthOff": "Uit",
-    "strengthHint": "{n}× in elke week tot de taper – eerst algemene kracht, dan sprongen voor explosiviteit, dan korte trainingen om het te onderhouden; niets in de taper. Bij voorkeur op een dag uit de buurt van zware trainingen en vaste afspraken – nooit de dag voor een wedstrijd.",
+    "strengthHint": "{n}× in elke week tot de taper – eerst algemene kracht, dan sprongen voor explosiviteit, dan korte trainingen om het te onderhouden; niets in de taper. Bij voorkeur uit de buurt van de tempoloop en de lange duurloop, nooit de dag voor een wedstrijd.",
+    "strengthWhere": "Kracht naast voetbaltraining",
+    "strengthOnTraining": "Op trainingsdagen",
+    "strengthOwnDays": "Op andere dagen",
+    "strengthOnTrainingHint": "Zware trainingen vallen op dezelfde dag, de dagen ertussen blijven lichter. De belasting van de week wordt er niet kleiner van. Een lichte training telt hier niet mee.",
+    "strengthOwnDaysHint": "Kracht krijgt dagen zonder voetbal. Bij twee trainingen per week kunnen er dan veel zware dagen achter elkaar komen.",
     "levelLineStrength": "Kracht tot {n}× per week",
     "shortRuns": "Lopen {got}× in plaats van {chosen}× per week{weeks}: de andere dagen zijn bezet door vaste afspraken.",
     "shortLong": "Geen lange duurloop{weeks}: elke vrije dag volgt direct op een zware vaste afspraak.",
@@ -2235,7 +2241,8 @@
       "title": "Drempelloop {n}×{min} min",
       "marathonDesc": "Marathonspecifiek: {warm} rustige warming-up. Daarna {n}×12 min op drempel (Z4, “prettig zwaar”) met telkens 3 min rustig joggen – lange, gelijkmatige inspanningen in plaats van korte pieken. {cool} cooling-down. Bij een marathon telt uithoudingsvermogen aan de bovenkant van je tempobereik.",
       "desc6": "{warm} rustige warming-up (Z2). Daarna {n}×6 min op drempel (Z4, “prettig zwaar” – je zou nog korte zinnen kunnen zeggen) in je streeftempo, met 2 min heel rustig joggen ertussen. Sluit af met {cool} cooling-down. Blijf gelijkmatig – ga niet te hard van start in het eerste interval.",
-      "desc8": "{warm} rustig, {n}×8 min op drempel (Z4) met 2 min jogherstel, {cool} cooling-down. Houdt je snelheidsuithoudingsvermogen op peil zonder je benen leeg te trekken zoals VO₂max-intervallen dat doen."
+      "desc8": "{warm} rustig, {n}×8 min op drempel (Z4) met 2 min jogherstel, {cool} cooling-down. Houdt je snelheidsuithoudingsvermogen op peil zonder je benen leeg te trekken zoals VO₂max-intervallen dat doen.",
+      "clubDesc": "{warm} heel rustige warming-up (Z2). Daarna {n}×6 min op drempel (Z4, “prettig zwaar”) met 2 min rustig joggen ertussen, en {cool} cooling-down. Alleen het midden is snel, omdat er de dag ervoor of erna voetbaltraining is. Zijn je benen zwaar, loop dan de hele afstand rustig."
     },
     "fartlek": {
       "title": "Fartlek {n}×(1 min snel / 1 min rustig)",
@@ -2396,7 +2403,7 @@
     "runStrength": {
       "base": {
         "title": "Kracht – basis",
-        "desc": "3 rondes: Squats 10× · Lunges 8×/been · Deadlift op één been 8×/been · Kuitheffen 15× · Plank 40 s. Zwaar genoeg dat de laatste twee herhalingen pittig zijn – het liefst direct na de rustige duurloop."
+        "desc": "3 rondes: Squats 10× · Lunges 8×/been · Deadlift op één been 8×/been · Kuitheffen 15× · Plank 40 s. Zwaar genoeg dat de laatste twee herhalingen pittig zijn."
       },
       "build": {
         "title": "Kracht – explosief",
@@ -2405,7 +2412,9 @@
       "peak": {
         "title": "Kracht – onderhoud",
         "desc": "2 rondes, rustig: Squats 10× · Step-ups 8×/been · Kuitheffen 15× · Plank 30 s. Kort en fris – de kwaliteitstraining gaat voor."
-      }
+      },
+      "afterRun": "Het liefst direct na de rustige duurloop.",
+      "clubDay": "Vandaag is er ook voetbaltraining, en dat is bewust: zo blijven de andere dagen lichter. Laat er als het kan zes uur tussen, bijvoorbeeld met kracht in de ochtend. Wordt het te veel, sla de kracht dan over."
     }
   },
   "program": {

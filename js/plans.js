@@ -161,7 +161,7 @@ function plannedLastWeekKm(units = [], today) {
 
 /** Creates a plan for an event and generates the sessions. For a race today
     or in the past no (empty) plan is created – returns null.
-    `options`: { level, daysPerWeek, commitments, today } */
+    `options`: { level, daysPerWeek, commitments, strengthDays, strengthOnClubDays, today } */
 export function createPlanForEvent(event, options = {}) {
   const today = options.today || todayStr();
   if (!event || !event.date || event.date <= today) return null;
@@ -184,6 +184,7 @@ export function createPlanForEvent(event, options = {}) {
     commitments: Array.isArray(options.commitments) ? options.commitments : [],
     // Strength that follows the plan phase (run plans, 0–2 days, since 4.2): off unless chosen.
     strengthDays: sport === 'run' ? Math.max(0, Math.min(2, options.strengthDays | 0)) : 0,
+    strengthOnClubDays: options.strengthOnClubDays !== false,   // beside demanding club training (since 4.5)
     sport, gen: PLAN_GEN,
     units: [], generated: false, createdAt: nowIso(), updatedAt: nowIso(),
   };
@@ -200,7 +201,7 @@ export function createPlanForEvent(event, options = {}) {
  * (race session, paces, volume by level and run days). Everything before today stays
  * unchanged. The volume starts from the current state (history of the last four
  * weeks, otherwise the most recently planned weekly volume).
- * `options`: { level, daysPerWeek, commitments, today }
+ * `options`: { level, daysPerWeek, commitments, strengthDays, strengthOnClubDays, today }
  * A plan from a newer app stays as it is (planTooNew).
  */
 export function updatePlanFromToday(plan, event, options = {}) {
@@ -228,6 +229,7 @@ export function updatePlanFromToday(plan, event, options = {}) {
     weekTemplate: weekTemplateFor(sport, daysPerWeek),
     commitments: Array.isArray(options.commitments) ? options.commitments : planCommitments(plan),
     strengthDays: sport === 'run' ? Math.max(0, Math.min(2, (options.strengthDays ?? plan.strengthDays) | 0)) : 0,
+    strengthOnClubDays: (options.strengthOnClubDays ?? plan.strengthOnClubDays) !== false,
     baseWeekKm: hist.weekKm ?? (running ? plannedLastWeekKm(plan.units, today) : null) ?? plan.baseWeekKm ?? null,
     baseLongKm: hist.longKm ?? plan.baseLongKm ?? null,
     anchorWeek: running ? currentWeek : 1,
@@ -300,11 +302,25 @@ export function openPlanSetup(event, { plan = null } = {}) {
   let days = sport === 'run' ? clampDays((plan && plan.daysPerWeek) || 4) : null;
   let strengthDays = sport === 'run' ? Math.max(0, Math.min(2, (plan && plan.strengthDays) | 0)) : 0;
   const strengthHint = el('div', { class: 'dim', style: { fontSize: '.76rem', marginTop: '-4px' }, text: t('plans.strengthHint', { n: Math.max(1, strengthDays) }) });
+  // Beside club training: strength on its days or on others (since 4.5) – asked only when the plan has both.
+  let strengthOnClubDays = !(plan && plan.strengthOnClubDays === false);
+  const clubHintText = () => (strengthOnClubDays ? t('plans.strengthOnTrainingHint') : t('plans.strengthOwnDaysHint'));
+  const clubHint = el('div', { class: 'dim', style: { fontSize: '.76rem', marginTop: '-4px' }, text: clubHintText() });
+  const clubBox = el('div', { class: 'mt-3' }, [
+    field(t('plans.strengthWhere'), segmented([{ value: 'club', label: t('plans.strengthOnTraining') }, { value: 'own', label: t('plans.strengthOwnDays') }], strengthOnClubDays ? 'club' : 'own',
+      (v) => { strengthOnClubDays = v === 'club'; clubHint.textContent = clubHintText(); })),
+    clubHint,
+  ]);
   // What a new plan can take over from another one: single appointments only while they lie ahead and before its race.
   const copyable = (p) => planCommitments(p).filter((c) => !isSingle(c) || (c.date >= today && c.date < event.date));
   const others = store.get('plans').filter((p) => p.id !== (plan && plan.id) && p.kind !== 'program'
     && (p.endDate || '') >= today && copyable(p).length);
   let commitChoice = 'none';
+  const trains = (list) => list.some((c) => c.type === 'cross_football' && c.intensity !== 'leicht');
+  const refreshClubBox = () => {
+    clubBox.hidden = !strengthDays || !(update ? trains(planCommitments(plan)) : commitChoice === 'edit' || (commitChoice === 'copy' && trains(copyable(others[0]))));
+  };
+  refreshClubBox();
 
   const readinessBox = el('div', {});
   const refreshReadiness = () => {
@@ -339,9 +355,10 @@ export function openPlanSetup(event, { plan = null } = {}) {
         : t('plans.hyroxNote')),
     sport === 'run'
       ? field(t('plans.strengthInPlan'), segmented([{ value: '0', label: t('plans.strengthOff') }, { value: '1', label: '1×' }, { value: '2', label: '2×' }], String(strengthDays),
-        (v) => { strengthDays = parseInt(v, 10); strengthHint.textContent = t('plans.strengthHint', { n: Math.max(1, strengthDays) }); }))
+        (v) => { strengthDays = parseInt(v, 10); strengthHint.textContent = t('plans.strengthHint', { n: Math.max(1, strengthDays) }); refreshClubBox(); }))
       : null,
     sport === 'run' ? strengthHint : null,
+    sport === 'run' ? clubBox : null,
     ...setupSideRaces(event, plan, today),
     sectionHead(t('plans.targetPaces')),
     el('div', { class: 'muted', style: { fontSize: '.84rem' }, text: paceText(paceInfoOf(pp), pp && pp.zones, event.targetTime) }),
@@ -361,7 +378,7 @@ export function openPlanSetup(event, { plan = null } = {}) {
     setHint();
     body.appendChild(sectionHead(t('plans.fixedCommitments')));
     body.appendChild(el('div', { class: 'muted', style: { fontSize: '.84rem', marginBottom: '6px' }, text: t('plans.commitQuestion') }));
-    body.appendChild(segmented(opts, commitChoice, (v) => { commitChoice = v; setHint(); }));
+    body.appendChild(segmented(opts, commitChoice, (v) => { commitChoice = v; setHint(); refreshClubBox(); }));
     body.appendChild(commitHint);
   } else {
     body.appendChild(sectionHead(t('plans.fixedCommitments')));
@@ -372,7 +389,7 @@ export function openPlanSetup(event, { plan = null } = {}) {
     class: 'btn btn--primary btn--block',
     onclick: () => {
       if (update) {
-        updatePlanFromToday(plan, event, { level, daysPerWeek: days, strengthDays });
+        updatePlanFromToday(plan, event, { level, daysPerWeek: days, strengthDays, strengthOnClubDays });
         closeSheet();
         toast(t('plans.updatedFromToday'), 'good');
         goOrRefresh(`#/plan/${event.id}`);
@@ -381,7 +398,7 @@ export function openPlanSetup(event, { plan = null } = {}) {
       const commitments = commitChoice === 'copy' && others.length
         ? copyable(others[0]).map(({ id, ...c }) => mkCommit(c.type, c.dow, c))
         : [];
-      const created = createPlanForEvent(event, { level, daysPerWeek: days, commitments, strengthDays });
+      const created = createPlanForEvent(event, { level, daysPerWeek: days, commitments, strengthDays, strengthOnClubDays });
       closeSheet();
       if (!created) { toast(t('plans.cannotCreate'), 'bad'); return; }
       toast(t('plans.created'), 'good');
@@ -506,12 +523,13 @@ export function render(view, eventId) {
     ]));
   }
   // Legacy plan: new plan logic as an offer – never silently.
-  const outdated = isProgram ? null : planOutdated(plan, today);
+  const outdated = isProgram ? null : planOutdated(plan, today, event, { coveredFixed: coveredFixed(store.get('plans'), plan.id) });
   if (outdated && event && (plan.endDate || '') >= today) {
     const why = [];
     if (outdated.includes('logic')) why.push(t('plans.newLogicText'));
     if (outdated.includes('taper')) why.push(t('plans.newLogicTaper'));
     if (outdated.includes('long')) why.push(t('plans.newLogicLong'));
+    if (outdated.includes('club')) why.push(t('plans.newLogicClub'));
     if (!outdated.includes('logic')) why.push(t('plans.newLogicKeeps'));
     view.appendChild(el('div', { class: 'card mt-2', style: { borderLeft: '4px solid var(--accent)' } }, [
       el('div', { style: { fontWeight: '700', fontSize: '.9rem' }, text: t('plans.newLogic') }),

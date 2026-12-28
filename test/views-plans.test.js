@@ -197,14 +197,16 @@ test('the plan says what does not fit into the week, and why – and nothing whe
   assert.doesNotMatch(text([]), / statt \d×| Long Run:|Kein Tempolauf/);
   const two = text([football(2), football(4)]);
   assert.doesNotMatch(two, / statt \d×| Long Run:/, 'five days are free for five runs');
-  // … but none of them is calm: the base weeks have no tempo run anyway, from the build phase on one is missing.
-  assert.match(two, /Kein Tempolauf \(in \d+ von \d+ Wochen\): Neben festen Terminen und Long Run bleibt dafür kein ruhiger Tag\./);
+  // … and from the build phase on a short tempo run finds its place beside one of the trainings (since 4.5) – not with a match.
+  assert.doesNotMatch(two, /Kein Tempolauf/);
+  assert.match(text([football(2), football(4), mkCommit('match', 7, { id: 'c-m' })]), /Kein Tempolauf \(in \d+ von \d+ Wochen\): Neben festen Terminen und Long Run bleibt dafür kein ruhiger Tag\./);
   assert.doesNotMatch(text([football(3)], { daysPerWeek: 4 }), /Kein Tempolauf/, 'one training a week leaves a calm day');
   assert.match(text([football(1), football(3), football(5)]), /Laufen 4× statt 5× pro Woche: Die übrigen Tage sind mit festen Terminen belegt\./);
   // Free are Wednesday, Friday and Sunday – each the day after football.
   const dense = text([football(1), football(2), football(4), football(6)]);
   assert.match(dense, /Kein Long Run: Jeder freie Tag folgt direkt auf einen fordernden festen Termin\./);
-  assert.match(text([1, 2, 3, 4, 5].map((d) => football(d))), /Kraft 1× statt 2× pro Woche: Neben Terminen, Tempo und Long Run bleibt kein weiterer Tag\./);
+  assert.doesNotMatch(text([1, 2, 3, 4, 5].map((d) => football(d))), /Kraft \d× statt/, 'strength shares the training days');
+  assert.match(text([1, 2, 3, 4, 5].map((d) => football(d)), { strengthOnClubDays: false }), /Kraft 1× statt 2× pro Woche: Neben Terminen, Tempo und Long Run bleibt kein weiterer Tag\./);
   // A commitment that ends during the plan: the weeks concerned are named.
   const some = text([football(1), football(3), football(5, { untilDate: addDays(todayStr(), 6 * 7) })], { daysPerWeek: 5 });
   assert.match(some, /Laufen 4× statt 5× pro Woche \(in \d+ von \d+ Wochen\): /);
@@ -370,4 +372,54 @@ test('UI-17: month calendar names units as short titles and for screen readers',
   assert.ok(cell, 'cell for today');
   assert.match(cell.getAttribute('aria-label'), /Long 14 km/);
   assert.match(cell.textContent, /Long 14\u00a0km/);
+});
+
+test('strength beside club training: the choice shows only where it matters, is stored, and survives a recalculation', () => {
+  const ev = { id: 'e-club', name: 'HM', date: addDays(todayStr(), 18 * 7), sport: 'run', distanceKm: 21.0975, targetTime: '1:55:00' };
+  const football = (dow, extra = {}) => mkCommit('cross_football', dow, { id: `c-${dow}`, ...extra });
+  const make = (commitments, options = {}) => {
+    store.replaceArea('events', [ev]);
+    store.replaceArea('plans', []);
+    return plans.createPlanForEvent(ev, { level: 'fortgeschritten', daysPerWeek: 4, strengthDays: 2, commitments, ...options });
+  };
+  const doc = globalThis.document;
+  const opened = (plan) => {
+    setupShell();
+    const root = doc.createElement('div'); root.setAttribute('id', 'modal-root'); doc.body.appendChild(root);
+    plans.openPlanSetup(ev, { plan });
+    return root.querySelectorAll('div').filter((x) => /^Kraft neben Fußballtraining/.test(x.textContent) && /Belastung der Woche|Kraft bekommt Tage/.test(x.textContent)).at(-1);
+  };
+  const strengthOn = (plan) => { const days = new Set(plan.units.filter((u) => u.fixed).map((u) => u.date)); return plan.units.filter((u) => u.type === 'strength' && days.has(u.date)).length; };
+
+  let plan = make([football(2), football(4)]);
+  assert.equal(plan.strengthOnClubDays, true);
+  assert.ok(strengthOn(plan) > 10);
+  assert.equal(opened(plan).hidden, false);
+  assert.match(opened(plan).textContent, /An Trainingstagen.*An anderen Tagen.*Belastung der Woche wird dadurch nicht kleiner/);
+  assert.equal(opened(make([])).hidden, true, 'no training');
+  assert.equal(opened(make([football(2, { intensity: 'leicht' })])).hidden, true, 'light training only');
+  assert.equal(opened(make([football(2)], { strengthDays: 0 })).hidden, true, 'no strength in the plan');
+
+  plan = plans.updatePlanFromToday(make([football(2), football(4)]), ev, { strengthOnClubDays: false });
+  assert.equal(plan.strengthOnClubDays, false);
+  assert.equal(strengthOn(plan), 0);
+  plan = plans.updatePlanFromToday(plan, ev, { commitments: [football(1), football(3)] });   // the editor of the commitments does not ask
+  assert.equal(plan.strengthOnClubDays, false, 'the choice stays');
+});
+
+test('a plan from 4.4 beside club training: the new logic is offered with its reason, a plan without training hears nothing', () => {
+  const ev = { id: 'e-44', name: 'HM', date: addDays(todayStr(), 18 * 7), sport: 'run', distanceKm: 21.0975, targetTime: '1:55:00' };
+  const text = (commitments) => {
+    store.replaceArea('events', [ev]);
+    store.replaceArea('plans', []);
+    const made = plans.createPlanForEvent(ev, { level: 'fortgeschritten', daysPerWeek: 4, strengthDays: 2, commitments });
+    store.patch('plans', made.id, { gen: 5, strengthOnClubDays: undefined });
+    const view = setupShell();
+    plans.render(view, ev.id);
+    return view.textContent;
+  };
+  const club = text([2, 4].map((d) => mkCommit('cross_football', d, { id: `c-${d}` })));
+  assert.match(club, /Neue Planlogik verfügbar.*in Wochen ohne Spiel einen kurzen Tempolauf.*Vergangenes bleibt unverändert/);
+  assert.doesNotMatch(club, /Tapering früher als nötig|länger als der Long Run/);
+  assert.doesNotMatch(text([]), /Neue Planlogik verfügbar/);
 });

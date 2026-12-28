@@ -46,11 +46,12 @@ This is how you set your goal:
    - **Strength in the plan** – off (default), 1× or 2×. The number you choose is planned in
      every week up to the taper, none in the taper; what the sessions hold follows the plan phase: general
      strength in the base phase, jumps for power in build, short sessions in peak to keep it. It goes on a day that is not next to a demanding session or
-     commitment where the week has one, preferably right after an easy run. Where it has none – football
-     twice a week and a match, say – the number you chose is planned all the same, on the day that
-     disturbs least: never on a commitment or on the day of a long run or quality session, never the day
-     before a match or race, never on two days in a row. The week check tells you when that makes many
-     demanding days.
+     commitment where the week has one, preferably right after an easy run. If your plan holds demanding club
+     training, strength [shares its days](coach-and-load.md#fixed-commitments-football--matches) (since 4.5) –
+     with “On other days” it stays off them. Where no such day is left, the number you chose is planned all the
+     same, on the day that disturbs least: never on the day of a long run or quality session, never on a match
+     day or the day before a match or race, never on two days in a row. The week check tells you when a week
+     gets too full – not about strength on training days, the plan put it there.
    - **Fixed commitments** – such as club training or matches. By default there are **none**; you can
      enter them or copy them from another running plan (then they do not appear twice).
    - You also see the **target paces**. They come from your **target time**. If the target time is

@@ -594,7 +594,7 @@
           "Los partidos o entrenamientos en días cambiantes los introduces en “Compromisos puntuales” con fecha y hora. Si uno se aplaza o se cancela, muévelo o elimínalo en el calendario: la app te pregunta si el plan debe adaptarse y cambia solo las semanas afectadas.",
           "En un día de partido, la carrera planificada pasa a un día libre (solo la movilidad se cae); la semana se planifica en torno a los compromisos fijos. Si no cabe todo, los datos clave del plan dicen qué falta y por qué."
         ],
-        "2": "El fútbol se parece al HIIT y gasta mucha energía: a partir de “normal”, un día de fútbol cuenta como día exigente (entra por completo en la carga y la forma). El plan nunca pone una sesión de calidad ni una tirada larga justo al lado de un compromiso exigente; si no hay un día tranquilo, la sesión de calidad pasa a ser “Suave con progresivos”. Si el partido fue intenso y después aún te espera una sesión dura, el coach te sugiere tomártela con más calma."
+        "2": "El fútbol se parece al HIIT y gasta mucha energía: a partir de “normal”, un día de fútbol cuenta como día exigente (entra por completo en la carga y la forma). El plan aleja de él la sesión de calidad y la tirada larga cuando puede. Si no hay un día tranquilo, en las semanas sin partido va una sesión corta de ritmo junto a uno de los entrenamientos; con partido pasa a ser “Suave con progresivos”. La fuerza cae en los días de entrenamiento, salvo que elijas otra cosa al recalcular el plan. Si el partido fue intenso y después aún te espera una sesión dura, el coach te sugiere tomártela con más calma."
       }
     },
     "erholungstag": {
@@ -613,7 +613,7 @@
     "wochen-check": {
       "q": "Revisión de la semana: choques y prioridades",
       "blocks": {
-        "0": "La revisión de la semana, en el plan, muestra cuándo se solapa demasiado en una semana y el orden en que Cat-O-Fit da prioridad.",
+        "0": "La revisión de la semana, en el plan, muestra cuándo se solapa demasiado en una semana y el orden en que Cat-O-Fit da prioridad. No avisa de la fuerza en un día de entrenamiento ni de la sesión corta de ritmo al lado: el plan las puso ahí a propósito.",
         "1": [
           "Primero, los compromisos fijos (fútbol/partidos).",
           "Después, las carreras clave (tempo/series, tirada larga).",

@@ -214,14 +214,29 @@ commitment is in two plans, it still appears only once per day:
   directly next to a demanding fixed commitment – also one of another plan – (not even on the Monday after
   a Sunday match), nor the two of them on consecutive days. It moves them to a quiet day and may swap
   with easy work (long run on Sunday, the recovery run on Saturday after football). If there is no quiet
-  day, the quality session becomes “**Easy with strides**” – that week the commitment provides the
-  intensity – and the long run takes the least affected day: never the day after a commitment, at most
-  the day before. Where sessions had to move, the shortest easy run of the week goes where the day has to
+  day, a short tempo run may go next to one of the training sessions (next point); otherwise the quality
+  session becomes “**Easy with strides**” – that week the commitment provides the intensity. The long run
+  then takes the least affected day: never the day after a commitment, at most the day before. Where sessions had to move, the shortest easy run of the week goes where the day has to
   be gentlest: the day before a match first, then the days next to the long run, then the day after a match.
+- **A short tempo run beside club training (since 4.5):** Two demanding training sessions a week, on Tuesday and
+  Thursday for example, leave no quiet day for a quality session. In build and peak weeks **without a match** the
+  plan then puts a tempo run next to one of the two: as long as the easy run it replaces (at most 12 km), but
+  only 12 to 18 minutes in the middle are at threshold. It never sits between two training sessions, next to a
+  match or next to the long run. Weeks with a match, deload weeks and weeks around a race of your season keep
+  the easy run with strides. If your legs feel heavy, run the whole distance easy.
+- **Strength on training days (since 4.5):** If your plan includes strength, it shares the day with a demanding
+  training session, never on a match day or the day before one. The demanding work then falls on fewer days and
+  the days in between stay easier; on days of its own, strength next to two training sessions and a tempo run
+  easily made six demanding days in a row. **The load of the week does not get smaller by this**, it is only
+  bundled, and that bundling itself is a training principle, not a proven advantage. What studies do show: leave
+  time between the two. In one study people gained more with at least six hours in between than with none
+  ([Robineau et al. 2016](https://pubmed.ncbi.nlm.nih.gov/25546450/)), so strength in the morning suits training
+  in the evening. In the calendar export, strength on such a day starts at 12:30. If you prefer other days, choose
+  “On other days” under **“…” → Recalculate plan from today**. Light training does not count here.
 - **What does not fit is named (since 4.4):** If your commitments leave fewer days than you chose runs or
   strength sessions, no day for the long run or no calm day for a tempo run, the key facts of the plan say so
-  with the reason – and in how many of the coming weeks. (Two demanding training sessions a week, on Tuesday and
-  Thursday for example, usually leave no calm day for a tempo run.) The long run comes first: if only the day of the quality session is left for it, it
+  with the reason – and in how many of the coming weeks. (Beside two demanding training sessions, those are the weeks
+  with a match.) The long run comes first: if only the day of the quality session is left for it, it
   takes that day. A run shares a day with mobility before it drops out.
 
 ### Rolling planning & automatic recovery day

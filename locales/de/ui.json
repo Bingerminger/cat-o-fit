@@ -1614,9 +1614,10 @@
     "recalcPlan": "Plan neu berechnen",
     "raceDay": "Wettkampf!",
     "newLogic": "Neue Planlogik verfügbar",
-    "newLogicText": "Verbesserte Planlogik: Jede Woche hält ihre Umfangsregeln ein, lange Läufe und Qualitätseinheiten liegen nie neben einem fordernden festen Termin, ein Lauf, dessen Tag ein fester Termin belegt, weicht auf einen freien Tag aus, statt zu entfallen, und der Tag vor dem Rennen ist ein kurzer Shakeout. Auf Wunsch rechnet die App deinen Plan ab heute neu – Vergangenes bleibt unverändert, ebenso Einheiten, die du selbst angelegt oder verschoben hast.",
+    "newLogicText": "Verbesserte Planlogik: Jede Woche hält ihre Umfangsregeln ein, lange Läufe und Qualitätseinheiten halten möglichst Abstand zu fordernden festen Terminen, ein Lauf, dessen Tag ein fester Termin belegt, weicht auf einen freien Tag aus, statt zu entfallen, und der Tag vor dem Rennen ist ein kurzer Shakeout. Auf Wunsch rechnet die App deinen Plan ab heute neu – Vergangenes bleibt unverändert, ebenso Einheiten, die du selbst angelegt oder verschoben hast.",
     "newLogicTaper": "In deinem Plan beginnt das Tapering früher als nötig: Kraft und volle Tempoeinheiten enden, bevor der Umfang sinkt. Neu berechnet laufen sie weiter, bis er in den letzten drei Wochen wirklich fällt.",
     "newLogicLong": "In einigen Wochen ist ein lockerer Lauf länger als der Long Run. Neu berechnet gibt er Strecke an den Long Run ab, bis beide etwa gleich lang sind.",
+    "newLogicClub": "Neben Fußballtraining gibt es jetzt in Wochen ohne Spiel einen kurzen Tempolauf. Kraft liegt, falls eingeplant, an den Trainingstagen, damit sich harte Tage nicht aneinanderreihen. Beim Neuberechnen kannst du sie auch an anderen Tagen lassen.",
     "newLogicKeeps": "Vergangenes bleibt unverändert, ebenso Einheiten, die du selbst angelegt oder verschoben hast.",
     "newerApp": "Dieser Plan stammt aus einer neueren Version der App.",
     "newerAppText": "Neu berechnen geht hier erst, wenn die App auf diesem Gerät aktualisiert ist. Trainieren und Abhaken klappt wie gewohnt.",
@@ -1680,7 +1681,12 @@
     },
     "regenWeekLost": "Verschiebungen und manuelle Änderungen dieser Woche gehen verloren.",
     "strengthOff": "Aus",
-    "strengthHint": "{n}× in jeder Woche bis zum Tapering – erst allgemeine Kraft, dann Sprungkraft, dann kurze Einheiten zum Erhalten; im Tapering keine. Am liebsten an einem Tag abseits harter Einheiten und Termine – nie am Tag vor einem Spiel oder Rennen.",
+    "strengthHint": "{n}× in jeder Woche bis zum Tapering – erst allgemeine Kraft, dann Sprungkraft, dann kurze Einheiten zum Erhalten; im Tapering keine. Am liebsten mit Abstand zu Tempolauf und Long Run, nie am Tag vor einem Spiel oder Rennen.",
+    "strengthWhere": "Kraft neben Fußballtraining",
+    "strengthOnTraining": "An Trainingstagen",
+    "strengthOwnDays": "An anderen Tagen",
+    "strengthOnTrainingHint": "Hartes liegt dann am selben Tag, die Tage dazwischen bleiben leichter. Die Belastung der Woche wird dadurch nicht kleiner. Leichtes Training zählt hier nicht mit.",
+    "strengthOwnDaysHint": "Kraft bekommt Tage ohne Fußball. Bei zwei Trainings pro Woche können dann viele harte Tage aufeinander folgen.",
     "levelLineStrength": "Kraft bis {n}× pro Woche",
     "shortRuns": "Laufen {got}× statt {chosen}× pro Woche{weeks}: Die übrigen Tage sind mit festen Terminen belegt.",
     "shortLong": "Kein Long Run{weeks}: Jeder freie Tag folgt direkt auf einen fordernden festen Termin.",
@@ -2235,7 +2241,8 @@
       "title": "Schwellenlauf {n}×{min} min",
       "marathonDesc": "Marathon-spezifisch: {warm} locker einlaufen. Dann {n}×12 min an der Schwelle (Z4, „angenehm hart“) mit je 3 min lockerem Traben – lange, gleichmäßige Reize statt kurzer Spitzen. {cool} auslaufen. Beim Marathon zählt die Ausdauer im oberen Tempobereich.",
       "desc6": "{warm} locker einlaufen (Z2). Dann {n}×6 min an der Schwelle (Z4, „angenehm hart“ – du könntest noch kurze Sätze sprechen) in der Zielpace; dazwischen je 2 min ganz lockeres Traben. Zum Schluss {cool} auslaufen. Gleichmäßig bleiben, nicht das erste Intervall überziehen.",
-      "desc8": "{warm} locker, {n}×8 min an der Schwelle (Z4) mit 2 min Trabpause, {cool} auslaufen. Hält die Tempohärte, ohne die Beine wie bei VO₂max-Intervallen zu leeren."
+      "desc8": "{warm} locker, {n}×8 min an der Schwelle (Z4) mit 2 min Trabpause, {cool} auslaufen. Hält die Tempohärte, ohne die Beine wie bei VO₂max-Intervallen zu leeren.",
+      "clubDesc": "{warm} ganz locker einlaufen (Z2). Dann {n}×6 min an der Schwelle (Z4, „angenehm hart“) mit je 2 min lockerem Traben dazwischen, zum Schluss {cool} auslaufen. Schnell ist nur die Mitte, weil am Tag davor oder danach Fußballtraining ist. Sind die Beine schwer, lauf die ganze Strecke locker."
     },
     "fartlek": {
       "title": "Fahrtspiel {n}×(1 min schnell / 1 min locker)",
@@ -2396,7 +2403,7 @@
     "runStrength": {
       "base": {
         "title": "Kraft – Grundlage",
-        "desc": "3 Runden: Kniebeugen 10× · Ausfallschritte 8×/Bein · einbeiniges Kreuzheben 8×/Bein · Wadenheben 15× · Plank 40 s. So schwer, dass die letzten zwei Wiederholungen fordern – gern direkt nach dem lockeren Lauf."
+        "desc": "3 Runden: Kniebeugen 10× · Ausfallschritte 8×/Bein · einbeiniges Kreuzheben 8×/Bein · Wadenheben 15× · Plank 40 s. So schwer, dass die letzten zwei Wiederholungen fordern."
       },
       "build": {
         "title": "Kraft – Sprungkraft",
@@ -2405,7 +2412,9 @@
       "peak": {
         "title": "Kraft – Erhalt",
         "desc": "2 Runden, locker: Kniebeugen 10× · Step-ups 8×/Bein · Wadenheben 15× · Plank 30 s. Kurz und frisch – die Qualitätseinheit hat Vorrang."
-      }
+      },
+      "afterRun": "Gern direkt nach dem lockeren Lauf.",
+      "clubDay": "Heute ist auch Fußballtraining, und das mit Absicht: So bleiben die anderen Tage leichter. Lass möglichst sechs Stunden dazwischen, zum Beispiel mit Kraft am Morgen. Wird es dir zu viel, lass die Kraft aus."
     }
   },
   "program": {

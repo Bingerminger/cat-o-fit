@@ -594,7 +594,7 @@
           "Le partite o gli allenamenti in giorni variabili si inseriscono in “Impegni singoli” con data e ora. Se un impegno viene spostato o annullato, spostalo o eliminalo nel calendario: l’app chiede se il piano deve adattarsi e cambia solo le settimane interessate.",
           "Nel giorno di una partita la corsa pianificata passa a un giorno libero (salta solo la mobilità); la settimana viene pianificata intorno agli impegni fissi. Se non ci sta tutto, i dati chiave del piano dicono che cosa manca e perché."
         ],
-        "2": "Il calcio è simile all’HIIT e consuma molta energia: da “normale” in su, un giorno di calcio conta come giorno impegnativo (confluisce per intero in carico e freschezza). Il piano non mette mai una sessione di qualità o un lungo subito accanto a un impegno impegnativo – se non c’è un giorno tranquillo, la sessione di qualità diventa “Facile con allunghi”. Se hai giocato duro e dopo ti aspetta ancora una sessione pesante, il coach propone di affrontarla con più calma."
+        "2": "Il calcio è simile all’HIIT e consuma molta energia: da “normale” in su, un giorno di calcio conta come giorno impegnativo (confluisce per intero in carico e freschezza). Il piano tiene lontani la sessione di qualità e il lungo dove può. Se non c’è un giorno tranquillo, nelle settimane senza partita una breve corsa a ritmo va accanto a uno degli allenamenti; con una partita diventa “Facile con allunghi”. La forza cade nei giorni di allenamento, se non scegli diversamente quando ricalcoli il piano. Se hai giocato duro e dopo ti aspetta ancora una sessione pesante, il coach propone di affrontarla con più calma."
       }
     },
     "erholungstag": {
@@ -613,7 +613,7 @@
     "wochen-check": {
       "q": "Controllo della settimana: sovrapposizioni e priorità",
       "blocks": {
-        "0": "Il controllo della settimana nel piano mostra quando in una settimana si sovrappone troppo – e l’ordine con cui Cat-O-Fit fa la selezione.",
+        "0": "Il controllo della settimana nel piano mostra quando in una settimana si sovrappone troppo – e l’ordine con cui Cat-O-Fit fa la selezione. Non segnala la forza in un giorno di allenamento né la breve corsa a ritmo accanto: il piano le ha messe lì apposta.",
         "1": [
           "Gli impegni fissi (calcio/partite) vengono per primi.",
           "Poi le corse chiave (ritmo/ripetute, lungo).",

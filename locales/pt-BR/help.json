@@ -594,7 +594,7 @@
           "Jogos ou treinos em dias variáveis entram em “Compromissos avulsos”, com data e horário. Se um deles for adiado ou cancelado, mova ou exclua no calendário: o app pergunta se o plano deve se adaptar e muda só as semanas afetadas.",
           "No dia de jogo, a corrida planejada passa para um dia livre (só a mobilidade sai); a semana é planejada em torno dos compromissos fixos. Se nem tudo couber, os dados principais do plano dizem o que falta e por quê."
         ],
-        "2": "O futebol é parecido com HIIT e gasta muita energia: de “normal” para cima, um dia de futebol conta como dia exigente (entra por inteiro em carga e forma). O plano nunca coloca um treino de qualidade ou o longão logo ao lado de um compromisso exigente – se não houver um dia tranquilo, o treino de qualidade vira “Leve com acelerações”. Se você jogou forte e ainda há um treino duro depois, o coach sugere pegar mais leve."
+        "2": "O futebol é parecido com HIIT e gasta muita energia: de “normal” para cima, um dia de futebol conta como dia exigente (entra por inteiro em carga e forma). O plano mantém o treino de qualidade e o longão longe dele sempre que dá. Se não houver um dia tranquilo, nas semanas sem jogo um treino curto de ritmo fica ao lado de um dos treinos; com jogo ele vira “Leve com acelerações”. A força fica nos dias de treino, a não ser que você escolha outra coisa ao recalcular o plano. Se você jogou forte e ainda há um treino duro depois, o coach sugere pegar mais leve."
       }
     },
     "erholungstag": {
@@ -613,7 +613,7 @@
     "wochen-check": {
       "q": "Checagem da semana: conflitos e priorização",
       "blocks": {
-        "0": "A checagem da semana, no plano, mostra quando coisa demais se sobrepõe numa semana – e a ordem em que o Cat-O-Fit faz a triagem.",
+        "0": "A checagem da semana, no plano, mostra quando coisa demais se sobrepõe numa semana – e a ordem em que o Cat-O-Fit faz a triagem. Ela não aponta a força em um dia de treino nem o treino curto de ritmo ao lado: o plano os colocou ali de propósito.",
         "1": [
           "Compromissos fixos (futebol/jogos) vêm primeiro.",
           "Depois, as corridas-chave (tempo run/intervalados, longão).",

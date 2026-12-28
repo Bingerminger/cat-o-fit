@@ -181,7 +181,8 @@ function targettime_minutes(?string $t): int
 function vevent_unit(object $u, ?object $event, string $appUrl, string $host, string $lang, array $units = []): array
 {
     $type = $u->type ?? 'easy';
-    $time = !empty($u->time) ? (string) $u->time : default_time($type);
+    // Strength on a day of club training (plangen.js `withClub`): early enough for some hours of rest before it.
+    $time = !empty($u->time) ? (string) $u->time : (!empty($u->withClub) ? '12:30' : default_time($type));
     $mins = estimate_minutes($u);
 
     $title = $u->title ?? server_text($lang, 'ics.training');

@@ -47,10 +47,12 @@ So legst du dein Ziel an:
      bis zum Tapering eingeplant, im Tapering keine; der Inhalt folgt der Planphase: allgemeine Kraft in der
      Grundlage, Sprünge für die Sprungkraft im Aufbau, kurze Einheiten zum Erhalten in der Spitze. Sie kommt auf einen Tag, der nicht neben einer
      harten Einheit oder einem harten Termin liegt, wenn die Woche einen hat, am liebsten direkt nach einem
-     lockeren Lauf. Hat sie keinen – etwa mit zweimal Fußball und einem Spiel –, wird die gewählte Zahl
-     trotzdem eingeplant, an dem Tag, der am wenigsten stört: nie auf einem Termin oder am Tag eines
-     langen Laufs oder einer Qualitätseinheit, nie am Tag vor einem Spiel oder Rennen, nie an zwei Tagen
-     hintereinander. Die Wochenprüfung sagt es dir, wenn daraus viele harte Tage werden.
+     lockeren Lauf. Steht forderndes Vereinstraining im Plan, liegt Kraft
+     [an dessen Tagen](coach-and-load.md#feste-termine-fußball--spiele) (seit 4.5) – mit „An anderen Tagen“
+     bleibt sie davon weg. Ist kein solcher Tag übrig, wird die gewählte Zahl trotzdem eingeplant, an dem Tag,
+     der am wenigsten stört: nie am Tag eines langen Laufs oder einer Qualitätseinheit, nie am Spieltag oder am
+     Tag vor einem Spiel oder Rennen, nie an zwei Tagen hintereinander. Der Wochen-Check sagt es dir, wenn eine
+     Woche zu voll wird – nicht zu Kraft an Trainingstagen, die hat der Plan so gelegt.
    - **Feste Termine** – etwa Vereinstraining oder Spiele. Standardmäßig gibt es **keine**; du kannst
      sie eintragen oder aus einem anderen laufenden Plan übernehmen (dann erscheinen sie nicht doppelt).
    - Dazu siehst du die **Zielpaces**: Sie kommen aus deiner **Zielzeit**. Liegt die Zielzeit deutlich

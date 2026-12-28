@@ -1614,9 +1614,10 @@
     "recalcPlan": "Ricalcola piano",
     "raceDay": "Giorno della gara!",
     "newLogic": "Nuova logica del piano disponibile",
-    "newLogicText": "Logica del piano migliorata: ogni settimana rispetta le sue regole di volume, i lunghi e le sedute di qualità non cadono mai accanto a un impegno fisso impegnativo, una corsa il cui giorno è occupato da un impegno fisso passa a un giorno libero invece di saltare, e il giorno prima della gara è uno shakeout breve. Se vuoi, l’app ricalcola il tuo piano da oggi: il passato resta com’è, così come le sedute che hai aggiunto o spostato tu.",
+    "newLogicText": "Logica del piano migliorata: ogni settimana rispetta le sue regole di volume, i lunghi e le sedute di qualità tengono per quanto possibile le distanze dagli impegni fissi impegnativi, una corsa il cui giorno è occupato da un impegno fisso passa a un giorno libero invece di saltare, e il giorno prima della gara è uno shakeout breve. Se vuoi, l’app ricalcola il tuo piano da oggi: il passato resta com’è, così come le sedute che hai aggiunto o spostato tu.",
     "newLogicTaper": "Nel tuo piano lo scarico inizia prima del necessario: la forza e le sedute di ritmo complete finiscono prima che il volume cali. Con il ricalcolo proseguono finché il volume cala davvero, nelle ultime tre settimane.",
     "newLogicLong": "In alcune settimane una corsa facile è più lunga del lungo. Con il ricalcolo cede distanza al lungo finché le due sono più o meno uguali.",
+    "newLogicClub": "Accanto all’allenamento di calcio ora c’è una breve corsa a ritmo nelle settimane senza partita. La forza, se prevista, cade nei giorni di allenamento, così i giorni impegnativi non si susseguono. Nel ricalcolo puoi anche lasciarla in altri giorni.",
     "newLogicKeeps": "Il passato resta com’è, così come le sedute che hai aggiunto o spostato tu.",
     "newerApp": "Questo piano proviene da una versione più recente dell’app.",
     "newerAppText": "Qui si può ricalcolare solo dopo aver aggiornato l’app su questo dispositivo. Allenarsi e spuntare funziona come sempre.",
@@ -1680,7 +1681,12 @@
     },
     "regenWeekLost": "Gli spostamenti e le modifiche manuali di questa settimana andranno persi.",
     "strengthOff": "No",
-    "strengthHint": "{n}× ogni settimana fino allo scarico: prima forza generale, poi salti per la potenza, poi sedute brevi per mantenere; niente nello scarico. Di preferenza in un giorno lontano da sedute impegnative e impegni fissi – mai il giorno prima di una partita o di una gara.",
+    "strengthHint": "{n}× ogni settimana fino allo scarico: prima forza generale, poi salti per la potenza, poi sedute brevi per mantenere; niente nello scarico. Di preferenza lontano dalla corsa a ritmo e dal lungo, mai il giorno prima di una partita o di una gara.",
+    "strengthWhere": "Forza e allenamento di calcio",
+    "strengthOnTraining": "Giorni di allenamento",
+    "strengthOwnDays": "Altri giorni",
+    "strengthOnTrainingHint": "Le sedute impegnative cadono nello stesso giorno, quelli in mezzo restano più leggeri. Il carico della settimana però non diminuisce. Un allenamento leggero qui non conta.",
+    "strengthOwnDaysHint": "La forza ha giorni senza calcio. Con due allenamenti a settimana possono susseguirsi molti giorni impegnativi.",
     "levelLineStrength": "Forza fino a {n}× a settimana",
     "shortRuns": "Corsa {got}× invece di {chosen}× a settimana{weeks}: gli altri giorni sono occupati da impegni fissi.",
     "shortLong": "Nessun lungo{weeks}: ogni giorno libero segue subito un impegno fisso impegnativo.",
@@ -2235,7 +2241,8 @@
       "title": "Corsa a soglia {n}×{min} min",
       "marathonDesc": "Specifico per la maratona: {warm} di riscaldamento facile. Poi {n}×12 min a soglia (Z4, “comodamente duro”) con 3 min di trotto facile dopo ciascuno – sforzi lunghi e costanti invece di brevi picchi. {cool} di defaticamento. In una maratona conta la resistenza nella parte alta del tuo range di passo.",
       "desc6": "{warm} di riscaldamento facile (Z2). Poi {n}×6 min a soglia (Z4, “comodamente duro” – riusciresti ancora a dire frasi brevi) al passo obiettivo, con 2 min di trotto molto facile in mezzo. Chiudi con {cool} di defaticamento. Resta costante – non esagerare con la prima ripetuta.",
-      "desc8": "{warm} facili, {n}×8 min a soglia (Z4) con 2 min di trotto di recupero, {cool} di defaticamento. Mantiene la tua resistenza alla velocità senza svuotarti le gambe come fanno le ripetute di VO₂max."
+      "desc8": "{warm} facili, {n}×8 min a soglia (Z4) con 2 min di trotto di recupero, {cool} di defaticamento. Mantiene la tua resistenza alla velocità senza svuotarti le gambe come fanno le ripetute di VO₂max.",
+      "clubDesc": "{warm} di riscaldamento molto facile (Z2). Poi {n}×6 min a soglia (Z4, “comodamente duro”) con 2 min di trotto facile in mezzo, e {cool} di defaticamento. È veloce solo la parte centrale, perché il giorno prima o dopo c’è l’allenamento di calcio. Se hai le gambe pesanti, corri tutta la distanza piano."
     },
     "fartlek": {
       "title": "Fartlek {n}×(1 min veloce / 1 min facile)",
@@ -2396,7 +2403,7 @@
     "runStrength": {
       "base": {
         "title": "Forza – base",
-        "desc": "3 giri: Squat 10× · Affondi 8×/gamba · Stacco a una gamba 8×/gamba · Sollevamenti sui polpacci 15× · Plank 40 s. Abbastanza pesante che le ultime due ripetizioni costino fatica – meglio subito dopo la corsa lenta."
+        "desc": "3 giri: Squat 10× · Affondi 8×/gamba · Stacco a una gamba 8×/gamba · Sollevamenti sui polpacci 15× · Plank 40 s. Abbastanza pesante che le ultime due ripetizioni costino fatica."
       },
       "build": {
         "title": "Forza – esplosività",
@@ -2405,7 +2412,9 @@
       "peak": {
         "title": "Forza – mantenimento",
         "desc": "2 giri, leggeri: Squat 10× · Step-up 8×/gamba · Sollevamenti sui polpacci 15× · Plank 30 s. Breve e fresca: la seduta di qualità viene prima."
-      }
+      },
+      "afterRun": "Meglio subito dopo la corsa lenta.",
+      "clubDay": "Oggi c’è anche l’allenamento di calcio, ed è voluto: così gli altri giorni restano più leggeri. Se puoi, lascia sei ore tra i due, per esempio con la forza al mattino. Se è troppo, salta la forza."
     }
   },
   "program": {

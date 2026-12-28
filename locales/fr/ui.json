@@ -1614,9 +1614,10 @@
     "recalcPlan": "Recalculer le plan",
     "raceDay": "Jour de course !",
     "newLogic": "Nouvelle logique de plan disponible",
-    "newLogicText": "Logique de plan améliorée : chaque semaine respecte ses règles de volume, les sorties longues et les séances de qualité ne tombent jamais à côté d’un engagement fixe exigeant, une course dont le jour est pris par un engagement fixe passe à un jour libre au lieu de disparaître, et la veille de la course est un court décrassage. Si tu le souhaites, l’app recalcule ton plan à partir d’aujourd’hui – le passé reste tel quel, tout comme les séances que tu as ajoutées ou déplacées toi-même.",
+    "newLogicText": "Logique de plan améliorée : chaque semaine respecte ses règles de volume, les sorties longues et les séances de qualité gardent autant que possible leurs distances avec les engagements fixes exigeants, une course dont le jour est pris par un engagement fixe passe à un jour libre au lieu de disparaître, et la veille de la course est un court décrassage. Si tu le souhaites, l’app recalcule ton plan à partir d’aujourd’hui – le passé reste tel quel, tout comme les séances que tu as ajoutées ou déplacées toi-même.",
     "newLogicTaper": "Dans ton plan, l’affûtage commence plus tôt que nécessaire : le renforcement et les séances de tempo complètes s’arrêtent avant que le volume baisse. Une fois recalculé, ils continuent jusqu’à ce que le volume baisse vraiment, dans les trois dernières semaines.",
     "newLogicLong": "Certaines semaines, un footing facile est plus long que la sortie longue. Une fois recalculé, il cède de la distance à la sortie longue jusqu’à ce que les deux soient à peu près de même longueur.",
+    "newLogicClub": "À côté de l’entraînement de football, il y a maintenant une courte séance de tempo les semaines sans match. Le renforcement, s’il est prévu, tombe les jours d’entraînement pour que les jours exigeants ne s’enchaînent pas. Au recalcul, tu peux aussi le laisser sur d’autres jours.",
     "newLogicKeeps": "Le passé reste tel quel, tout comme les séances que tu as ajoutées ou déplacées toi-même.",
     "newerApp": "Ce plan vient d’une version plus récente de l’app.",
     "newerAppText": "Il ne peut être recalculé ici qu’une fois l’app de cet appareil à jour. S’entraîner et cocher fonctionnent comme d’habitude.",
@@ -1680,7 +1681,12 @@
     },
     "regenWeekLost": "Les déplacements et modifications manuelles de cette semaine seront perdus.",
     "strengthOff": "Non",
-    "strengthHint": "{n}× chaque semaine jusqu’à l’affûtage – d’abord force générale, puis sauts pour la puissance, puis courtes séances d’entretien – rien pendant l’affûtage. De préférence un jour éloigné des séances exigeantes et des engagements fixes – jamais la veille d’un match ou d’une course.",
+    "strengthHint": "{n}× chaque semaine jusqu’à l’affûtage – d’abord force générale, puis sauts pour la puissance, puis courtes séances d’entretien – rien pendant l’affûtage. De préférence à distance de la séance de tempo et de la sortie longue, jamais la veille d’un match ou d’une course.",
+    "strengthWhere": "Renforcement et entraînement de football",
+    "strengthOnTraining": "Jours d’entraînement",
+    "strengthOwnDays": "Autres jours",
+    "strengthOnTrainingHint": "Les efforts exigeants tombent le même jour, les jours entre deux restent plus légers. La charge de la semaine ne diminue pas pour autant. Un entraînement léger ne compte pas ici.",
+    "strengthOwnDaysHint": "Le renforcement a des jours sans football. Avec deux entraînements par semaine, beaucoup de jours exigeants peuvent alors se suivre.",
     "levelLineStrength": "Renforcement jusqu’à {n}× par semaine",
     "shortRuns": "Course {got}× au lieu de {chosen}× par semaine{weeks} : les autres jours sont pris par des engagements fixes.",
     "shortLong": "Pas de sortie longue{weeks} : chaque jour libre suit directement un engagement fixe exigeant.",
@@ -2235,7 +2241,8 @@
       "title": "Course au seuil {n}×{min} min",
       "marathonDesc": "Spécifique marathon : {warm} d’échauffement facile. Puis {n}×12 min au seuil (Z4, « confortablement dur ») avec 3 min de footing facile après chacun – des efforts longs et réguliers plutôt que de courts pics. {cool} de retour au calme. Sur un marathon, ce qui compte, c’est l’endurance dans la partie haute de ta plage d’allures.",
       "desc6": "{warm} d’échauffement facile (Z2). Puis {n}×6 min au seuil (Z4, « confortablement dur » – tu pourrais encore dire de courtes phrases) à ton allure cible, avec 2 min de footing très facile entre les deux. Termine par {cool} de retour au calme. Reste régulier – ne pars pas trop fort sur le premier intervalle.",
-      "desc8": "{warm} d’échauffement facile, {n}×8 min au seuil (Z4) avec 2 min de footing de récupération, {cool} de retour au calme. Tu gardes ton endurance de vitesse sans te vider les jambes comme avec des intervalles VO₂max."
+      "desc8": "{warm} d’échauffement facile, {n}×8 min au seuil (Z4) avec 2 min de footing de récupération, {cool} de retour au calme. Tu gardes ton endurance de vitesse sans te vider les jambes comme avec des intervalles VO₂max.",
+      "clubDesc": "{warm} d’échauffement très facile (Z2). Puis {n}×6 min au seuil (Z4, « confortablement dur ») avec 2 min de footing facile entre les deux, et {cool} de retour au calme. Seul le milieu est rapide, car il y a entraînement de football la veille ou le lendemain. Si tu as les jambes lourdes, cours toute la distance en footing facile."
     },
     "fartlek": {
       "title": "Fartlek {n}×(1 min vite / 1 min tranquille)",
@@ -2396,7 +2403,7 @@
     "runStrength": {
       "base": {
         "title": "Renfo – fondation",
-        "desc": "3 tours : Squats 10× · Fentes 8×/jambe · Soulevé de terre à une jambe 8×/jambe · Montées sur pointes 15× · Gainage 40 s. Assez lourd pour que les deux dernières répétitions soient difficiles – idéalement juste après le footing."
+        "desc": "3 tours : Squats 10× · Fentes 8×/jambe · Soulevé de terre à une jambe 8×/jambe · Montées sur pointes 15× · Gainage 40 s. Assez lourd pour que les deux dernières répétitions soient difficiles."
       },
       "build": {
         "title": "Renfo – explosivité",
@@ -2405,7 +2412,9 @@
       "peak": {
         "title": "Renfo – entretien",
         "desc": "2 tours, tranquille : Squats 10× · Step-ups 8×/jambe · Montées sur pointes 15× · Gainage 30 s. Court et frais – la séance de qualité passe d’abord."
-      }
+      },
+      "afterRun": "Idéalement juste après le footing.",
+      "clubDay": "Il y a aussi entraînement de football aujourd’hui, et c’est voulu : les autres jours restent plus légers. Laisse si possible six heures entre les deux, par exemple avec le renforcement le matin. Si c’est trop, laisse tomber le renforcement."
     }
   },
   "program": {

@@ -1614,9 +1614,10 @@
     "recalcPlan": "Recalcular plan",
     "raceDay": "¡Día de la carrera!",
     "newLogic": "Hay una nueva lógica de planificación",
-    "newLogicText": "Lógica del plan mejorada: cada semana respeta sus reglas de volumen, las tiradas largas y las sesiones de calidad nunca caen junto a un compromiso fijo exigente, una carrera cuyo día ocupa un compromiso fijo pasa a un día libre en lugar de caerse, y el día antes de la carrera es un trote de activación corto. Si quieres, la app recalcula tu plan desde hoy: lo pasado se queda como está, igual que las sesiones que añadiste o moviste tú.",
+    "newLogicText": "Lógica del plan mejorada: cada semana respeta sus reglas de volumen, las tiradas largas y las sesiones de calidad guardan distancia, en lo posible, con los compromisos fijos exigentes, una carrera cuyo día ocupa un compromiso fijo pasa a un día libre en lugar de caerse, y el día antes de la carrera es un trote de activación corto. Si quieres, la app recalcula tu plan desde hoy: lo pasado se queda como está, igual que las sesiones que añadiste o moviste tú.",
     "newLogicTaper": "En tu plan la puesta a punto empieza antes de lo necesario: la fuerza y las sesiones de ritmo completas terminan antes de que baje el volumen. Al recalcularlo, siguen hasta que el volumen baja de verdad en las tres últimas semanas.",
     "newLogicLong": "En algunas semanas una carrera suave es más larga que la tirada larga. Al recalcularlo, cede distancia a la tirada larga hasta que ambas miden más o menos lo mismo.",
+    "newLogicClub": "Junto al entrenamiento de fútbol hay ahora una sesión corta de ritmo en las semanas sin partido. La fuerza, si está en tu plan, cae en los días de entrenamiento para que no se acumulen días exigentes seguidos. Al recalcular también puedes dejarla en otros días.",
     "newLogicKeeps": "Lo pasado se queda como está, igual que las sesiones que añadiste o moviste tú.",
     "newerApp": "Este plan viene de una versión más reciente de la app.",
     "newerAppText": "Aquí solo se puede recalcular cuando la app de este dispositivo esté actualizada. Entrenar y marcar como hecho funciona como siempre.",
@@ -1680,7 +1681,12 @@
     },
     "regenWeekLost": "Los cambios de día y las modificaciones manuales de esta semana se perderán.",
     "strengthOff": "No",
-    "strengthHint": "{n}× cada semana hasta la puesta a punto: primero fuerza general, luego saltos para la potencia, luego sesiones cortas para mantener; nada en la puesta a punto. De preferencia en un día alejado de sesiones exigentes y compromisos fijos; nunca el día antes de un partido o una carrera.",
+    "strengthHint": "{n}× cada semana hasta la puesta a punto: primero fuerza general, luego saltos para la potencia, luego sesiones cortas para mantener; nada en la puesta a punto. De preferencia lejos de la sesión de ritmo y de la tirada larga; nunca el día antes de un partido o una carrera.",
+    "strengthWhere": "Fuerza y entrenamiento de fútbol",
+    "strengthOnTraining": "Días de entrenamiento",
+    "strengthOwnDays": "Otros días",
+    "strengthOnTrainingHint": "Lo exigente cae el mismo día y los días intermedios quedan más ligeros. La carga de la semana no baja por ello. Un entrenamiento ligero no cuenta aquí.",
+    "strengthOwnDaysHint": "La fuerza tiene días sin fútbol. Con dos entrenamientos por semana pueden seguirse muchos días exigentes.",
     "levelLineStrength": "Fuerza hasta {n}× por semana",
     "shortRuns": "Correr {got}× en vez de {chosen}× por semana{weeks}: los demás días están ocupados por compromisos fijos.",
     "shortLong": "Sin tirada larga{weeks}: cada día libre va justo después de un compromiso fijo exigente.",
@@ -2235,7 +2241,8 @@
       "title": "Carrera de umbral {n}×{min} min",
       "marathonDesc": "Específica de maratón: {warm} de calentamiento suave. Después, {n}×12 min a ritmo de umbral (Z4, “cómodamente duro”) con 3 min de trote suave tras cada uno: esfuerzos largos y constantes en lugar de picos cortos. {cool} de vuelta a la calma. En una maratón cuenta la resistencia en la parte alta de tu rango de ritmos.",
       "desc6": "{warm} de calentamiento suave (Z2). Después, {n}×6 min a ritmo de umbral (Z4, “cómodamente duro”: aún podrías decir frases cortas) a tu ritmo objetivo, con 2 min de trote muy suave entre medias. Termina con {cool} de vuelta a la calma. Mantén un ritmo uniforme y no te pases en el primer intervalo.",
-      "desc8": "{warm} suaves, {n}×8 min a ritmo de umbral (Z4) con 2 min de trote de recuperación, {cool} de vuelta a la calma. Mantiene tu resistencia a la velocidad sin vaciarte las piernas como lo hacen las series de VO₂max."
+      "desc8": "{warm} suaves, {n}×8 min a ritmo de umbral (Z4) con 2 min de trote de recuperación, {cool} de vuelta a la calma. Mantiene tu resistencia a la velocidad sin vaciarte las piernas como lo hacen las series de VO₂max.",
+      "clubDesc": "{warm} de calentamiento muy suave (Z2). Después, {n}×6 min a ritmo de umbral (Z4, “cómodamente duro”) con 2 min de trote suave entre medias, y {cool} de vuelta a la calma. Solo la parte central es rápida, porque el día anterior o el siguiente hay entrenamiento de fútbol. Si notas las piernas pesadas, corre toda la distancia suave."
     },
     "fartlek": {
       "title": "Fartlek {n}×(1 min rápido / 1 min suave)",
@@ -2396,7 +2403,7 @@
     "runStrength": {
       "base": {
         "title": "Fuerza – base",
-        "desc": "3 rondas: Sentadillas 10× · Zancadas 8×/pierna · Peso muerto a una pierna 8×/pierna · Elevaciones de talones 15× · Plancha 40 s. Con carga suficiente para que las dos últimas repeticiones cuesten; mejor justo después del rodaje suave."
+        "desc": "3 rondas: Sentadillas 10× · Zancadas 8×/pierna · Peso muerto a una pierna 8×/pierna · Elevaciones de talones 15× · Plancha 40 s. Con carga suficiente para que las dos últimas repeticiones cuesten."
       },
       "build": {
         "title": "Fuerza – potencia",
@@ -2405,7 +2412,9 @@
       "peak": {
         "title": "Fuerza – mantenimiento",
         "desc": "2 rondas, suave: Sentadillas 10× · Subidas al escalón 8×/pierna · Elevaciones de talones 15× · Plancha 30 s. Corta y fresca: la sesión de calidad va primero."
-      }
+      },
+      "afterRun": "Mejor justo después del rodaje suave.",
+      "clubDay": "Hoy también hay entrenamiento de fútbol, y es a propósito: así los demás días quedan más ligeros. Deja seis horas entre ambos si puedes, por ejemplo con la fuerza por la mañana. Si es demasiado, sáltate la fuerza."
     }
   },
   "program": {

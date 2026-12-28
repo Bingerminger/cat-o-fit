@@ -594,7 +594,7 @@
           "Spiele oder Trainings an wechselnden Tagen trägst du unter „Einzelne Termine“ mit Datum und Uhrzeit ein. Wird ein Termin verlegt oder abgesagt, verschiebe oder lösche ihn im Kalender: Die App fragt, ob sich der Plan anpassen soll, und ändert nur die betroffenen Wochen.",
           "An einem Spieltag weicht der geplante Lauf auf einen freien Tag aus (nur Mobility entfällt); die Woche wird um die festen Termine herum geplant. Passt nicht alles hinein, steht bei den Eckdaten des Plans, was fehlt und warum."
         ],
-        "2": "Fußball ist HIIT-artig und kostet viel Energie: Ab „normal“ zählt ein Fußballtag als fordernder Tag (fließt voll in Belastung & Form ein). Der Plan legt Qualitätseinheit und Long Run nie direkt neben einen fordernden Termin – gibt es keinen ruhigen Tag, wird die Qualitätseinheit „Locker mit Steigerungen“. Hast du fordernd gespielt und steht danach doch eine harte Einheit an, schlägt der Coach vor, sie lockerer anzugehen."
+        "2": "Fußball ist HIIT-artig und kostet viel Energie: Ab „normal“ zählt ein Fußballtag als fordernder Tag (fließt voll in Belastung & Form ein). Der Plan hält Qualitätseinheit und Long Run davon fern, wo es geht. Gibt es keinen ruhigen Tag, kommt in Wochen ohne Spiel ein kurzer Tempolauf neben eines der Trainings; mit Spiel wird daraus „Locker mit Steigerungen“. Kraft liegt an den Trainingstagen, wenn du beim Neuberechnen nichts anderes wählst. Hast du fordernd gespielt und steht danach doch eine harte Einheit an, schlägt der Coach vor, sie lockerer anzugehen."
       }
     },
     "erholungstag": {
@@ -613,7 +613,7 @@
     "wochen-check": {
       "q": "Wochen-Check: Kollisionen & Priorisierung",
       "blocks": {
-        "0": "Der Wochen-Check im Plan zeigt, wenn sich in einer Woche zu viel überlagert – und in welcher Reihenfolge Cat-O-Fit triagiert.",
+        "0": "Der Wochen-Check im Plan zeigt, wenn sich in einer Woche zu viel überlagert – und in welcher Reihenfolge Cat-O-Fit triagiert. Kraft am Trainingstag und den kurzen Tempolauf daneben meldet er nicht: Die hat der Plan mit Absicht so gelegt.",
         "1": [
           "Feste Termine (Fußball/Spiele) haben Vorrang.",
           "Dann die Schlüssel-Läufe (Tempo/Intervalle, Long Run).",

@@ -210,15 +210,31 @@ Termin in zwei Plänen, erscheint er trotzdem nur einmal am Tag:
   direkt neben einen fordernden festen Termin – auch nicht den eines anderen Plans – (auch nicht auf den
   Montag nach einem Sonntagsspiel) und die beiden nie auf aufeinanderfolgende Tage. Er weicht auf einen
   ruhigen Tag aus und darf mit lockeren Einheiten tauschen (Long Run am Sonntag, der Erholungslauf am
-  Samstag nach dem Fußball). Gibt es keinen ruhigen Tag, wird aus der Qualitätseinheit „**Locker mit
-  Steigerungen**“ – die Intensität liefert in dieser Woche der Termin –, und der Long Run nimmt den am
-  wenigsten betroffenen Tag: nie den Tag nach einem Termin, höchstens den davor. Wo Einheiten ausweichen
+  Samstag nach dem Fußball). Gibt es keinen ruhigen Tag, darf ein kurzer Tempolauf neben eines der Trainings
+  (nächster Punkt); sonst wird aus der Qualitätseinheit „**Locker mit Steigerungen**“ – die Intensität liefert
+  in dieser Woche der Termin. Der Long Run nimmt dann den am wenigsten betroffenen Tag: nie den Tag nach einem
+  Termin, höchstens den davor. Wo Einheiten ausweichen
   mussten, kommt der kürzeste lockere Lauf der Woche dorthin, wo der Tag am schonendsten sein muss: zuerst
   auf den Tag vor einem Spiel, dann auf die Tage neben dem Long Run, dann auf den Tag nach einem Spiel.
+- **Kurzer Tempolauf neben dem Vereinstraining (seit 4.5):** Zwei fordernde Trainings pro Woche, etwa Dienstag und
+  Donnerstag, lassen keinen ruhigen Tag für eine Qualitätseinheit. In Aufbau- und Spitzenwochen **ohne Spiel** legt
+  der Plan deshalb einen Tempolauf neben eines der beiden: so lang wie der lockere Lauf, den er ersetzt (höchstens
+  12 km), aber nur 12 bis 18 Minuten in der Mitte sind an der Schwelle. Er liegt nie zwischen zwei Trainings, nie
+  neben einem Spiel und nie neben dem Long Run. Wochen mit Spiel, Entlastungswochen und Wochen rund um ein
+  Saisonrennen behalten den lockeren Lauf mit Steigerungen. Sind die Beine schwer, lauf die ganze Strecke locker.
+- **Kraft an Trainingstagen (seit 4.5):** Enthält dein Plan Kraft, teilt sie sich den Tag mit einem fordernden
+  Training, nie am Spieltag und nie am Tag davor. Das Harte fällt so auf weniger Tage, und die Tage dazwischen
+  bleiben leichter; an eigenen Tagen wurden aus Kraft, zwei Trainings und einem Tempolauf leicht sechs harte Tage am
+  Stück. **Die Belastung der Woche wird dadurch nicht kleiner**, sie ist nur gebündelt, und das Bündeln selbst ist
+  ein Trainingsprinzip, kein belegter Vorteil. Was Studien zeigen: Lass Zeit dazwischen. In einer Untersuchung
+  brachten mindestens sechs Stunden Abstand mehr als gar keiner
+  ([Robineau et al. 2016](https://pubmed.ncbi.nlm.nih.gov/25546450/)); zum Training am Abend passt also Kraft am
+  Morgen. Im Kalender-Export beginnt Kraft an so einem Tag um 12:30 Uhr. Möchtest du lieber andere Tage, wähle
+  „An anderen Tagen“ unter **„…“ → Plan ab heute neu berechnen**. Leichtes Training zählt hier nicht mit.
 - **Was nicht passt, wird benannt (seit 4.4):** Lassen deine Termine weniger Tage übrig, als du Läufe oder
   Krafteinheiten gewählt hast, keinen Tag für den Long Run oder keinen ruhigen Tag für einen Tempolauf, steht das
-  mit dem Grund bei den Eckdaten des Plans – und in wie vielen der kommenden Wochen. (Zwei fordernde Trainings pro
-  Woche, etwa Dienstag und Donnerstag, lassen meist keinen ruhigen Tag für einen Tempolauf.) Der Long Run geht vor: Bleibt für ihn nur der Tag der
+  mit dem Grund bei den Eckdaten des Plans – und in wie vielen der kommenden Wochen. (Neben zwei fordernden Trainings
+  sind das die Wochen mit Spiel.) Der Long Run geht vor: Bleibt für ihn nur der Tag der
   Qualitätseinheit, nimmt er diesen. Ein Lauf teilt sich eher den Tag mit Mobility, als dass er entfällt.
 
 ### Rollierende Planung & automatischer Erholungstag

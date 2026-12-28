@@ -53,7 +53,7 @@ the import from Strong, Hevy and FitNotes, and templates for Unraid and CasaOS. 
 ### v4.5 – Plans, food and health values
 
 - A short tempo run in weeks without a match, also when two club training sessions leave no calm day for it –
-  and, if you like, strength on the days of club training, so that the demanding days do not line up.
+  and strength on the days of club training (or on other days, if you prefer), so that the demanding days do not line up.
 - Cycle data that arrive automatically from Apple Health or Health Connect: the current format of Health Auto
   Export, and a period that grows day by day.
 - Nutrition values of about 7,000 foods from the German Nutrient Database (BLS 4.0), offline and searchable in

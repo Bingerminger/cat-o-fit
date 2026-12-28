@@ -13,7 +13,7 @@
    ========================================================================= */
 
 import { addDays, diffDays, uid } from './ui.js';
-import { isHard, isOpen } from './planflow.js';
+import { isHard, isOpen, plannedWithClub } from './planflow.js';
 import { acwr, formToday, formState, fmtRatio } from './load.js';
 import { unitLoad } from './whatif.js';
 
@@ -144,21 +144,25 @@ export function restDaySuggestion({ plan = {}, sessions = [], today, horizon = 2
  * After an ACTUALLY demanding football day (played/trained today or yesterday,
  * not "light") the next open, demanding RUN/strength session in [today, today+2]
  * as a relief candidate (#5). Planned appointments not yet completed do not count –
- * the plan generator already takes the weekly structure into account. Pure function.
+ * the plan generator already takes the weekly structure into account. When that next session is one it put beside a
+ * training on purpose (plannedWithClub), there is nothing to ease – except after a match. Pure function.
  * @returns {{date, unit, when:'heute'|'gestern'}|null}  (when: today | yesterday)
  */
 export function footballFollowupEase({ units = [], sessions = [], today } = {}) {
   const hardFb = (x) => x.type === 'match' || (x.type === 'cross_football' && x.intensity !== 'leicht');
-  const hardFootballOn = (d) =>
-    (units || []).some((u) => u && u.date === d && u.status === 'erledigt' && hardFb(u))
-    || (sessions || []).some((s) => s && !s.deleted && s.date === d && hardFb(s));
+  const playedOn = (d, counts) =>
+    (units || []).some((u) => u && u.date === d && u.status === 'erledigt' && counts(u))
+    || (sessions || []).some((s) => s && !s.deleted && s.date === d && counts(s));
+  const hardFootballOn = (d) => playedOn(d, hardFb);
   const when = hardFootballOn(today) ? 'heute' : (hardFootballOn(addDays(today, -1)) ? 'gestern' : null);
   if (!when) return null;
+  const match = playedOn(when === 'heute' ? today : addDays(today, -1), (x) => x.type === 'match');
   const cand = (units || [])
     .filter((u) => !u.fixed && isOpen(u) && isHard(u)
       && u.date >= today && diffDays(today, u.date) <= 2)
     .sort((a, b) => a.date.localeCompare(b.date))[0];
-  return cand ? { date: cand.date, unit: cand, when } : null;
+  if (!cand || (!match && plannedWithClub(cand, units))) return null;
+  return { date: cand.date, unit: cand, when };
 }
 
 /**

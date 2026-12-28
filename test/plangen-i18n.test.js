@@ -6,16 +6,17 @@ import { readFileSync } from 'node:fs';
 import { setLocale } from '../js/i18n.js';
 import { addDays } from '../js/ui.js';
 import { generatePlanUnits, makePhases, weekTemplateFor } from '../js/plangen.js';
+import { mkCommit } from '../js/commitments.js';
 import { buildProgramUnits, PROGRAM_TYPES } from '../js/program.js';
 import { dosesFromText } from '../js/show-program.js';
 
 const START = '2026-10-05';
-function raceUnits(key, sport) {
+function raceUnits(key, sport, commitments = []) {
   const km = { hm: 21.0975, hyrox: 8, tri_olympic: 10 }[key];
   const distanceType = key === 'tri_olympic' ? 'tri-olympic' : null;
   const event = { id: 'e', name: 'Race', date: addDays(START, 11 * 7 + 5), distanceKm: km, sport, distanceType };
   const plan = { id: 'p', eventId: 'e', startDate: START, weeks: 12, phases: makePhases(12), level: 'fortgeschritten', daysPerWeek: 5,
-    weekTemplate: weekTemplateFor(sport, 5), commitments: [], paces: null, sport, strengthDays: sport === 'run' ? 2 : 0 };
+    weekTemplate: weekTemplateFor(sport, 5), commitments, paces: null, sport, strengthDays: sport === 'run' ? 2 : 0 };
   return generatePlanUnits(plan, event, {});
 }
 const programUnits = () => Object.keys(PROGRAM_TYPES).flatMap((type) =>
@@ -32,7 +33,8 @@ const LANGS = Object.keys(JSON.parse(readFileSync(new URL('locales/languages.jso
 
 for (const lang of LANGS) {
   for (const [name, make] of [['run (HM)', () => raceUnits('hm', 'run')], ['Hyrox', () => raceUnits('hyrox', 'hyrox')],
-    ['triathlon', () => raceUnits('tri_olympic', 'triathlon')], ['programmes', programUnits]]) {
+    ['triathlon', () => raceUnits('tri_olympic', 'triathlon')], ['programmes', programUnits],
+    ['run beside club training', () => raceUnits('hm', 'run', [mkCommit('cross_football', 2, { id: 'a' }), mkCommit('cross_football', 4, { id: 'b' })])]]) {
     test(`${name}: ${lang} plan texts carry the same exercises and doses as German`, async () => {
       const de = doses(make());
       assert.ok(de.some((d) => d.items.length), 'the German plan names exercises');
@@ -41,3 +43,9 @@ for (const lang of LANGS) {
     });
   }
 }
+
+test('the note about the training of the day adds no exercise to a strength session', () => {
+  const of = (commitments) => doses(raceUnits('hm', 'run', commitments).filter((u) => u.type === 'strength' && u.phase === 'base')).map((d) => JSON.stringify(d));
+  const own = new Set(of([])), shared = new Set(of([mkCommit('cross_football', 2, { id: 'a' }), mkCommit('cross_football', 4, { id: 'b' })]));
+  assert.deepEqual([...shared], [...own]);
+});

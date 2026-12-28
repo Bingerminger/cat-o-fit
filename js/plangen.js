@@ -24,8 +24,9 @@ import { t, tp } from './i18n.js';
     they stay unchanged until someone chooses "Recalculate from today".
     4 (v4.2.1): fixed commitments no longer stall the plan – runs move to a free day, the runs that
     remain carry the week, strength is planned as often as chosen.
-    5 (v4.4.0): the taper phase is never longer than the weeks in which the volume falls (limitTaper). */
-export const PLAN_GEN = 5;
+    5 (v4.4.0): the taper phase is never longer than the weeks in which the volume falls (limitTaper).
+    6 (v4.5.0): beside club training a short tempo run in weeks without a match, and strength on the training days. */
+export const PLAN_GEN = 6;
 /** Calculated by a newer app than this one (another device is already updated)? Then this app shows the plan, but
     never recalculates or shortens it – its older logic would undo what the newer one fixed. */
 export function planTooNew(plan) { return Number(plan && plan.gen) > PLAN_GEN; }
@@ -219,14 +220,20 @@ export function currentPhases(plan) {
 
 /** What "Recalculate from today" would bring this plan: null for nothing, else the reasons – ['logic'] for plans before
     generation 4. Generation 5 changed only plans whose taper phase was too long ('taper') or whose easy runs outgrew the
-    long run ('long'): a plan of generation 4 is asked only while such weeks are still ahead. */
-export function planOutdated(plan, today) {
+    long run ('long'), generation 6 only plans beside club training ('club'): a plan is asked only while such weeks are
+    still ahead. `event`, `opts`: as for buildWeekUnits. */
+export function planOutdated(plan, today, event = null, opts = {}) {
   if (plan.gen === PLAN_GEN || planTooNew(plan)) return null;
-  if (plan.gen !== 4) return ['logic'];
+  if (plan.gen !== 4 && plan.gen !== 5) return ['logic'];
   const why = [];
-  const phases = currentPhases(plan);
-  if (phases !== plan.phases && addDays(plan.startDate, phases[phases.length - 2].endWeek * 7 - 1) >= today) why.push('taper');
-  if (easyOutgrowsLong(plan, today)) why.push('long');
+  if (plan.gen === 4) {
+    const phases = currentPhases(plan);
+    if (phases !== plan.phases && addDays(plan.startDate, phases[phases.length - 2].endWeek * 7 - 1) >= today) why.push('taper');
+    if (easyOutgrowsLong(plan, today)) why.push('long');
+  }
+  // Only the generator knows which weeks have room for it – asked for plans with commitments alone.
+  if (event && (planCommitments(plan).length || (opts.coveredFixed && opts.coveredFixed.size))
+      && generatePlanUnits(plan, event, {}, opts).some((u) => u.date >= today && (u.besideClub || u.withClub))) why.push('club');
   return why.length ? why : null;
 }
 
@@ -1208,6 +1215,14 @@ function isHardCommit(c) {
   return type === 'match' || (type === 'cross_football' && c.intensity !== 'leicht');
 }
 
+/** Days with a demanding fixed commitment in [from, to] – this plan's own and those another plan enters. */
+function hardCommitDays(plan, covered, from, to, raceDate = null) {
+  const out = new Set();
+  for (const { date, commitment } of commitmentDates(planCommitments(plan), from, to)) if (!(raceDate && date >= raceDate) && isHardCommit(commitment)) out.add(date);
+  for (const key of covered) { const [type, d] = String(key).split('|'); if ((type === 'cross_football' || type === 'match') && d >= from && d <= to) out.add(d); }
+  return out;
+}
+
 /** Strength sessions a run plan carries in a week (see buildWeekUnits): the number the person chose
     (`strengthDays`, 0–2) in every week up to the taper, none in the taper. Since 4.2.1 – before, build,
     peak and deload weeks carried one; what the sessions hold still follows the phase (RUN_STRENGTH). */
@@ -1223,13 +1238,45 @@ const RUN_STRENGTH = {
   build: { dur: 30, get title() { return t('plangen.runStrength.build.title'); }, get desc() { return t('plangen.runStrength.build.desc'); } },
   peak: { dur: 25, get title() { return t('plangen.runStrength.peak.title'); }, get desc() { return t('plangen.runStrength.peak.desc'); } },
 };
-function runStrengthUnit(ctx) {
+/** `withClub`: on a day of club training, on purpose (triage.js does not object to it there); `afterRun`: the day has an easy run. */
+function runStrengthUnit(ctx, { withClub = false, afterRun = false } = {}) {
   const s = RUN_STRENGTH[ctx.phase.key] || RUN_STRENGTH.peak;
-  return mkUnit(ctx, 'strength', { dur: s.dur, title: s.title, desc: s.desc });
+  const note = withClub ? t('plangen.runStrength.clubDay') : afterRun && ctx.phase.key === 'base' ? t('plangen.runStrength.afterRun') : '';
+  const unit = mkUnit(ctx, 'strength', { dur: s.dur, title: s.title, desc: note ? `${s.desc} ${note}` : s.desc });
+  return withClub ? { ...unit, withClub } : unit;
 }
 
 /** Longest easy run with strides that stands in for a quality session (km). */
 const STRIDES_MAX_KM = 12;
+/** Its length: that of the quality session it replaces, within limits. The short tempo run beside club training is just
+    as long – only its middle is fast, so the week loses no kilometres to it. */
+const insteadOfQualityKm = (alloc) => r05(clamp(alloc.quality || alloc.endurance || 6, 4, STRIDES_MAX_KM));
+
+/** The fast part of the tempo run beside club training: blocks at threshold with an easy jog after each. */
+const CLUB_TEMPO = { workMin: 6, restMin: 2, reps: { einsteiger: 2, fortgeschritten: 3, leistung: 3 } };
+/** Short tempo run for a week whose only free days border on club training (since 4.5): 12 to 18 minutes at threshold in
+    the middle of an easy run. null when the run is too short for two blocks. Marked `besideClub` (see triage.js). */
+function clubTempoUnit(ctx) {
+  const { cfg, pz, alloc } = ctx;
+  const { warm: warmMin, cool: coolMin } = warmCool(cfg, true);
+  const dist = insteadOfQualityKm(alloc);
+  const blockKm = kmForSec(CLUB_TEMPO.workMin * 60, midPace(pz.threshold)) + jogKm(CLUB_TEMPO.restMin * 60);
+  const easyKm = (n) => dist - n * blockKm;
+  let n = CLUB_TEMPO.reps[cfg.level];
+  while (n > 2 && easyKm(n) < warmMin + coolMin) n--;
+  if (easyKm(n) < warmMin + coolMin) return null;
+  const cool = Math.max(coolMin, Math.floor(easyKm(n) * 0.45 * 2) / 2);
+  const warm = r05(easyKm(n) - cool);
+  const segments = Array.from({ length: n }, (_, i) => ({ workSec: CLUB_TEMPO.workMin * 60, restSec: CLUB_TEMPO.restMin * 60, label: `${i + 1}/${n}` }));
+  return {
+    ...mkUnit(ctx, 'tempo', {
+      dist, pace: pace(pz, 'threshold'), paceKey: 'threshold', title: t('plangen.threshold.title', { n, min: CLUB_TEMPO.workMin }),
+      intervals: { warmupKm: warm, cooldownKm: cool, segments },
+      desc: t('plangen.threshold.clubDesc', { n, warm: kmText(warm), cool: kmText(cool) }),
+    }),
+    besideClub: true,
+  };
+}
 /** Substitute for a quality session that would otherwise sit directly next to a hard commitment,
     to a side race, or that does not fit a small week (`dist`: its length then) – the description names which
     (`why`: 'commitment', 'sideRace' or 'smallWeek'). */
@@ -1237,7 +1284,7 @@ function stridesUnit(ctx, { dist = null, why = 'commitment' } = {}) {
   const raceWeek = ctx.daysToRace <= 6;
   const short = ctx.cfg.level === 'einsteiger' ? 3 : ctx.cfg.level === 'leistung' ? 5 : 4;
   const unit = mkUnit(ctx, 'easy', {
-    dist: raceWeek ? short : dist ?? r05(clamp(ctx.alloc.quality || ctx.alloc.endurance || 6, 4, STRIDES_MAX_KM)), pace: pace(ctx.pz, 'easy'), paceKey: 'easy',
+    dist: raceWeek ? short : dist ?? insteadOfQualityKm(ctx.alloc), pace: pace(ctx.pz, 'easy'), paceKey: 'easy',
     title: t('plangen.strides.title'),
     desc: raceWeek
       ? t('plangen.strides.raceWeekDesc')
@@ -1326,9 +1373,10 @@ function sideTouched(plan, week, sides) {
  * What the coming weeks of a run plan hold less of than the person chose, because of their fixed commitments:
  * `runs` (fewer days free than runs chosen), `long` (every free day directly follows a demanding commitment),
  * `tempo` (build and peak weeks without a calm day for the quality session) and `strength` (no further day beside
- * commitments, tempo and long run). Read from the sessions as planned, and only
- * where the week itself proves the reason – a session the person deleted is not called a conflict. Weeks that are
- * lighter by design (taper, race week, around a side race) and the current week do not count.
+ * commitments, tempo and long run – days of club training count as room, unless the plan keeps strength off them).
+ * Read from the sessions as planned, and only where the week itself proves the reason – a session the person deleted
+ * is not called a conflict. Weeks that are lighter by design (taper, race week, around a side race) and the current
+ * week do not count.
  * @returns {{weeks:number, runs:?object, long:?object, tempo:?object, strength:?object}|null} each with the weeks concerned
  */
 export function planShortfall(plan, event, { today, coveredFixed: covered = new Set() } = {}) {
@@ -1360,14 +1408,17 @@ export function planShortfall(plan, event, { today, coveredFixed: covered = new 
     if (runs < chosen && free.length < chosen) found.runs.push(runs);
     if (!own.some((u) => u.type === 'long') && free.length && free.every((d) => hard.has(addDays(d, -1)))) found.long.push(0);
     // Eased because of a commitment – or dropped with the runs that found no day.
-    if (['build', 'peak'].includes(phaseForWeek(plan, w).key) && !own.some((u) => u.type === 'tempo' || u.type === 'interval')
+    // A deload week beside club training has none on purpose.
+    if (['build', 'peak'].includes(phaseForWeek(plan, w).key) && !(targets[w] || {}).deload && !own.some((u) => u.type === 'tempo' || u.type === 'interval')
         && (own.some((u) => u.easedFor === 'commitment') || (runs < chosen && free.length < chosen))) found.tempo.push(0);
     const strength = own.filter((u) => u.type === 'strength').length;
     if (strength < wanted) {
       const hardRuns = new Set(own.filter((u) => u.type !== 'strength' && isHard(u)).map((u) => u.date));
       let room = 0, last = units.filter((u) => u.type === 'strength' && !u.fixed && u.date === addDays(from, -1)).map((u) => u.date)[0] || null;
-      for (const d of free) {
-        if (hardRuns.has(d) || matches.has(addDays(d, 1)) || (last && diffDays(last, d) <= 1)) continue;
+      const club = (d) => plan.strengthOnClubDays !== false && hard.has(d) && !matches.has(d);
+      for (let i = 0; i < 7; i++) {
+        const d = addDays(from, i);
+        if ((fixed.has(d) && !club(d)) || hardRuns.has(d) || matches.has(addDays(d, 1)) || (last && diffDays(last, d) <= 1)) continue;
         room += 1; last = d;
       }
       if (room < wanted) found.strength.push(strength);
@@ -1384,7 +1435,7 @@ export function planShortfall(plan, event, { today, coveredFixed: covered = new 
     plan already enters – they shape the week but do not appear twice. */
 export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
   // Kilometres actually planned per week, shared by the weeks of one call (see lastFullKm).
-  if (!opts._weekKm) opts = { ...opts, _weekKm: new Map(), _weekHard: new Map(), _weekStrength: new Map() };
+  if (!opts._weekKm) opts = { ...opts, _weekKm: new Map(), _weekHard: new Map(), _weekStrength: new Map(), _weekKeys: new Map() };
   const pz = plan.paces || (profile && profile.paceZones) || {};
   const sport = (event && event.sport) || plan.sport || 'run';
   const cfg = volumeConfig(plan, event || {}, pz);
@@ -1470,7 +1521,7 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
   // plan enters, and the day before and after the week (match on Sunday → no tempo on Monday).
   // Quality session and long run never sit on or directly next to them: otherwise the plan itself
   // would build hard days in a row, the weekly check would criticise its own structure, and the coach
-  // would suggest every week to drop exactly the key session.
+  // would suggest every week to drop exactly the key session. (One exception: the short tempo run, see clubTempo.)
   const hardCommit = new Set();
   const matchDays = new Set();   // matches among them: strength never sits the day before one
   for (const { date, commitment } of commitmentDates(planCommitments(plan), addDays(weekStart, -1), addDays(weekEnd, 1))) {
@@ -1484,6 +1535,13 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
     if (type === 'match' && d >= addDays(weekStart, -1) && d <= addDays(weekEnd, 1)) matchDays.add(d);
   }
   const calmDay = (d) => !hardCommit.has(d) && !hardCommit.has(addDays(d, -1)) && !hardCommit.has(addDays(d, 1)) && !sideUneasy(d);
+  // Beside club training (since 4.5): with two trainings a week there is hardly ever a calm day left for the quality
+  // session, so plans had no tempo run at all. In a build or peak week without a match a short one may border on
+  // one training – not in a deload, not around a side race, and not when the run is too short for it.
+  const runPlan = sport === 'run' && isRunTemplate(tpl);
+  const matchHere = [...matchDays].some((d) => d >= weekStart && d <= weekEnd);
+  const clubTempo = runPlan && hardCommit.size > 0 && qKm != null && !matchHere && !sideHere.length && !info.deload && !info.taper && ['build', 'peak'].includes(phase.key)
+    && !!clubTempoUnit({ plan, event, date: weekStart, week, phase, pz, sport, cfg, info, alloc, dow: 1, daysToRace: Infinity });
 
   // Roles that EVADE on a collision instead of being dropped: every run and the stimuli that carry
   // the goal. The person chose their number of runs: a recovery or extra run whose day a commitment
@@ -1523,29 +1581,52 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
       if (d >= plan.startDate && dtr(d) > 2) outsideKeys.add(d);
     }
   }
+  // …and those of the week before as they were really planned (since 4.5): commitments may have moved its long run to
+  // the last day of the week – with training on Wednesday and Friday a tempo run followed it every Monday.
+  if (runPlan && week > 1 && (planCommitments(plan).length || covered.size)) {
+    if (!opts._weekKeys.has(week - 1)) buildWeekUnits(plan, event, profile, week - 1, opts);
+    opts._weekKeys.get(week - 1).filter((d) => dtr(d) > 2).forEach((d) => outsideKeys.add(d));
+  }
   const keyDates = new Set();
   const nextToKey = (d) => [...keyDates, ...outsideKeys].some((k) => Math.abs(diffDays(k, d)) === 1);
   const swapRow = new Map();   // day of a template row → day its sessions move to
+  /** Puts key session `k` on day `d`; the easy sessions of that day take the key session's own day – if it is free for them. */
+  const settle = (k, d) => { k.date = d; keyDates.add(d); if (d !== k.wish && rowAt(d)) swapRow.set(d, k.wish); };
+  const release = (k) => { keyDates.delete(k.date); swapRow.delete(k.date); };
   /** Can key placement `k` go on day `d`? Free or its own day or a day of easy work only; calm; apart from the other key session. */
   const fits = (k, d) => inPlanWeek(d) && dtr(d) > 2 && !blocked(d) && calmDay(d) && !keyDates.has(d) && !nextToKey(d)
     && !swapRow.has(d) && (d === k.wish || !rowAt(d) || rowAt(d).units.every((x) => SWAPPABLE.has(x.role)));
+  const weekDays = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
+  /** The days `may` allows for key session `k`, the closest to its own first. */
+  const nearest = (k, may) => weekDays.filter((d) => may(k, d))
+    .map((d) => ({ d, swap: d !== k.wish && rowAt(d) ? 1 : 0, dist: Math.abs(diffDays(k.wish, d)) }))
+    .sort((a, b) => (a.dist - b.dist) || (a.swap - b.swap) || b.d.localeCompare(a.d)).map((c) => c.d);
+  /** Can the short tempo run go on day `d`? Next to one club training, never between two or beside two in a row, never
+      next to a match, the long run or a hard run of the weeks around. */
+  const hardSpan = hardCommitDays(plan, covered, addDays(weekStart, -2), addDays(weekEnd, 2), raceDate);
+  const besideClub = (k, d) => inPlanWeek(d) && dtr(d) > 6 && !blocked(d) && !hardCommit.has(d) && !sideUneasy(d) && !keyDates.has(d) && !nextToKey(d)
+    && !swapRow.has(d) && (d === k.wish || !rowAt(d) || rowAt(d).units.every((x) => SWAPPABLE.has(x.role)))
+    && !matchDays.has(addDays(d, -1)) && !matchDays.has(addDays(d, 1))
+    && [1, -1].every((side) => !hardSpan.has(addDays(d, side)) || (!hardSpan.has(addDays(d, 2 * side)) && !hardSpan.has(addDays(d, -side))));
+  /** Finds the quality session `k` a day although no calm one is left: the long run may take another calm day for it,
+      and as a last resort it becomes the short tempo run beside a training. */
+  const placeBesideClub = (k) => {
+    const long = keys.find((x) => x.role === 'long' && keyDates.has(x.date));
+    const was = long && long.date, others = [];
+    if (long) { release(long); others.push(...nearest(long, (x, d) => d !== was && fits(x, d))); settle(long, was); }
+    for (const may of [fits, besideClub]) for (const day of [was, ...others]) {
+      if (long && long.date !== day) { release(long); settle(long, day); }
+      const d = nearest(k, may)[0];
+      if (d) { settle(k, d); k.besideClub = may === besideClub; return true; }
+    }
+    if (long && long.date !== was) { release(long); settle(long, was); }
+    return false;
+  };
   for (const k of keys) {
-    if (fits(k, k.wish)) { keyDates.add(k.wish); continue; }
-    const cands = [];
-    for (let i = 0; i < 7; i++) {
-      const d = addDays(weekStart, i);
-      if (d !== k.wish && fits(k, d)) cands.push({ d, swap: rowAt(d) ? 1 : 0, dist: Math.abs(diffDays(k.wish, d)) });
-    }
-    cands.sort((a, b) => (a.dist - b.dist) || (a.swap - b.swap) || b.d.localeCompare(a.d));
-    if (cands.length) {
-      const d = cands[0].d;
-      k.date = d;
-      keyDates.add(d);
-      // The easy sessions of that day take the key session's day – if it is free for them.
-      if (rowAt(d)) swapRow.set(d, k.wish);
-      continue;
-    }
+    const day = fits(k, k.wish) ? k.wish : nearest(k, fits)[0];
+    if (day) { settle(k, day); continue; }
     if (k.role === 'quality') {
+      if (clubTempo && placeBesideClub(k)) continue;
       // No calm day free: in this week the commitment provides the intensity – the run session stays
       // easy with strides (on its own day, or relocated like easy work if a commitment takes that day).
       k.downgrade = true;
@@ -1568,9 +1649,7 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
     // had no long run at all). The quality session then finds another calm day or is eased.
     const best = leastAffected((role) => SWAPPABLE.has(role)) || leastAffected((role) => SWAPPABLE.has(role) || role === 'quality');
     if (!best) { k.drop = true; k.lost = true; continue; }
-    k.date = best.d;
-    keyDates.add(best.d);
-    if (best.d !== k.wish && rowAt(best.d)) swapRow.set(best.d, k.wish);
+    settle(k, best.d);
   }
   // Sessions of a swapped day move to the key session's day (an eased quality session is one of them).
   for (const p of place) {
@@ -1624,7 +1703,7 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
   // match on the day of the recovery run a plan never got beyond some 16 km a week.
   // (A week with a side race is lighter by design and keeps what it has.)
   const lostRuns = sideHere.length ? [] : place.filter((p) => p.lost && RUN_ROLES.includes(p.role));
-  const easedKm = place.some((p) => p.role === 'quality' && p.downgrade && !p.drop) && alloc.quality > STRIDES_MAX_KM ? STRIDES_MAX_KM : null;
+  const easedKm = place.some((p) => p.role === 'quality' && (p.downgrade || p.besideClub) && !p.drop) && alloc.quality > STRIDES_MAX_KM ? STRIDES_MAX_KM : null;
   if (lostRuns.length || (easedKm && !sideHere.length)) {
     const left = { ...roles };
     for (const p of lostRuns) left[p.role] = Math.max(0, (left[p.role] || 0) - 1);
@@ -1634,7 +1713,7 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
   const easedBy = commitByDate.size || coveredDates.size || hardCommit.size ? 'commitment' : 'sideRace';
   const make = (p) => {
     const ctx = ctxAt(p.date, p.dow);
-    const unit = p.downgrade ? stridesUnit(ctx, { why: easedBy }) : resolveRole(p.role, ctx);
+    const unit = p.downgrade ? stridesUnit(ctx, { why: easedBy }) : p.besideClub ? clubTempoUnit(ctx) : resolveRole(p.role, ctx);
     if (unit && p.downgrade) unit.easedFor = easedBy;   // planShortfall names the commitments
     if (unit && p.date !== p.wish) unit.relocatedFrom = p.wish;
     return unit;
@@ -1678,7 +1757,9 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
   // first – a week with football twice and a match got no strength at all): on the day that disturbs
   // least, never on a commitment or a demanding run, never the day before a match or in a race week.
   // The week check says so when that makes many demanding days.
-  const wanted = sport === 'run' && isRunTemplate(tpl) ? runStrengthDose(plan.strengthDays, phase.key, info) : 0;
+  // Beside demanding club training strength shares the training's day (since 4.5, unless `strengthOnClubDays` is
+  // false): on days of its own it left hardly a day between the demanding ones – up to eight in a row.
+  const wanted = runPlan ? runStrengthDose(plan.strengthDays, phase.key, info) : 0;
   if (wanted) {
     const inWeekHard = [...hardCommit].filter((d) => d >= weekStart && d <= weekEnd).length;
     // The demanding days of the week before as actually planned (a long run moved to Sunday), and
@@ -1689,8 +1770,11 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
     const prevStrength = week > 1 ? opts._weekStrength.get(week - 1) || [] : [];
     const hardDates = new Set([...out.filter(isHard).map((u) => u.date), ...hardCommit, ...outsideKeys, ...prevHard, addDays(weekEnd, 1)]);
     const hardRunDays = new Set(out.filter(isHard).map((u) => u.date));
-    const strengthAt = (d) => out.push(runStrengthUnit({ plan, event, date: d, week, phase, pz, sport, cfg, info, alloc, dow: isoDow(d), daysToRace: dtr(d) }));
-    let n = Math.min(wanted, Math.max(0, 3 - out.filter(isHard).length - inWeekHard));
+    const clubDays = plan.strengthOnClubDays === false ? new Set()
+      : new Set(weekDays.filter((d) => hardCommit.has(d) && !matchDays.has(d) && !matchDays.has(addDays(d, 1)) && !sideOn(d)));
+    const strengthAt = (d) => out.push(runStrengthUnit({ plan, event, date: d, week, phase, pz, sport, cfg, info, alloc, dow: isoDow(d), daysToRace: dtr(d) },
+      { withClub: clubDays.has(d), afterRun: out.some((u) => u.date === d && RUN_UNIT_TYPES.has(u.type)) }));
+    let n = clubDays.size ? 0 : Math.min(wanted, Math.max(0, 3 - out.filter(isHard).length - inWeekHard));
     const chosen = [];
     while (n-- > 0) {
       const cands = [];
@@ -1711,14 +1795,14 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
       for (let i = 0; i < 7; i++) {
         const d = addDays(weekStart, i);
         const next = addDays(d, 1);
-        if (!inPlanWeek(d) || dtr(d) <= 6 || blocked(d) || sideNoStrength(d) || hardRunDays.has(d) || matchDays.has(next)) continue;
+        if (!inPlanWeek(d) || dtr(d) <= 6 || (blocked(d) && !clubDays.has(d)) || sideNoStrength(d) || hardRunDays.has(d) || matchDays.has(next)) continue;
         if ([...taken, ...prevStrength].some((c) => Math.abs(diffDays(c, d)) <= 1)) continue;
         // What the day costs: most before a long run or quality session, then before a demanding
         // commitment, then after a demanding day; a day that already carries an easy run is preferred.
         const before = hardRunDays.has(next) || outsideKeys.has(next) ? 4 : hardCommit.has(next) ? 3 : next > weekEnd ? 1 : 0;
         const after = hardDates.has(addDays(d, -1)) ? 2 : 0;
         const withEasy = out.some((u) => u.date === d && RUN_UNIT_TYPES.has(u.type)) ? 0 : 0.5;
-        cands.push({ d, score: before + after + withEasy + i / 100 });
+        cands.push({ d, score: before + after + withEasy + i / 100 - (clubDays.has(d) ? 10 : 0) });
       }
       // As many days as are still missing (one or two), not next to each other, at the lowest cost –
       // two before one: the best single day must not shut out the only pair.
@@ -1775,6 +1859,7 @@ export function buildWeekUnits(plan, event, profile = {}, week, opts = {}) {
   opts._weekKm.set(week, plannedRunKm(out));
   opts._weekHard.set(week, out.filter(isHard).map((u) => u.date));
   opts._weekStrength.set(week, out.filter((u) => u.type === 'strength' && !u.fixed).map((u) => u.date));
+  opts._weekKeys.set(week, out.filter((u) => !u.fixed && RUN_UNIT_TYPES.has(u.type) && isHard(u)).map((u) => u.date));
   return out;
 }
 
@@ -1808,7 +1893,7 @@ function lastFullKm(plan, event, profile, week, opts, cfg, targets) {
 
 export function generatePlanUnits(plan, event, profile = {}, opts = {}) {
   const units = [];
-  const o = { ...opts, _weekKm: new Map(), _weekHard: new Map(), _weekStrength: new Map() };
+  const o = { ...opts, _weekKm: new Map(), _weekHard: new Map(), _weekStrength: new Map(), _weekKeys: new Map() };
   for (let w = 1; w <= plan.weeks; w++) units.push(...buildWeekUnits(plan, event, profile, w, o));
   units.sort((a, b) => a.date.localeCompare(b.date));
   return units;

@@ -11,6 +11,22 @@ import { weekStart, addDays, diffDays } from './ui.js';
 
 import { t, has } from './i18n.js';
 
+/**
+ * Did the plan put this session beside club training on purpose (plangen.js, since 4.5), and does it still sit there?
+ * Strength on the day of a training (`withClub`), a short tempo run next to one training (`besideClub`). The week check
+ * and the coach leave such a session alone. One the person moved elsewhere, or whose training moved, is judged like
+ * any other – as is a tempo run with a match beside it.
+ */
+export function plannedWithClub(unit, units = []) {
+  if (!unit || !(unit.withClub || unit.besideClub)) return false;
+  const fixedOn = (d) => (units || []).filter((u) => u && !u.deleted && u.fixed && u.date === d && u.status !== 'verpasst');
+  const training = (d) => fixedOn(d).some((u) => u.type === 'cross_football');
+  const match = (d) => fixedOn(d).some((u) => u.type === 'match');
+  if (unit.withClub) return training(unit.date) && !match(unit.date) && !match(addDays(unit.date, 1));
+  const before = addDays(unit.date, -1), next = addDays(unit.date, 1);
+  return !fixedOn(unit.date).length && !match(before) && !match(next) && training(before) !== training(next);
+}
+
 /** Display name of a plan phase in the person's language, by its key (since 4.2): a plan made in another
     language used to keep the phase names it was made with ("Grundlage" in a French view). */
 export function phaseName(plan, phase) {
@@ -95,9 +111,16 @@ export function suggestOffsetUnit(units = [], newUnit) {
  */
 export function mergeRegeneratedWeek(existing = [], fresh = []) {
   const kept = existing.filter((u) => u.status === 'erledigt');
-  const keptDates = new Set(kept.map((u) => u.date));
-  const added = fresh.filter((u) => !keptDates.has(u.date));
-  return [...kept, ...added];
+  return [...kept, ...fresh.filter((u) => !dayTaken(u, kept))];
+}
+
+/** Does what is settled on a day (`kept`: done or missed sessions) leave no place for the fresh session `u`? Nothing
+    new goes on such a day – except on a day of club training (since 4.5, two sessions share it): the training stays
+    when the strength session is done, the strength session when the training is. */
+function dayTaken(u, kept) {
+  const day = kept.filter((k) => k.date === u.date);
+  if (u.fixed) return day.some((k) => k.fixed && k.type === u.type);
+  return u.withClub ? day.some((k) => !k.fixed) : day.length > 0;
 }
 
 /** What a session is in its week: the long run, the quality session (or the easy run in its place), an easy run, strength. */
@@ -133,14 +156,13 @@ export function mergeFromDate(existing = [], fresh = [], fromDate, { keepOwn = t
   const past = existing.filter((u) => u.date < fromDate);
   const current = existing.filter((u) => u.date >= fromDate);
   const kept = current.filter((u) => u.status === 'erledigt' || u.status === 'verpasst');
-  const keptDates = new Set(kept.map((u) => u.date));
   // Since 4.2 the person's own decisions from the cut-off date on stay as well: sessions added by
   // hand and sessions moved (also via "Make up"). A moved session replaces its regenerated twin –
   // the fresh session of the same load class in the same plan week. (`keepOwn: false`: "Recalculate
   // this week", which says beforehand that moves of that week are replaced.)
   const tagged = existing.some((u) => u && u.phase);
   const own = keepOwn ? current.filter((u) => !kept.includes(u) && isOpen(u) && isOwnSession(u, tagged)) : [];
-  let added = fresh.filter((u) => u.date >= fromDate && !keptDates.has(u.date));
+  let added = fresh.filter((u) => u.date >= fromDate && !dayTaken(u, kept));
   added = withoutDone(added, fresh, existing.filter((u) => u.status === 'erledigt' && !u.fixed && u.week != null && !isAddedSession(u, tagged)));
   for (const m of own.filter((u) => !isAddedSession(u, tagged))) {
     if (m.fixed) {

@@ -594,7 +594,7 @@
           "Wedstrijden of trainingen op wisselende dagen voer je in onder “Losse afspraken”, met datum en tijd. Wordt er een verplaatst of afgelast, verplaats of verwijder hem dan in de agenda: de app vraagt of het schema zich moet aanpassen en verandert alleen de betrokken weken.",
           "Op een wedstrijddag verhuist de geplande loop naar een vrije dag (alleen mobiliteit vervalt); de week wordt rond de vaste afspraken gepland. Past niet alles erin, dan staat bij de kerngegevens van het schema wat ontbreekt en waarom."
         ],
-        "2": "Voetbal is HIIT-achtig en kost veel energie: vanaf “normaal” telt een voetbaldag als een zware dag (hij werkt volledig door in belasting & vorm). Het schema zet een kwaliteitstraining of lange duurloop nooit direct naast een zware afspraak – is er geen rustige dag, dan wordt de kwaliteitstraining “Rustig met versnellingen”. Heb je hard gespeeld en komt er daarna nog een pittige training, dan stelt de coach voor het rustiger aan te doen."
+        "2": "Voetbal is HIIT-achtig en kost veel energie: vanaf “normaal” telt een voetbaldag als een zware dag (hij werkt volledig door in belasting & vorm). Het schema houdt de kwaliteitstraining en de lange duurloop daar waar het kan van weg. Is er geen rustige dag, dan komt er in weken zonder wedstrijd een korte tempoloop naast een van de trainingen; met een wedstrijd wordt het “Rustig met versnellingen”. Kracht valt op de trainingsdagen, tenzij je bij het herberekenen iets anders kiest. Heb je hard gespeeld en komt er daarna nog een pittige training, dan stelt de coach voor het rustiger aan te doen."
       }
     },
     "erholungstag": {
@@ -613,7 +613,7 @@
     "wochen-check": {
       "q": "Weekcheck: botsingen & prioritering",
       "blocks": {
-        "0": "De weekcheck in het schema laat zien wanneer er in een week te veel samenvalt – en in welke volgorde Cat-O-Fit prioriteert.",
+        "0": "De weekcheck in het schema laat zien wanneer er in een week te veel samenvalt – en in welke volgorde Cat-O-Fit prioriteert. Kracht op een trainingsdag en de korte tempoloop ernaast meldt hij niet: die heeft het schema daar bewust gezet.",
         "1": [
           "Vaste afspraken (voetbal/wedstrijden) komen eerst.",
           "Dan de kernlopen (tempo/intervallen, lange duurloop).",

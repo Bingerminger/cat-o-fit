@@ -594,7 +594,7 @@
           "Les matchs ou entraînements à des jours variables se saisissent sous « Engagements ponctuels », avec date et heure. Si l’un d’eux est déplacé ou annulé, déplace-le ou supprime-le dans le calendrier : l’appli demande si le plan doit s’adapter et ne change que les semaines concernées.",
           "Un jour de match, la course prévue passe à un jour libre (seule la mobilité disparaît) ; la semaine est planifiée autour des engagements fixes. Si tout ne rentre pas, les données clés du plan disent ce qui manque et pourquoi."
         ],
-        "2": "Le football s’apparente au HIIT et coûte beaucoup d’énergie : à partir de « normale », un jour de football compte comme un jour exigeant (il entre pleinement dans charge & fraîcheur). Le plan ne place jamais de séance de qualité ni de sortie longue juste à côté d’un engagement exigeant – s’il n’y a pas de jour calme, la séance de qualité devient « Facile avec accélérations ». Si tu as joué dur et qu’une séance difficile arrive ensuite, le coach suggère de la prendre plus tranquillement."
+        "2": "Le football s’apparente au HIIT et coûte beaucoup d’énergie : à partir de « normale », un jour de football compte comme un jour exigeant (il entre pleinement dans charge & fraîcheur). Le plan en éloigne la séance de qualité et la sortie longue quand c’est possible. S’il n’y a pas de jour calme, une courte séance de tempo se place à côté d’un des entraînements les semaines sans match ; avec un match, elle devient « Facile avec accélérations ». Le renforcement tombe les jours d’entraînement, sauf si tu choisis autre chose en recalculant le plan. Si tu as joué dur et qu’une séance difficile arrive ensuite, le coach suggère de la prendre plus tranquillement."
       }
     },
     "erholungstag": {
@@ -613,7 +613,7 @@
     "wochen-check": {
       "q": "Contrôle de la semaine : chevauchements & priorités",
       "blocks": {
-        "0": "Le contrôle de la semaine dans le plan montre quand trop de choses se chevauchent dans une semaine – et l’ordre dans lequel Cat-O-Fit fait le tri.",
+        "0": "Le contrôle de la semaine dans le plan montre quand trop de choses se chevauchent dans une semaine – et l’ordre dans lequel Cat-O-Fit fait le tri. Il ne signale pas le renforcement un jour d’entraînement ni la courte séance de tempo à côté : le plan les a placés là exprès.",
         "1": [
           "Les engagements fixes (football/matchs) passent en premier.",
           "Ensuite les sorties clés (tempo/fractionné, sortie longue).",

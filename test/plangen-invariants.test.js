@@ -80,6 +80,7 @@ const MASKS = {
   'football Fri': [fb(5)],
   'match Fri': [match(5)],
   'football Mon+Wed': [fb(1), fb(3)],
+  'football Wed+Fri': [fb(3), fb(5)],   // the long run moves to Sunday, right before the next week
   'match Sun': [match(7)],
   'football Sat': [fb(6)],
   'football Tue': [fb(2)],
@@ -238,7 +239,10 @@ function placementViolations(units, plan, event, tag) {
     if (dtr <= 6) continue;   // race week: own rules (R)
     if (hard.has(u.date)) { bad.push(`${tag}: ${u.type} on the day of a fixed commitment (${u.date})`); continue; }
     const before = hard.has(addDays(u.date, 1)); const afterHard = hard.has(addDays(u.date, -1));
-    if (u.type !== 'long' && (before || afterHard)) bad.push(`${tag}: ${u.type} next to a fixed commitment (${u.date})`);
+    // The one exception (since 4.5): a short tempo run beside a single club training – see plangen-club.test.js.
+    if (u.besideClub && u.type === 'tempo' && before !== afterHard) {
+      if (units.some((x) => x.fixed && x.type === 'match' && Math.abs(diffDays(x.date, u.date)) === 1)) bad.push(`${tag}: tempo next to a match (${u.date})`);
+    } else if (u.type !== 'long' && (before || afterHard)) bad.push(`${tag}: ${u.type} next to a fixed commitment (${u.date})`);
     if (u.type === 'long' && afterHard) bad.push(`${tag}: long run the day after a fixed commitment (${u.date})`);
     if (u.type === 'long' && before) {
       // Allowed only when the week holds no calm day for it.
@@ -256,7 +260,7 @@ function placementViolations(units, plan, event, tag) {
   for (const u of demanding) {
     if (diffDays(u.date, raceDate) <= 6) continue;
     // (A long run the day before a commitment: judged above – allowed when the week holds no calm day.)
-    const n = hardAll.find((x) => x !== u && x.date === addDays(u.date, 1) && !(x.fixed && u.type === 'long'));
+    const n = hardAll.find((x) => x !== u && x.date === addDays(u.date, 1) && !(x.fixed && (u.type === 'long' || u.besideClub)));
     if (n && !(n.fixed && n.downgradedFrom)) bad.push(`${tag}: ${u.type} (${u.date}) and ${n.fixed ? 'fixed ' : ''}${n.type} the next day`);
   }
   return bad;
@@ -396,7 +400,7 @@ function everyWeekday(check) {
 
 test('PLAN-L: the week has a long run whenever a free day does not directly follow a demanding commitment', () => {
   const bad = [];
-  everyWeekday(({ event, ws, list, days, tag }) => {
+  everyWeekday(({ plan, event, ws, list, days, tag }) => {
     const fixed = new Set(list.filter((u) => u.fixed).map((u) => u.date));
     const hard = hardCommitDates(list);
     // The same commitments the week before and after: their neighbouring days count as well.
@@ -413,10 +417,10 @@ test('PLAN-L: the week has a long run whenever a free day does not directly foll
     if (twice.length) bad.push(`${tag}: two runs on ${twice.join(', ')}`);
     // Making room for the long run costs none of the other rules.
     for (const u of list.filter((x) => isKey(x))) {
-      if (fixed.has(u.date) || hard.has(addDays(u.date, -1))) bad.push(`${tag}: ${u.type} on or right after a commitment (${u.date})`);
-      if (u.type !== 'long' && hard.has(addDays(u.date, 1))) bad.push(`${tag}: ${u.type} the day before a demanding commitment (${u.date})`);
+      if (fixed.has(u.date) || (hard.has(addDays(u.date, -1)) && !u.besideClub)) bad.push(`${tag}: ${u.type} on or right after a commitment (${u.date})`);
+      if (u.type !== 'long' && !u.besideClub && hard.has(addDays(u.date, 1))) bad.push(`${tag}: ${u.type} the day before a demanding commitment (${u.date})`);
     }
-    bad.push(...strengthViolations(list, event, tag));
+    bad.push(...strengthViolations(list, event, tag, plan));
   });
   report('long run', bad);
 });
@@ -477,10 +481,17 @@ test('PLAN-N: changing the commitments mid-week never adds a second long run, qu
 });
 
 /* ---------------- S: strength that follows the plan phase ---------------- */
+/** Days of demanding club training without a match: strength shares them (since 4.5), unless the plan says otherwise. */
+function clubDaysOf(units, plan) {
+  if (plan.strengthOnClubDays === false) return new Set();
+  const matches = new Set(units.filter((u) => u.fixed && u.type === 'match').map((u) => u.date));
+  return new Set(units.filter((u) => u.fixed && u.type === 'cross_football' && isHard(u) && !matches.has(u.date)).map((u) => u.date));
+}
 /** Where strength may never sit, whatever the week looks like. */
-function strengthViolations(units, event, tag) {
+function strengthViolations(units, event, tag, plan) {
   const bad = [];
-  const fixedDays = new Set(units.filter((u) => u.fixed).map((u) => u.date));
+  const club = clubDaysOf(units, plan);
+  const fixedDays = new Set(units.filter((u) => u.fixed && !club.has(u.date)).map((u) => u.date));
   const hardRuns = new Set(units.filter((u) => !u.fixed && u.type !== 'strength' && u.type !== 'race' && isHard(u)).map((u) => u.date));
   const noEve = new Set(units.filter((u) => u.type === 'race' || (u.fixed && u.type === 'match')).map((u) => u.date));
   const str = units.filter((u) => u.type === 'strength' && !u.fixed);
@@ -497,13 +508,15 @@ function strengthViolations(units, event, tag) {
 test('PLAN-S: strength in run plans – the chosen number in every week up to the taper, on calm days first', () => {
   const bad = [];
   const S_MASKS = ['none', 'football Tue+Thu', 'football Fri', 'football Mon+Wed', 'match Sun', 'football Mon+Wed, match Sun'];
-  for (const key of ['10k', 'hm', 'marathon']) for (const days of DAYS) for (const mask of S_MASKS) for (const strengthDays of [1, 2]) {
-    const { plan, event, units } = makePlan({ key, level: 'fortgeschritten', days, commitments: MASKS[mask] });
-    const withS = generatePlanUnits({ ...plan, strengthDays }, event, {});
-    const tag = `${key}/${days}d/${mask}/strength ${strengthDays}`;
+  for (const key of ['10k', 'hm', 'marathon']) for (const days of DAYS) for (const mask of S_MASKS) for (const strengthDays of [1, 2]) for (const strengthOnClubDays of mask.includes('football') ? [true, false] : [true]) {
+    const { plan: base, event, units } = makePlan({ key, level: 'fortgeschritten', days, commitments: MASKS[mask] });
+    const plan = { ...base, strengthDays, strengthOnClubDays };
+    const withS = generatePlanUnits(plan, event, {});
+    const tag = `${key}/${days}d/${mask}/strength ${strengthDays}${strengthOnClubDays ? '' : ' on other days'}`;
     bad.push(...placementViolations(withS, plan, event, tag));   // the runs keep their rules
-    bad.push(...strengthViolations(withS, event, tag));
-    const fixedDays = new Set(withS.filter((u) => u.fixed).map((u) => u.date));
+    bad.push(...strengthViolations(withS, event, tag, plan));
+    const club = clubDaysOf(withS, plan);
+    const fixedDays = new Set(withS.filter((u) => u.fixed && !club.has(u.date)).map((u) => u.date));
     const matchEves = new Set(withS.filter((u) => u.fixed && u.type === 'match').map((u) => addDays(u.date, -1)));
     for (let w = 1; w <= plan.weeks; w++) {
       const list = withS.filter((u) => u.week === w || (u.fixed && u.week === w));
@@ -512,8 +525,8 @@ test('PLAN-S: strength in run plans – the chosen number in every week up to th
       const target = weekVolumes(plan, volumeConfig(plan, event, plan.paces || {}))[w] || {};
       const max = target.taper || phase === 'taper' ? 0 : strengthDays;   // every week up to the taper
       if (str.length > max) bad.push(`${tag} W${w} (${phase}): ${str.length} strength sessions, at most ${max}`);
-      // The chosen number is planned wherever the week has the days for it: not a commitment, not a
-      // demanding run, not the day before a match, and two strength days are never neighbours.
+      // The chosen number is planned wherever the week has the days for it: not a commitment (club training
+      // apart), not a demanding run, not the day before a match, and two strength days are never neighbours.
       const hardRuns = new Set(list.filter((u) => !u.fixed && u.type !== 'strength' && isHard(u)).map((u) => u.date));
       const ws = addDays(plan.startDate, (w - 1) * 7);
       const open = Array.from({ length: 7 }, (_, i) => addDays(ws, i)).filter((d) => d >= plan.startDate && diffDays(d, event.date) > 6

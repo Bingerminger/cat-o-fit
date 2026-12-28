@@ -1614,9 +1614,10 @@
     "recalcPlan": "Recalcular plano",
     "raceDay": "Dia de prova!",
     "newLogic": "Nova lógica de plano disponível",
-    "newLogicText": "Lógica do plano aprimorada: cada semana respeita suas regras de volume, longões e treinos de qualidade nunca ficam ao lado de um compromisso fixo exigente, uma corrida cujo dia é ocupado por um compromisso fixo passa para um dia livre em vez de sair, e o dia antes da prova é um trote de soltura curto. Se quiser, o app recalcula seu plano a partir de hoje – o passado continua como está, assim como os treinos que você adicionou ou mudou de dia.",
+    "newLogicText": "Lógica do plano aprimorada: cada semana respeita suas regras de volume, longões e treinos de qualidade mantêm distância, sempre que possível, de compromissos fixos exigentes, uma corrida cujo dia é ocupado por um compromisso fixo passa para um dia livre em vez de sair, e o dia antes da prova é um trote de soltura curto. Se quiser, o app recalcula seu plano a partir de hoje – o passado continua como está, assim como os treinos que você adicionou ou mudou de dia.",
     "newLogicTaper": "No seu plano o polimento começa antes do necessário: a força e os treinos de ritmo completos terminam antes de o volume cair. Recalculado, eles continuam até o volume cair de verdade nas três últimas semanas.",
     "newLogicLong": "Em algumas semanas uma corrida leve é mais longa que o longão. Ao recalcular, ela cede distância ao longão até os dois ficarem com mais ou menos a mesma distância.",
+    "newLogicClub": "Ao lado do treino de futebol, agora há um treino curto de ritmo nas semanas sem jogo. A força, se estiver no plano, fica nos dias de treino, para que os dias exigentes não se acumulem. Ao recalcular, você também pode deixá-la em outros dias.",
     "newLogicKeeps": "O passado continua como está, assim como os treinos que você adicionou ou mudou de dia.",
     "newerApp": "Este plano vem de uma versão mais recente do app.",
     "newerAppText": "Só dá para recalcular aqui depois que o app deste aparelho for atualizado. Treinar e marcar como feito funciona normalmente.",
@@ -1680,7 +1681,12 @@
     },
     "regenWeekLost": "Mudanças de dia e alterações manuais nesta semana serão perdidas.",
     "strengthOff": "Não",
-    "strengthHint": "{n}× em todas as semanas até o polimento – primeiro força geral, depois saltos para a potência, depois treinos curtos para manter; nada no polimento. De preferência em um dia longe de treinos exigentes e compromissos fixos – nunca na véspera de um jogo ou de uma prova.",
+    "strengthHint": "{n}× em todas as semanas até o polimento – primeiro força geral, depois saltos para a potência, depois treinos curtos para manter; nada no polimento. De preferência longe do treino de ritmo e do longão, nunca na véspera de um jogo ou de uma prova.",
+    "strengthWhere": "Força e treino de futebol",
+    "strengthOnTraining": "Dias de treino",
+    "strengthOwnDays": "Outros dias",
+    "strengthOnTrainingHint": "Os treinos exigentes ficam no mesmo dia, e os dias entre eles ficam mais leves. A carga da semana não diminui com isso. Treino leve não conta aqui.",
+    "strengthOwnDaysHint": "A força fica em dias sem futebol. Com dois treinos por semana, muitos dias exigentes podem vir em sequência.",
     "levelLineStrength": "Força até {n}× por semana",
     "shortRuns": "Corrida {got}× em vez de {chosen}× por semana{weeks}: os outros dias estão ocupados por compromissos fixos.",
     "shortLong": "Sem longão{weeks}: todo dia livre vem logo depois de um compromisso fixo exigente.",
@@ -2235,7 +2241,8 @@
       "title": "Corrida de limiar {n}×{min} min",
       "marathonDesc": "Específico para maratona: {warm} de aquecimento leve. Depois {n}×12 min no limiar (Z4, “confortavelmente difícil”) com 3 min de trote leve após cada um – esforços longos e constantes em vez de picos curtos. {cool} de desaquecimento. Em uma maratona, o que conta é a resistência no limite superior da sua faixa de pace.",
       "desc6": "{warm} de aquecimento leve (Z2). Depois {n}×6 min no limiar (Z4, “confortavelmente difícil” – dá para falar frases curtas) no pace-alvo, com 2 min de trote bem leve entre eles. Termine com {cool} de desaquecimento. Mantenha o ritmo parelho – não exagere no primeiro intervalo.",
-      "desc8": "{warm} leve, {n}×8 min no limiar (Z4) com 2 min de trote de recuperação, {cool} de desaquecimento. Mantém a sua resistência de velocidade sem esgotar as pernas como os intervalados de VO₂max."
+      "desc8": "{warm} leve, {n}×8 min no limiar (Z4) com 2 min de trote de recuperação, {cool} de desaquecimento. Mantém a sua resistência de velocidade sem esgotar as pernas como os intervalados de VO₂max.",
+      "clubDesc": "{warm} de aquecimento bem leve (Z2). Depois {n}×6 min no limiar (Z4, “confortavelmente difícil”) com 2 min de trote leve entre eles, e {cool} de desaquecimento. Só o meio é rápido, porque há treino de futebol no dia anterior ou no seguinte. Se as pernas estiverem pesadas, corra toda a distância leve."
     },
     "fartlek": {
       "title": "Fartlek {n}×(1 min forte / 1 min leve)",
@@ -2396,7 +2403,7 @@
     "runStrength": {
       "base": {
         "title": "Força – base",
-        "desc": "3 rodadas: Agachamentos 10× · Afundos 8×/perna · Levantamento terra unilateral 8×/perna · Elevações de panturrilha 15× · Prancha 40 s. Pesado o bastante para as duas últimas repetições serem difíceis – de preferência logo depois do trote leve."
+        "desc": "3 rodadas: Agachamentos 10× · Afundos 8×/perna · Levantamento terra unilateral 8×/perna · Elevações de panturrilha 15× · Prancha 40 s. Pesado o bastante para as duas últimas repetições serem difíceis."
       },
       "build": {
         "title": "Força – potência",
@@ -2405,7 +2412,9 @@
       "peak": {
         "title": "Força – manutenção",
         "desc": "2 rodadas, leves: Agachamentos 10× · Subidas no banco 8×/perna · Elevações de panturrilha 15× · Prancha 30 s. Curto e com energia – o treino de qualidade vem primeiro."
-      }
+      },
+      "afterRun": "De preferência logo depois do trote leve.",
+      "clubDay": "Hoje também tem treino de futebol, e é de propósito: assim os outros dias ficam mais leves. Se puder, deixe seis horas entre os dois, por exemplo com a força pela manhã. Se for demais, pule a força."
     }
   },
   "program": {
