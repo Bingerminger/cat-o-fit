@@ -24,8 +24,9 @@ MIT licence they came with.
 ### Changed
 
 - **The week check and the coach no longer object to what the plan put together on purpose.** Beside two training sessions
-  the week check used to warn almost every week, and the coach kept suggesting to ease strength after football. Sessions
-  you move yourself are judged as before.
+  the week check used to warn almost every week, and the coach kept suggesting to ease strength or the long run after
+  football. It now leaves the long run alone when the plan already left a day after the training; after a match, or a
+  training that was not in the plan, it speaks up as before. So does the week check about sessions you move yourself.
 - The app offers to recalculate a running plan only where this changes something; nothing changes by itself. New single
   appointments still change only the weeks they affect, also in a plan from 4.4.
 

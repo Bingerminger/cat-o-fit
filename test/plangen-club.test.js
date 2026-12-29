@@ -321,8 +321,7 @@ test('CLUB-C: whoever follows the plan hears nothing about it from the coach', (
       const c = coachDecision({ plans: [{ ...plan, units: now }], sessions: units.filter((u) => u.date < today).map(log), today });
       if (c.primary) heard[c.primary.kind] = (heard[c.primary.kind] || 0) + 1;
       assert.ok(!c.primary || !['destack', 'rest'].includes(c.primary.kind), `${club} ${today}: ${c.primary && c.primary.kind}`);
-      const hit = c.primary && c.primary.kind === 'football' && c.primary.fb.unit;
-      assert.ok(!hit || hit.type === 'long', `${club} ${today}: football → ${hit && hit.type}`);
+      assert.ok(!c.primary || c.primary.kind !== 'football', `${club} ${today}: football → ${c.primary && c.primary.kind === 'football' && c.primary.fb.unit.type}`);
     }
     assert.equal(event.id, 'e');
   }

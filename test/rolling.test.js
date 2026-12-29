@@ -33,6 +33,19 @@ test('footballFollowupEase: after ACTUALLY demanding football the next hard unit
   assert.equal(played && played.when, 'gestern');
 });
 
+test('footballFollowupEase: a planned training with a day before the long run leaves the long run alone', () => {
+  const training = { id: 'fb', date: TODAY, type: 'cross_football', fixed: true, status: 'erledigt' };
+  const long = (n) => ({ id: 'l', date: addDays(TODAY, n), type: 'long', status: 'geplant' });
+  const ease = (units, sessions = [], today = TODAY) => footballFollowupEase({ units, sessions, today });
+  assert.equal(ease([training, long(2)]), null, 'the evening of the training');
+  assert.equal(ease([training, long(2)], [], addDays(TODAY, 1)), null, 'the day after');
+  assert.equal(ease([training, long(1)]).unit.id, 'l', 'the very next day');
+  assert.equal(ease([{ ...training, type: 'match' }, long(2)]).unit.id, 'l', 'after a match');
+  assert.equal(ease([training, long(2)], [{ date: TODAY, type: 'match' }]).unit.id, 'l', 'a match played instead of the training');
+  assert.equal(ease([long(2)], [{ date: TODAY, type: 'cross_football' }]).unit.id, 'l', 'a training nobody had planned');
+  assert.equal(ease([training, { ...long(2), type: 'tempo' }]).unit.id, 'l', 'other demanding sessions as before');
+});
+
 test('TRAIN-03: only PLANNED football (not played yet) triggers no easing', () => {
   // The generator takes the week structure into account – the coach reacts only to what actually happened.
   const units = [

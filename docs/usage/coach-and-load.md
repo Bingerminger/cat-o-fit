@@ -201,7 +201,8 @@ commitment is in two plans, it still appears only once per day:
 - **Football training days** (e.g. Mon & Wed) with duration **and intensity** (light · normal · intense).
   Football is HIIT-like and costs a lot of energy: from “normal” upwards a football day counts as a
   **demanding day** (it feeds fully into load & form). If you played hard and a hard session is coming up
-  afterwards, the coach suggests taking it **easier**. “Light” stays an easy day.
+  afterwards, the coach suggests taking it **easier** – not what the plan itself put beside a training, nor the long
+  run when the plan left a day after the training (since 4.5). “Light” stays an easy day.
 - **Recurring matches** with a start date (e.g. “from 19 Aug, every Sunday, 2 h”). On a match day the
   planned run moves to a free day of the week (only mobility drops out), and the kilometres of a run that
   finds no free day go to the runs that remain; everything counts towards your load.

@@ -197,7 +197,8 @@ Termin in zwei Plänen, erscheint er trotzdem nur einmal am Tag:
 - **Fußball-Trainingstage** (z. B. Mo & Mi) mit Dauer **und Intensität** (leicht · normal · intensiv).
   Fußball ist HIIT-artig und kostet viel Energie: Ab „normal“ zählt ein Fußballtag als **fordernder Tag**
   (fließt voll in Belastung & Form ein). Hast du fordernd gespielt und steht danach eine harte Einheit an,
-  schlägt der Coach vor, sie **lockerer** anzugehen. „Leicht“ bleibt ein lockerer Tag.
+  schlägt der Coach vor, sie **lockerer** anzugehen – nicht aber, was der Plan selbst neben ein Training gelegt hat, und
+  nicht den Long Run, wenn der Plan nach dem Training schon einen Tag Abstand lässt (seit 4.5). „Leicht“ bleibt ein lockerer Tag.
 - **Wiederkehrende Spiele** mit Startdatum (z. B. „ab 19.08. jeden Sonntag, 2 h“). An einem Spieltag weicht
   der geplante Lauf auf einen freien Tag der Woche aus (nur Mobility entfällt), und die Kilometer eines
   Laufs, der keinen freien Tag findet, gehen an die übrigen Läufe; alles zählt in die Belastung mit.

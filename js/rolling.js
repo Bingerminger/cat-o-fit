@@ -145,7 +145,8 @@ export function restDaySuggestion({ plan = {}, sessions = [], today, horizon = 2
  * not "light") the next open, demanding RUN/strength session in [today, today+2]
  * as a relief candidate (#5). Planned appointments not yet completed do not count –
  * the plan generator already takes the weekly structure into account. When that next session is one it put beside a
- * training on purpose (plannedWithClub), there is nothing to ease – except after a match. Pure function.
+ * training on purpose (plannedWithClub), or the long run with a day in between, there is nothing to ease – except after a
+ * match or a training nobody had planned. Pure function.
  * @returns {{date, unit, when:'heute'|'gestern'}|null}  (when: today | yesterday)
  */
 export function footballFollowupEase({ units = [], sessions = [], today } = {}) {
@@ -156,12 +157,17 @@ export function footballFollowupEase({ units = [], sessions = [], today } = {}) 
   const hardFootballOn = (d) => playedOn(d, hardFb);
   const when = hardFootballOn(today) ? 'heute' : (hardFootballOn(addDays(today, -1)) ? 'gestern' : null);
   if (!when) return null;
-  const match = playedOn(when === 'heute' ? today : addDays(today, -1), (x) => x.type === 'match');
+  const day = when === 'heute' ? today : addDays(today, -1);
+  const match = playedOn(day, (x) => x.type === 'match');
   const cand = (units || [])
     .filter((u) => !u.fixed && isOpen(u) && isHard(u)
       && u.date >= today && diffDays(today, u.date) <= 2)
     .sort((a, b) => a.date.localeCompare(b.date))[0];
-  if (!cand || (!match && plannedWithClub(cand, units))) return null;
+  if (!cand) return null;
+  // The plan knew about this training and left a day before the long run: easing it every week would undo the plan.
+  const planned = (units || []).some((u) => u && u.fixed && u.date === day && u.type === 'cross_football');
+  const spaced = planned && cand.type === 'long' && diffDays(day, cand.date) >= 2;
+  if (!match && (spaced || plannedWithClub(cand, units))) return null;
   return { date: cand.date, unit: cand, when };
 }
 
