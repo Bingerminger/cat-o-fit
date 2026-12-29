@@ -118,6 +118,11 @@ function renderPage(lang, fig, images) {
     claims.add(item.c);
     return `<${tag}${cls ? ` class="${cls}"` : ''} data-c="${item.c}">${esc(fill(item.t))}</${tag}>`;
   };
+  /** The headline: its last words, joined by \u00a0 in the text, stay together on a line as long as that line fits. */
+  const headline = (item) => {
+    claims.add(item.c); const text = esc(fill(item.t)); const at = text.lastIndexOf(' ') + 1; const line = text.slice(at);
+    return `<h1 data-c="${item.c}">${text.slice(0, at)}${line.includes('\u00a0') ? `<span class="keep">${line.replaceAll('\u00a0', ' ')}</span>` : line}</h1>`;
+  };
   const asset = (file) => { images.add(`${lang}/${file}`); return `${up}assets/${lang}/${file}`; };
   /** A phone with a still in light and dark; `film` lays the film over it once it runs. */
   const phone = ({ film, shot, alt, oneLook = false }) => {
@@ -184,7 +189,7 @@ ${['answers', 'who', 'data', 'faq', 'install'].map((id) => `<a href="#${id}">${e
 <canvas aria-hidden="true" data-show="${esc(JSON.stringify(show))}"></canvas>
 <div class="wrap">
 <div class="hero__text">
-${said('h1', T.hero.h).replace(/\S+(?:\u00a0\S+)+(?=<\/h1>)/, (line) => `<span class="keep">${line.replace(/\u00a0/g, ' ')}</span>`)}
+${headline(T.hero.h)}
 ${said('p', T.hero.lead, 'lead')}
 <div class="actions">
 <a class="button light" href="${demo()}">${esc(T.hero.demo)}</a>

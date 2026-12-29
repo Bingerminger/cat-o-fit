@@ -149,6 +149,8 @@ test('SITE-05: the stage at the top plays every exercise the page names', () => 
     const list = JSON.parse(built.pages[page].match(/data-show="([^"]+)"/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
     assert.deepEqual(list.map((x) => x.id), STAGE); for (const x of list) assert.ok(x.name && /^#[0-9a-f]{6}$/.test(x.color), `${page}: ${x.id}`);
   }
+  assert.match(built.pages['index.html'], /<h1 data-c="tagline">Training for the whole family, <span class="keep">on your own server\.<\/span><\/h1>/);
+  assert.match(built.pages['de/index.html'], /<h1 data-c="tagline">Training für die ganze Familie, <span class="keep">auf deinem Server\.<\/span><\/h1>/);
   // Beside the text on a wide head, below it on a narrow one.
   assert.ok(areaOf(1280, 800).x >= 0.5); assert.ok(areaOf(390, 1000).y >= 0.5);
   assert.ok(areaOf(390, 1000, 560).y * 1000 >= 560, 'a longer text (wide typeface) moves the figure down');
