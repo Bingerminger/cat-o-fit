@@ -63,8 +63,10 @@ Bundeslebensmittelschlüssel 4.0 des Max Rubner-Instituts. Tippe mindestens zwei
 Treffer: Er wandert mit einer änderbaren Menge in Gramm in die Liste darunter, und seine Werte werden genau
 übernommen statt geschätzt. Alltagswörter gehen auch („Ei“, „Nudeln“, „Pommes“), und eine zuerst getippte Menge
 bleibt erhalten („250 g Reis“). Achte auf das Wort hinter dem Namen: 100 g **gekochter** Reis haben 117 kcal,
-100 g **roher** 351 – was beim Kochen quillt, steht deshalb zuerst gekocht da. In eigenen Gerichten
-vervollständigt dieselbe Liste die Zeile, die du gerade schreibst. Die Namen sind deutsch und englisch; die Liste
+100 g **roher** 351 – was beim Kochen quillt, steht deshalb zuerst gekocht da. Schreibst du es nur hin, ohne zu
+wählen („250 g Reis“), zählen Reis, Nudeln, Quinoa, Couscous und Grieß hier als gekocht; hast du sie trocken gewogen,
+schreib „roh“ dazu. In eigenen Gerichten zählt so eine Zeile als roh, außer es steht „gekocht“ dabei, und
+dieselbe Liste vervollständigt die Zeile, die du gerade schreibst. Die Namen sind deutsch und englisch; die Liste
 erscheint, wenn die App in einer dieser Sprachen läuft. Die Tabelle wird beim ersten Benutzen geladen und
 funktioniert danach offline – niemand wird gefragt, nichts verlässt dein Gerät.
 

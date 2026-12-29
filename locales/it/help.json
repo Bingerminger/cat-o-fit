@@ -681,7 +681,7 @@
           "Quando perdi peso, l’obiettivo giornaliero resta sopra il tuo metabolismo basale e sopra il tuo fabbisogno di allenamento. Se il tuo peso obiettivo è sotto un BMI di 18,5, l’app non calcola alcun deficit.",
           "Quando hai registrato tutto per la giornata, tocca “Segna il giorno come completo” sotto “Mangiato oggi” – solo questi giorni contano per la disponibilità energetica nel modulo esami."
         ],
-        "2": "Quando crei un pasto, il pulsante “stima” calcola approssimativamente le kcal dagli ingredienti. Tutto è pensato come orientamento – non come consulenza dietetica.",
+        "2": "Quando crei un pasto, il pulsante “stima” calcola approssimativamente le kcal dagli ingredienti. Tutto è pensato come orientamento – non come consulenza dietetica. Se scrivi solo “riso” o “pasta”, conta come cotto in “Registra cosa hai mangiato” e come crudo nei tuoi pasti.",
         "3": "Per il bilancio servono altezza, peso e anno di nascita nel tuo profilo; il sesso rende più preciso il metabolismo basale."
       }
     },

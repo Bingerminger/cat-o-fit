@@ -879,7 +879,9 @@ const PROT_STK = [
    100 g/ml, [keywords, kcal, protein g]. Specific before general (the first
    matching keyword wins). More accurate & noise-free -> used BEFORE Open Food Facts
    and the rough heuristic. Quantities in recipes are usually raw/dry
-   (rice/pasta) or cooked/tinned (legumes). */
+   (rice/pasta) or cooked/tinned (legumes). What swells while cooking carries a fourth
+   entry: [kcal, protein g] of the cooked food (rounded from the food table, BLS 4.0; semolina as porridge) –
+   for what somebody ate, see curatedNutrition. */
 const NUTRI_100 = [
   // Fats, nuts, sweets (energy-dense)
   // English: only named oils here; plain 'oil' is the last row, so “boiled potatoes” finds
@@ -1040,18 +1042,18 @@ const NUTRI_100 = [
   ], 450, 9],
   [['quinoa',
     /* es */ '=quinua',
-  ], 360, 14],
+  ], 360, 14, [105, 4]],
   [['couscous',
     /* es */ '=cuscús', '=cuscus',
     /* pt-BR */ '=cuscuz',
-  ], 350, 12],
+  ], 350, 12, [155, 5]],
   [['grieß', 'griess', 'semolina',
     /* fr */ '=semoule',
     /* es */ '=sémola', '=semola',
     /* it */ '=semolino', '=semola',
     /* pt-BR */ '=sêmola', '=semola',
     /* nl */ '=griesmeel', '=gries',
-  ], 350, 11],
+  ], 350, 11, [110, 4]],
   [['massa de pizza', 'massa para pizza'], 290, 8],   // pt: pizza dough, before “massa” (pasta)
   [['vollkornnudeln', 'wholemeal pasta', 'wholewheat pasta', 'whole wheat pasta', 'wholegrain pasta',
     /* fr */ '=pâtes complètes', '=pâtes intégrales',
@@ -1059,21 +1061,21 @@ const NUTRI_100 = [
     /* it */ '=pasta integrale', '=spaghetti integrali', '=penne integrali', '=fusilli integrali', '=maccheroni integrali',
     /* pt-BR */ '=massa integral', '=macarrão integral', '=espaguete integral',
     /* nl */ 'volkorenpasta', '=volkoren pasta', '=volkorenspaghetti', '=volkorennoedels',
-  ], 340, 13],
+  ], 340, 13, [130, 5]],
   [['nudel', 'pasta', 'spaghetti', 'noodle',
     /* fr */ '=pâtes', '=nouilles',
     /* es */ '=fideos', '=espaguetis', '=espagueti', '=macarrones', '=tallarines',
     /* it */ '=tagliatelle', '=penne', '=fusilli', '=maccheroni', '=tagliolini', '=vermicelli',
     /* pt-BR */ '=macarrão', '=massa', '=massas', '=espaguete', '=macarrões',
     /* nl */ '=noedels', '=macaroni', '=penne', '=vermicelli', '=tagliatelle',
-  ], 360, 12],
+  ], 360, 12, [145, 5]],
   [['reis', 'rice',
     /* fr */ '=riz',
     /* es */ '=arroz',
     /* it */ '=riso',
     /* pt-BR */ '=arroz',
     /* nl */ 'rijst',
-  ], 350, 7],
+  ], 350, 7, [120, 3]],
   [['mehl', 'flour',
     /* fr */ '=farine', '=farines',
     /* es */ '=harina', '=harinas',
@@ -1400,14 +1402,27 @@ const NUTRI_100 = [
   // Plain English 'oil' last: as a substring it also sits in “boiled”.
   [['oil'], 880, 0],
 ];
+const wholeWord = (words) => new RegExp(`(^|[^\\p{L}])(${words})($|[^\\p{L}])`, 'u');
+// The name says itself how the food was weighed …
+const SAYS_COOKED = wholeWord('gekochte?[mnrs]?|cooked|boiled|steamed|cuite?s?|cocid[oa]s?|hervid[oa]s?|cott[oaie]|less[oaie]|bollit[oaie]|cozid[oa]s?|gekookte?');
+const SAYS_DRY = wholeWord('rohe?[mnrs]?|ungekochte?[mnrs]?|trocken\\p{L}*|raw|uncooked|dry|dried|crue?s?|sec|secs|sèches?|crud[oaie]s?|sec[oa]s?|secc[oa]|secchi|secche|cruas?|rauwe?|ongekookte?|droge?|droog');
+// … or it is made of rice, grain or semolina that nobody boils: rice cakes, flour, crackers, puffed rice, rice paper.
+const STAYS_DRY = /waffel|wafel|cake|cracker|crisp|chips|mehl|meel(?!$)|rijstmeel|flour|farine|harina|farin[ah]|flocken|flake|puff|popped|galette|tortit|gallett|galleta|biscoito|bolacha|koek|soufflé|soffiato|inflad|gepoft|papier|paper/;
+
 /** Default nutrition values per 100 g/ml for an ingredient name from the curated table – or null.
     `named`: the name is the keyword itself (also in the plural: “Datteln”), not a longer name that contains it
-    (“Vollkornbrot”) or just its letters (“öl” in “Kölsch”). */
-export function curatedNutrition(name) {
+    (“Vollkornbrot”) or just its letters (“öl” in “Kölsch”).
+    `eaten`: the food was eaten, so rice, pasta & co. are cooked unless the name says otherwise (`assumed: true`:
+    the name says neither). An ingredient is dry unless it is called cooked. */
+export function curatedNutrition(name, { eaten = false } = {}) {
   const n = fold(name);
-  for (const [kws, kcal, prot] of NUTRI_100) {
+  for (const [kws, kcal, prot, cooked] of NUTRI_100) {
     const hit = kws.filter((k) => keywordIn(n, k));
-    if (hit.length) return { kcal100: kcal, protein100: prot, named: hit.some((k) => sameName(n, k.replace(/^=/, ''))) };
+    if (!hit.length) continue;
+    const named = hit.some((k) => sameName(n, k.replace(/^=/, '')));
+    const said = SAYS_COOKED.test(n);
+    if (cooked && (said || (eaten && !SAYS_DRY.test(n))) && !STAYS_DRY.test(n)) return { kcal100: cooked[0], protein100: cooked[1], named, assumed: !said };
+    return { kcal100: kcal, protein100: prot, named };
   }
   return null;
 }
@@ -1418,7 +1433,9 @@ export function curatedNutrition(name) {
  * otherwise the local tables apply. `exact: true` marks a value of the food table (foodbase.js) whose name fits
  * unmistakably: it needs no plausibility check, and only a curated value for this very name goes before it.
  * Without the mark it is a search result (Open Food Facts).
- * @returns {{kcal:number, protein:number|null}|null}  null for an empty list.
+ * `eaten`: the list is what somebody ate, not a recipe – what swells while cooking counts as cooked; `cooked: true` in
+ * the result says that this was assumed.
+ * @returns {{kcal:number, protein:number|null, cooked?:true}|null}  null for an empty list.
  */
 // Only accept an OFF value if it roughly (factor 0.5–2) matches the local expectation
 // – protects against contaminated brand medians from Open Food Facts
@@ -1430,8 +1447,8 @@ const plausible = (offPerG, heurPerG) => {
   return (r >= 0.5 && r <= 2) ? offPerG : null; // otherwise discard
 };
 
-export function estimateNutrition(ingredients = [], lookup = null) {
-  let kcal = 0, protein = 0, counted = 0, hadProtein = false;
+export function estimateNutrition(ingredients = [], lookup = null, { eaten = false } = {}) {
+  let kcal = 0, protein = 0, counted = 0, hadProtein = false, assumed = false;
   (ingredients || []).forEach((raw) => {
     const p = parseIngredient(raw);
     if (!p.name) return;
@@ -1440,13 +1457,14 @@ export function estimateNutrition(ingredients = [], lookup = null) {
     const spice = NEGLIGIBLE.filter((k) => wordIn(lname, k) || lname === k);
     if (spice.some((k) => sameName(lname, k))) return;
     const grams = gramsOf(p);
-    const cur = curatedNutrition(p.name);
+    const cur = curatedNutrition(p.name, { eaten });
     const found = grams > 0 && lookup && !(cur && cur.named) ? lookup(p.name) : null;
     // “Curry”, “curry (mild)” do not count – “Curry-Bratwurst” does, once the food table knows it.
     if (spice.length && !(found && found.exact)) return;
     if (grams != null) {
       if (grams <= 0) return;
       const sure = found && found.exact ? found : cur;
+      if (sure && sure.assumed) assumed = true;
       if (sure) {
         // 1) Curated table, then the food table by its exact name: accurate & noise-free -> use directly.
         kcal += (sure.kcal100 / 100) * grams;
@@ -1469,7 +1487,7 @@ export function estimateNutrition(ingredients = [], lookup = null) {
     }
   });
   if (!counted) return null;
-  return { kcal: round10(kcal), protein: hadProtein ? Math.round(protein) : null };
+  return { kcal: round10(kcal), protein: hadProtein ? Math.round(protein) : null, ...(assumed ? { cooked: true } : {}) };
 }
 
 /** Just the kcal estimate (backward compatibility; accepts the same optional lookup). */

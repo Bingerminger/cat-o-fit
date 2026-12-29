@@ -681,7 +681,7 @@
           "En perdant du poids, l’objectif quotidien reste au-dessus de ton métabolisme de base et de tes besoins d’entraînement. Si ton poids cible correspond à un IMC inférieur à 18,5, l’appli ne calcule aucun déficit.",
           "Une fois tout noté pour la journée, appuie sur « Marquer la journée comme complète » sous « Mangé aujourd’hui » – seuls ces jours comptent pour la disponibilité énergétique dans le module analyses."
         ],
-        "2": "Quand tu crées un repas, le bouton « estimer » évalue grossièrement les kcal à partir des ingrédients. Tout cela n’est qu’un repère – pas un conseil diététique.",
+        "2": "Quand tu crées un repas, le bouton « estimer » évalue grossièrement les kcal à partir des ingrédients. Tout cela n’est qu’un repère – pas un conseil diététique. Si tu écris seulement « riz » ou « pâtes », cela compte comme cuit dans « Note ce que tu as mangé » et comme cru dans tes propres repas.",
         "3": "Pour le bilan, il te faut la taille, le poids et l’année de naissance dans ton profil ; le sexe rend le métabolisme de base plus précis."
       }
     },

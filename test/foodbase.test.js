@@ -4,7 +4,7 @@ import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as store from '../js/storage.js';
-import { setLocale } from '../js/i18n.js';
+import { setLocale, t } from '../js/i18n.js';
 import { curatedNutrition, estimateNutrition } from '../js/energy.js';
 import { exactFood, foodPortion, foodTableAvailable, loadFoods, searchFoods, setFoods } from '../js/foodbase.js';
 import { tableLookup } from '../js/food-picker.js';
@@ -148,6 +148,56 @@ test('estimate: an exact name brings the value of the table, without the check m
 test('estimate: the own table keeps its everyday words (dates are dried dates), spices still do not count', () => {
   for (const x of ['100 g Datteln', '100 g Haferflocken', '10 g Knoblauch', '5 g Curry', '2 Eier']) assert.deepEqual(estimateNutrition([x], tableLookup), estimateNutrition([x]), x);
   assert.equal(estimateNutrition(['150 g Curry-Bratwurst'], tableLookup).kcal > 250, true, 'a dish named after a spice does count');
+});
+
+test('eaten: what swells while cooking counts as cooked, as an ingredient it stays dry', () => {
+  const eaten = (x) => estimateNutrition([x], tableLookup, { eaten: true });
+  for (const [x, dry, cooked] of [['250 g Reis', 880, 300], ['200 g Nudeln', 720, 290], ['200 g Vollkornnudeln', 680, 260], ['100 g Quinoa', 360, 110],
+    ['100 g Couscous', 350, 160], ['200 g Grießbrei', 700, 220], ['200 g Nudelsalat', 720, 290]]) {
+    assert.equal(estimateNutrition([x], tableLookup).kcal, dry, x);
+    assert.equal(eaten(x).kcal, cooked, x);
+    assert.equal(eaten(x).cooked, true, `${x}: the form can say that this was assumed`);
+  }
+  assert.equal(eaten('250 g Reis').protein, 8);
+  for (const x of ['100 g Linsen', '40 g Haferflocken', '100 g Mehl', '200 g Kartoffeln', '1 Banane']) assert.deepEqual(eaten(x), estimateNutrition([x], tableLookup), x);
+  assert.equal(estimateNutrition(['200 g Skyr', '250 g Reis'], null, { eaten: true }).cooked, true, 'one of several');
+});
+
+test('eaten: the name decides when it says how the food was weighed or is a dry product', () => {
+  const eaten = (x) => estimateNutrition([x], null, { eaten: true });
+  for (const x of ['100 g Reis roh', '100 g ungekochter Reis', '100 g Trockennudeln', '100 g Reiswaffeln', '100 g Reismehl', '100 g Reiscracker', '100 g Puffreis']) {
+    assert.deepEqual(eaten(x), estimateNutrition([x]), x);
+    assert.ok(eaten(x).kcal >= 350, x);
+  }
+  // Said by the person: no assumption, and it counts in a recipe as well.
+  for (const r of [eaten('250 g gekochter Reis'), estimateNutrition(['250 g gekochter Reis'])]) assert.deepEqual(r, { kcal: 300, protein: 8 });
+});
+
+test('eaten: cooked and raw in every language of the app', () => {
+  const kcal = (x, eaten) => estimateNutrition([`250 g ${x}`], null, { eaten }).kcal;
+  for (const [lang, bare, cooked, raw, product] of [
+    ['de', 'Reis', 'gekochter Reis', 'roher Reis', 'Reiswaffeln'], ['en', 'rice', 'cooked rice', 'raw rice', 'rice cakes'], ['fr', 'riz', 'riz cuit', 'riz cru', 'galettes de riz'],
+    ['es', 'arroz', 'arroz cocido', 'arroz crudo', 'tortitas de arroz'], ['it', 'riso', 'riso cotto', 'riso crudo', 'gallette di riso'],
+    ['pt-BR', 'arroz', 'arroz cozido', 'arroz cru', 'biscoitos de arroz'], ['nl', 'rijst', 'gekookte rijst', 'ongekookte rijst', 'rijstwafels'],
+  ]) {
+    assert.deepEqual([kcal(bare, true), kcal(cooked, true), kcal(raw, true), kcal(product, true)], [300, 300, 880, 880], `${lang}: eaten`);
+    assert.deepEqual([kcal(bare, false), kcal(cooked, false), kcal(raw, false)], [880, 300, 880], `${lang}: ingredient`);
+  }
+});
+
+test('log what you ate: rice counts as cooked and the form says so; “raw” switches it off – in the words the form names', async () => {
+  for (const [lang, text] of [['de', '250 g Reis'], ['en', '250 g rice'], ['fr', '250 g de riz'], ['es', '250 g de arroz'], ['it', '250 g di riso'], ['pt-BR', '250 g de arroz'], ['nl', '250 g rijst']]) {
+    await setLocale(lang);
+    const root = shell();
+    openQuickEaten();
+    const field = root.querySelectorAll('input')[0], note = t('nutrition.estCooked');
+    await type(field, text);
+    assert.match(root.textContent, /≈ 300\s*kcal/, lang);
+    assert.ok(root.textContent.includes(note), `${lang}: says so`);
+    await type(field, `${text} ${note.match(/[„“«]\s?([^„“”«»]+?)\s?[“”»]/)[1]}`);
+    assert.match(root.textContent, /≈ 880\s*kcal/, `${lang}: ${field.value}`);
+    assert.ok(!root.textContent.includes(note), lang);
+  }
 });
 
 test('portion: grams, decimal comma, 0 kcal is a value, no portion without an amount', () => {

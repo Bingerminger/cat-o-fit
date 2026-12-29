@@ -2728,6 +2728,7 @@
     "noKcal": "nessuna info sulle calorie",
     "gProtein": "{g} g di proteine",
     "estSource": "stimato dalla tabella nutrizionale",
+    "estCooked": "Riso, pasta e simili contano come cotti – pesati a secco? Aggiungi «crudo».",
     "inWeekPlan": "{n}× nel piano settimanale",
     "cookedTimes": "cucinato {n}×",
     "proteinG": "{g} g di proteine",

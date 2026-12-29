@@ -681,7 +681,7 @@
           "Al perder peso, el objetivo diario se mantiene por encima de tu metabolismo basal y de tus necesidades de entrenamiento. Si tu peso objetivo queda por debajo de un IMC de 18,5, la app no calcula ningún déficit.",
           "Cuando hayas registrado todo el día, toca “Marcar día como completo” bajo “Lo que has comido hoy”: solo esos días cuentan para la disponibilidad energética en el módulo de análisis."
         ],
-        "2": "Al crear una comida, el botón “estimar” calcula a grandes rasgos las kcal a partir de los ingredientes. Todo es orientativo, no un consejo dietético.",
+        "2": "Al crear una comida, el botón “estimar” calcula a grandes rasgos las kcal a partir de los ingredientes. Todo es orientativo, no un consejo dietético. Si solo escribes “arroz” o “pasta”, cuenta como cocido en “Registrar lo que has comido” y como crudo en tus propias comidas.",
         "3": "Para el balance necesitas estatura, peso y año de nacimiento en tu perfil; el sexo hace más preciso el metabolismo basal."
       }
     },

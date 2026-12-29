@@ -2728,6 +2728,7 @@
     "noKcal": "sem informação de calorias",
     "gProtein": "{g} g de proteína",
     "estSource": "estimado pela tabela nutricional",
+    "estCooked": "Arroz, massa e similares contam como cozidos. Pesou seco? Acrescente “cru”.",
     "inWeekPlan": "{n}× no plano semanal",
     "cookedTimes": "preparado {n}×",
     "proteinG": "{g} g de proteína",

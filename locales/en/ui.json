@@ -2728,6 +2728,7 @@
     "noKcal": "no calorie info",
     "gProtein": "{g} g protein",
     "estSource": "estimated from the nutrition table",
+    "estCooked": "Rice, pasta and the like count as cooked – weighed dry? Then add “raw”.",
     "inWeekPlan": "{n}× in the weekly plan",
     "cookedTimes": "cooked {n}×",
     "proteinG": "{g} g protein",

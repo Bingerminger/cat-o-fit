@@ -2728,6 +2728,7 @@
     "noKcal": "sin datos de calorías",
     "gProtein": "{g} g de proteínas",
     "estSource": "estimado a partir de la tabla nutricional",
+    "estCooked": "Arroz, pasta y similares cuentan como cocidos. ¿Pesados en seco? Añade «crudo».",
     "inWeekPlan": "{n}× en el plan semanal",
     "cookedTimes": "cocinado {n}×",
     "proteinG": "{g} g de proteínas",

@@ -2728,6 +2728,7 @@
     "noKcal": "geen calorie-informatie",
     "gProtein": "{g} g eiwit",
     "estSource": "geschat op basis van de voedingstabel",
+    "estCooked": "Rijst, pasta en dergelijke tellen als gekookt – droog gewogen? Zet er “ongekookt” bij.",
     "inWeekPlan": "{n}× in het weekschema",
     "cookedTimes": "{n}× gekookt",
     "proteinG": "{g} g eiwit",

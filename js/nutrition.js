@@ -412,20 +412,21 @@ export function openQuickEaten() {
   /** Free text and chosen foods together: { kcal, protein, rough, complete }, null if there is nothing yet. */
   const estimate = () => {
     const parts = splitFoods(foodI.value);
-    const text = parts.length ? estimateNutrition(parts, tableLookup) : null, chosen = picks.total();
+    // Eaten, not an ingredient: rice and pasta count as cooked unless the text says “raw”.
+    const text = parts.length ? estimateNutrition(parts, tableLookup, { eaten: true }) : null, chosen = picks.total();
     if (!text && !chosen) return null;
     const protein = [text, chosen].map((r) => (r ? r.protein : null)).filter((v) => v != null);
     return {
       kcal: (text ? text.kcal : 0) + (chosen ? chosen.kcal : 0),
       protein: protein.length ? Math.round(protein.reduce((a, b) => a + b, 0) * 10) / 10 : null,
-      rough: !!text, complete: !chosen || chosen.complete,
+      rough: !!text, cooked: !!(text && text.cooked), complete: !chosen || chosen.complete,
     };
   };
   function showEst() {
     const r = estimate();
     est.textContent = !r ? (table ? t('nutrition.pickHint') : t('nutrition.estHint'))
       : hide ? t('nutrition.estHide')
-        : `${r.rough ? '≈ ' : ''}${fmtInt(r.kcal)} kcal${r.protein != null ? ` · ${t('nutrition.gProtein', { g: fmtDec(r.protein) })}` : ''}${r.rough ? ` – ${t('nutrition.estSource')}` : ''}`;
+        : `${r.rough ? '≈ ' : ''}${fmtInt(r.kcal)} kcal${r.protein != null ? ` · ${t('nutrition.gProtein', { g: fmtDec(r.protein) })}` : ''}${r.rough ? ` – ${t('nutrition.estSource')}` : ''}${r.cooked ? `. ${t('nutrition.estCooked')}` : ''}`;
   }
   // The food being typed is the last one of the line.
   const typed = () => (/[,;+]\s*$/.test(foodI.value) ? '' : splitFoods(foodI.value).at(-1) || '');

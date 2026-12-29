@@ -681,7 +681,7 @@
           "Beim Abnehmen bleibt das Tagesziel über dem Grundumsatz und über deinem Trainingsbedarf. Liegt das Zielgewicht unter einem BMI von 18,5, rechnet die App kein Defizit.",
           "Hast du alles für den Tag erfasst, tippe unter „Heute gegessen“ auf „Tag vollständig“ – nur solche Tage zählen für die Energieversorgung im Labor-Modul."
         ],
-        "2": "Beim Anlegen einer Mahlzeit schätzt der Knopf „schätzen“ die kcal grob aus den Zutaten. Alles ist als Orientierung gedacht – keine Diät-Beratung. Beim Tippen erscheint außerdem eine Liste mit 7.140 Lebensmitteln: Antippen übernimmt die genauen Werte. Achte dabei auf „roh“ und „gekocht“ – roher Reis hat das Dreifache.",
+        "2": "Beim Anlegen einer Mahlzeit schätzt der Knopf „schätzen“ die kcal grob aus den Zutaten. Alles ist als Orientierung gedacht – keine Diät-Beratung. Beim Tippen erscheint außerdem eine Liste mit 7.140 Lebensmitteln: Antippen übernimmt die genauen Werte. Achte dabei auf „roh“ und „gekocht“ – roher Reis hat das Dreifache. Schreibst du nur „Reis“ oder „Nudeln“, zählt das unter „Gegessenes erfassen“ als gekocht, in eigenen Mahlzeiten als roh.",
         "3": "Für die Bilanz brauchst du im Profil Größe, Gewicht und Geburtsjahr; Geschlecht macht den Grundumsatz genauer."
       }
     },

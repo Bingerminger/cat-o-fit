@@ -2728,6 +2728,7 @@
     "noKcal": "ohne Kalorienangabe",
     "gProtein": "{g} g Eiweiß",
     "estSource": "Schätzung aus der Nährwerttabelle",
+    "estCooked": "Reis, Nudeln & Co. zählen als gekocht – trocken gewogen? Dann „roh“ dazuschreiben.",
     "inWeekPlan": "{n}× im Wochenplan",
     "cookedTimes": "{n}× gekocht",
     "proteinG": "{g} g Protein",

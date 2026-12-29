@@ -681,7 +681,7 @@
           "Ao emagrecer, a meta diária fica acima da sua taxa metabólica basal e acima da sua necessidade de treino. Se o seu peso-alvo estiver abaixo de um IMC de 18,5, o app não calcula déficit.",
           "Quando você registrou tudo do dia, toque em “Marcar dia como completo” em “Comido hoje” – só esses dias contam para a disponibilidade de energia no módulo de exames."
         ],
-        "2": "Ao criar uma refeição, o botão “estimar” calcula por alto as kcal a partir dos ingredientes. Tudo serve como referência – não como orientação dietética.",
+        "2": "Ao criar uma refeição, o botão “estimar” calcula por alto as kcal a partir dos ingredientes. Tudo serve como referência – não como orientação dietética. Se você escrever só “arroz” ou “massa”, conta como cozido em “Registrar o que você comeu” e como cru nas suas próprias refeições.",
         "3": "Para o balanço, você precisa de altura, peso e ano de nascimento no perfil; o sexo deixa a taxa metabólica basal mais precisa."
       }
     },

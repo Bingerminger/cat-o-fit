@@ -2728,6 +2728,7 @@
     "noKcal": "pas de données de calories",
     "gProtein": "{g} g de protéines",
     "estSource": "estimé d’après la table nutritionnelle",
+    "estCooked": "Riz, pâtes, etc. comptent comme cuits – pesés secs ? Ajoute « cru ».",
     "inWeekPlan": "{n}× dans le plan hebdomadaire",
     "cookedTimes": "cuisiné {n}×",
     "proteinG": "{g} g de protéines",

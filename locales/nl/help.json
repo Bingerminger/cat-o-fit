@@ -681,7 +681,7 @@
           "Bij afvallen blijft het dagdoel boven je basaal metabolisme en boven je trainingsbehoefte. Ligt je streefgewicht onder een BMI van 18,5, dan berekent de app geen tekort.",
           "Heb je alles voor de dag vastgelegd, tik dan onder “Vandaag gegeten” op “Dag als compleet markeren” – alleen zulke dagen tellen mee voor de energievoorziening in de labmodule."
         ],
-        "2": "Als je een maaltijd maakt, schat de knop “schatten” de kcal grofweg uit de ingrediënten. Alles is bedoeld als richtlijn – geen dieetadvies.",
+        "2": "Als je een maaltijd maakt, schat de knop “schatten” de kcal grofweg uit de ingrediënten. Alles is bedoeld als richtlijn – geen dieetadvies. Schrijf je alleen “rijst” of “pasta”, dan telt dat bij “Wat je at vastleggen” als gekookt en in je eigen maaltijden als rauw.",
         "3": "Voor de balans heb je lengte, gewicht en geboortejaar in je profiel nodig; geslacht maakt het basaal metabolisme nauwkeuriger."
       }
     },

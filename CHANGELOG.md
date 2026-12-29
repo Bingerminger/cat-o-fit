@@ -43,6 +43,10 @@ MIT licence they came with.
 - The app offers to recalculate a running plan only where this changes something; nothing changes by itself. New single
   appointments still change only the weeks they affect, also in a plan from 4.4.
 
+- **Rice, pasta, quinoa, couscous and semolina count as cooked in “Log what you ate”**, in all seven languages. “250 g
+  rice” used to be read like an ingredient, so dry, and gave 880 kcal instead of 300. The form says so; add “raw” if you
+  weighed it dry. In your own meals the ingredients still count as dry, unless a line says “cooked” – which had no effect
+  before.
 - **“Estimate” asks Open Food Facts only for ingredients the app does not know itself.** Until now it sent every name and
   threw most answers away.
 

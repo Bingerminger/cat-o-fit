@@ -65,7 +65,9 @@ database (Bundeslebensmittelschlüssel 4.0, Max Rubner-Institut). Type at least 
 match: it moves into the list below with an amount in grams that you can change, and its values are taken
 over exactly instead of estimated. Everyday words work too (“egg”, “pasta”, “fries”), and an amount you
 typed first is kept (“250 g rice”). Look at the word behind the name: 100 g of **boiled** rice have 117 kcal,
-100 g of **raw** rice 351 – what swells while cooking is therefore offered cooked first. In your own meals
+100 g of **raw** rice 351 – what swells while cooking is therefore offered cooked first. If you only write it
+without choosing (“250 g rice”), rice, pasta, quinoa, couscous and semolina count as cooked here; add “raw” if you
+weighed them dry. In your own meals such a line counts as raw unless it says “cooked”, and
 the same list completes the line you are writing. The names are German and English; the list appears when
 the app runs in one of these languages. The table is loaded when you first use it and then works offline –
 nobody is asked, and nothing leaves your device.
