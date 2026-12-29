@@ -48,7 +48,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://fit.example.org';
 /** Fixed demo day: Saturday, 18 July 2026, 9:30 in Berlin – long-run day in the demo plan. */
-const DAY = '2026-07-18T09:30:00+02:00';
+export const DAY = '2026-07-18T09:30:00+02:00';
 const PERSONA = { name: 'Alex', pin: '2468' };
 const PHONE = { width: 390, height: 844 };
 const TABLET = { width: 1024, height: 1366 };
@@ -287,6 +287,8 @@ export function helpers(page, { out, only }) {
 export async function onboarding(page, h, L) {
   await page.goto(`${ORIGIN}/`);
   await page.getByPlaceholder(L('setup.yourName')).waitFor();
+  // The form puts the cursor into the name field a moment after it opened; whoever types earlier types there.
+  await page.waitForFunction(() => document.activeElement && document.activeElement.matches('.setup-card input'));
   await page.getByPlaceholder(L('setup.yourName')).fill(PERSONA.name);
   // The PIN placeholder is not translated yet (js/login.js), so the two PIN fields are found by type.
   const pins = page.locator('input[type="password"]');
@@ -309,7 +311,7 @@ function unitId(h, type) {
 }
 
 /** Send Apple Health data to the instance's endpoint the way "Health Auto Export" does. */
-async function ingestAppleHealth(h, base) {
+export async function ingestAppleHealth(h, base) {
   await h.withStore((store) => store.syncNow());   // the new token has to reach the server first
   const { token, user } = await h.withStore((store) => ({ token: store.profile().healthToken, user: store.activeUserId() }));
   const day = (k) => {

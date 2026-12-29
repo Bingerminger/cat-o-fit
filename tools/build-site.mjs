@@ -9,22 +9,25 @@
      /cat-o-fit/service-worker.js  removes a demo worker an earlier version may have left at the old
                                    address (the demo lived at /cat-o-fit/ until 4.1)
 
-   Texts: tools/site/content.mjs, claims: tools/site/claims.md, style: tools/site/style.css.
-   Images are copied from docs/assets/ at build time (no copies in the repository).
+   Texts: tools/site/content.mjs, claims: tools/site/claims.md, style: tools/site/style.css, the live stage at the
+   top: tools/site/stage.js, films and lists: tools/site/site.js. Films and pictures are made by
+   tools/render-site-media.mjs and copied from docs/assets/site/ at build time.
 
      node tools/build-site.mjs              # into dist/site
      node tools/build-site.mjs --out /tmp/x
      node tools/build-site.mjs --check      # builds into a temporary folder and checks the rules
 
    Rules (--check and test/site.test.js):
-     S1  nothing is loaded from other servers (src, srcset, stylesheets, icons, url()); the preview
+     S1  nothing is loaded from other servers (src, srcset, films, stylesheets, icons, url()); the preview
          image (og:image) lies on the site itself
      S2  every local link, anchor and image exists in the built site
      S3  every image has alternative text and its real width and height
      S4  every claim id is in claims.md, every row there is used, English and German back the same ids
      S5  one h1, the language set, both language versions linked (hreflang), a canonical address
-     S6  no download, star or user figures; counts of exercises, people and languages match the code
-     S7  inline scripts only read the address: no storage, no cookies, no requests
+     S6  no download, star or user figures; counts of exercises, people, languages and foods match the code
+     S7  inline scripts only read the address, the page's own scripts neither store nor send: no storage, no
+         cookies, no requests
+     S8  “New in …” names the release this is (js/version.js)
    ========================================================================= */
 
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -32,7 +35,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildDemo } from './build-demo.mjs';
-import { TEXT, LINKS, PAGE_PATHS, SITE_URL, DOCKER_RUN } from './site/content.mjs';
+import { TEXT, LINKS, PAGE_PATHS, SITE_URL, DOCKER_RUN, STAGE } from './site/content.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'tools', 'site');
@@ -41,16 +44,27 @@ const LANGS = Object.keys(PAGE_PATHS);
 /** The app's figures (the modules need the browser shim of the tests). */
 async function figures() {
   if (!globalThis.location) await import('../test-setup.js');
-  const { EXERCISES } = await import('../js/exercises.js');
+  const { EXERCISES, categoryMeta } = await import('../js/exercises.js');
   const { MAX_MEMBERS } = await import('../js/storage.js');
   const languages = JSON.parse(readFileSync(join(ROOT, 'locales', 'languages.json'), 'utf8'));
-  return { exercises: EXERCISES.length, people: MAX_MEMBERS, languages: Object.keys(languages).length, languageNames: languages };
+  const foods = JSON.parse(readFileSync(join(ROOT, 'assets', 'foods', 'bls.json'), 'utf8')).foods.length;
+  const stage = STAGE.map((id) => ({ id, color: categoryMeta(EXERCISES.find((e) => e.id === id).category).color }));
+  const { APP_VERSION } = await import('../js/version.js');
+  return { version: APP_VERSION, exercises: EXERCISES.length, people: MAX_MEMBERS, languages: Object.keys(languages).length, languageNames: languages, foods, stage };
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function pngSize(file) {
+/** Width and height of a PNG or WebP file. */
+export function imageSize(file) {
   const b = readFileSync(file);
+  if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8 ') return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+    if (kind === 'VP8L') { const v = b.readUInt32LE(21); return { width: (v & 0x3fff) + 1, height: ((v >> 14) & 0x3fff) + 1 }; }
+    if (kind === 'VP8X') return { width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
+    return null;
+  }
   if (b.toString('ascii', 1, 4) !== 'PNG') return null;
   return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
 }
@@ -84,34 +98,46 @@ self.addEventListener('activate', (event) => {
 
 /* ------------------------------- Pages ------------------------------- */
 
+/** Play and pause, drawn with the text colour; which one shows depends on the state of the button. */
+const PLAY_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="i-play" d="M8 5.2v13.6L19 12z"/></svg>';
+const SKIP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.6v12.8L15.4 12zM16 5.6h2.6v12.8H16z"/></svg>';
+
 function renderPage(lang, fig, images) {
   const T = TEXT[lang];
   const L = { ...LINKS.common, ...LINKS[lang] };
   const up = PAGE_PATHS[lang] ? '../' : '';          // from this page to the site root
   const claims = new Set();
+  const number = new Intl.NumberFormat(T.htmlLang === 'de' ? 'de-DE' : 'en-GB');
+  const names = JSON.parse(readFileSync(join(ROOT, 'locales', lang, 'ui.json'), 'utf8')).exerciseNames;
   const fill = (t) => t
     .replace(/\{exercises\}/g, fig.exercises).replace(/\{people\}/g, fig.people)
+    .replace(/\{foods\}/g, number.format(fig.foods))
     .replace(/\{languages\}/g, fig.languages)
     .replace(/\{languageList\}/g, Object.values(fig.languageNames).join(', '));
   const said = (tag, item, cls = '') => {
     claims.add(item.c);
     return `<${tag}${cls ? ` class="${cls}"` : ''} data-c="${item.c}">${esc(fill(item.t))}</${tag}>`;
   };
-  const img = (file, alt, { first = false } = {}) => {
-    const src = `assets/${lang}/${file}`;
-    images.add(`${lang}/${file}`);
-    const size = pngSize(join(ROOT, 'docs', 'assets', lang, file));
-    // The image at the top loads at once; the others when they come into view.
-    const load = first ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
-    return `<img class="shot" src="${up}${src}" width="${size.width}" height="${size.height}" alt="${esc(alt)}" ${load}>`;
+  const asset = (file) => { images.add(`${lang}/${file}`); return `${up}assets/${lang}/${file}`; };
+  /** A phone with a still in light and dark; `film` lays the film over it once it runs. */
+  const phone = ({ film, shot, alt, oneLook = false }) => {
+    const name = film || shot; const size = imageSize(join(ROOT, 'docs', 'assets', 'site', lang, `${name}.webp`));
+    const still = `<picture>${oneLook ? '' : `<source media="(prefers-color-scheme: dark)" srcset="${asset(`${name}-dark.webp`)}">`}<img src="${asset(`${name}.webp`)}" width="${size.width}" height="${size.height}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
+    if (!film) return `<div class="phone">${still}</div>`;
+    return `<div class="phone" data-film>${still}<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${asset(`${film}.mp4`)}"${oneLook ? '' : ` data-dark="${asset(`${film}-dark.mp4`)}"`}></video><button type="button" class="round" hidden data-play="${esc(T.film.play)}" data-pause="${esc(T.film.pause)}">${PLAY_PAUSE}</button></div>`;
   };
   const other = LANGS.find((l) => l !== lang);
-  const demo = `${up}demo/?lang=${lang}`;
+  const demo = (route = '') => `${up}demo/?lang=${lang}${route}`;
   const url = (l) => SITE_URL + PAGE_PATHS[l];
-  const banner = pngSize(join(ROOT, 'docs', 'assets', 'promo', T.banner.file));
+  const banner = imageSize(join(ROOT, 'docs', 'assets', 'promo', T.banner.file));
+  const still = (name) => { const { width, height } = imageSize(join(ROOT, 'docs', 'assets', 'site', `${name}.webp`)); return { src: `${up}assets/${name}.webp`, width, height }; };
+  const [wide, tall] = [still('stage-wide'), still('stage-tall')];
+  const show = fig.stage.map((x) => ({ ...x, name: names[x.id] }));
   const legacy = lang === 'en'
     ? `<script>(function(){var t=(${legacyTarget.toString()})(location.search,location.hash);if(t)location.replace(t);})();</script>\n`
     : '';
+  const step = (x) => `<li>${esc(x).replace(/http:\/\/localhost:8080/, '<code>$&</code>')}</li>`;
+  const command = `<div class="code"><pre tabindex="0"><code id="docker-run">${esc(DOCKER_RUN)}</code></pre><button type="button" class="copy" hidden data-copy="docker-run" data-done="${esc(T.install.copied)}">${esc(T.install.copy)}</button></div>`;
 
   const html = `<!doctype html>
 <html lang="${T.htmlLang}">
@@ -135,83 +161,130 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).jo
 <meta property="og:locale" content="${T.ogLocale}">
 <meta property="og:locale:alternate" content="${TEXT[other].ogLocale}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#18b48a">
+<meta name="theme-color" content="#3d2a92">
 <link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${up}assets/icon-180.png">
 <link rel="stylesheet" href="${up}assets/style.css">
+<script type="module" src="${up}assets/site.js"></script>
+<script type="module" src="${up}assets/stage.js"></script>
 ${legacy}</head>
 <body>
 <a class="skip" href="#content">${esc(T.skip)}</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="./"><img src="${up}assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">Cat-O-Fit</a>
-<nav aria-label="Cat-O-Fit">
-<a href="${demo}">${esc(T.nav.demo)}</a>
-<a href="#install">${esc(T.nav.install)}</a>
-<a href="${L.docs}">${esc(T.nav.docs)}</a>
-<a href="${L.github}">${esc(T.nav.github)}</a>
-<a href="${other === 'en' ? '../' : `${PAGE_PATHS[other]}`}" hreflang="${other}" lang="${other}" aria-label="${esc(T.nav.otherLabel)}">${esc(T.nav.other)}</a>
+<nav aria-label="${esc(T.nav.label)}">
+${['answers', 'who', 'data', 'faq', 'install'].map((id) => `<a href="#${id}">${esc(T.nav[id])}</a>`).join('\n')}
 </nav>
+<a class="lang" href="${other === 'en' ? '../' : `${PAGE_PATHS[other]}`}" hreflang="${other}" lang="${other}" aria-label="${esc(T.nav.otherLabel)}">${esc(T.nav.other)}</a>
+<a class="button small" href="${demo()}">${esc(T.nav.demo)}</a>
 </div></header>
 <main id="content">
-<section class="hero"><div class="wrap">
-<div>
-<h1>Cat-O-Fit</h1>
-${said('p', T.hero.tagline, 'tagline')}
+<section class="hero" data-stage>
+<picture class="hero__still"><source media="(max-width: 1079px)" srcset="${tall.src}" width="${tall.width}" height="${tall.height}"><img src="${wide.src}" width="${wide.width}" height="${wide.height}" alt="${esc(T.hero.still)}" fetchpriority="high"></picture>
+<canvas aria-hidden="true" data-show="${esc(JSON.stringify(show))}"></canvas>
+<div class="wrap">
+<div class="hero__text">
+${said('h1', T.hero.h)}
 ${said('p', T.hero.lead, 'lead')}
 <div class="actions">
-<a class="button primary" href="${demo}">${esc(T.hero.demo)}</a>
-<a class="button" href="#install">${esc(T.hero.install)}</a>
+<a class="button light" href="${demo()}">${esc(T.hero.demo)}</a>
+<a class="button ghost" href="#install">${esc(T.hero.install)}</a>
 </div>
-${said('p', T.hero.demoNote, 'note')}
+${said('p', T.hero.note, 'note')}
 </div>
-${img(T.hero.image.file, T.hero.image.alt, { first: true })}
-</div></section>
-<section id="features"><div class="wrap">
-<h2>${esc(T.featuresTitle)}</h2>
-<div class="features">
-${T.features.map((f) => `<article class="feature" id="${f.id}">
-<div>
-<h3>${esc(f.h)}</h3>
-<ul>
-${f.points.map((p) => said('li', p)).join('\n')}
-</ul>
+<div class="deck">
+<button type="button" class="round" data-stage-toggle aria-label="${esc(T.hero.pause)}" data-play="${esc(T.hero.play)}" data-pause="${esc(T.hero.pause)}">${PLAY_PAUSE}</button>
+<button type="button" class="round quiet" data-stage-next aria-label="${esc(T.hero.next)}">${SKIP_ICON}</button>
+<p><strong data-stage-name>${esc(show[0].name)}</strong>${said('span', T.hero.stage)}</p>
+<div class="deck__bar" data-stage-bar aria-hidden="true">${show.map(() => '<i></i>').join('')}</div>
 </div>
-${img(f.image.file, f.image.alt)}
+</div>
+</section>
+
+<section class="fresh" id="new"><div class="wrap">
+<h2>${esc(T.fresh.h)}</h2>
+<p class="intro">${esc(T.fresh.lead)}</p>
+<div class="pair">
+${T.fresh.items.map((x) => `<article>
+<div class="scene ${x.tone}">${phone(x)}</div>
+<h3>${esc(x.h)}</h3>
+${x.text.map((p) => said('p', p)).join('\n')}
 </article>`).join('\n')}
 </div>
+<dl class="more">
+${T.fresh.more.map((x) => `<div><dt>${esc(x.h)}</dt>${said('dd', x)}</div>`).join('\n')}
+</dl>
+${said('p', T.fresh.note, 'aside')}
+<p class="links"><a class="button" href="${demo('#/nutrition')}">${esc(T.fresh.demo)}</a> <a href="${L.changelog}">${esc(T.fresh.changelog)}</a></p>
 </div></section>
-<section class="alt" id="yours"><div class="wrap">
-<h2>${esc(T.yours.h)}</h2>
-<ul class="points">
-${T.yours.points.map((p) => said('li', p)).join('\n')}
+
+<section class="alt" id="answers"><div class="wrap">
+<h2>${esc(T.answers.h)}</h2>
+<p class="intro">${esc(T.answers.lead)}</p>
+<div class="answers" data-answers>
+${T.answers.items.map((x, i) => `<details name="answers"${i ? '' : ' open'}>
+<summary>${esc(x.q)}</summary>
+<div class="answer">
+${x.text.map((p) => said('p', p)).join('\n')}
+<p><a href="${demo(x.route)}">${esc(T.answers.demo)}</a></p>
+</div>
+<div class="scene ${x.tone}">${phone(x)}</div>
+</details>`).join('\n')}
+</div>
+</div></section>
+
+<section id="who"><div class="wrap">
+<h2>${esc(T.who.h)}</h2>
+<ul class="who">
+${T.who.items.map((x) => `<li><h3>${esc(x.h)}</h3>${said('p', x)}<a href="${demo(x.route)}" aria-label="${esc(`${T.who.demo}: ${x.h}`)}">${esc(T.who.demo)}</a></li>`).join('\n')}
 </ul>
 </div></section>
-<section id="install"><div class="wrap">
-<h2>${esc(T.install.h)}</h2>
-${said('p', T.install.lead)}
-<pre><code>${esc(DOCKER_RUN)}</code></pre>
-<p>${esc(T.install.after)} <a href="${L.install}">${esc(T.install.guide)}</a></p>
-${said('p', T.install.security, 'callout')}
+
+<section class="alt" id="data"><div class="wrap">
+<h2>${esc(T.data.h)}</h2>
+${said('p', T.data.lead, 'intro')}
+<div class="table"><table>
+<thead><tr>${T.data.head.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead>
+<tbody>${T.data.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((x, i) => `<td data-h="${esc(T.data.head[i + 1])}">${esc(x)}</td>`).join('')}</tr>`).join('\n')}</tbody>
+</table></div>
+<dl class="more five">
+${T.data.points.map((x) => `<div><dt>${esc(x.h)}</dt>${said('dd', x)}</div>`).join('\n')}
+</dl>
+${said('p', T.data.warn, 'callout')}
+<p class="links"><a href="${L.privacy}">${esc(T.data.more)}</a></p>
 </div></section>
-<section class="alt" id="limits"><div class="wrap">
-<h2>${esc(T.limits.h)}</h2>
-<ul class="points">
-${T.limits.points.map((p) => said('li', p)).join('\n')}
-</ul>
-<p>${esc(T.demoLangs)}</p>
+
+<section id="faq"><div class="wrap">
+<h2>${esc(T.faq.h)}</h2>
+<div class="faq">
+${T.faq.items.map((x) => `<details><summary>${esc(x.q)}</summary><div>
+${x.a.map((p) => said('p', p)).join('\n')}${x.demos ? `
 <ul class="langs">
 ${Object.entries(fig.languageNames).map(([code, name]) => `<li><a href="${up}demo/?lang=${code}" hreflang="${code}" lang="${code}">${esc(name)}</a></li>`).join('\n')}
-</ul>
+</ul>` : ''}
+</div></details>`).join('\n')}
+</div>
+</div></section>
+
+<section class="alt" id="install"><div class="wrap">
+<h2>${esc(T.install.h)}</h2>
+<div class="ways">
+${T.install.ways.map((w) => `<article>
+<div>
+<h3>${esc(w.h)}</h3>
+<ol>
+${w.steps.map(step).join('\n')}
+</ol>
+<p><a href="${L[w.to]}">${esc(w.link)}</a></p>
+</div>${w.code ? `
+${command}` : ''}
+</article>`).join('\n')}
+</div>
 </div></section>
 </main>
 <footer><div class="wrap">
 <ul>
-<li><a href="${L.docs}">${esc(T.footer.docs)}</a></li>
-<li><a href="${L.roadmap}">${esc(T.footer.roadmap)}</a></li>
-<li><a href="${L.changelog}">${esc(T.footer.changelog)}</a></li>
-<li><a href="${L.security}">${esc(T.footer.security)}</a></li>
-<li><a href="${L.licence}">${esc(T.footer.licence)}</a></li>
-<li><a href="${L.support}">${esc(T.footer.support)}</a></li>
+${['docs', 'github', 'roadmap', 'changelog', 'security', 'licence', 'support'].map((k) => `<li><a href="${L[k]}">${esc(T.footer[k])}</a></li>`).join('\n')}
 </ul>
 ${said('p', T.footer.privacy)}
 </div></footer>
@@ -255,7 +328,7 @@ export async function buildSite(out = join(ROOT, 'dist', 'site')) {
   mkdirSync(join(out, 'assets'), { recursive: true });
   buildDemo(join(out, 'demo'));
 
-  const images = new Set();
+  const images = new Set(['stage-wide.webp', 'stage-tall.webp']);
   const pages = {};
   const claims = {};
   for (const lang of LANGS) {
@@ -271,13 +344,13 @@ export async function buildSite(out = join(ROOT, 'dist', 'site')) {
   writeFileSync(join(out, 'service-worker.js'), RETIRE_WORKER);
   writeFileSync(join(out, '.nojekyll'), '');
 
-  cpSync(join(SITE, 'style.css'), join(out, 'assets', 'style.css'));
+  for (const f of ['style.css', 'site.js', 'stage.js']) cpSync(join(SITE, f), join(out, 'assets', f));
   cpSync(join(ROOT, 'assets', 'icons', 'icon.svg'), join(out, 'assets', 'icon.svg'));
   cpSync(join(ROOT, 'assets', 'icons', 'icon-180.png'), join(out, 'assets', 'icon-180.png'));
   for (const lang of LANGS) cpSync(join(ROOT, 'docs', 'assets', 'promo', TEXT[lang].banner.file), join(out, 'assets', TEXT[lang].banner.file));
   for (const rel of images) {
     mkdirSync(dirname(join(out, 'assets', rel)), { recursive: true });
-    cpSync(join(ROOT, 'docs', 'assets', rel), join(out, 'assets', rel));
+    cpSync(join(ROOT, 'docs', 'assets', 'site', rel), join(out, 'assets', rel));
   }
   return { pages, claims, fig };
 }
@@ -323,6 +396,7 @@ export function checkSite(out, { pages, claims, fig }) {
     // S1 + S2: what the page loads
     const loaded = [
       ...attr(/<(?:img|script|source|video|audio|iframe)\b[^>]*\ssrc="([^"]+)"/g),
+      ...attr(/<video\b[^>]*\s(?:data-src|poster)="([^"]+)"/g), ...attr(/<video\b[^>]*\sdata-dark="([^"]+)"/g),
       ...attr(/\ssrcset="([^"]+)"/g).flatMap((s) => s.split(',').map((x) => x.trim().split(/\s+/)[0])),
       ...[...html.matchAll(/<link\b([^>]*)>/g)]
         .filter((m) => /rel="(?:stylesheet|icon|preload|apple-touch-icon|manifest|modulepreload)"/.test(m[1]))
@@ -353,8 +427,8 @@ export function checkSite(out, { pages, claims, fig }) {
       const h = Number((tag.match(/\sheight="(\d+)"/) || [])[1]);
       if (!w || !h) { bad('S3', `${file}: image without width and height: ${tag.slice(0, 90)}`); continue; }
       const src = (tag.match(/\ssrc="([^"]+)"/) || [])[1];
-      if (src && src.endsWith('.png') && existsSync(local(file, src))) {
-        const size = pngSize(local(file, src));
+      if (src && /\.(?:png|webp)$/.test(src) && existsSync(local(file, src))) {
+        const size = imageSize(local(file, src));
         if (size && (size.width !== w || size.height !== h)) bad('S3', `${file}: ${src} is ${size.width}×${size.height}, the page says ${w}×${h}`);
       }
     }
@@ -377,8 +451,21 @@ export function checkSite(out, { pages, claims, fig }) {
       [/(?<![\d.,])(\d+) (?:animated exercises|animierte Übungen|exercises|Übungen)\b/g, fig.exercises, 'exercises'],
       [/(?:up to|bis zu) (\d+) (?:people|Personen)/g, fig.people, 'people'],
       [/(?<![\d.,])(\d+) (?:languages|Sprachen)\b/g, fig.languages, 'languages'],
-    ]) for (const m of text.matchAll(re)) if (Number(m[1]) !== want) bad('S6', `${file}: "${m[0]}" – the code has ${want} ${what}`);
+      [/(?<![\d.,])(\d{1,3}(?:[.,]\d{3})+|\d+) (?:foods|Lebensmittel)\b/g, fig.foods, 'foods'],
+    ]) for (const m of text.matchAll(re)) if (Number(m[1].replace(/[.,]/g, '')) !== want) bad('S6', `${file}: "${m[0]}" – the code has ${want} ${what}`);
   }
+
+  for (const [file, html] of Object.entries(pages)) {
+    const named = (html.match(/<section[^>]*\sid="new"[\s\S]*?<h2>[^<]*?(\d+\.\d+)/) || [])[1];
+    if (file !== '404.html' && named !== fig.version.split('.').slice(0, 2).join('.')) bad('S8', `${file}: "new in" names ${named || 'no release'}, this is ${fig.version}`);
+  }
+  // S1 + S7: the page's own files
+  for (const f of ['site.js', 'stage.js']) {
+    const code = readFileSync(join(out, 'assets', f), 'utf8');
+    if (/localStorage|sessionStorage|indexedDB|document\.cookie|\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/.test(code)) bad('S7', `assets/${f} stores, sets cookies or makes requests`);
+    if (/https?:\/\//.test(code)) bad('S1', `assets/${f} names another server`);
+  }
+  if (/url\(\s*['"]?(?:https?:)?\/\/|@import/i.test(readFileSync(join(out, 'assets', 'style.css'), 'utf8'))) bad('S1', 'assets/style.css loads from outside');
 
   // S4: claims
   const register = readFileSync(join(SITE, 'claims.md'), 'utf8');

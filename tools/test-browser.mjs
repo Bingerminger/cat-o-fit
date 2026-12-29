@@ -280,6 +280,33 @@ if (want('offline')) {
   } finally { srv.stop(); }
 }
 
+/** The start page does what it shows: the stage runs (or its still stays), the questions open one at a time with
+    their picture in view, films ask for a file that exists, and nothing is stored. */
+async function siteWorks(w) {
+  const { page, where } = w; const missing = [];
+  page.on('response', (r) => { if (r.status() >= 400) missing.push(r.url()); });
+  const live = await page.waitForSelector('.hero.is-live', { timeout: 15000 }).then(() => true, () => false);
+  if (!live && await page.evaluate(() => { const i = document.querySelector('.hero__still img'); return !i.complete || !i.naturalWidth; })) fail(where, 'neither the stage nor its still picture is there');
+  // The head hides what sticks out, so its text is measured: inside the page, and not on top of the figure.
+  const text = await page.evaluate(() => {
+    const hero = document.querySelector('.hero').getBoundingClientRect(); const narrow = innerWidth < 1080;
+    return [...document.querySelectorAll('.hero h1, .hero .lead, .hero .note, .hero .actions a')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return [e.textContent.slice(0, 24), Math.round(b.right), Math.round((b.bottom - hero.top) / hero.height * 100)]; })
+      .filter(([, right, down]) => right > innerWidth - 12 || (narrow ? down > 50 : right > innerWidth * 0.58));
+  });
+  if (text.length) fail(where, `text of the head cut off or on the figure: ${JSON.stringify(text)}`);
+  console.log(`   ${where}: ${live ? 'the stage runs' : 'the still picture of the stage'}`);
+  for (let i = 0; i < await page.locator('.answers summary').count(); i++) {
+    const summary = page.locator('.answers summary').nth(i); if (i) await summary.click(); await page.waitForTimeout(150);
+    const at = await page.evaluate((n) => { const all = [...document.querySelectorAll('.answers details')]; const box = all[n].querySelector('.phone').getBoundingClientRect(); return { open: all.map((d, k) => (d.open ? k : null)).filter((k) => k != null), wide: box.width, high: box.height }; }, i);
+    if (at.open.length !== 1 || at.open[0] !== i || at.wide < 150 || at.high < 300) fail(where, `question ${i + 1}: ${JSON.stringify(at)}`);
+  }
+  await page.locator('#new .pair').scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+  if (!await page.evaluate(() => [...document.querySelectorAll('#new video')].some((v) => v.getAttribute('src')))) fail(where, 'no film starts when it comes into view');
+  if (missing.length) fail(where, `missing: ${missing.slice(0, 3).join(', ')}`);
+  const kept = await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length);
+  if (kept) fail(where, 'the start page stores something');
+}
+
 if (want('demo')) {
   console.log('== built site: start page and demo (Chromium)');
   // Served under /cat-o-fit/ as on GitHub Pages, so the 404 page's absolute paths are checked too.
@@ -293,10 +320,12 @@ if (want('demo')) {
     for (let i = 0; i < 50; i++) { try { if ((await fetch(`${base}/index.html`)).ok) break; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 100)); }
     // The start page in both languages, on a phone and on a desktop, light and dark: no error, nothing
     // from other servers, nothing sideways.
-    for (const [path, viewport, colorScheme] of [['/', { width: 390, height: 844 }, 'light'], ['/de/', { width: 390, height: 844 }, 'dark'], ['/', { width: 1280, height: 900 }, 'dark'], ['/404.html', { width: 390, height: 844 }, 'light']]) {
+    for (const [path, viewport, colorScheme] of [['/', { width: 390, height: 844 }, 'light'], ['/de/', { width: 390, height: 844 }, 'dark'], ['/', { width: 320, height: 640 }, 'light'], ['/de/', { width: 320, height: 640 }, 'light'],
+      ['/', { width: 1280, height: 900 }, 'dark'], ['/de/', { width: 1100, height: 800 }, 'light'], ['/de/', { width: 1024, height: 1366 }, 'light'], ['/404.html', { width: 390, height: 844 }, 'light']]) {
       const w = await watchedContext(chromium, `start page ${path} ${viewport.width}`, { locale: 'en-GB', viewport, origin });
       await w.page.emulateMedia({ colorScheme });
       await w.page.goto(`${base}${path}`);
+      if (path !== '/404.html') await siteWorks(w);
       await w.page.waitForTimeout(300);
       if (w.errors.length) fail(w.where, w.errors.join(' | ').slice(0, 300));
       if (w.outside.length) fail(w.where, `requests to other hosts: ${w.outside.slice(0, 3).join(', ')}`);
@@ -308,6 +337,19 @@ if (want('demo')) {
         if (!r || !r.ok) fail(w.where, `link to ${href.slice(origin.length)} answers ${r ? r.status : 'nothing'}`);
       }
       await w.ctx.close();
+    }
+    // The engine of Safari: the start page on an iPad and an iPhone.
+    const safari = await launch('webkit');
+    if (safari) {
+      for (const viewport of [{ width: 1024, height: 1366 }, { width: 390, height: 844 }]) {
+        const w = await watchedContext(safari, `start page WebKit ${viewport.width}`, { locale: 'de-DE', viewport, origin });
+        await w.page.goto(`${base}/de/`); await siteWorks(w);
+        if (w.errors.length) fail(w.where, w.errors.join(' | ').slice(0, 300));
+        if (w.outside.length) fail(w.where, `requests to other hosts: ${w.outside.slice(0, 3).join(', ')}`);
+        if (await w.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) fail(w.where, 'the page scrolls sideways');
+        await w.ctx.close();
+      }
+      await safari.close();
     }
     // Old demo addresses (the demo lived at the root until 4.1).
     {

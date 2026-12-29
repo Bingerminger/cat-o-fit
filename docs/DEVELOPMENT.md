@@ -772,9 +772,13 @@ an installed demo app) continues in `demo/`, `?lang=de` opens the German start p
 statement carries a claim id that `tools/site/claims.md` backs; `node tools/build-site.mjs --check`
 (also `test/site.test.js`) checks that, plus: nothing loaded from other servers, every link, anchor
 and image exists, images have alternative text and their real size, one `h1` and both language
-versions linked, no download or user figures, counts (exercises, people, languages) taken from the
-code, and inline scripts that neither store nor send anything. Images come from `docs/assets/` at
-build time. Because the workflow builds from the newest tag, the start page changes only with a
+versions linked, no download or user figures, counts (exercises, people, languages, foods) taken from the
+code, scripts that neither store nor send anything, and that “New in …” names the release of
+`js/version.js`. At the top runs the 3D stage of the app itself, live: `tools/site/stage.js` takes its modules
+and the figure from the demo next door; without WebGL 2, script or with reduced motion a still picture
+stays. The films and pictures below come from `node tools/render-site-media.mjs` (the real app, operated
+step by step and recorded picture by picture; needs Playwright and ffmpeg) and lie in `docs/assets/site/`;
+render them again after a version bump. Because the workflow builds from the newest tag, the start page changes only with a
 release – a manual run before the first tag that contains `tools/build-site.mjs` builds the plain
 demo at the root, as before. Try it locally: `node tools/build-site.mjs && php -S 127.0.0.1:8090 -t dist/site`
 (`dist/` stays out of the image and of deployments). Before every release, read what changed on the
