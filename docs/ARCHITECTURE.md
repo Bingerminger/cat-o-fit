@@ -397,6 +397,15 @@ Pure logic in argument-based, testable modules; the views only consume it:
   `strengthSets` on the unit.
 - **barcode.js:** check digit (GTIN) and portion from the values per 100 g; lookups go through
   `api/foodfacts.php` and only with “Fill in nutrition values online” (`store.foodLookupEnabled()`).
+- **foodbase.js** (since v4.5): the food table that ships with the app (`assets/foods/bls.json`, built by
+  `tools/build-foods.mjs` from the German nutrient database BLS 4.0; one row = German name, English name, kcal,
+  protein per 100 g). Loaded with the first typed food, never from outside; no names in the other languages, so there
+  it stays silent. `searchFoods` ranks (whole word, compounds written apart, beginning, end; what is only “with” or in
+  front of a hyphen counts less; everyday words in `EVERYDAY`), `exactFood` only answers a name that says it
+  unmistakably. **food-picker.js** is the list of hits and the chosen foods with grams.
+  Order of the sources in `energy.js estimateNutrition`: the own curated table for this very name (seven languages; it
+  knows that “dates” are dried ones) → the food table by its exact name → the curated table by a keyword inside the name →
+  Open Food Facts, checked for plausibility → a rough value per keyword.
 - **csv-export.js:** tables for sessions, body values, labs and food diary (semicolon,
   decimal comma, BOM, protection against formulas in cells).
 - **teamstats.js `teamLoad`:** coach view – load and wellbeing only of the people with

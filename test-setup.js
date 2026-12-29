@@ -85,6 +85,7 @@ class MiniNode {
   appendChild(n) { if (n == null) return n; if (n.parentNode) n.parentNode.removeChild(n); n.parentNode = this; this.childNodes.push(n); return n; }
   removeChild(n) { const i = this.childNodes.indexOf(n); if (i >= 0) { this.childNodes.splice(i, 1); n.parentNode = null; } return n; }
   append(...kids) { kids.forEach((k) => this.appendChild(typeof k === 'object' ? k : textNode(String(k)))); }
+  replaceChildren(...kids) { [...this.childNodes].forEach((n) => this.removeChild(n)); this.append(...kids); }
   remove() { if (this.parentNode) this.parentNode.removeChild(this); }
   insertBefore(n, ref) { const i = this.childNodes.indexOf(ref); if (i < 0) return this.appendChild(n); n.parentNode = this; this.childNodes.splice(i, 0, n); return n; }
 

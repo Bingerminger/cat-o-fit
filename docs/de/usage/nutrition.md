@@ -37,7 +37,8 @@ Mifflin-St-Jeor + Alltag + heutiges Training) gegen die **Einnahme**, inkl. Sald
 in Richtung deines **Zielgewichts**. Die Einnahme kommt aus deinem **Ess-Tagebuch**: Tippst du bei
 einem Rezept auf **„Gekocht“** oder erfasst mit **„Gegessenes erfassen“** (auch über **＋ Erfassen →
 Mahlzeit**) etwas, entsteht ein datierter Eintrag. Dort gibst du entweder **Lebensmittel mit Menge**
-ein („200 g Skyr, 1 Banane“ – die App schätzt kcal und Eiweiß aus ihrer Nährwerttabelle), trägst mit
+ein („200 g Skyr, 1 Banane“ – die App schätzt kcal und Eiweiß aus ihrer Nährwerttabelle) oder **wählst
+sie aus der Liste**, die beim Tippen erscheint, trägst mit
 einem Tipp etwas **zuletzt Gegessenes** erneut ein, tippst unter **„Barcode“** den Strichcode einer
 Packung ein (wo der Browser es kann, auch per Kamera) und gibst die Menge in Gramm an – die Nährwerte
 kommen über deinen Server von **Open Food Facts**, nur der Strichcode geht hinaus – oder wählst für
@@ -51,11 +52,21 @@ Trainingsbedarf; ein Zielgewicht unter BMI 18,5 bekommt kein Defizit (beim Speic
 hin). Die Rezept-Ideen sind aus ihren Zutaten gerechnet – dieselbe Schätzung wie der „schätzen“-Knopf.
 Beim Anlegen eigener Gerichte schätzt der **„schätzen“**-Knopf Kalorien **und Eiweiß** aus den Zutaten.
 Wenn aktiviert (Einstellungen → Ernährung → *„Nährwerte online ergänzen“*; für neue Profile
-standardmäßig aus), holt er dafür echte Werte je Zutat aus **Open Food Facts** (offene Datenbank);
+standardmäßig aus), holt er für Zutaten, die die App nicht selbst kennt, echte Werte aus **Open Food Facts** (offene Datenbank);
 unplausible Treffer werden verworfen, sonst greift eine lokale Schätzung. Dein Server schickt dabei nur
 den Zutatennamen dorthin und speichert die Ergebnisse zwischen – ist die Option aus, bleibt alles rein
 lokal. Alles ist als Orientierung gedacht. Für die Bilanz trägst du
 im **Profil** Größe, Gewicht, Geburtsjahr und (optional) Geschlecht ein.
+
+**Die Lebensmittel-Tabelle.** Cat-O-Fit bringt die Werte von 7.140 Lebensmitteln mit – aus dem
+Bundeslebensmittelschlüssel 4.0 des Max Rubner-Instituts. Tippe mindestens zwei Buchstaben und dann auf einen
+Treffer: Er wandert mit einer änderbaren Menge in Gramm in die Liste darunter, und seine Werte werden genau
+übernommen statt geschätzt. Alltagswörter gehen auch („Ei“, „Nudeln“, „Pommes“), und eine zuerst getippte Menge
+bleibt erhalten („250 g Reis“). Achte auf das Wort hinter dem Namen: 100 g **gekochter** Reis haben 117 kcal,
+100 g **roher** 351 – was beim Kochen quillt, steht deshalb zuerst gekocht da. In eigenen Gerichten
+vervollständigt dieselbe Liste die Zeile, die du gerade schreibst. Die Namen sind deutsch und englisch; die Liste
+erscheint, wenn die App in einer dieser Sprachen läuft. Die Tabelle wird beim ersten Benutzen geladen und
+funktioniert danach offline – niemand wird gefragt, nichts verlässt dein Gerät.
 
 <br clear="all" />
 

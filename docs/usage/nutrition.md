@@ -38,7 +38,8 @@ by Mifflin-St Jeor + everyday activity + today's training) against what you **at
 balance and a daily target heading towards your **target weight**. The intake comes from your **food
 diary**: when you tap **“Cooked”** on a recipe or log something with **“Log what you ate”** (also via
 **＋ Log → Meal**), a dated entry is created. There you either enter **food with an amount** (“200 g
-skyr, 1 banana” – the app estimates kcal and protein from its nutrition table), add something from
+skyr, 1 banana” – the app estimates kcal and protein from its nutrition table) or **choose it from the
+list** that appears while you type, add something from
 **“Recently eaten”** again with one tap, type the barcode of a package under **“Barcode”** (where the
 browser can do it, the camera works too) and give the amount in grams – the nutrition values come via
 your server from **Open Food Facts**, and only the barcode is sent out – or, for eating out, choose a
@@ -53,11 +54,21 @@ needs; a target weight below BMI 18.5 gets no deficit (the app points this out w
 recipe ideas are calculated from their ingredients – the same estimate as the **“estimate”** button.
 When you create your own meals, the **“estimate”** button estimates calories **and protein** from the
 ingredients. If it is switched on (Settings → Nutrition → *“Fill in nutrition values online”*; off by
-default for new profiles), it fetches real values for each ingredient from **Open Food Facts** (an open
-database); implausible hits are discarded, otherwise a local estimate applies. Your server sends only
+default for new profiles), it fetches real values for ingredients the app does not know itself from
+**Open Food Facts** (an open database); implausible hits are discarded, otherwise a local estimate applies. Your server sends only
 the ingredient name there and caches the results – if the option is off, everything stays purely
 local. Everything is meant as a guide. For the balance, enter your height, weight, year of birth and
 (optionally) sex in your **Profile**.
+
+**The food table.** Cat-O-Fit brings the values of 7,140 foods with it – from the German nutrient
+database (Bundeslebensmittelschlüssel 4.0, Max Rubner-Institut). Type at least two letters and tap a
+match: it moves into the list below with an amount in grams that you can change, and its values are taken
+over exactly instead of estimated. Everyday words work too (“egg”, “pasta”, “fries”), and an amount you
+typed first is kept (“250 g rice”). Look at the word behind the name: 100 g of **boiled** rice have 117 kcal,
+100 g of **raw** rice 351 – what swells while cooking is therefore offered cooked first. In your own meals
+the same list completes the line you are writing. The names are German and English; the list appears when
+the app runs in one of these languages. The table is loaded when you first use it and then works offline –
+nobody is asked, and nothing leaves your device.
 
 <br clear="all" />
 

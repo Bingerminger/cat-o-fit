@@ -277,7 +277,7 @@ export function aggregateNeeds(plannedMeals) {
 /* Singular and plural are one item („1 Banane“ + „2 Bananen“, „Ei“/„Eier“, „Apfel“/„Äpfel“): the regular plurals of
    the person's language, compared word by word without accents. Pairs that only look like singular and plural stay
    apart (German „Ei“/„Eis“, Italian „pesca“/„pesce“). */
-const bare = (s) => fold(s).normalize('NFD').replace(/\p{M}/gu, '');
+export const bare = (s) => fold(s).normalize('NFD').replace(/\p{M}/gu, '');
 const swapEnd = (w, a, b) => (w.endsWith(a) ? [w.slice(0, w.length - a.length) + b] : []);
 function dutchPlurals(w) {
   const out = [w + 's', w + '’s', w + 'n', w + 'eren'];

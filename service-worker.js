@@ -172,6 +172,8 @@ const SHELL_ASSETS = [
   './js/wellness.js',
   './js/healthdata.js',
   './js/food.js',
+  './js/foodbase.js',
+  './js/food-picker.js',
   './js/energy.js',
   './js/version.js',
   './js/sha256.js',
@@ -179,6 +181,11 @@ const SHELL_ASSETS = [
   './js/family-admin.js',
   './assets/icons/icon.svg',
 ];
+
+// The food table (600 KB) is loaded with the first typed food and only then cached – not everybody uses it.
+const FOOD_TABLE = './assets/foods/bls.json';
+/** Older caches of this same environment (never those of the other one on the same origin). */
+const ownOldCaches = async () => (await caches.keys()).filter((k) => k !== SHELL_CACHE && k.includes(`-${SCOPE_PATH}-`));
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -193,6 +200,9 @@ self.addEventListener('install', (event) => {
         const langs = Object.keys(await (await fetch('./locales/languages.json', { cache: 'no-cache' })).json());
         await Promise.allSettled(langs.flatMap((l) => ['ui', 'exercises', 'help', 'recipes'].map((a) => fresh(`./locales/${l}/${a}.json`))));
       } catch { /* offline install: catalogs come with the runtime cache */ }
+      // Whoever has used the food table keeps it offline after an update, too.
+      const used = await Promise.all((await ownOldCaches()).map(async (k) => (await caches.open(k)).match(FOOD_TABLE)));
+      if (used.some(Boolean)) await fresh(FOOD_TABLE).catch(() => {});
     }).then(() => self.skipWaiting())
   );
 });
@@ -201,11 +211,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     // Delete ONLY the own (same-scope) old caches – never those of the
     // other environment on the same origin.
-    caches.keys().then((keys) =>
-      Promise.all(keys
-        .filter((k) => k !== SHELL_CACHE && k.includes(`-${SCOPE_PATH}-`))
-        .map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    ownOldCaches().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
 });
 

@@ -25,6 +25,12 @@ MIT licence they came with.
   nothing arrived. Only the bleeding itself is read; tests, contraception and everything else in that list is neither
   stored nor named in the server’s answer. The daily format for Shortcuts and own scripts has a field for it as well
   (`menstrualFlow`).
+- **Nutrition values of 7,140 foods, offline.** While you type in “Log what you ate”, a list of matching foods appears; a
+  tap takes one over with grams, and its kcal and protein are exact instead of estimated. Everyday words are understood
+  (“egg”, “pasta”, “fries”), and rice, pasta, potatoes and pulses are offered cooked first. In your own meals the list
+  completes the line you are writing. The values come from the German nutrient database (Bundeslebensmittelschlüssel 4.0,
+  Max Rubner-Institut, CC BY 4.0) and ship with the app: nobody is asked, and once loaded the table works without a
+  network. Its names are German and English; in the other five languages the estimate works as before.
 - **The answer of the health endpoint names data types it does not read** (`ignoredFields`) and says in numbers what became
   of the cycle entries – instead of nothing but zeros.
 
@@ -37,8 +43,17 @@ MIT licence they came with.
 - The app offers to recalculate a running plan only where this changes something; nothing changes by itself. New single
   appointments still change only the weeks they affect, also in a plan from 4.4.
 
+- **“Estimate” asks Open Food Facts only for ingredients the app does not know itself.** Until now it sent every name and
+  threw most answers away.
+
 ### Fixed
 
+- **“0.5 l” written with a decimal comma counted ten times over.** “0,5 l milk” in “Log what you ate” was read as two
+  foods, “0” and “5 l milk”, and gave 3,200 kcal instead of 320. Entries saved like that keep their value – delete and log
+  them again if they matter to you.
+- **Estimates of foods that only contain the letters of another one**, in German and English: “Kölsch” counted as oil
+  (“öl”), “boiled” as “oil”, a curry sausage as a spice without calories. The value of the food table now applies.
+- Long titles under “Recently eaten” wrap instead of running out of the sheet on small phones.
 - **No tempo run right after the long run any more.** With training on Wednesday and Friday the long run goes on Sunday –
   and the full tempo run followed on Monday, every week. Such a plan now has the short tempo run on Tuesday; deload weeks
   have none, and weeks with a high volume get a few kilometres shorter.

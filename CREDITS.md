@@ -42,11 +42,28 @@ The request is made by your own server and sends only the ingredient name; the r
 cached there for up to 90 days. No Open Food Facts data ships with Cat-O-Fit; the app names
 the source next to the switch and under "About & legal".
 
+## Bundled data
+
+### Bundeslebensmittelschlüssel (German nutrient database)
+The food table in `assets/foods/bls.json` comes from the **[Bundeslebensmittelschlüssel (BLS) 4.0](https://blsdb.de/)**
+of the Max Rubner-Institut, the German Federal Research Institute of Nutrition and Food. The data is licensed under
+[Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) – not under the licence of
+the code.
+
+> Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0 — Deutsche Nährstoffdatenbank. Karlsruhe.
+> DOI: [10.25826/Data20251217-134202-0](https://doi.org/10.25826/Data20251217-134202-0)
+
+**Changes:** shortened to the German and English names, energy (kcal) and protein per 100 g; values rounded, traces and
+values below the detection limit counted as 0, the spelling “Potatoe” corrected (`tools/build-foods.mjs`). The
+Max Rubner-Institut has neither checked nor endorsed Cat-O-Fit. The app names the source below the matches, in the
+settings and under “About & legal”.
+
 ## Bundled content
 
 | Content | Origin | Licence |
 |---|---|---|
 | Recipe ideas (48 dishes) | compiled for Cat-O-Fit; nutrition values calculated from the ingredients | AGPL-3.0-or-later (like the code) |
+| Food table in `assets/foods` (7,140 foods) | Bundeslebensmittelschlüssel 4.0, Max Rubner-Institut, shortened, see [Bundled data](#bundled-data) | CC BY 4.0 |
 | Nutrition table of the "estimate" helper | rounded averages per 100 g or ml, compiled for Cat-O-Fit | AGPL-3.0-or-later |
 | Exercise pictures in `assets/exercises` | rendered from the trainer models below in the movements of this project (`tools/render-exercise-art.mjs`) | AGPL-3.0-or-later |
 | Voice clips in `assets/voice` (7 languages) | synthetically spoken with Piper, see [Voice clips](#voice-clips) | per voice: CC0, CC BY 4.0 or public domain |

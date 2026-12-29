@@ -388,8 +388,9 @@
     "change": "Modifier",
     "nutrition": {
       "foodLookup": "Compléter les valeurs nutritionnelles en ligne",
-      "foodLookupHint": "Activé : l’assistant d’« estimation » lors de l’ajout de repas interroge Open Food Facts (une base de données ouverte) pour les calories et les protéines de chaque ingrédient. Ton serveur n’y envoie que le nom de l’ingrédient ; les résultats sont mis en cache sur le serveur. Désactivé : estimation purement locale, sans internet.",
-      "foodLookupCredit": "Données nutritionnelles : <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – base de données sous licence ODbL, contenus sous DbCL."
+      "foodLookupHint": "Activé : l’assistant d’« estimation » lors de l’ajout de repas interroge Open Food Facts (une base de données ouverte) pour les calories et les protéines des ingrédients que l’app ne connaît pas elle-même. Ton serveur n’y envoie que le nom de l’ingrédient ; les résultats sont mis en cache sur le serveur. Désactivé : estimation purement locale, sans internet.",
+      "foodLookupCredit": "Données nutritionnelles : <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – base de données sous licence ODbL, contenus sous DbCL.",
+      "tableCredit": "Table des aliments dans l’app (noms allemands et anglais, sans internet) : <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a>, Max Rubner-Institut, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, réduite aux noms, kcal et protéines."
     },
     "admin": {
       "manageTitle": "Gérer l’équipe/la famille",
@@ -406,7 +407,7 @@
     },
     "about": {
       "legal1": "Cat-O-Fit est <strong>open source</strong> et placé sous licence <strong>GNU AGPL v3.0 ou ultérieure</strong>. Tes données restent sur cet appareil et sur ton propre serveur. Seuls deux services facultatifs sortent sur internet : la recherche météo chez Open-Meteo (directement depuis l’appareil, avec le lieu ou les coordonnées) et – si tu l’actives – la recherche nutritionnelle chez Open Food Facts (depuis le serveur, avec le seul nom de l’ingrédient).",
-      "legal2": "Données météo d’<a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (CC BY 4.0 ; l’interface gratuite est réservée à un usage non commercial). Données nutritionnelles d’<a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL/DbCL). Les marques citées (p. ex. VDOT, Hyrox, Apple Health, Garmin, Strava, Synology) appartiennent à leurs propriétaires respectifs et ne sont nommées qu’à titre descriptif.",
+      "legal2": "Données météo d’<a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (CC BY 4.0 ; l’interface gratuite est réservée à un usage non commercial). Données nutritionnelles d’<a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL/DbCL) et du <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a> (Max Rubner-Institut, CC BY 4.0). Les marques citées (p. ex. VDOT, Hyrox, Apple Health, Garmin, Strava, Synology) appartiennent à leurs propriétaires respectifs et ne sont nommées qu’à titre descriptif.",
       "license": "Licence",
       "credits": "Crédits",
       "trademarks": "Marques",
@@ -2784,6 +2785,12 @@
     "logged": "Enregistré – inclus dans le bilan du jour",
     "foodPlaceholder": "p. ex. 200 g de skyr, 1 banane",
     "estHint": "C’est plus précis avec une quantité : « 200 g », « 250 ml », « 1 pomme ».",
+    "pickHint": "Tape et choisis dans la liste – ou écris tout sur une ligne : « 200 g de skyr, 1 banane ».",
+    "hitsLabel": "Résultats de la table des aliments",
+    "tableCredit": "Valeurs : Bundeslebensmittelschlüssel 4.0 (base allemande), Max Rubner-Institut (CC BY 4.0), version abrégée",
+    "tableOffline": "La table des aliments n’est pas accessible pour le moment. L’estimation fonctionne quand même.",
+    "removeFood": "Retirer {name}",
+    "amountMissing": "Indique la quantité en grammes pour chaque aliment",
     "estHide": "Compte approximativement dans l’aperçu du jour.",
     "whatHowMuch": "Quoi et combien",
     "recentlyEaten": "Mangé récemment",

@@ -11,7 +11,7 @@
    Everything is meant as a guide – deliberately rough, not dietary advice.
    ========================================================================= */
 
-import { parseIngredient, fold, keywordIn, wordIn } from './food.js';
+import { parseIngredient, fold, keywordIn, sameName, wordIn } from './food.js';
 import { fmtInt } from './format.js';
 import { loadMinutes } from './load.js';
 import { t } from './i18n.js';
@@ -746,7 +746,7 @@ const NEGLIGIBLE = ['salz', 'pfeffer', 'gewürz', 'zimt', 'kräuter', 'petersili
   'azijn', 'citroensap'];
 
 /** Quantity of an ingredient in grams/millilitres (or null if it cannot be derived). */
-function gramsOf(p) {
+export function gramsOf(p) {
   const n = fold(p.name);
   if (p.amount == null) return null;
   switch (p.unit) {
@@ -1400,17 +1400,24 @@ const NUTRI_100 = [
   // Plain English 'oil' last: as a substring it also sits in “boiled”.
   [['oil'], 880, 0],
 ];
-/** Default nutrition values per 100 g/ml for an ingredient name from the curated table – or null. */
-function curatedNutrition(name) {
+/** Default nutrition values per 100 g/ml for an ingredient name from the curated table – or null.
+    `named`: the name is the keyword itself (also in the plural: “Datteln”), not a longer name that contains it
+    (“Vollkornbrot”) or just its letters (“öl” in “Kölsch”). */
+export function curatedNutrition(name) {
   const n = fold(name);
-  for (const [kws, kcal, prot] of NUTRI_100) if (kws.some((k) => keywordIn(n, k))) return { kcal100: kcal, protein100: prot };
+  for (const [kws, kcal, prot] of NUTRI_100) {
+    const hit = kws.filter((k) => keywordIn(n, k));
+    if (hit.length) return { kcal100: kcal, protein100: prot, named: hit.some((k) => sameName(n, k.replace(/^=/, ''))) };
+  }
   return null;
 }
 
 /**
  * Rough nutrition estimate of a recipe (one serving) from its ingredients.
- * With an optional `lookup(name) -> {kcal100, protein100}` (e.g. Open Food Facts),
- * real values per 100 g/ml are preferred; otherwise the local tables apply.
+ * With an optional `lookup(name) -> {kcal100, protein100, exact}` real values per 100 g/ml are preferred;
+ * otherwise the local tables apply. `exact: true` marks a value of the food table (foodbase.js) whose name fits
+ * unmistakably: it needs no plausibility check, and only a curated value for this very name goes before it.
+ * Without the mark it is a search result (Open Food Facts).
  * @returns {{kcal:number, protein:number|null}|null}  null for an empty list.
  */
 // Only accept an OFF value if it roughly (factor 0.5–2) matches the local expectation
@@ -1430,18 +1437,23 @@ export function estimateNutrition(ingredients = [], lookup = null) {
     if (!p.name) return;
     counted++;
     const lname = fold(p.name);
-    if (NEGLIGIBLE.some((k) => wordIn(lname, k) || lname === k)) return;   // spices
+    const spice = NEGLIGIBLE.filter((k) => wordIn(lname, k) || lname === k);
+    if (spice.some((k) => sameName(lname, k))) return;
     const grams = gramsOf(p);
+    const cur = curatedNutrition(p.name);
+    const found = grams > 0 && lookup && !(cur && cur.named) ? lookup(p.name) : null;
+    // “Curry”, “curry (mild)” do not count – “Curry-Bratwurst” does, once the food table knows it.
+    if (spice.length && !(found && found.exact)) return;
     if (grams != null) {
       if (grams <= 0) return;
-      const cur = curatedNutrition(p.name);
-      if (cur) {
-        // 1) Curated table: accurate & noise-free -> use directly.
-        kcal += (cur.kcal100 / 100) * grams;
-        if (cur.protein100 > 0) { protein += (cur.protein100 / 100) * grams; hadProtein = true; }
+      const sure = found && found.exact ? found : cur;
+      if (sure) {
+        // 1) Curated table, then the food table by its exact name: accurate & noise-free -> use directly.
+        kcal += (sure.kcal100 / 100) * grams;
+        if (sure.protein100 > 0) { protein += (sure.protein100 / 100) * grams; hadProtein = true; }
       } else {
         // 2) Open Food Facts (sanity-gated), otherwise 3) rough heuristic.
-        const off = lookup ? lookup(p.name) : null;
+        const off = found;
         const heurK = matchKcal(p.name, KCAL_G, 1.2);
         const heurP = matchKcal(p.name, PROT_G, 0);
         const perK = plausible(off && off.kcal100 != null ? off.kcal100 / 100 : null, heurK) ?? heurK;

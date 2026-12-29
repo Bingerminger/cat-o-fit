@@ -681,7 +681,7 @@
           "When losing weight, the daily target stays above your basal metabolic rate and above your training needs. If your target weight is below a BMI of 18.5, the app calculates no deficit.",
           "Once you have logged everything for the day, tap “Mark day complete” under “Eaten today” – only such days count towards energy availability in the labs module."
         ],
-        "2": "When you create a meal, the “estimate” button roughly estimates the kcal from the ingredients. Everything is meant as a guide – not diet advice.",
+        "2": "When you create a meal, the “estimate” button roughly estimates the kcal from the ingredients. Everything is meant as a guide – not diet advice. While you type, a list with 7,140 foods appears as well: a tap takes over the exact values. Mind “raw” and “boiled” – raw rice has three times as much.",
         "3": "For the balance you need height, weight and year of birth in your profile; sex makes the basal metabolic rate more accurate."
       }
     },

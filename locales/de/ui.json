@@ -388,8 +388,9 @@
     "change": "Ändern",
     "nutrition": {
       "foodLookup": "Nährwerte online ergänzen",
-      "foodLookupHint": "An: Die „schätzen“-Hilfe beim Anlegen von Mahlzeiten fragt Kalorien und Eiweiß je Zutat bei Open Food Facts (offene Datenbank) nach. Dein Server schickt dabei nur den Zutatennamen dorthin; Ergebnisse werden auf dem Server zwischengespeichert. Aus: rein lokale Schätzung ohne Internet.",
-      "foodLookupCredit": "Nährwertdaten: <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – Datenbank unter ODbL, Inhalte unter DbCL."
+      "foodLookupHint": "An: Die „schätzen“-Hilfe beim Anlegen von Mahlzeiten fragt Kalorien und Eiweiß von Zutaten, die die App nicht selbst kennt, bei Open Food Facts (offene Datenbank) nach. Dein Server schickt dabei nur den Zutatennamen dorthin; Ergebnisse werden auf dem Server zwischengespeichert. Aus: rein lokale Schätzung ohne Internet.",
+      "foodLookupCredit": "Nährwertdaten: <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – Datenbank unter ODbL, Inhalte unter DbCL.",
+      "tableCredit": "Lebensmittel-Tabelle in der App (deutsche und englische Namen, ohne Internet): <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a>, Max Rubner-Institut, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, gekürzt auf Namen, kcal und Eiweiß."
     },
     "admin": {
       "manageTitle": "Team/Familie verwalten",
@@ -406,7 +407,7 @@
     },
     "about": {
       "legal1": "Cat-O-Fit ist <strong>quelloffen</strong> und steht unter der <strong>GNU AGPL v3.0 oder neuer</strong>. Deine Daten liegen auf diesem Gerät und auf deinem eigenen Server. Nur zwei abschaltbare Zusatzdienste gehen ins Internet: die Wetterabfrage bei Open-Meteo (direkt vom Gerät, mit Ort bzw. Koordinaten) und – falls eingeschaltet – die Nährwertsuche bei Open Food Facts (vom Server, nur mit dem Zutatennamen).",
-      "legal2": "Wetterdaten von <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (CC BY 4.0; die kostenlose Schnittstelle ist nur für nicht-kommerzielle Nutzung). Nährwertdaten von <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL/DbCL). Genannte Marken (z. B. VDOT, Hyrox, Apple Health, Garmin, Strava, Synology) gehören ihren jeweiligen Inhabern und werden nur beschreibend genannt.",
+      "legal2": "Wetterdaten von <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (CC BY 4.0; die kostenlose Schnittstelle ist nur für nicht-kommerzielle Nutzung). Nährwertdaten von <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL/DbCL) und aus dem <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a> (Max Rubner-Institut, CC BY 4.0). Genannte Marken (z. B. VDOT, Hyrox, Apple Health, Garmin, Strava, Synology) gehören ihren jeweiligen Inhabern und werden nur beschreibend genannt.",
       "license": "Lizenz",
       "credits": "Danksagungen",
       "trademarks": "Markenhinweise",
@@ -2784,6 +2785,12 @@
     "logged": "Erfasst – in der Tagesbilanz berücksichtigt",
     "foodPlaceholder": "z. B. 200 g Skyr, 1 Banane",
     "estHint": "Mit Menge wird es genauer: „200 g“, „250 ml“, „1 Stück“.",
+    "pickHint": "Tippen und aus der Liste wählen – oder alles in eine Zeile schreiben: „200 g Skyr, 1 Banane“.",
+    "hitsLabel": "Treffer aus der Lebensmittel-Tabelle",
+    "tableCredit": "Werte: Bundeslebensmittelschlüssel 4.0, Max Rubner-Institut (CC BY 4.0), gekürzt",
+    "tableOffline": "Die Lebensmittel-Tabelle ist gerade nicht erreichbar. Die Schätzung funktioniert trotzdem.",
+    "removeFood": "{name} entfernen",
+    "amountMissing": "Bitte bei jedem Lebensmittel die Menge in Gramm angeben",
     "estHide": "Fließt grob in die heutige Übersicht ein.",
     "whatHowMuch": "Was & wie viel",
     "recentlyEaten": "Zuletzt gegessen",

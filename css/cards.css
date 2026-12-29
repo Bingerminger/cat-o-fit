@@ -356,5 +356,21 @@
 .lab-report__ref { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 6px; align-items: center; font-size: .78rem; }
 .lab-report__ref .input, .lab-report__value .input, .lab-report__value .select { min-height: 38px; padding-top: 6px; padding-bottom: 6px; }
 
+/* ---------- Food table: hits below the text field, chosen foods ---------- */
+.food-hits { margin: calc(var(--sp-2) * -1) 0 var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
+.food-hits[hidden] { display: none; }
+.food-hit { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); width: 100%; min-height: 44px; padding: 8px 12px; text-align: left; font-size: .86rem; color: var(--text); border-bottom: 1px solid var(--border); }
+.food-hit:hover, .food-hit:focus-visible { background: var(--surface-2); }
+.food-hit__name { min-width: 0; overflow-wrap: anywhere; }
+.food-hit__kcal { flex: 0 0 auto; font-size: .76rem; color: var(--text-2); }
+.food-hits__source { padding: 6px 12px; font-size: .7rem; color: var(--text-3); }
+.food-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px var(--sp-2); padding: 6px 0; border-top: 1px solid var(--border); }
+.food-pick__name { flex: 1 1 124px; min-width: 0; overflow-wrap: anywhere; font-size: .86rem; }
+.food-pick__amount { flex: 0 0 auto; display: flex; align-items: center; gap: var(--sp-2); }
+.food-pick .input { flex: 0 0 76px; width: 76px; min-height: 44px; padding: 6px 8px; text-align: right; }
+.food-pick__kcal { flex: 0 0 auto; min-width: 62px; text-align: right; font-size: .8rem; color: var(--text-2); }
+/* “Recently eaten”: a title may be long (several foods) – it wraps instead of running out of the sheet. */
+.food-recent .chip--btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+
 /* ---------- Barcode via camera ---------- */
 .barcode__video { width: 100%; max-height: 220px; border-radius: var(--r-md); background: #000; object-fit: cover; margin-top: var(--sp-2); }

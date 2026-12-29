@@ -388,8 +388,9 @@
     "change": "Cambia",
     "nutrition": {
       "foodLookup": "Compila i valori nutrizionali online",
-      "foodLookupHint": "Attivo: l’aiuto “stima” quando aggiungi i pasti chiede a Open Food Facts (un database aperto) calorie e proteine di ogni ingrediente. Il tuo server invia lì solo il nome dell’ingrediente; i risultati vengono memorizzati nella cache del server. Disattivo: stima puramente locale, senza internet.",
-      "foodLookupCredit": "Dati nutrizionali: <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – database con licenza ODbL, contenuti con licenza DbCL."
+      "foodLookupHint": "Attivo: l’aiuto “stima” quando aggiungi i pasti chiede a Open Food Facts (un database aperto) calorie e proteine degli ingredienti che l’app non conosce già. Il tuo server invia lì solo il nome dell’ingrediente; i risultati vengono memorizzati nella cache del server. Disattivo: stima puramente locale, senza internet.",
+      "foodLookupCredit": "Dati nutrizionali: <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – database con licenza ODbL, contenuti con licenza DbCL.",
+      "tableCredit": "Tabella degli alimenti nell’app (nomi in tedesco e inglese, senza internet): <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a>, Max Rubner-Institut, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, ridotta a nomi, kcal e proteine."
     },
     "admin": {
       "manageTitle": "Gestisci team/famiglia",
@@ -406,7 +407,7 @@
     },
     "about": {
       "legal1": "Cat-O-Fit è <strong>open source</strong> con licenza <strong>GNU AGPL v3.0 o successiva</strong>. I tuoi dati restano su questo dispositivo e sul tuo server. Solo due servizi extra facoltativi vanno online: la ricerca meteo su Open-Meteo (direttamente dal dispositivo, con il luogo o le coordinate) e – se attivata – la ricerca nutrizionale su Open Food Facts (dal server, solo con il nome dell’ingrediente).",
-      "legal2": "Dati meteo da <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (CC BY 4.0; l’interfaccia gratuita è solo per uso non commerciale). Dati nutrizionali da <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL/DbCL). I marchi citati (per esempio VDOT, Hyrox, Apple Health, Garmin, Strava, Synology) appartengono ai rispettivi titolari e sono nominati solo a scopo descrittivo.",
+      "legal2": "Dati meteo da <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (CC BY 4.0; l’interfaccia gratuita è solo per uso non commerciale). Dati nutrizionali da <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL/DbCL) e dal <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a> (Max Rubner-Institut, CC BY 4.0). I marchi citati (per esempio VDOT, Hyrox, Apple Health, Garmin, Strava, Synology) appartengono ai rispettivi titolari e sono nominati solo a scopo descrittivo.",
       "license": "Licenza",
       "credits": "Crediti",
       "trademarks": "Marchi",
@@ -2784,6 +2785,12 @@
     "logged": "Registrato – incluso nel bilancio di oggi",
     "foodPlaceholder": "es. 200 g skyr, 1 banana",
     "estHint": "Diventa più preciso con una quantità: “200 g”, “250 ml”, “1 mela”.",
+    "pickHint": "Scrivi e scegli dall’elenco – oppure scrivi tutto su una riga: «200 g di skyr, 1 banana».",
+    "hitsLabel": "Risultati dalla tabella degli alimenti",
+    "tableCredit": "Valori: Bundeslebensmittelschlüssel 4.0 (banca dati tedesca), Max Rubner-Institut (CC BY 4.0), versione ridotta",
+    "tableOffline": "La tabella degli alimenti non è raggiungibile al momento. La stima funziona comunque.",
+    "removeFood": "Rimuovi {name}",
+    "amountMissing": "Indica la quantità in grammi per ogni alimento",
     "estHide": "Conta in modo approssimativo nel riepilogo di oggi.",
     "whatHowMuch": "Cosa e quanto",
     "recentlyEaten": "Mangiato di recente",

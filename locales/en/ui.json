@@ -388,8 +388,9 @@
     "change": "Change",
     "nutrition": {
       "foodLookup": "Fill in nutrition values online",
-      "foodLookupHint": "On: the “estimate” helper when adding meals asks Open Food Facts (an open database) for the calories and protein of each ingredient. Your server only sends the ingredient name there; results are cached on the server. Off: purely local estimate without internet.",
-      "foodLookupCredit": "Nutrition data: <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – database under ODbL, contents under DbCL."
+      "foodLookupHint": "On: the “estimate” helper when adding meals asks Open Food Facts (an open database) for the calories and protein of ingredients the app does not know itself. Your server only sends the ingredient name there; results are cached on the server. Off: purely local estimate without internet.",
+      "foodLookupCredit": "Nutrition data: <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – database under ODbL, contents under DbCL.",
+      "tableCredit": "Food table inside the app (German and English names, no internet needed): <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a> (German nutrient database), Max Rubner-Institut, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, shortened to names, kcal and protein."
     },
     "admin": {
       "manageTitle": "Manage team/family",
@@ -406,7 +407,7 @@
     },
     "about": {
       "legal1": "Cat-O-Fit is <strong>open source</strong> and licensed under the <strong>GNU AGPL v3.0 or later</strong>. Your data lives on this device and on your own server. Only two optional extra services go online: the weather lookup at Open-Meteo (straight from the device, with the place or coordinates) and – if switched on – the nutrition search at Open Food Facts (from the server, with the ingredient name only).",
-      "legal2": "Weather data from <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (CC BY 4.0; the free interface is for non-commercial use only). Nutrition data from <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL/DbCL). Brands mentioned (e.g. VDOT, Hyrox, Apple Health, Garmin, Strava, Synology) belong to their respective owners and are named for description only.",
+      "legal2": "Weather data from <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (CC BY 4.0; the free interface is for non-commercial use only). Nutrition data from <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL/DbCL) and from the <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a> (Max Rubner-Institut, CC BY 4.0). Brands mentioned (e.g. VDOT, Hyrox, Apple Health, Garmin, Strava, Synology) belong to their respective owners and are named for description only.",
       "license": "Licence",
       "credits": "Credits",
       "trademarks": "Trademarks",
@@ -2784,6 +2785,12 @@
     "logged": "Logged – included in today’s balance",
     "foodPlaceholder": "e.g. 200 g skyr, 1 banana",
     "estHint": "It gets more accurate with an amount: “200 g”, “250 ml”, “1 apple”.",
+    "pickHint": "Type and choose from the list – or write everything in one line: “200 g skyr, 1 banana”.",
+    "hitsLabel": "Matches from the food table",
+    "tableCredit": "Values: Bundeslebensmittelschlüssel 4.0 (German nutrient database), Max Rubner-Institut (CC BY 4.0), shortened",
+    "tableOffline": "The food table cannot be reached right now. The estimate still works.",
+    "removeFood": "Remove {name}",
+    "amountMissing": "Please enter the amount in grams for every food",
     "estHide": "Counts roughly towards today’s overview.",
     "whatHowMuch": "What & how much",
     "recentlyEaten": "Recently eaten",

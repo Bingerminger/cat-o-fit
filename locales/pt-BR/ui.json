@@ -388,8 +388,9 @@
     "change": "Alterar",
     "nutrition": {
       "foodLookup": "Preencher valores nutricionais online",
-      "foodLookupHint": "Ligado: o assistente de “estimativa” ao adicionar refeições consulta o Open Food Facts (um banco de dados aberto) para obter as calorias e a proteína de cada ingrediente. O seu servidor envia para lá só o nome do ingrediente; os resultados ficam em cache no servidor. Desligado: estimativa puramente local, sem internet.",
-      "foodLookupCredit": "Dados nutricionais: <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – banco de dados sob ODbL, conteúdo sob DbCL."
+      "foodLookupHint": "Ligado: o assistente de “estimativa” ao adicionar refeições consulta o Open Food Facts (um banco de dados aberto) para obter as calorias e a proteína dos ingredientes que o app não conhece. O seu servidor envia para lá só o nome do ingrediente; os resultados ficam em cache no servidor. Desligado: estimativa puramente local, sem internet.",
+      "foodLookupCredit": "Dados nutricionais: <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – banco de dados sob ODbL, conteúdo sob DbCL.",
+      "tableCredit": "Tabela de alimentos no app (nomes em alemão e inglês, sem internet): <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a>, Max Rubner-Institut, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, reduzida a nomes, kcal e proteínas."
     },
     "admin": {
       "manageTitle": "Gerenciar equipe/família",
@@ -406,7 +407,7 @@
     },
     "about": {
       "legal1": "O Cat-O-Fit é <strong>código aberto</strong> e licenciado sob a <strong>GNU AGPL v3.0 ou posterior</strong>. Os seus dados ficam neste dispositivo e no seu próprio servidor. Só dois serviços extras opcionais vão para a internet: a consulta de clima no Open-Meteo (direto do dispositivo, com o local ou as coordenadas) e – se estiver ligada – a busca nutricional no Open Food Facts (a partir do servidor, só com o nome do ingrediente).",
-      "legal2": "Dados de clima do <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (CC BY 4.0; a interface gratuita é só para uso não comercial). Dados nutricionais do <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL/DbCL). As marcas mencionadas (p. ex. VDOT, Hyrox, Apple Health, Garmin, Strava, Synology) pertencem aos respectivos donos e são citadas apenas para descrição.",
+      "legal2": "Dados de clima do <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (CC BY 4.0; a interface gratuita é só para uso não comercial). Dados nutricionais do <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL/DbCL) e do <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a> (Max Rubner-Institut, CC BY 4.0). As marcas mencionadas (p. ex. VDOT, Hyrox, Apple Health, Garmin, Strava, Synology) pertencem aos respectivos donos e são citadas apenas para descrição.",
       "license": "Licença",
       "credits": "Créditos",
       "trademarks": "Marcas registradas",
@@ -2784,6 +2785,12 @@
     "logged": "Registrado – incluído no balanço de hoje",
     "foodPlaceholder": "p. ex.: 200 g de skyr, 1 banana",
     "estHint": "Fica mais preciso com uma quantidade: “200 g”, “250 ml”, “1 maçã”.",
+    "pickHint": "Digite e escolha na lista – ou escreva tudo em uma linha: “200 g de skyr, 1 banana”.",
+    "hitsLabel": "Resultados da tabela de alimentos",
+    "tableCredit": "Valores: Bundeslebensmittelschlüssel 4.0 (base alemã), Max Rubner-Institut (CC BY 4.0), versão reduzida",
+    "tableOffline": "A tabela de alimentos não está acessível agora. A estimativa funciona mesmo assim.",
+    "removeFood": "Remover {name}",
+    "amountMissing": "Informe a quantidade em gramas de cada alimento",
     "estHide": "Conta de forma aproximada na visão geral de hoje.",
     "whatHowMuch": "O quê e quanto",
     "recentlyEaten": "Comido recentemente",

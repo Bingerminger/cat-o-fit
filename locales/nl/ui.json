@@ -388,8 +388,9 @@
     "change": "Wijzigen",
     "nutrition": {
       "foodLookup": "Voedingswaarden online invullen",
-      "foodLookupHint": "Aan: de “schatten”-hulp bij het toevoegen van maaltijden vraagt Open Food Facts (een open database) om de calorieën en het eiwit van elk ingrediënt. Je server stuurt daar alleen de naam van het ingrediënt heen; resultaten worden op de server in de cache bewaard. Uit: puur lokale schatting zonder internet.",
-      "foodLookupCredit": "Voedingsgegevens: <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – database onder ODbL, inhoud onder DbCL."
+      "foodLookupHint": "Aan: de “schatten”-hulp bij het toevoegen van maaltijden vraagt Open Food Facts (een open database) om de calorieën en het eiwit van ingrediënten die de app zelf niet kent. Je server stuurt daar alleen de naam van het ingrediënt heen; resultaten worden op de server in de cache bewaard. Uit: puur lokale schatting zonder internet.",
+      "foodLookupCredit": "Voedingsgegevens: <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – database onder ODbL, inhoud onder DbCL.",
+      "tableCredit": "Voedingsmiddelentabel in de app (Duitse en Engelse namen, zonder internet): <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a>, Max Rubner-Institut, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, ingekort tot namen, kcal en eiwit."
     },
     "admin": {
       "manageTitle": "Team/gezin beheren",
@@ -406,7 +407,7 @@
     },
     "about": {
       "legal1": "Cat-O-Fit is <strong>open source</strong> en valt onder de licentie <strong>GNU AGPL v3.0 of later</strong>. Je gegevens staan op dit apparaat en op je eigen server. Slechts twee optionele extra diensten gaan online: het weerverzoek bij Open-Meteo (rechtstreeks vanaf het apparaat, met de plaats of coördinaten) en – als dit aanstaat – de voedingszoekopdracht bij Open Food Facts (vanaf de server, alleen met de naam van het ingrediënt).",
-      "legal2": "Weergegevens van <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (CC BY 4.0; de gratis interface is alleen voor niet-commercieel gebruik). Voedingsgegevens van <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL/DbCL). Genoemde merken (bijv. VDOT, Hyrox, Apple Health, Garmin, Strava, Synology) zijn eigendom van hun respectieve eigenaren en worden alleen ter beschrijving genoemd.",
+      "legal2": "Weergegevens van <a href=\"https://open-meteo.com/\" target=\"_blank\" rel=\"noopener\">Open-Meteo</a> (CC BY 4.0; de gratis interface is alleen voor niet-commercieel gebruik). Voedingsgegevens van <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL/DbCL) en uit de <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a> (Max Rubner-Institut, CC BY 4.0). Genoemde merken (bijv. VDOT, Hyrox, Apple Health, Garmin, Strava, Synology) zijn eigendom van hun respectieve eigenaren en worden alleen ter beschrijving genoemd.",
       "license": "Licentie",
       "credits": "Bronvermelding",
       "trademarks": "Handelsmerken",
@@ -2784,6 +2785,12 @@
     "logged": "Vastgelegd – meegeteld in de balans van vandaag",
     "foodPlaceholder": "bijv. 200 g skyr, 1 banaan",
     "estHint": "Met een hoeveelheid wordt het nauwkeuriger: “200 g”, “250 ml”, “1 appel”.",
+    "pickHint": "Typ en kies uit de lijst – of schrijf alles op één regel: “200 g skyr, 1 banaan”.",
+    "hitsLabel": "Resultaten uit de voedingsmiddelentabel",
+    "tableCredit": "Waarden: Bundeslebensmittelschlüssel 4.0 (Duitse database), Max Rubner-Institut (CC BY 4.0), ingekort",
+    "tableOffline": "De voedingsmiddelentabel is nu niet bereikbaar. De schatting werkt gewoon.",
+    "removeFood": "{name} verwijderen",
+    "amountMissing": "Vul bij elk voedingsmiddel de hoeveelheid in gram in",
     "estHide": "Telt bij benadering mee in het overzicht van vandaag.",
     "whatHowMuch": "Wat & hoeveel",
     "recentlyEaten": "Onlangs gegeten",

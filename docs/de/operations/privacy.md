@@ -42,6 +42,9 @@ Nutzung gedacht (unter 10 000 Aufrufen am Tag); wer Cat-O-Fit kommerziell betrei
 eigenen Tarif. Nährwertdaten von Open Food Facts stehen unter der Open Database License (ODbL) – die
 App nennt die Quelle. Details in [CREDITS](../../../CREDITS.md).
 
+Die **Lebensmittel-Tabelle** mit 7.140 Einträgen ist Teil der App: Wer darin sucht, fragt niemanden. Zutaten, die
+die App selbst kennt, gehen auch dann nicht an Open Food Facts, wenn diese Suche eingeschaltet ist.
+
 Die **Kamera** zum Strichcode-Scannen startet nur auf Tipp; das Bild wertet der Browser selbst aus, es
 verlässt das Gerät nicht. Auch **Aktivitätsdateien** (GPX, TCX, FIT, ZIP) liest das Gerät – zum Server
 geht nur das Ergebnis, also das Training.

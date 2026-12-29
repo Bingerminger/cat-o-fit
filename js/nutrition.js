@@ -14,7 +14,9 @@ import {
 } from './ui.js';
 import { setHeader } from './router.js';
 import { applyConsumption, parseIngredient } from './food.js';
-import { estimateNutrition, PORTION_KCAL } from './energy.js';
+import { curatedNutrition, estimateNutrition, gramsOf, PORTION_KCAL } from './energy.js';
+import { exactFood, foodTableAvailable, loadFoods } from './foodbase.js';
+import { foodHits, pickedFoods, tableLookup } from './food-picker.js';
 import { foodfactsLookup, foodfactsBarcode } from './api-client.js';
 import { validGtin, portionFromProduct } from './barcode.js';
 import { currentEnergyTargets, currentEligibility, gatePromptCard } from './wellness.js';
@@ -307,9 +309,10 @@ function kcalStat(val, label) {
   ]);
 }
 
-/** Free text "200 g Skyr, 1 banana" → ingredient list for the nutrient estimate. */
+/** Free text "200 g Skyr, 1 banana" → ingredient list for the nutrient estimate.
+    A comma between two digits is a decimal comma ("0,5 l milk"), not a new food. */
 export function splitFoods(text) {
-  return String(text || '').split(/[,;+\n]|\s+und\s+/).map((s) => s.trim()).filter(Boolean);
+  return String(text || '').split(/(?<!\d),|,(?!\d)|[;+\n]|\s+und\s+/).map((s) => s.trim()).filter(Boolean);
 }
 
 /**
@@ -401,17 +404,41 @@ export function openQuickEaten() {
     closeSheet(); toast(t('nutrition.logged'), 'good'); rerender();
   };
 
-  // Food + quantity
-  const foodI = input({ value: '', placeholder: t('nutrition.foodPlaceholder') });
+  // Food + quantity: written freely (estimated) or chosen from the food table (exact, with grams)
+  const table = foodTableAvailable();
+  const foodI = input({ value: '', placeholder: t('nutrition.foodPlaceholder'), autocomplete: 'off' });
   const est = el('div', { class: 'dim mt-1', style: { fontSize: '.8rem' }, 'aria-live': 'polite' });
-  const estimate = () => { const parts = splitFoods(foodI.value); return parts.length ? estimateNutrition(parts) : null; };
-  const showEst = () => {
-    const r = estimate();
-    est.textContent = !r ? t('nutrition.estHint')
-      : hide ? t('nutrition.estHide')
-        : `≈ ${fmtInt(r.kcal)} kcal${r.protein != null ? ` · ${t('nutrition.gProtein', { g: r.protein })}` : ''} – ${t('nutrition.estSource')}`;
+  const picks = pickedFoods({ hide, onChange: () => showEst() });
+  /** Free text and chosen foods together: { kcal, protein, rough, complete }, null if there is nothing yet. */
+  const estimate = () => {
+    const parts = splitFoods(foodI.value);
+    const text = parts.length ? estimateNutrition(parts, tableLookup) : null, chosen = picks.total();
+    if (!text && !chosen) return null;
+    const protein = [text, chosen].map((r) => (r ? r.protein : null)).filter((v) => v != null);
+    return {
+      kcal: (text ? text.kcal : 0) + (chosen ? chosen.kcal : 0),
+      protein: protein.length ? Math.round(protein.reduce((a, b) => a + b, 0) * 10) / 10 : null,
+      rough: !!text, complete: !chosen || chosen.complete,
+    };
   };
-  foodI.addEventListener('input', showEst);
+  function showEst() {
+    const r = estimate();
+    est.textContent = !r ? (table ? t('nutrition.pickHint') : t('nutrition.estHint'))
+      : hide ? t('nutrition.estHide')
+        : `${r.rough ? '≈ ' : ''}${fmtInt(r.kcal)} kcal${r.protein != null ? ` · ${t('nutrition.gProtein', { g: fmtDec(r.protein) })}` : ''}${r.rough ? ` – ${t('nutrition.estSource')}` : ''}`;
+  }
+  // The food being typed is the last one of the line.
+  const typed = () => (/[,;+]\s*$/.test(foodI.value) ? '' : splitFoods(foodI.value).at(-1) || '');
+  const hits = table ? foodHits({
+    hide,
+    onPick: (food) => {
+      const part = typed(), grams = gramsOf(parseIngredient(part));
+      const rest = foodI.value.slice(0, foodI.value.lastIndexOf(part)).replace(/(\s+und\s*|[,;+\s]+)$/, '');
+      foodI.value = rest ? `${rest}, ` : '';
+      picks.add(food, grams > 0 ? Math.round(grams) : 100);
+    },
+  }) : null;
+  foodI.addEventListener('input', () => { showEst(); if (hits) hits.show(parseIngredient(typed()).name).then(showEst); });
   showEst();
   // Recently eaten: the last six distinct entries; one tap logs them for today.
   const recent = [];
@@ -419,10 +446,10 @@ export function openQuickEaten() {
     .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
     .forEach((d) => { if (d.title && d.kcal && recent.length < 6 && !recent.some((r) => r.title === d.title)) recent.push(d); });
   const foodPane = el('div', {}, [
-    field(t('nutrition.whatHowMuch'), foodI), est,
+    field(t('nutrition.whatHowMuch'), foodI), hits && hits.node, picks.node, est,
     recent.length ? el('div', { class: 'mt-3' }, [
       el('div', { class: 'field__label', text: t('nutrition.recentlyEaten') }),
-      el('div', { class: 'row wrap gap-2' }, recent.map((d) => el('button', {
+      el('div', { class: 'row wrap gap-2 food-recent' }, recent.map((d) => el('button', {
         class: 'chip chip--btn', type: 'button', title: t('nutrition.logForToday'),
         text: hide ? d.title : `${d.title} · ${fmtInt(d.kcal)} kcal`,
         onclick: () => save({ title: d.title, kcal: d.kcal, protein: d.protein ?? null }),
@@ -468,7 +495,8 @@ export function openQuickEaten() {
           if (mode === 'food') {
             const r = estimate();
             if (!r) { toast(t('nutrition.enterWhat'), 'bad'); return; }
-            save({ title: foodI.value.trim(), kcal: r.kcal, protein: r.protein });
+            if (!r.complete) { toast(t('nutrition.amountMissing'), 'bad'); return; }
+            save({ title: [picks.title(), foodI.value.trim().replace(/[,;+]$/, '')].filter(Boolean).join(', '), kcal: r.kcal, protein: r.protein });
             return;
           }
           if (mode === 'barcode') {
@@ -539,6 +567,23 @@ function openMealForm(existing = null) {
   const kcalI = input({ type: 'number', value: m.kcal || '', placeholder: 'kcal', inputmode: 'numeric' });
   const protI = input({ type: 'number', value: m.protein || '', placeholder: 'g', inputmode: 'numeric' });
   const ingI = textarea({ value: (m.ingredients || []).join('\n'), placeholder: t('nutrition.ingredientsPlaceholder') });
+  // Hits for the line being written; a choice puts the name of the table into it (its amount stays).
+  const lineAt = () => {
+    const at = ingI.selectionStart ?? ingI.value.length, from = ingI.value.lastIndexOf('\n', at - 1) + 1, end = ingI.value.indexOf('\n', at);
+    return { from, to: end < 0 ? ingI.value.length : end };
+  };
+  const hits = foodTableAvailable() ? foodHits({
+    hide: currentEligibility().hideNumbers, limit: 5,
+    onPick: (food) => {
+      const { from, to } = lineAt(), line = ingI.value.slice(from, to), p = parseIngredient(line);
+      const amount = p.amount != null && line.trimEnd().endsWith(p.name) ? line.trimEnd().slice(0, -p.name.length) : '100 g ';
+      ingI.value = ingI.value.slice(0, from) + amount + food.name + ingI.value.slice(to);
+      ingI.focus();
+      const end = from + amount.length + food.name.length;
+      if (typeof ingI.setSelectionRange === 'function') ingI.setSelectionRange(end, end);
+    },
+  }) : null;
+  if (hits) ingI.addEventListener('input', () => { const { from, to } = lineAt(); hits.show(parseIngredient(ingI.value.slice(from, to)).name); });
   const tagsI = input({ value: (m.tags || []).map(tagLabel).join(', '), placeholder: t('nutrition.tagsPlaceholder') });
   const noteI = input({ value: m.note || '', placeholder: t('nutrition.note') });
 
@@ -551,14 +596,16 @@ function openMealForm(existing = null) {
         const list = ingI.value.split('\n').map((x) => x.trim()).filter(Boolean);
         if (!list.length) { toast(t('nutrition.addIngredientsFirst'), 'bad'); return; }
         const btn = e.currentTarget; btn.disabled = true; btn.textContent = t('nutrition.estimating');
-        // Fetch real nutrition values per ingredient from Open Food Facts (only when enabled).
+        if (foodTableAvailable()) await loadFoods();
+        // Fetch real nutrition values per ingredient from Open Food Facts (only when enabled) – but not for
+        // what the app knows itself: those names stay on the device.
         let map = null;
         if (store.foodLookupEnabled()) {
-          const names = [...new Set(list.map((x) => parseIngredient(x).name).filter(Boolean))];
+          const names = [...new Set(list.map((x) => parseIngredient(x).name).filter((n) => n && !curatedNutrition(n) && !exactFood(n)))];
           const entries = await Promise.all(names.map(async (n) => [n.toLowerCase(), await foodfactsLookup(n)]));
           map = Object.fromEntries(entries.filter(([, v]) => v));
         }
-        const lookup = map ? (name) => map[String(name).toLowerCase()] || null : null;
+        const lookup = (name) => tableLookup(name) || (map && map[String(name).toLowerCase()]) || null;
         const est = estimateNutrition(list, lookup);
         btn.disabled = false; btn.replaceChildren(icon('zap'), document.createTextNode(t('nutrition.estimate')));
         if (!est) { toast(t('nutrition.addIngredientsFirst'), 'bad'); return; }
@@ -576,7 +623,7 @@ function openMealForm(existing = null) {
       field(t('nutrition.title'), titleI),
       el('div', { class: 'field__row' }, [field(t('nutrition.category'), catI), field(t('nutrition.proteinLabel'), protI)]),
       field('kcal', kcalField),
-      field(t('nutrition.ingredients'), ingI),
+      field(t('nutrition.ingredients'), ingI), hits && hits.node,
       field(t('nutrition.tags'), tagsI),
       field(t('nutrition.note'), noteI),
     ]),

@@ -642,7 +642,7 @@ The app itself speaks seven languages (`de`, `en`, `fr`, `es`, `it`, `pt-BR`, `n
   v4.0.0, else the browser. While an admin manages someone else, the admin's language stays.
 - **Stored data stay as they are:** internal values (`erledigt`, categories …) are keys; only
   their display is translated. No data migration. Plan texts written before v4.0.0 stay German;
-  `js/exercise-terms-de.js` (and the matching vocabularies in `energy.js`/`food.js`) recognise them.
+  `js/exercise-terms-de.js` (and the matching vocabularies in `energy.js`/`food.js`/`foodbase.js`) recognise them.
 - **Tests run in German** (`test-setup.js`): the de catalog holds the texts shown before v4.0.0, so
   existing assertions guard against regressions; switch with `await setLocale('en')`.
   `test/i18n-catalog.test.js` checks keys, placeholders, plural forms, unknown and unused keys (for
@@ -743,6 +743,13 @@ container port, the data path and the environment variables of `docker-compose.y
 changes, change both templates in the same commit** (and their descriptions); the Unraid template is
 checked with `xmllint --noout`, the CasaOS file with `ruby -ryaml -e 'YAML.load_file(ARGV[0])'`. The
 `deploy/` folder stays out of the image (`.dockerignore`).
+
+**Food table** (since 4.5): `node tools/build-foods.mjs BLS_4_0_Daten_2025_DE.xlsx` writes `assets/foods/bls.json` from
+the official download (https://blsdb.de/download, 14 MB, not in the repository). The tool only accepts the edition it was
+written for (checksum) and checks columns, number of foods and energy values; a new edition needs a look at the names in
+`EVERYDAY` and `ASIDE` (`js/foodbase.js`) as well. Never edit the file by hand – a test compares it with what the tool writes,
+and CC BY 4.0 asks for the note about changes in its head. The service worker does not load it in advance (600 KB); after
+an update it is fetched again for everybody who had used it.
 
 **Public demo** (GitHub Pages, `.github/workflows/pages.yml`): `node tools/build-demo.mjs` copies the
 app shell without `api/` and `data/` into `dist/demo` and marks `index.html` with `data-demo`. That

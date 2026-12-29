@@ -414,6 +414,8 @@ export function render(view) {
     el('div', { class: 'dim mt-2', style: { fontSize: '.74rem' }, text: t('settings.nutrition.foodLookupHint') }),
     // Attribution required by the terms of use of Open Food Facts (DOC-16).
     el('div', { class: 'dim mt-1', style: { fontSize: '.74rem' }, html: t('settings.nutrition.foodLookupCredit') }),
+    // CC BY 4.0 asks for the source, the licence and a note about changes – for the table inside the app (assets/foods).
+    el('div', { class: 'dim mt-1', style: { fontSize: '.74rem' }, html: t('settings.nutrition.tableCredit') }),
   ]));
 
   /* ----- Administration (admin only) – above the backup ----- */

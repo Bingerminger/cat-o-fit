@@ -42,6 +42,9 @@ Legal notes on the services: Open-Meteo's free interface is meant for non-commer
 from Open Food Facts is under the Open Database License (ODbL) – the app names the source. Details in
 [CREDITS](../../CREDITS.md).
 
+The **food table** with 7,140 foods is part of the app: searching in it asks nobody. Ingredients the app knows
+itself are not sent to Open Food Facts either, even when that search is switched on.
+
 The **camera** for scanning barcodes starts only when you tap; the browser evaluates the image itself,
 and it does not leave the device. **Activity files** (GPX, TCX, FIT, ZIP) are read by the device too –
 only the result, that is the training, goes to the server.
