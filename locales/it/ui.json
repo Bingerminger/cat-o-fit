@@ -4313,7 +4313,7 @@
       },
       "glucose": {
         "label": "Glicemia (glucosio)",
-        "source": "Società tedesca di diabetologia (DDG) 2025 (a digiuno sotto 5,55 mmol/l o 100 mg/dl nella norma); limite inferiore: Endocrine Society 2009 (sopra 3,9 mmol/l o 70 mg/dl chiaramente normale); variazione biologica: Ricós 2020",
+        "source": "Società tedesca di diabetologia (DDG) 2025 (a digiuno sotto 5,55 mmol/l o 100 mg/dl nella norma); nessun limite inferiore, sintomi da circa 3,0 mmol/l o 55 mg/dl: Endocrine Society 2009; variazione biologica: Ricós 2020",
         "hint": "La glicemia nel momento del prelievo. Il limite vale a digiuno, cioè dopo almeno 8 ore senza cibo. Un singolo valore più alto non è una diagnosi – fallo misurare di nuovo."
       },
       "cholesterol": {
@@ -4364,6 +4364,7 @@
     "inRecommended": "nell’intervallo raccomandato",
     "aboveRecommended": "sopra il limite raccomandato",
     "belowRecommended": "sotto il limite raccomandato",
+    "strikinglyLow": "insolitamente basso",
     "inOwnRange": "nell’intervallo di riferimento",
     "normalButTight": "nella norma, ma sul lato basso per lo sport",
     "normalButHigh": "nella norma, ma sul lato alto",

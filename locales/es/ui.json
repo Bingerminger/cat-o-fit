@@ -4313,7 +4313,7 @@
       },
       "glucose": {
         "label": "Glucosa en sangre",
-        "source": "Sociedad Alemana de Diabetes (DDG) 2025 (en ayunas por debajo de 5,55 mmol/l o 100 mg/dl, sin hallazgos); límite inferior: Endocrine Society 2009 (por encima de 3,9 mmol/l o 70 mg/dl, claramente normal); variación biológica: Ricós 2020",
+        "source": "Sociedad Alemana de Diabetes (DDG) 2025 (en ayunas por debajo de 5,55 mmol/l o 100 mg/dl, sin hallazgos); sin límite inferior, síntomas a partir de unos 3,0 mmol/l o 55 mg/dl: Endocrine Society 2009; variación biológica: Ricós 2020",
         "hint": "La glucosa en el momento de la extracción. El límite vale en ayunas, es decir, tras al menos 8 horas sin comer. Un solo valor por encima no es un diagnóstico: haz que lo midan de nuevo."
       },
       "cholesterol": {
@@ -4364,6 +4364,7 @@
     "inRecommended": "dentro del rango recomendado",
     "aboveRecommended": "por encima del límite recomendado",
     "belowRecommended": "por debajo del límite recomendado",
+    "strikinglyLow": "llamativamente bajo",
     "inOwnRange": "dentro del rango de referencia",
     "normalButTight": "dentro de lo normal, pero justo para el deporte",
     "normalButHigh": "dentro de lo normal, pero alto",

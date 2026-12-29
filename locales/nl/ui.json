@@ -4313,7 +4313,7 @@
       },
       "glucose": {
         "label": "Bloedsuiker (glucose)",
-        "source": "Duitse diabetesvereniging (DDG) 2025 (nuchter onder 5,55 mmol/l of 100 mg/dl niet afwijkend); ondergrens: Endocrine Society 2009 (boven 3,9 mmol/l of 70 mg/dl duidelijk normaal); biologische variatie: Ricós 2020",
+        "source": "Duitse diabetesvereniging (DDG) 2025 (nuchter onder 5,55 mmol/l of 100 mg/dl niet afwijkend); geen ondergrens, klachten vanaf ongeveer 3,0 mmol/l of 55 mg/dl: Endocrine Society 2009; biologische variatie: Ricós 2020",
         "hint": "Je bloedsuiker op het moment van de bloedafname. De grens geldt nuchter, dus na minstens 8 uur zonder eten. Eén waarde erboven is nog geen diagnose – laat hem opnieuw meten."
       },
       "cholesterol": {
@@ -4364,6 +4364,7 @@
     "inRecommended": "binnen het aanbevolen bereik",
     "aboveRecommended": "boven de aanbevolen grens",
     "belowRecommended": "onder de aanbevolen grens",
+    "strikinglyLow": "opvallend laag",
     "inOwnRange": "binnen het referentiebereik",
     "normalButTight": "binnen het normale bereik, maar aan de lage kant voor sport",
     "normalButHigh": "binnen het normale bereik, maar hoog",

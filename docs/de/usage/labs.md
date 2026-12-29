@@ -116,14 +116,15 @@ anders:
 | Wert | Empfohlene Grenze | Ab hier rät die App zur Abklärung |
 |---|---|---|
 | HbA1c | bis 38 mmol/mol (5,6 %) | 48 mmol/mol (6,5 %) |
-| Blutzucker, nüchtern | 3,9–5,5 mmol/l (70–99 mg/dl) | 7,0 mmol/l (126 mg/dl); nicht nüchtern 11,1 (200); unter 3,0 (54) |
+| Blutzucker, nüchtern | bis 5,5 mmol/l (99 mg/dl) | 7,0 mmol/l (126 mg/dl); nicht nüchtern 11,1 (200); unter 3,0 (54) |
 | Gesamtcholesterin | bis 5,0 mmol/l (193 mg/dl) | – |
 | LDL-Cholesterin | bis 3,0 mmol/l (116 mg/dl) | 5,0 mmol/l (193 mg/dl) |
 | HDL-Cholesterin | ab 1,2 mmol/l (46 mg/dl) für Frauen, 1,0 (39) für Männer | – |
 | Triglyceride | bis 1,7 mmol/l (151 mg/dl) nüchtern, sonst 2,0 (177) | 10 mmol/l (886 mg/dl) |
 
 **In Schwangerschaft und Stillzeit** gelten diese Grenzen nicht; dort bewertet die App nur gegen den Bereich deines eigenen
-Labors. Die Werte in mg/dl sind aus mmol/l umgerechnet; auf Befunden sind sie gerundet (190 statt 193). Eine harte Einheit
+Labors. Die Werte in mg/dl sind aus mmol/l umgerechnet; auf Befunden sind sie gerundet (190 statt 193), ein Wert dazwischen kann also auf dem
+Befund markiert sein, in der App aber nicht. Ein Wert genau auf der Grenze zählt als innerhalb. Eine harte Einheit
 kann Triglyceride bis zu drei Tage lang senken und HDL anheben, und nach einer Blutspende taugt der HbA1c nicht.
 
 ### Woher bekomme ich die Werte? (Deutschland)

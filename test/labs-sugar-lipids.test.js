@@ -105,10 +105,10 @@ test('rating: inside or outside the recommended limit, in calm words – no “f
 test('rating: a value on its shown limit lies within, in both units', () => {
   for (const key of NEW) for (const unit of [ANALYTES[key].unit, Object.keys(ANALYTES[key].alt)[0]]) {
     setUnits({ labs: unit === ANALYTES[key].unit ? 'si' : 'conventional' });
-    ANALYTES[key].ref.forEach((limit) => {
+    for (const sex of ['w', 'm', null]) for (const fasting of [true, false]) refRange(key, sex, { fasting }).forEach((limit) => {
       if (limit == null) return;
       const v = toCanonical(key, toShown(key, limit), unit);
-      assert.equal(rate(key, v, { fasting: true }).status, 'gut', `${key} ${toShown(key, limit)} ${unit}`);
+      assert.equal(rate(key, v, { fasting }, { sex }).status, 'gut', `${key} ${toShown(key, limit)} ${unit} ${sex}`);
     });
   }
 });
@@ -125,6 +125,19 @@ test('far outside: the text sends the person to a doctor, the supplement suggest
   }
   for (const [key, v] of [['hba1c', 41], ['glucose', 6], ['ldl', 3.8], ['triglycerides', 3]]) {
     assert.ok(!rate(key, v, { fasting: true }).caveats.some((c) => /ärztlich/.test(c)), `${key} ${v}`);
+  }
+});
+
+test('typed in mg/dl, a value on the mg/dl limit is inside for a person who sees mmol/l, too', () => {
+  const v = toCanonical('hdl', 46, 'mg/dl');
+  assert.equal(rate('hdl', v, { enteredValue: 46, enteredUnit: 'mg/dl' }, { sex: 'w' }).status, 'gut');
+  assert.equal(rate('hdl', v, {}, { sex: 'w' }).status, 'niedrig', '1.19 typed in mmol/l is below 1.2');
+});
+
+test('one step beyond the shown limit is outside, in both units', () => {
+  for (const [key, value, unit, sex] of [['hdl', 45, 'mg/dl', 'w'], ['hdl', 38, 'mg/dl', 'm'], ['ldl', 117, 'mg/dl', 'w'], ['cholesterol', 195, 'mg/dl', 'w'], ['glucose', 100, 'mg/dl', 'w'], ['hba1c', 5.7, '%', 'w'],
+    ['hdl', 1.18, 'mmol/l', 'w'], ['ldl', 3.1, 'mmol/l', 'm'], ['triglycerides', 153, 'mg/dl', 'w']]) {
+    assert.notEqual(rate(key, toCanonical(key, value, unit), { fasting: true }, { sex }).status, 'gut', `${key} ${value} ${unit}`);
   }
 });
 
@@ -147,9 +160,9 @@ test('glucose: the range applies fasting; “not stated” is not “no”, and 
   assert.match(open.blocked, /steht nicht, ob du nüchtern warst/);
   for (const extra of [{ fasting: true }, { fasting: false }, {}]) {
     assert.equal(rate('glucose', 4.9, extra).status, 'gut');
-    assert.deepEqual([rate('glucose', 3.4, extra).status, rate('glucose', 3.4, extra).tone], ['niedrig', 'warn']);
+    assert.equal(rate('glucose', 3.4, extra).status, 'gut', 'no source names a lower limit');
     const low = rate('glucose', 2.6, extra);
-    assert.deepEqual([low.status, low.tone], ['niedrig', 'bad']);
+    assert.deepEqual([low.status, low.tone, low.label], ['niedrig', 'bad', 'auffällig niedrig']);
     assert.ok(low.caveats.some((c) => /ärztlich abgeklärt/.test(c)));
   }
 });
@@ -194,7 +207,7 @@ test('trend: only values drawn alike are compared – a meal is no trend; no pro
 /* ---- One-sided ranges ---- */
 
 test('own range: one limit is enough where the usual range has one side only', () => {
-  assert.deepEqual(['ldl', 'hdl', 'b12', 'glucose', 'ferritin', 'crp'].map(openSide), ['low', 'high', 'high', null, null, null]);
+  assert.deepEqual(['ldl', 'hdl', 'b12', 'glucose', 'ferritin', 'crp'].map(openSide), ['low', 'high', 'high', 'low', null, null]);
   assert.equal(limitsProblem('ldl', null, 3.4), null);
   assert.equal(limitsProblem('ldl', 3.4, null), 'missing', 'a lower limit alone makes no sense for LDL');
   assert.equal(limitsProblem('hdl', 1.2, null), null);

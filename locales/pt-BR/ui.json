@@ -4313,7 +4313,7 @@
       },
       "glucose": {
         "label": "Glicose no sangue",
-        "source": "Sociedade Alemã de Diabetes (DDG) 2025 (em jejum abaixo de 5,55 mmol/l ou 100 mg/dl sem alterações); limite inferior: Endocrine Society 2009 (acima de 3,9 mmol/l ou 70 mg/dl claramente normal); variação biológica: Ricós 2020",
+        "source": "Sociedade Alemã de Diabetes (DDG) 2025 (em jejum abaixo de 5,55 mmol/l ou 100 mg/dl sem alterações); sem limite inferior, sintomas a partir de cerca de 3,0 mmol/l ou 55 mg/dl: Endocrine Society 2009; variação biológica: Ricós 2020",
         "hint": "A glicose no momento da coleta. O limite vale em jejum, ou seja, depois de pelo menos 8 horas sem comer. Um único valor acima dele não é um diagnóstico – peça uma nova medição."
       },
       "cholesterol": {
@@ -4364,6 +4364,7 @@
     "inRecommended": "dentro da faixa recomendada",
     "aboveRecommended": "acima do limite recomendado",
     "belowRecommended": "abaixo do limite recomendado",
+    "strikinglyLow": "muito baixo",
     "inOwnRange": "dentro da faixa de referência",
     "normalButTight": "dentro da faixa normal, mas no limite inferior para o esporte",
     "normalButHigh": "dentro da faixa normal, mas no limite superior",

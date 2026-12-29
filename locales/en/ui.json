@@ -4313,7 +4313,7 @@
       },
       "glucose": {
         "label": "Blood sugar (glucose)",
-        "source": "German Diabetes Association (DDG) 2025 (fasting below 5.55 mmol/l or 100 mg/dl unremarkable); lower limit: Endocrine Society 2009 (above 3.9 mmol/l or 70 mg/dl clearly normal); biological variation: Ricós 2020",
+        "source": "German Diabetes Association (DDG) 2025 (fasting below 5.55 mmol/l or 100 mg/dl unremarkable); no lower limit, symptoms from about 3.0 mmol/l or 55 mg/dl: Endocrine Society 2009; biological variation: Ricós 2020",
         "hint": "Your blood sugar at the moment of the blood draw. The limit applies to fasting blood, that is after at least 8 hours without food. A single value above it is not a diagnosis – have it measured again."
       },
       "cholesterol": {
@@ -4364,6 +4364,7 @@
     "inRecommended": "within the recommended range",
     "aboveRecommended": "above the recommended limit",
     "belowRecommended": "below the recommended limit",
+    "strikinglyLow": "strikingly low",
     "inOwnRange": "within the reference range",
     "normalButTight": "within the normal range, but on the low side for sport",
     "normalButHigh": "within the normal range, but high",

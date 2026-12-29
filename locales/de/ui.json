@@ -4313,7 +4313,7 @@
       },
       "glucose": {
         "label": "Blutzucker (Glukose)",
-        "source": "DDG-Praxisempfehlung 2025 (nüchtern unter 5,55 mmol/l bzw. 100 mg/dl unauffällig); untere Grenze: Endocrine Society 2009 (über 3,9 mmol/l bzw. 70 mg/dl sicher normal); biologische Variation: Ricós 2020",
+        "source": "DDG-Praxisempfehlung 2025 (nüchtern unter 5,55 mmol/l bzw. 100 mg/dl unauffällig); keine Untergrenze, Beschwerden ab etwa 3,0 mmol/l bzw. 55 mg/dl: Endocrine Society 2009; biologische Variation: Ricós 2020",
         "hint": "Der Blutzucker im Moment der Blutentnahme. Die Grenze gilt nüchtern, also nach mindestens 8 Stunden ohne Essen. Ein einzelner Wert darüber ist noch keine Diagnose – lass ihn nachmessen."
       },
       "cholesterol": {
@@ -4364,6 +4364,7 @@
     "inRecommended": "im empfohlenen Bereich",
     "aboveRecommended": "über der empfohlenen Grenze",
     "belowRecommended": "unter der empfohlenen Grenze",
+    "strikinglyLow": "auffällig niedrig",
     "inOwnRange": "im Referenzbereich",
     "normalButTight": "im Normbereich, für Sport eher knapp",
     "normalButHigh": "im Normbereich, aber hoch",

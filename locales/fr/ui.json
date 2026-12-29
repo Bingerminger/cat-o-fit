@@ -4313,7 +4313,7 @@
       },
       "glucose": {
         "label": "Glycémie (glucose)",
-        "source": "Société allemande de diabétologie (DDG) 2025 (à jeun en dessous de 5,55 mmol/l ou 100 mg/dl : sans particularité) ; limite inférieure : Endocrine Society 2009 (au-dessus de 3,9 mmol/l ou 70 mg/dl : clairement normal) ; variation biologique : Ricós 2020",
+        "source": "Société allemande de diabétologie (DDG) 2025 (à jeun en dessous de 5,55 mmol/l ou 100 mg/dl : sans particularité) ; pas de limite inférieure, symptômes à partir d’environ 3,0 mmol/l ou 55 mg/dl : Endocrine Society 2009 ; variation biologique : Ricós 2020",
         "hint": "La glycémie au moment de la prise de sang. La limite vaut à jeun, c’est-à-dire après au moins 8 heures sans manger. Une seule valeur au-dessus n’est pas un diagnostic – fais-la contrôler à nouveau."
       },
       "cholesterol": {
@@ -4364,6 +4364,7 @@
     "inRecommended": "dans la plage recommandée",
     "aboveRecommended": "au-dessus de la limite recommandée",
     "belowRecommended": "en dessous de la limite recommandée",
+    "strikinglyLow": "anormalement basse",
     "inOwnRange": "dans la plage de référence",
     "normalButTight": "dans la norme, mais en bas de fourchette pour le sport",
     "normalButHigh": "dans la norme, mais en haut de fourchette",

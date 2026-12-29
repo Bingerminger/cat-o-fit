@@ -108,14 +108,15 @@ different here:
 | Value | Recommended limit | From here the app advises a check |
 |---|---|---|
 | HbA1c | up to 38 mmol/mol (5.6%) | 48 mmol/mol (6.5%) |
-| Blood sugar, fasting | 3.9–5.5 mmol/l (70–99 mg/dl) | 7.0 mmol/l (126 mg/dl); not fasting 11.1 (200); below 3.0 (54) |
+| Blood sugar, fasting | up to 5.5 mmol/l (99 mg/dl) | 7.0 mmol/l (126 mg/dl); not fasting 11.1 (200); below 3.0 (54) |
 | Total cholesterol | up to 5.0 mmol/l (193 mg/dl) | – |
 | LDL cholesterol | up to 3.0 mmol/l (116 mg/dl) | 5.0 mmol/l (193 mg/dl) |
 | HDL cholesterol | from 1.2 mmol/l (46 mg/dl) for women, 1.0 (39) for men | – |
 | Triglycerides | up to 1.7 mmol/l (151 mg/dl) fasting, 2.0 (177) otherwise | 10 mmol/l (886 mg/dl) |
 
 The limits do not apply **during pregnancy and while breastfeeding**; there the app only rates against the range of your
-own lab. The mg/dl figures are converted from mmol/l; reports round them (190 instead of 193). A hard session can lower
+own lab. The mg/dl figures are converted from mmol/l; reports round them (190 instead of 193), so a value between the
+two can be marked on the report but not in the app. A value exactly on the limit counts as inside. A hard session can lower
 triglycerides and raise HDL for up to three days, and after a blood donation HbA1c is no use.
 
 ### Where do I get my lab results? (Germany)

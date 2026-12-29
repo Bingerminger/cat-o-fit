@@ -190,8 +190,9 @@ export const ANALYTES = {
     get label() { return t('labs.analyte.glucose.label'); }, unit: 'mmol/l', alt: { 'mg/dl': 0.05551 }, group: 'Blutzucker & Blutfette',
     digits: { 'mmol/l': 2, 'mg/dl': 0 },
     // DDG 2025: fasting below 5.55 (100 mg/dl) no diabetes, from 7.0 (126 mg/dl = 6.99) on, or 11.1 at any time, diabetes.
-    // Endocrine Society 2009: above 3.9 clearly normal, symptoms from about 3.0 down.
-    ref: [3.9, 5.5], plain: true, fastingOnly: true, clarify: 6.99, clarifyNotFasting: 11.1, clarifyLow: 3, plausible: [1.5, 35], rcv: 20, validDays: 365,
+    // No lower limit: the Endocrine Society (2009) names no single value for “too low”, only that symptoms start at
+    // about 3.0 – below that the app sends the person to a doctor, above it says nothing.
+    ref: [null, 5.5], plain: true, fastingOnly: true, clarify: 6.99, clarifyNotFasting: 11.1, clarifyLow: 3, plausible: [1.5, 35], rcv: 20, validDays: 365,
     get source() { return t('labs.analyte.glucose.source'); },
     get hint() { return t('labs.analyte.glucose.hint'); },
   },
@@ -580,7 +581,7 @@ export function assess(key, value, { sex = null, labs = [], today = null, record
   if (a.sportFirst && sport && ref[1] != null && above(v, ref[1]) && (sport[1] == null || !above(v, sport[1]))) {
     return { ...base, status: 'grenzwertig', side: 'high', label: t('labs.highForAthletes'), tone: 'warn' };
   }
-  if (a.plain) return assessPlain(a, v, base);
+  if (a.plain) return assessPlain(key, v, base, rec);
   if (below(v, ref[0])) {
     const deficient = a.deficiencyBelow != null && below(v, a.deficiencyBelow);
     return { ...base, status: 'niedrig', side: 'low', label: deficient ? t('labs.belowRangeDeficient') : t('labs.belowRange'), tone: 'bad', deficient };
@@ -592,12 +593,16 @@ export function assess(key, value, { sex = null, labs = [], today = null, record
 }
 
 /** Inside or outside the recommended limit – or the range of the own lab –, nothing more (see `plain`). */
-function assessPlain(a, v, base) {
-  const [lo, hi] = base.ref, own = base.ownRef;
+function assessPlain(key, v, base, rec) {
+  const a = ANALYTES[key], [lo, hi] = base.ref, own = base.ownRef;
+  // A value that reads like the limit in the unit of the report or on the screen (HDL “from 46 mg/dl”) counts as
+  // inside, also where whole numbers round further than the general tolerance.
+  const onLimit = (lim) => [(rec && rec.enteredUnit) || shownUnit(key), shownUnit(key)].some((u) => { const [x, y] = [v, lim].map((n) => fromCanonical(key, n, u).toFixed(a.digits[u])); return x === y; });
   const clarify = (a.clarify != null && v >= a.clarify) || (a.clarifyLow != null && v < a.clarifyLow);
   if (clarify) base.caveats.push(t('labs.caveatClarify'));
   const tone = clarify ? 'bad' : 'warn';
-  if (lo != null && below(v, lo)) return { ...base, status: 'niedrig', side: 'low', label: own ? t('labs.belowRange') : t('labs.belowRecommended'), tone };
+  if (lo == null && a.clarifyLow != null && v < a.clarifyLow) return { ...base, status: 'niedrig', side: 'low', label: t('labs.strikinglyLow'), tone };
+  if (lo != null && below(v, lo) && !onLimit(lo)) return { ...base, status: 'niedrig', side: 'low', label: own ? t('labs.belowRange') : t('labs.belowRecommended'), tone };
   if (hi != null && above(v, hi)) return { ...base, status: 'hoch', side: 'high', label: own ? t('labs.aboveRange') : t('labs.aboveRecommended'), tone };
   return { ...base, status: 'gut', side: null, label: own ? t('labs.inOwnRange') : t('labs.inRecommended'), tone: 'good' };
 }
