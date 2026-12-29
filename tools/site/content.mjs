@@ -44,7 +44,7 @@ export const TEXT = {
     film: { play: 'Play film', pause: 'Pause film' },
     fresh: {
       h: 'New in 4.5',
-      lead: 'Write down what was on your plate, understand what your lab report says, and keep a tempo run beside club training.',
+      lead: 'Write down what was on your plate, see blood values beside the recommended limits, and keep a tempo run beside club training.',
       items: [
         { tone: 'orange', film: 'food', alt: '“Log what you ate”: rice typed in, chicken picked from the list, calories and protein counted', h: 'Rice, as it was on the plate', text: [
           { c: 'foods', t: '{foods} foods with calories and protein now ship with the app. The search runs on your device, even without a network.' },
@@ -162,7 +162,7 @@ export const TEXT = {
     film: { play: 'Film abspielen', pause: 'Film anhalten' },
     fresh: {
       h: 'Neu in 4.5',
-      lead: 'Aufschreiben, was auf dem Teller lag. Verstehen, was im Befund steht. Und ein Tempolauf, der neben das Vereinstraining passt.',
+      lead: 'Aufschreiben, was auf dem Teller lag. Blutwerte neben den empfohlenen Grenzen sehen. Und ein Tempolauf, der neben das Vereinstraining passt.',
       items: [
         { tone: 'orange', film: 'food', alt: '„Gegessenes erfassen“: Reis eingetippt, Hähnchen aus der Liste gewählt, Kalorien und Eiweiß gezählt', h: 'Reis, wie er auf dem Teller lag', text: [
           { c: 'foods', t: '{foods} Lebensmittel mit Kalorien und Eiweiß liegen jetzt in der App. Die Suche läuft auf deinem Gerät, auch ohne Netz.' },
