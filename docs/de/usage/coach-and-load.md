@@ -102,7 +102,7 @@ wenn es etwas anzupassen gibt):
 **So liest du die „Aktuelle Form“:**
 
 1. Der **VDOT-Chip** (z. B. „VDOT 40,9“) ist deine geschätzte, **geglättete** Leistung.
-2. „**geglättet über 4 Wochen · bester Lauf der jüngsten Woche: 8,0 km in 38:00 am Mi, 15. Juli**“ heißt:
+2. „**geglättet über 5 Wochen · bester Lauf der jüngsten Woche: 8,0 km in 38:00 am Mi, 15. Juli**“ heißt:
    Die Form ist **kein einzelner Lauf**, sondern ein geglätteter Wert aus deinen letzten Wochen – je
    Kalenderwoche (so, wie du Wochen zählst) zählt dein bester **harter** Lauf (Wettkampf, Tempo, Intervalle
    oder ein Lauf mit Anstrengung ab 7 bzw. Herzfrequenz ab Zone 4), jüngere Wochen zählen mehr, und

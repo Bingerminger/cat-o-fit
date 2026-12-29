@@ -4,13 +4,20 @@ Die geplante Entwicklung von Cat-O-Fit, grob nach Priorität. Was schon erledigt
 [CHANGELOG](../../CHANGELOG.md) (Englisch). Vorschläge und Hilfe sind willkommen – siehe
 [CONTRIBUTING](../../CONTRIBUTING.md). English: [Roadmap](../ROADMAP.md).
 
-**Stand:** 27. Dezember 2026, v4.4.0.
+**Stand:** 29. Dezember 2026, v4.5.0.
 
 **Wo du sie verfolgst:** Jedes Release hat einen [Meilenstein](https://github.com/Bingerminger/cat-o-fit/milestones)
 mit einem Sammel-Issue, und das [Board](https://github.com/users/Bingerminger/projects/2) zeigt, was
 angenommen, geplant, in Arbeit und ausgeliefert ist. Ideen gehören in
 [Discussions › Ideas](https://github.com/Bingerminger/cat-o-fit/discussions/categories/ideas), dort
 können alle mit 👍 abstimmen; Fehler in ein [Issue](https://github.com/Bingerminger/cat-o-fit/issues/new/choose).
+
+## Erledigt: v4.5.0 – Pläne, Essen und Gesundheitswerte
+
+Ein kurzer Tempolauf und Krafttraining neben dem Vereinstraining; Zyklusdaten, die aus Apple Health und Health Connect
+ankommen und Tag für Tag mitwachsen; Nährwerte von 7.140 Lebensmitteln, offline; HbA1c, Blutzucker und Blutfette bei den
+Laborwerten; und eine neue Startseite mit der Bühne live und kurzen Filmen. Sammel-Issue:
+[#16](https://github.com/Bingerminger/cat-o-fit/issues/16). Details im [CHANGELOG](../../CHANGELOG.md).
 
 ## Erledigt: v4.4.0 – Kalender und Strecken
 
@@ -49,17 +56,7 @@ eingesprochene Ansagen in jeder Sprache, Englisch für Entwicklerinnen und Entwi
 AGPL-3.0-or-later, eine öffentliche Demo, der Import aus Strong, Hevy und FitNotes sowie Vorlagen für
 Unraid und CasaOS. Details im [CHANGELOG](../../CHANGELOG.md).
 
-## Nach v4.4
-
-### v4.5 – Pläne, Essen und Gesundheitswerte
-
-- Ein kurzer Tempolauf in Wochen ohne Spiel, auch wenn zwei Vereinstrainings keinen ruhigen Tag dafür lassen –
-  und Krafttraining an den Tagen des Vereinstrainings (oder an anderen, wenn dir das lieber ist), damit sich die harten Tage nicht aneinanderreihen.
-- Zyklusdaten, die automatisch aus Apple Health oder Health Connect ankommen: das aktuelle Format von Health Auto
-  Export und eine Periode, die Tag für Tag mitwächst.
-- Nährwerte von rund 7.000 Lebensmitteln aus dem Bundeslebensmittelschlüssel (BLS 4.0), offline und auf Deutsch und
-  Englisch durchsuchbar, neben den kuratierten Werten und Open Food Facts.
-- Neue Laborwerte: HbA1c, Nüchternglukose, Cholesterin (gesamt, LDL und HDL) und Triglyceride.
+## Nach v4.5
 
 ### Auf Nachfrage
 

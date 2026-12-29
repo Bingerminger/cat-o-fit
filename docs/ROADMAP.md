@@ -4,13 +4,20 @@ Planned development of Cat-O-Fit, in rough order of priority. What is already do
 [CHANGELOG](../CHANGELOG.md). Suggestions and help are welcome – see [CONTRIBUTING](../CONTRIBUTING.md).
 Deutsch: [Roadmap](de/ROADMAP.md).
 
-**As of:** 27 December 2026, v4.4.0.
+**As of:** 29 December 2026, v4.5.0.
 
 **Where to follow it:** each release has a [milestone](https://github.com/Bingerminger/cat-o-fit/milestones)
 with a tracking issue, and the [board](https://github.com/users/Bingerminger/projects/2) shows what is
 accepted, planned, in progress and released. Ideas go into
 [Discussions › Ideas](https://github.com/Bingerminger/cat-o-fit/discussions/categories/ideas), where
 everyone can vote with 👍; bugs go into an [issue](https://github.com/Bingerminger/cat-o-fit/issues/new/choose).
+
+## Done: v4.5.0 – Plans, food and health values
+
+A short tempo run and strength beside club training; cycle data that arrive from Apple Health and Health Connect and
+grow day by day; nutrition values of 7,140 foods, offline; HbA1c, blood sugar and blood lipids among the lab values;
+and a new start page with the live stage and short films. Tracking issue:
+[#16](https://github.com/Bingerminger/cat-o-fit/issues/16). Details are in the [CHANGELOG](../CHANGELOG.md).
 
 ## Done: v4.4.0 – Calendars and routes
 
@@ -48,17 +55,7 @@ voice cues in every language, English for developers, the AGPL-3.0-or-later lice
 the import from Strong, Hevy and FitNotes, and templates for Unraid and CasaOS. Details are in the
 [CHANGELOG](../CHANGELOG.md).
 
-## After v4.4
-
-### v4.5 – Plans, food and health values
-
-- A short tempo run in weeks without a match, also when two club training sessions leave no calm day for it –
-  and strength on the days of club training (or on other days, if you prefer), so that the demanding days do not line up.
-- Cycle data that arrive automatically from Apple Health or Health Connect: the current format of Health Auto
-  Export, and a period that grows day by day.
-- Nutrition values of about 7,000 foods from the German Nutrient Database (BLS 4.0), offline and searchable in
-  German and English, next to the curated values and Open Food Facts.
-- New lab values: HbA1c, fasting glucose, cholesterol (total, LDL and HDL) and triglycerides.
+## After v4.5
 
 ### On demand
 

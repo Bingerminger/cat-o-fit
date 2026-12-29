@@ -760,7 +760,7 @@
     "rpe": 7,
     "status": "erledigt",
     "source": "demo",
-    "plannedId": "u-my50ssle-09tcc",
+    "plannedId": "u-my8uiog1-24dly",
     "eventId": "demo-e1"
   },
   {
@@ -773,7 +773,7 @@
     "rpe": 7,
     "status": "erledigt",
     "source": "demo",
-    "plannedId": "u-my50ssle-o1gq3",
+    "plannedId": "u-my8uiog1-o0z0w",
     "eventId": "demo-e1"
   },
   {
@@ -786,7 +786,7 @@
     "rpe": 7,
     "status": "erledigt",
     "source": "demo",
-    "plannedId": "u-my50ssle-gcmes",
+    "plannedId": "u-my8uiog2-jaf1g",
     "eventId": "demo-e1"
   },
   {
@@ -799,7 +799,7 @@
     "rpe": 7,
     "status": "erledigt",
     "source": "demo",
-    "plannedId": "u-my50ssle-qlccw",
+    "plannedId": "u-my8uiog2-1o0ic",
     "eventId": "demo-e1"
   },
   {
@@ -812,7 +812,7 @@
     "rpe": 7,
     "status": "erledigt",
     "source": "demo",
-    "plannedId": "u-my50sslf-pyush",
+    "plannedId": "u-my8uiog3-cduns",
     "eventId": "demo-e1"
   },
   {
@@ -825,7 +825,7 @@
     "rpe": 7,
     "status": "erledigt",
     "source": "demo",
-    "plannedId": "u-my50sslf-65eia",
+    "plannedId": "u-my8uiog3-g0z54",
     "eventId": "demo-e1"
   },
   {
@@ -833,7 +833,7 @@
     "date": "2026-06-16",
     "type": "easy",
     "title": "Dauerlauf mit Steigerungen",
-    "plannedId": "u-my50ssld-9ucye",
+    "plannedId": "u-my8uiog1-mir86",
     "eventId": "demo-e1",
     "source": "demo",
     "status": "erledigt",
@@ -848,7 +848,7 @@
     "date": "2026-06-18",
     "type": "easy",
     "title": "Lockerer Dauerlauf",
-    "plannedId": "u-my50ssld-vk1uc",
+    "plannedId": "u-my8uiog1-hpy16",
     "eventId": "demo-e1",
     "source": "demo",
     "status": "erledigt",
@@ -863,7 +863,7 @@
     "date": "2026-06-20",
     "type": "long",
     "title": "Long Run 14 km",
-    "plannedId": "u-my50ssld-w7qwa",
+    "plannedId": "u-my8uiog1-d2yp4",
     "eventId": "demo-e1",
     "source": "demo",
     "status": "erledigt",
@@ -878,7 +878,7 @@
     "date": "2026-06-21",
     "type": "recovery",
     "title": "Regenerationslauf",
-    "plannedId": "u-my50ssld-xuzpx",
+    "plannedId": "u-my8uiog1-3g7wl",
     "eventId": "demo-e1",
     "source": "demo",
     "status": "erledigt",
@@ -893,7 +893,7 @@
     "date": "2026-06-21",
     "type": "mobility",
     "title": "Mobility & Dehnen",
-    "plannedId": "u-my50ssld-heerw",
+    "plannedId": "u-my8uiog1-dybae",
     "eventId": "demo-e1",
     "source": "demo",
     "status": "erledigt",
@@ -906,7 +906,7 @@
     "date": "2026-06-23",
     "type": "easy",
     "title": "Dauerlauf mit Steigerungen",
-    "plannedId": "u-my50ssle-6kkpt",
+    "plannedId": "u-my8uiog2-bmfq0",
     "eventId": "demo-e1",
     "source": "demo",
     "status": "erledigt",
@@ -921,7 +921,7 @@
     "date": "2026-06-25",
     "type": "easy",
     "title": "Lockerer Dauerlauf",
-    "plannedId": "u-my50ssle-xfaur",
+    "plannedId": "u-my8uiog2-owzx6",
     "eventId": "demo-e1",
     "source": "demo",
     "status": "erledigt",
@@ -936,7 +936,7 @@
     "date": "2026-06-27",
     "type": "long",
     "title": "Long Run 15,5 km",
-    "plannedId": "u-my50ssle-h83zt",
+    "plannedId": "u-my8uiog2-s7or0",
     "eventId": "demo-e1",
     "source": "demo",
     "status": "erledigt",
@@ -945,6 +945,7 @@
     "paceSecPerKm": 394,
     "avgHr": 146,
     "rpe": 6,
+    "ascentM": 52,
     "route": {
       "poly": "kgovHwfgsAyAiByAwA{AaA}Ao@}AW}AC{AN{Ab@{Ar@wAbAkDnDeDrEuM|TuMlT{CzFqCvGeAxC_AdD{@nDs@|Do@dEg@pE_@|EYbFQjFIpFAtFNpNLtFj@`NbBtZd@lKTrJ@rDK|I_@|Iq@dJsCj]m@`LOrEOlL?tERbLj@vKZbEfA|JpAlJjG~`@|Ihr@hBfLxBlKbAtDhAhDlAvCpAbCvApBxAxA|A`A`Bh@bBPdBCdB[dBo@dBcAbBsA`BaBzDaFvNyTtCsDhAkAhA_ApCeBtCiAnHaCvCyAtC{BfAmAhC}D|BeFrBiGfB_HvF{UhBqGx@aCz@}BdCqFrCkFxFsJjDuGhDwHnAkDhAuDdAaE~@kEt@uEl@}Eb@eFZkFNoFFsFCsFKsFSqF]mFkAoMm@_FeBmLiGw]mCmPgH}f@}AyImB}H{B{GcA}BgAoBkAcBmAwAqAkAqA_AgDaB_NcEkC_BcA_A_AiAyB_EwBuFeK}\\wCeIqAuCsAiCuA{B",
       "ele": [
@@ -1010,15 +1011,14 @@
         116
       ],
       "start": "2026-06-27T07:12:00.000Z"
-    },
-    "ascentM": 52
+    }
   },
   {
     "id": "demo-pu9",
     "date": "2026-06-28",
     "type": "recovery",
     "title": "Regenerationslauf",
-    "plannedId": "u-my50ssle-8azwt",
+    "plannedId": "u-my8uiog2-dtt31",
     "eventId": "demo-e1",
     "source": "demo",
     "status": "erledigt",
@@ -1033,7 +1033,7 @@
     "date": "2026-06-28",
     "type": "mobility",
     "title": "Mobility & Dehnen",
-    "plannedId": "u-my50ssle-ozr4o",
+    "plannedId": "u-my8uiog2-id02w",
     "eventId": "demo-e1",
     "source": "demo",
     "status": "erledigt",
@@ -1046,7 +1046,7 @@
     "date": "2026-06-30",
     "type": "easy",
     "title": "Dauerlauf mit Steigerungen",
-    "plannedId": "u-my50sslf-fgvxj",
+    "plannedId": "u-my8uiog2-psbv5",
     "eventId": "demo-e1",
     "source": "demo",
     "status": "erledigt",
@@ -1061,7 +1061,7 @@
     "date": "2026-07-02",
     "type": "easy",
     "title": "Lockerer Dauerlauf",
-    "plannedId": "u-my50sslf-cdkc6",
+    "plannedId": "u-my8uiog2-28abk",
     "eventId": "demo-e1",
     "source": "demo",
     "status": "erledigt",

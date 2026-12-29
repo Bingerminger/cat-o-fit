@@ -41,8 +41,8 @@ the first day of the week, and lab values in SI or conventional units.
 - **Plans that fit.** Periodized race plans from 5 km to the marathon (triathlon and Hyrox in beta) or
   programs without a race – set up by level and running days, volume starting from your history, race
   pace from your goal time, recalculated from today without touching the past. Club sessions and matches
-  are fixed appointments the plan works around, weekly or with a date of their own – and it says what does
-  not fit. Strength and mobility sessions come with 120 animated exercises
+  are fixed appointments the plan works around, weekly or with a date of their own – with tempo and strength
+  beside them, and it says what does not fit. Strength and mobility sessions come with 120 animated exercises
   you can look at from all sides and follow along in time – or play the whole session hands-free like a
   workout video: on a 3D stage, with a trainer you choose, music on the beat and voice cues.
 - **Load management you can read.** Session-RPE load (minutes × effort) across all sports, a decoupled
@@ -53,13 +53,13 @@ the first day of the week, and lab values in SI or conventional units.
   server, which hands them out only after that person's PIN login.
 - **Health in context.** Body metrics from Apple Health (automatic, via a free Shortcut or by file) or
   Android Health Connect, activity files from your watch (GPX, TCX, FIT – even a whole Garmin or Strava
-  export), cycle-aware planning, lab values judged against **your** lab's reference range plus a sports corridor,
-  and an energy-availability estimate – for documentation and general information, not diagnosis.
-- **Kitchen included.** Recipes, calorie balance, a food diary with barcode lookup and a shared shopping
-  list with pantry.
+  export), cycle-aware planning, lab values from ferritin to cholesterol judged against **your** lab's reference range,
+  many with a sports corridor, and an energy-availability estimate – for documentation and general information, not diagnosis.
+- **Kitchen included.** Recipes, calorie balance, a food diary with 7,140 foods offline and barcode
+  lookup, and a shared shopping list with pantry.
 - **Truly yours.** JSON files on your own server, CSV export, your plan as a calendar, routes as GPX and an
   import of your strength history from Strong, Hevy or FitNotes, offline-first on every device, zero
-  dependencies, no build step, no database, 1,100+ automated tests, AGPL-3.0-or-later.
+  dependencies, no build step, no database, 1,200+ automated tests, AGPL-3.0-or-later.
 
 <div align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/en/ipad-01-dashboard-dark.png" /><img src="docs/assets/en/ipad-01-dashboard.png" width="390" alt="“Today” on iPad: countdown, today's session, coach and load & form" /></picture>
@@ -111,7 +111,7 @@ strength-training row: 3 October 2026), taken from each product's own documentat
 | <sub>Family and teams: roles, planning for others, shared dashboard</sub> | <sub>⭐ up to 32 people</sub> | <sub>✅ 7 permissions</sub> | <sub>🟡 gym trainers</sub> | <sub>🟡 followers</sub> | <sub>🟡 profiles + admin view</sub> | <sub>🟡 Garmin Jr.</sub> | <sub>🟡 family plan</sub> | <sub>🟡 diary sharing</sub> |
 | <sub>Cycle-aware training</sub> | <sub>✅</sub> | <sub>🟡 tracking + tips</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>🟡 tracking + tips</sub> | <sub>❌</sub> | <sub>❌</sub> |
 | <sub>Lab values against your lab's reference range</sub> | <sub>⭐</sub> | <sub>🟡 free-form</sub> | <sub>🟡 free-form</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> |
-| <sub>Food diary with barcode lookup and recipes</sub> | <sub>✅</sub> | <sub>⭐ 8 food sources</sub> | <sub>🟡</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>💰 Connect&shy;+</sub> | <sub>❌</sub> | <sub>🟡 barcode paid</sub> |
+| <sub>Food diary with barcode lookup and recipes</sub> | <sub>✅ 7,140 foods offline</sub> | <sub>⭐ 8 food sources</sub> | <sub>🟡</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>💰 Connect&shy;+</sub> | <sub>❌</sub> | <sub>🟡 barcode paid</sub> |
 | <sub>Shared shopping list with pantry</sub> | <sub>⭐</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>💰 not in Germany</sub> |
 | <sub>Wearable and health data</sub> | <sub>✅ import</sub> | <sub>⭐ 8+ services</sub> | <sub>🟡</sub> | <sub>🟡 files</sub> | <sub>🟡 weight from Apple Health</sub> | <sub>✅</sub> | <sub>✅</sub> | <sub>✅</sub> |
 | <sub>Works offline</sub> | <sub>✅</sub> | <sub>❌</sub> | <sub>✅ app</sub> | <sub>❌</sub> | <sub>✅</sub> | <sub>✅</sub> | <sub>✅</sub> | <sub>🟡</sub> |

@@ -105,7 +105,7 @@ there is something to adjust):
 **How to read “Current form”:**
 
 1. The **VDOT chip** (e.g. “VDOT 40.9”) is your estimated, **smoothed** performance.
-2. “**smoothed over 4 weeks · best run of the latest week: 8.0 km in 38:00 on Wed 15 Jul**” means: the
+2. “**smoothed over 5 weeks · best run of the latest week: 8.0 km in 38:00 on Wed 15 Jul**” means: the
    form is **not a single run** but a smoothed value from your last weeks – each calendar week (as you
    count weeks) your best **hard** run counts (race, tempo, intervals, or a run with an effort of 7 or more
    or a heart rate from zone 4 upwards), more recent weeks count more, and **individual outliers are

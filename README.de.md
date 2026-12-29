@@ -44,7 +44,7 @@ Laborwerte in SI- oder konventionellen Einheiten.
   Hyrox als Beta) oder Programme ganz ohne Wettkampf – eingerichtet nach Niveau und Lauftagen, Umfang ab
   deinem aktuellen Stand, Renntempo aus deiner Zielzeit, ab heute neu berechenbar, ohne die
   Vergangenheit anzufassen. Vereinstraining und Spiele sind feste Termine, um die sich der Plan legt,
-  wöchentlich oder mit eigenem Datum – und er sagt, was nicht passt.
+  wöchentlich oder mit eigenem Datum – mit Tempo und Kraft daneben, und er sagt, was nicht passt.
   Zu Kraft- und Mobility-Einheiten gibt es 120 animierte Übungen, von allen Seiten anzusehen und zum
   Mitmachen im richtigen Takt – oder die ganze Einheit am Stück wie ein Video: auf einer 3D-Bühne, mit
   einer Figur deiner Wahl, Musik im Takt und Ansagen.
@@ -56,13 +56,13 @@ Laborwerte in SI- oder konventionellen Einheiten.
   Server, der sie nur nach der PIN-Anmeldung der Person herausgibt.
 - **Gesundheit im Kontext.** Körperwerte aus Apple Health (automatisch, kostenlos per Kurzbefehl oder per
   Datei) oder Android Health Connect, Aktivitäten aus den Dateien deiner Uhr (GPX, TCX, FIT – auch der
-  ganze Garmin- oder Strava-Export), zyklusbewusste Planung, Laborwerte gegen den Bereich **deines** Labors plus einen
-  sportlichen Zielkorridor und eine Einschätzung der Energieversorgung.
-- **Die Küche gehört dazu.** Rezepte, Kalorienbilanz, Ess-Tagebuch mit Strichcode-Suche und eine
-  gemeinsame Einkaufsliste mit Vorrat.
+  ganze Garmin- oder Strava-Export), zyklusbewusste Planung, Laborwerte von Ferritin bis Cholesterin gegen den Bereich **deines** Labors,
+  viele mit einem sportlichen Zielkorridor, und eine Einschätzung der Energieversorgung.
+- **Die Küche gehört dazu.** Rezepte, Kalorienbilanz, Ess-Tagebuch mit 7.140 Lebensmitteln offline und
+  Strichcode-Suche und eine gemeinsame Einkaufsliste mit Vorrat.
 - **Wirklich deins.** JSON-Dateien auf deinem Server, Export als Tabelle, dein Plan als Kalender, Strecken
   als GPX und Import deines Krafttraining-Verlaufs aus Strong, Hevy oder FitNotes, offline-fähig auf jedem
-  Gerät, keine Abhängigkeiten, kein Build-Schritt, keine Datenbank, über 1.100 automatisierte Tests,
+  Gerät, keine Abhängigkeiten, kein Build-Schritt, keine Datenbank, über 1.200 automatisierte Tests,
   AGPL-3.0-or-later.
 
 <p align="center">
@@ -123,7 +123,7 @@ die Zeile Krafttraining: 3. Oktober 2026), aus der Dokumentation, den Preisseite
 | <sub>Familie und Teams: Rollen, für andere planen, gemeinsames Dashboard</sub> | <sub>⭐ bis zu 32 Personen</sub> | <sub>✅ 7 Rechte</sub> | <sub>🟡 Trainer im Studio</sub> | <sub>🟡 Follower</sub> | <sub>🟡 Profile + Admin-Ansicht</sub> | <sub>🟡 Garmin Jr.</sub> | <sub>🟡 Familien&shy;abo</sub> | <sub>🟡 Tagebuch teilen</sub> |
 | <sub>Zyklus&shy;bewusstes Training</sub> | <sub>✅</sub> | <sub>🟡 Erfas&shy;sung + Tipps</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>🟡 Erfas&shy;sung + Tipps</sub> | <sub>❌</sub> | <sub>❌</sub> |
 | <sub>Laborwerte gegen den Referenz&shy;bereich deines Labors</sub> | <sub>⭐</sub> | <sub>🟡 freie Mess&shy;werte</sub> | <sub>🟡 freie Mess&shy;werte</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> |
-| <sub>Ess-Tagebuch mit Strichcode-Suche und Rezepten</sub> | <sub>✅</sub> | <sub>⭐ 8 Quellen</sub> | <sub>🟡</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>💰 Connect+</sub> | <sub>❌</sub> | <sub>🟡 Strichcode im Abo</sub> |
+| <sub>Ess-Tagebuch mit Strichcode-Suche und Rezepten</sub> | <sub>✅ 7.140 Lebens&shy;mittel offline</sub> | <sub>⭐ 8 Quellen</sub> | <sub>🟡</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>💰 Connect+</sub> | <sub>❌</sub> | <sub>🟡 Strichcode im Abo</sub> |
 | <sub>Gemein&shy;same Einkaufs&shy;liste mit Vorrat</sub> | <sub>⭐</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>❌</sub> | <sub>💰 nicht in Deutsch&shy;land</sub> |
 | <sub>Daten von Uhr und Gesundheits-Apps</sub> | <sub>✅ per Import</sub> | <sub>⭐ 8+ Dienste</sub> | <sub>🟡</sub> | <sub>🟡 Dateien</sub> | <sub>🟡 Gewicht aus Apple Health</sub> | <sub>✅</sub> | <sub>✅</sub> | <sub>✅</sub> |
 | <sub>Funktioniert offline</sub> | <sub>✅</sub> | <sub>❌</sub> | <sub>✅ App</sub> | <sub>❌</sub> | <sub>✅</sub> | <sub>✅</sub> | <sub>✅</sub> | <sub>🟡</sub> |
@@ -262,7 +262,7 @@ Zutatennamen bzw. Strichcode; für neue Profile anfangs aus; Daten unter ODbL). 
 
 ## Tests und Qualität
 
-Logik **und** Ansichten sind durch über 1.100 automatisierte Tests abgesichert – mit dem Node-eigenen
+Logik **und** Ansichten sind durch über 1.200 automatisierte Tests abgesichert – mit dem Node-eigenen
 Test-Runner, ohne Abhängigkeiten (`npm test`), dazu PHP-Tests für Speicherung, Schnittstelle,
 Health-Import und Kalender. Die Sprachkataloge prüft die Testsuite mit: jeder Schlüssel, jeder
 Platzhalter und jede Pluralform in allen sieben Sprachen, dazu Trainingspläne und Rezepte je Sprache. Die CI führt alles bei jedem Push aus; ein Lasttest der PHP-Persistenz ist

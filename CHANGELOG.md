@@ -9,6 +9,12 @@ MIT licence they came with.
 
 ## [Unreleased]
 
+## [4.5.0] – 2026-12-29
+
+Room for tempo and strength beside club training, 7,140 foods that work without a network, blood sugar and blood lipids
+among the lab values, and cycle data from Apple Health that arrive as they should. And the project has a new start page,
+with the app's 3D stage running live and short films from the real app.
+
 ### Added
 
 - **A short tempo run beside club training.** With two demanding training sessions a week a run plan had no tempo run at
@@ -80,6 +86,17 @@ MIT licence they came with.
 - **Recalculating on a day with two sessions keeps the open one.** When one session of a day was done, a fixed commitment
   still to come on that day dropped out of the plan.
 - The note “ideally straight after the easy run” only stands on strength sessions of days that have an easy run.
+
+### Documentation
+
+- **A new start page** (https://bingerminger.github.io/cat-o-fit/), in English and German: at the top the 3D stage of the
+  app runs live, below it short films from the real app answer everyday questions, a table says what leaves your home,
+  and three ways to install stand side by side. It stores nothing and loads nothing from other servers.
+
+### Known limits
+
+- The cycle import from Health Auto Export follows its published format; an export from every version of that app has not
+  been tried. If nothing arrives, the server's answer now says in numbers what became of the entries.
 
 ## [4.4.0] – 2026-12-27
 
