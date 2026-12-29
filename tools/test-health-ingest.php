@@ -273,9 +273,10 @@ check('bleeding again within two weeks of a start is no new period', hi_periods(
 // --- 13) Cycle: bleeding days meet what is stored (4.5) ----------------------
 $auto = static fn (string $start, int $len, array $more = []): array => ['id' => "cyc-apple-health-{$start}", 'startDate' => $start, 'periodLength' => $len, 'source' => 'apple-health'] + $more;
 $meet = static function (array $records, string $from, string $to, string $source = 'apple-health'): ?array {
-    $r = hi_cycle_record(['from' => $from, 'to' => $to], $records, $source, 'now');
+    $r = hi_cycle_record(['from' => $from, 'to' => $to, 'days' => array_map('hi_dayname', range(hi_daynum($from), hi_daynum($to)))], $records, $source, 'now');
     return $r === null ? null : [$r['id'], $r['startDate'], $r['periodLength']];
 };
+$days = static fn (string $from, string $to): array => array_map('hi_dayname', range(hi_daynum($from), hi_daynum($to)));
 check('a new period', $meet([], '2026-12-01', '2026-12-02') === ['cyc-apple-health-2026-12-01', '2026-12-01', 2]);
 check('the next day lengthens it', $meet([$auto('2026-12-01', 2)], '2026-12-02', '2026-12-03') === ['cyc-apple-health-2026-12-01', '2026-12-01', 3]);
 check('one missing day still belongs to it', $meet([$auto('2026-12-01', 2)], '2026-12-04', '2026-12-04') === ['cyc-apple-health-2026-12-01', '2026-12-01', 4]);
@@ -290,13 +291,35 @@ check('the next period starts anew', $meet([$auto('2026-12-01', 5)], '2026-12-29
 $long = $auto('2026-12-01', 1);
 for ($i = 1; $i < 20; $i++) {
     $d = static fn (int $n): string => gmdate('Y-m-d', gmmktime(12, 0, 0, 12, 1 + $n, 2026));
-    $n = hi_cycle_record(['from' => $d($i - 1), 'to' => $d($i)], [$long], 'apple-health', 'now');
+    $n = hi_cycle_record(['from' => $d($i - 1), 'to' => $d($i), 'days' => [$d($i - 1), $d($i)]], [$long], 'apple-health', 'now');
     if ($n !== null) $long = $n;
 }
 check('20 bleeding days sent one by one: one period, its length capped at 10, the last day known', $long['startDate'] === '2026-12-01' && $long['periodLength'] === 10 && ($long['lastDay'] ?? '') === '2026-12-20' && $long['id'] === 'cyc-apple-health-2026-12-01', $long);
 $gone = ['cyc-apple-health-2026-12-01' => ['id' => 'cyc-apple-health-2026-12-01', 'deleted' => true, 'rev' => 7]];
 check('a period deleted in the app does not come back with the next days', $meet($gone, '2026-12-01', '2026-12-02') === null && $meet($gone, '2026-12-05', '2026-12-06') === null
     && $meet($gone, '2026-12-29', '2026-12-30') !== null);
+// A period of ten days, deleted on its last day; the exports send the last two days once more.
+$late = ['cyc-apple-health-2026-12-01' => ['id' => 'cyc-apple-health-2026-12-01', 'deleted' => true, 'updatedAt' => '2026-12-10T20:00:00+01:00']];
+check('… not even the last days of a long one', $meet($late, '2026-12-09', '2026-12-10') === null && $meet($late, '2026-12-10', '2026-12-11') !== null);
+check('… but a period that really comes later is not held back', $meet(['cyc-apple-health-2026-12-01' => ['id' => 'cyc-apple-health-2026-12-01', 'deleted' => true, 'updatedAt' => '2026-12-02T08:00:00+01:00']], '2026-12-09', '2026-12-10') !== null);
+// Days in any order, with holes, two at a time: the same period in the end.
+$orders = ['forwards' => [[1, 2], [3, 4], [5, 6], [7, 7]], 'backwards' => [[7, 7], [5, 6], [3, 4], [1, 2]], 'middle first' => [[3, 4], [7, 7], [1, 2], [5, 6]], 'hole closed late' => [[1, 2], [6, 7], [3, 4], [5, 5]]];
+foreach (['nothing stored' => [], 'one day from 4.4' => [$auto('2026-12-01', 1)]] as $name => $before) foreach ($orders as $order => $sends) {
+    $store = $before; $whys = [];
+    foreach ($sends as [$a, $b]) {
+        $why = '';
+        $n = hi_cycle_record(['from' => "2026-12-0{$a}", 'to' => "2026-12-0{$b}", 'days' => $days("2026-12-0{$a}", "2026-12-0{$b}")], $store, 'apple-health', 'now', $why);
+        $whys[] = $why;
+        if ($n !== null) $store = array_merge(array_filter($store, static fn ($x) => $x['id'] !== $n['id']), [$n]);
+    }
+    check("days {$order}, {$name}: one period of seven days", count($store) === 1 && array_values($store)[0]['startDate'] === '2026-12-01' && array_values($store)[0]['periodLength'] === 7, [$store, $whys]);
+}
+$why = ''; $n = hi_cycle_record(['from' => '2026-12-09', 'to' => '2026-12-09', 'days' => ['2026-12-09']], [$auto('2026-12-01', 3)], 'apple-health', 'now', $why);
+check('a day that does not touch the period waits: start and length stay', $why === 'waiting' && [$n['startDate'], $n['periodLength'], $n['lastDay']] === ['2026-12-01', 3, '2026-12-03'] && in_array('2026-12-09', $n['days'], true), $n);
+check('only the strengths Apple knows are bleeding, "none" in no language', array_filter(['None', 'Keine', 'aucun', 'Ninguno', 'Nessuno', 'Nenhum', 'Geen', '', '5', 0, false, null], 'hi_is_flow') === []
+    && count(array_filter(['Light', 'medium', 'HEAVY', 'Unspecified', 'HKCategoryValueMenstrualFlowLight', 'HKCategoryValueVaginalBleedingUnspecified', true, '3', 1], 'hi_is_flow')) === 9);
+$r = hi_parse(['cycleTracking' => [$flow('2026-12-01', 'Mittel', 'Menstruationsblutung'), $flow('2026-12-02', 'sonstwas')], 'metrics' => [['name' => 'menstrual_bleeding_x', 'data' => [['date' => '2026-12-01', 'qty' => 1]]], ['name' => 'basal_energy_burned', 'data' => []]]]);
+check('cycle entries that are not understood are counted, not named', $r['cycleEntries'] === 3 && $r['flowDays'] === [] && $r['ignoredMetrics'] === ['basal_energy_burned'], $r);
 check('helper records of the area are no periods', $meet([['id' => 'cycle-check', '_kind' => 'check', 'for' => '2026-12-01', 'startDate' => '2026-12-01']], '2026-12-02', '2026-12-02') !== null);
 
 // --- Result --------------------------------------------------------------

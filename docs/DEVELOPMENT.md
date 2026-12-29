@@ -301,7 +301,7 @@ Do **not** break these rules in the store (`storage.js`) and backend (`storage.p
   **Cycle (since 4.5):** three formats give bleeding days (`flowDays`: `cycleTracking[]` or `metrics[]` named exactly
   menstrual flow, Health Connect, `menstrualFlow` of the daily format); `hi_flow_runs` makes stretches of them and
   `hi_cycle_record` decides, under the lock of `apply_ops` (guard), whether a stored period grows, a new one starts or
-  nothing changes. Names of other reproductive data never reach the answer (`hi_is_private`). `HI_CYCLE_MIN_DAYS` and
+  nothing changes; an imported record keeps its bleeding days (`days`), so the order in which they arrive does not matter. Names of other reproductive data never reach the answer (`hi_is_private`). `HI_CYCLE_MIN_DAYS` and
   `cyclecalc.MIN_PERIOD_GAP` are one rule (tested in `test/cycle-import.test.js`). The “Recently imported (automatic)” overview in the
   health import view is tested in `test/views.test.js`. Guide: [Apple Health](usage/apple-health.md).
 - **Load control & fixed appointments (since v3.7.0).** Training load rests on the sRPE method

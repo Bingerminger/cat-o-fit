@@ -76,18 +76,20 @@ sehen ihn nicht. Das gilt für jeden Weg auf dieser Seite.
   Tests, Verhütung, sexuelle Aktivität, Zwischenblutungen –, wird weder gespeichert noch in der Antwort des Servers
   genannt, auch wenn es mitgeschickt wird. Am besten schickst du es gar nicht erst mit.
 - **Eine Periode wächst mit den Tagen** (seit 4.5). Automatische Exporte schicken den letzten Tag oder die letzten zwei;
-  jeder neue Tag verlängert den Eintrag, und ein Tag, der verspätet ankommt, verschiebt den Beginn. Eine neue Periode
-  beginnt frühestens zwei Wochen nach dem letzten Beginn: Eine Blutung davor gehört zum selben Zyklus.
+  jeder neue Tag verlängert den Eintrag, egal in welcher Reihenfolge die Tage ankommen. Tage, die noch nicht an die
+  Periode anschließen, warten, bis die dazwischen da sind. Eine neue Periode beginnt frühestens zwei Wochen nach dem
+  letzten Beginn: Eine Blutung davor gehört zum selben Zyklus.
 - **Deine eigenen Einträge bleiben, wie sie sind,** und daneben entsteht kein zweiter. Löschst du eine Periode in der
-  App, kommt sie mit der nächsten Sendung nicht zurück.
+  App, kommt sie mit der nächsten Sendung nicht zurück – möchtest du sie wiederhaben, trag sie selbst ein.
 - **Einträge aus der Zeit vor 4.5:** Eine Periode, die Tag für Tag ankam, behielt die Länge von einem Tag, und ab sechs
   Tagen entstand vier Tage später ein zweiter Eintrag. Die Zyklusseite schlägt vor, solche Einträge zusammenzuführen –
   ohne dich ändert sich nichts. Für die echte Länge schickst du die betroffenen Monate einmal erneut (Period „Custom“,
   siehe oben).
 
 > Das Format „Cycle Tracking“ ist nach der Dokumentation von Health Auto Export umgesetzt (Stand Oktober 2026). Kommt
-> dein Zyklus nicht an, sieh in der Antwort bei `cycle` und `ignoredFields` nach und sag uns Bescheid – die Feldnamen
-> genügen, bitte keine Werte.
+> dein Zyklus nicht an, sieh in der Antwort bei `cycle` nach: `entries` nennt, wie viele Einträge ankamen,
+> `bleedingDays`, wie viele Tage als Blutung gelesen wurden. Einträge, aber keine Tage heißt: Das Format weicht ab –
+> sag uns dann bitte diese Zahlen und die Namen der Felder, nie die Werte.
 
 ---
 
@@ -193,12 +195,13 @@ Beispieldaten aus der Dokumentation der Brücken-App; bei Abweichungen zeigt die
 Nach „Run now“ bzw. dem ersten Kurzbefehl antwortet der Endpunkt mit einer Zusammenfassung, z. B.:
 
 ```json
-{"ok":true,"received":{"metrics":8,"workouts":1},"health":{"days":1},"sessions":{"imported":1},"cycle":{"periods":0,"extended":1},"ignoredMetrics":[],"ignoredFields":[],"warnings":[]}
+{"ok":true,"received":{"metrics":8,"workouts":1},"health":{"days":1},"sessions":{"imported":1},"cycle":{"periods":0,"entries":2,"bleedingDays":2,"extended":1},"ignoredMetrics":[],"ignoredFields":[],"warnings":[]}
 ```
 
 - `health.days` bzw. `sessions.imported` > 0 → es kam an.
-- `cycle.periods` zählt neue Perioden, `cycle.extended` solche, die gewachsen sind, `cycle.skippedDeleted` Tage einer
-  Periode, die du in der App gelöscht hast.
+- `cycle` enthält nur Zahlen: `entries`, die ankamen, `bleedingDays`, die daraus gelesen wurden, und was daraus wurde –
+  `periods` neu, `extended` gewachsen, `waiting` auf die Tage dazwischen, `known` schon bekannt, neben einem Eintrag von
+  dir (`byHand`) oder Teil einer Periode, die du gelöscht hast (`deleted`).
 - **`ignoredMetrics`** listet Namen, die (noch) nicht zugeordnet werden, **`ignoredFields`** (seit 4.5) ganze Datentypen,
   die nicht gelesen werden – steht sonst überall 0, schickt die Automation wahrscheinlich einen davon.
 - In Cat-O-Fit zeigt **Health-Import → „Zuletzt importiert“** die übernommenen Tageswerte und Workouts;

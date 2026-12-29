@@ -320,7 +320,7 @@ $cycleOf = static function () use (&$admin): array {
     return $out;
 };
 $cycleClear = static function () use (&$admin): void { http('POST', '?action=ops&area=cycle&user=u-a', ['ops' => [['op' => 'replace', 'records' => []]]], $admin); };
-$day = static fn(int $n): string => gmdate('Y-m-d', gmmktime(12, 0, 0, 3, 1 + $n, 2026));
+$day = static fn(int $n): string => gmdate('Y-m-d', gmmktime(12, 0, 0, 3, 1 + $n, 2022));   // years before the other tests of this file
 $send = static fn(array $body) => http('POST', '?action=health-ingest&user=u-a', $body, $nobody, ["X-Catofit-Token: {$hkToken}"]);
 $ways = [
     'cycleTracking' => static fn(array $days): array => ['data' => ['cycleTracking' => array_map(static fn($d) => ['start' => "{$d} 00:00:00 +0100", 'end' => "{$d} 23:59:59 +0100", 'name' => 'Menstrual Flow', 'value' => 'Medium'], $days)]],
@@ -341,17 +341,17 @@ check('two periods of 5, 6, 7 and 9 days sent day by day are two entries of that
 $cycleClear(); $offset += 60;
 for ($i = 0; $i < 7; $i++) $r = $send(['app_version' => '1', 'menstruation_period' => [['start_time' => $day($offset) . 'T08:00:00Z', 'end_time' => $day($offset + $i) . 'T08:00:00Z']]]);
 check('Health Connect: a period whose end grows day by day', array_map(static fn($x) => [$x['startDate'], $x['periodLength']], $cycleOf()) === [[$day($offset), 7]]
-    && ($r['json']['cycle'] ?? null) === ['periods' => 0, 'extended' => 1, 'skippedDeleted' => 0], [$cycleOf(), $r['json']]);
+    && ($r['json']['cycle'] ?? null) === ['periods' => 0, 'entries' => 1, 'bleedingDays' => 7, 'extended' => 1, 'waiting' => 0, 'known' => 0, 'byHand' => 0, 'deleted' => 0], [$cycleOf(), $r['json']]);
 $r = http('GET', '?area=cycle&user=u-a', null, $admin); $id = $cycleOf()[0]['id'] ?? '';
 http('POST', '?action=ops&area=cycle&user=u-a', ['ops' => [['op' => 'delete', 'id' => $id]]], $admin);
 $r = $send($ways['cycleTracking']([$day($offset + 5), $day($offset + 6)]));
-check('… deleted in the app it stays deleted', $cycleOf() === [] && ($r['json']['cycle']['skippedDeleted'] ?? null) === 1, [$cycleOf(), $r['json']]);
+check('… deleted in the app it stays deleted', $cycleOf() === [] && ($r['json']['cycle']['deleted'] ?? null) === 1, [$cycleOf(), $r['json']]);
 $offset += 60; $cycleClear();
 $r = $send(['data' => ['cycleTracking' => [['start' => $day($offset) . ' 00:00:00 +0100', 'end' => $day($offset) . ' 23:59:59 +0100', 'name' => 'Sexual Activity', 'value' => 'Unprotected'],
     ['start' => $day($offset) . ' 00:00:00 +0100', 'end' => $day($offset) . ' 23:59:59 +0100', 'name' => 'Pregnancy Test Result', 'value' => 'Positive']], 'symptoms' => []]]);
 $files = ''; foreach (glob($tmp . '/data/users/u-a/*') ?: [] as $f) if (is_file($f)) $files .= file_get_contents($f);
 check('other entries of the cycle tracking are neither stored nor named in the answer', $r['status'] === 200 && $cycleOf() === [] && !preg_match('/sexual|unprotected|pregnan|positive/i', $r['body'] . $files)
-    && ($r['json']['ignoredFields'] ?? null) === ['symptoms'], $r['body']);
+    && ($r['json']['ignoredFields'] ?? null) === ['symptoms'] && ($r['json']['cycle']['entries'] ?? null) === 2 && ($r['json']['cycle']['bleedingDays'] ?? null) === 0, $r['body']);
 
 // --- Bulk fetch and "since" in the ops response (FE-26) ---
 $r = http('GET', '?action=ping', null, $nobody);

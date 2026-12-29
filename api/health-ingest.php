@@ -136,22 +136,21 @@ if ($parsed['newSessions']) {
 // --- cycle: periods (private area of the person; only what the source sends) ---
 // Every stretch of bleeding days meets the stored records under the lock under which it is written: an export split
 // into several requests must not create two starts (health-map.php hi_cycle_record).
-$cycle = ['periods' => 0, 'extended' => 0, 'skippedDeleted' => 0];
+// The answer holds numbers only: how many entries came, how many days were read as bleeding, and what became of them.
+$cycle = ['entries' => $parsed['cycleEntries'], 'bleedingDays' => count(array_unique($parsed['flowDays'])), 'new' => 0, 'extended' => 0,
+    'waiting' => 0, 'known' => 0, 'byHand' => 0, 'deleted' => 0];
 $cycleRuns = hi_flow_runs($parsed['flowDays']);
 if ($cycleRuns) {
     apply_ops('cycle', 'user', $user, array_map(static fn(array $run): array => ['op' => 'upsert', 'run' => $run], $cycleRuns),
         static function (array $op, array $store) use ($ingestSource, $now, &$cycle) {
-            $deleted = false;
-            $record = hi_cycle_record($op['run'], $store['records'], $ingestSource, $now, $deleted);
-            if ($record === null) {
-                if ($deleted) $cycle['skippedDeleted']++;
-                return 'unchanged';
-            }
-            $old = $store['records'][$record['id']] ?? null;
-            $cycle[is_array($old) && !($old['deleted'] ?? false) ? 'extended' : 'periods']++;
-            return ['op' => 'upsert', 'record' => $record];
+            $why = '';
+            $record = hi_cycle_record($op['run'], $store['records'], $ingestSource, $now, $why);
+            $cycle[$why]++;
+            return $record === null ? 'unchanged' : ['op' => 'upsert', 'record' => $record];
         });
 }
+$cycle = ['periods' => $cycle['new']] + $cycle;   // the name of this number up to 4.4
+unset($cycle['new']);
 
 // --- Write (atomic, with rev) ------------------------------------------
 // The counts report what was really stored (v4.2), not what was sent to the store.
@@ -164,7 +163,7 @@ respond([
     'received'       => $parsed['received'],
     'health'         => ['days' => $healthStored, 'dates' => array_slice(array_keys($parsed['healthByDate']), 0, 10)],
     'sessions'       => ['imported' => $sessionStored, 'skippedDuplicate' => $skippedDup, 'skippedUnmappedType' => $parsed['skippedUnmappedType']],
-    'cycle'          => $cycle,                      // new periods, periods that grew, days of a period deleted in the app
+    'cycle'          => $cycle,
     'ignoredMetrics' => $parsed['ignoredMetrics'],   // which metric names are not (yet) mapped
     'ignoredFields'  => $parsed['ignoredFields'],    // which top-level fields are not read
     'warnings'       => $parsed['warnings'],

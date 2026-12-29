@@ -75,17 +75,19 @@ This holds for every way described here.
   tests, contraception, sexual activity, spotting – is neither stored nor named in the server's answer, even if it is
   sent along. Best not to send it at all.
 - **A period grows with the days** (since 4.5). Automatic exports send the last day or two; each new day lengthens the
-  entry, and a day that arrives late moves its start. A new period starts two weeks after the last start at the
-  earliest: bleeding before that belongs to the same cycle.
+  entry, in whatever order the days arrive. Days that do not touch the period yet wait until the ones in between are
+  there. A new period starts two weeks after the last start at the earliest: bleeding before that belongs to the same
+  cycle.
 - **Your own entries stay as they are,** and no second entry appears beside them. A period you delete in the app does
-  not come back with the next send.
+  not come back with the next send – enter it yourself if you want it back.
 - **Entries from before 4.5:** a period that arrived day by day kept the length of one day, and one of six days or more
   got a second entry four days later. The cycle page offers to join such entries – nothing changes without you. To get
   the real length back, send the months concerned once more (Period “Custom”, see above).
 
 > The format of “Cycle Tracking” is implemented from the documentation of Health Auto Export (as of October 2026). If
-> your cycle does not arrive, look at `cycle` and `ignoredFields` in the answer and tell us – field names are enough,
-> please no values.
+> your cycle does not arrive, look at `cycle` in the answer: `entries` says how many entries came, `bleedingDays` how
+> many days were read as bleeding. Entries but no days means that the format differs – please tell us these numbers and
+> the names of the fields, never the values.
 
 ---
 
@@ -190,12 +192,13 @@ could not be matched.
 After “Run now” or the first shortcut run, the endpoint answers with a summary, e.g.:
 
 ```json
-{"ok":true,"received":{"metrics":8,"workouts":1},"health":{"days":1},"sessions":{"imported":1},"cycle":{"periods":0,"extended":1},"ignoredMetrics":[],"ignoredFields":[],"warnings":[]}
+{"ok":true,"received":{"metrics":8,"workouts":1},"health":{"days":1},"sessions":{"imported":1},"cycle":{"periods":0,"entries":2,"bleedingDays":2,"extended":1},"ignoredMetrics":[],"ignoredFields":[],"warnings":[]}
 ```
 
 - `health.days` or `sessions.imported` > 0 → it arrived.
-- `cycle.periods` counts new periods, `cycle.extended` those that grew, `cycle.skippedDeleted` days of a period you
-  deleted in the app.
+- `cycle` holds numbers only: `entries` that came, `bleedingDays` read from them, and what became of those –
+  `periods` new, `extended` grown, `waiting` for the days in between, `known` already, next to an entry you made
+  yourself (`byHand`), or part of a period you `deleted`.
 - **`ignoredMetrics`** lists names that are not (yet) matched, **`ignoredFields`** (since 4.5) whole data types that are
   not read – if everything else is 0, the automation probably sends one of those.
 - In Cat-O-Fit, **Health import → “Recently imported”** shows the imported daily values and workouts;

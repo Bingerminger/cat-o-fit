@@ -25,8 +25,8 @@ MIT licence they came with.
   nothing arrived. Only the bleeding itself is read; tests, contraception and everything else in that list is neither
   stored nor named in the server’s answer. The daily format for Shortcuts and own scripts has a field for it as well
   (`menstrualFlow`).
-- **The answer of the health endpoint names data types it does not read** (`ignoredFields`) and says whether a period is
-  new or grew – instead of nothing but zeros.
+- **The answer of the health endpoint names data types it does not read** (`ignoredFields`) and says in numbers what became
+  of the cycle entries – instead of nothing but zeros.
 
 ### Changed
 
