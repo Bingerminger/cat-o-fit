@@ -402,7 +402,7 @@ Pure logic in argument-based, testable modules; the views only consume it:
   protein per 100 g). Loaded with the first typed food, never from outside; no names in the other languages, so there
   it stays silent. `searchFoods` ranks (whole word, compounds written apart, beginning, end; what is only “with” or in
   front of a hyphen counts less; everyday words in `EVERYDAY`), `exactFood` only answers a name that says it
-  unmistakably. **food-picker.js** is the list of hits and the chosen foods with grams.
+  unmistakably (“Aubergine” is the raw one; “Mais” is not, dry maize has four times the calories of cooked). **food-picker.js** is the list of hits and the chosen foods with grams.
   Order of the sources in `energy.js estimateNutrition`: the own curated table for this very name (seven languages; it
   knows that “dates” are dried ones) → the food table by its exact name → the curated table by a keyword inside the name →
   Open Food Facts, checked for plausibility → a rough value per keyword.

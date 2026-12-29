@@ -132,6 +132,8 @@ test('no names in the other languages: no search, nothing is loaded for an estim
 test('exact name: with or without “roh”, singular or plural, written together or apart', () => {
   for (const [typed, want] of [['Aubergine', 'Aubergine roh'], ['Auberginen', 'Aubergine roh'], ['aubergine roh', 'Aubergine roh'], ['Haferflocken', 'Hafer Flocken'],
     ['Reis poliert, roh', 'Reis poliert, roh'], ['Proteinbrot', 'Eiweißbrot/Proteinbrot'], ['Kartoffelstick', 'Kartoffelsticks']]) assert.equal(exactFood(typed)?.name, want, typed);
+  for (const dry of ['Mais', 'Hirse', 'Reisnudeln', 'Wildreis', 'Buchweizen']) assert.equal(exactFood(dry), null, `“${dry}” dry or cooked? A factor of two to four`);
+  assert.equal(exactFood('Mais roh').kcal100, 336, 'said clearly it counts');
   for (const vague of ['Reis', 'Brot', 'Kaffee', 'Käse', '']) assert.equal(exactFood(vague), null, `“${vague}” could be many things`);
 });
 

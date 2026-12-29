@@ -44,7 +44,7 @@ const plain = (s) => bare(s).replace(/ß/g, 'ss');
 const wordsOf = (s) => s.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const squash = (s) => wordsOf(s).join('');
 // The state in which a food is weighed is no part of its everyday name: “Aubergine” is “Aubergine roh”.
-const RAW = [/,? roh$/, /,? raw$/];
+const RAW = [/,? roh$/, /,? raw$/], COOKED = ['gekocht', 'boiled'];
 
 // Words that only say what is in, on or around a food (“Laugenbrezel mit Butter”, “Couscous with butter”) or that are the
 // front part of a hyphenated name (“Quark-Plunder”): there the food is something else.
@@ -69,6 +69,10 @@ function index() {
   if (ix) return ix;
   const foods = [], exact = new Map();
   const key = (name, food, weak) => { const k = squash(fold(name)); if (k && (!exact.has(k) || (!weak && exact.get(k).weak))) exact.set(k, { food, weak }); };
+  const kcal = new Map(rows.map((r) => [squash(fold(r[col])), r[2]]));
+  // Maize, millet, rice noodles: dry they have two to four times the calories of the cooked food, so the bare name
+  // says neither – the person chooses.
+  const swells = (base, raw) => { const cooked = kcal.get(squash(fold(base)) + COOKED[col]); return cooked > 0 && raw > 1.7 * cooked; };
   for (const r of rows) {
     const name = r[col], food = { name, kcal100: r[2], protein100: r[3] };
     // Two spellings of every word: as written and without accents, so “doner” finds “Döner”
@@ -77,7 +81,7 @@ function index() {
     foods.push({ food, written, plain: written.map(plain), side: sideWords(text, col), text, joined: written.join(''), joinedPlain: plain(written.join('')) });
     key(name, food, false);
     const base = name.replace(RAW[col], '');
-    if (base !== name) key(base, food, true);
+    if (base !== name && !swells(base, r[2])) key(base, food, true);
     // “Eiweißbrot/Proteinbrot”: two names of one food.
     if (/^[^\s,()/]+\/[^\s,()/]+$/.test(base)) base.split('/').forEach((part) => key(part, food, true));
   }
