@@ -51,6 +51,8 @@ and Health access, and you are signed in to Cat-O-Fit as the person concerned.
    Heart Rate Variability, VO₂ Max, Sleep Analysis, Step Count, Active Energy. Switch on **Workouts**.
 5. **Aggregation** `Daily`, **Schedule** `Daily`, **Period** `Since last sync` (sends only what is new).
 6. **Save → “Run now”** to test.
+7. **Only if you want your cycle in Cat-O-Fit:** create a second automation the same way (type, URL, header), with the
+   data type **“Cycle Tracking”** instead of the health metrics. See [Your cycle](#your-cycle).
 
 **Only if** your instance also sits behind an upstream sign-in (a reverse proxy with Basic Auth): under
 **Headers**, also add `Authorization` with the value `Basic <base64>` (`<base64>` = `user:password`
@@ -61,6 +63,29 @@ health endpoint through anyway – there you can skip this.
 send one additional automation once, with Period “Custom”, **one month** at a time; dense values (pulse,
 sleep, HRV) are enough for the last one to two years. For long periods switch on **“Batch requests”**
 so the packets stay small.
+
+---
+
+## Your cycle
+
+The cycle arrives only if you send it, and lands in the private area: other family members and admins do not see it.
+This holds for every way described here.
+
+- **Only the bleeding itself is read** (“Menstrual Flow”). What else Apple Health or Health Connect keep about it –
+  tests, contraception, sexual activity, spotting – is neither stored nor named in the server's answer, even if it is
+  sent along. Best not to send it at all.
+- **A period grows with the days** (since 4.5). Automatic exports send the last day or two; each new day lengthens the
+  entry, and a day that arrives late moves its start. A new period starts two weeks after the last start at the
+  earliest: bleeding before that belongs to the same cycle.
+- **Your own entries stay as they are,** and no second entry appears beside them. A period you delete in the app does
+  not come back with the next send.
+- **Entries from before 4.5:** a period that arrived day by day kept the length of one day, and one of six days or more
+  got a second entry four days later. The cycle page offers to join such entries – nothing changes without you. To get
+  the real length back, send the months concerned once more (Period “Custom”, see above).
+
+> The format of “Cycle Tracking” is implemented from the documentation of Health Auto Export (as of October 2026). If
+> your cycle does not arrive, look at `cycle` and `ignoredFields` in the answer and tell us – field names are enough,
+> please no values.
 
 ---
 
@@ -108,6 +133,7 @@ Shortcuts.
 | `sleepHours` | sleep in hours | up to 24 |
 | `steps` | steps | up to 200,000 |
 | `activeEnergyKcal` | active energy in kcal | up to 20,000 |
+| `menstrualFlow` | bleeding on this day: `true` or the strength (`"light"`, `"medium"`, `"heavy"`, `"unspecified"`); leave it out on other days, `false` and `"none"` mean the same (since 4.5, not yet tried with the Shortcuts app itself) – see [Your cycle](#your-cycle) | – |
 
 Numbers may also arrive as text with a decimal comma (“72,4”) – that is how the Shortcuts app outputs
 them in German and several other languages. For `steps` and `activeEnergyKcal`, digit groups (“12.345”,
@@ -164,11 +190,14 @@ could not be matched.
 After “Run now” or the first shortcut run, the endpoint answers with a summary, e.g.:
 
 ```json
-{"ok":true,"received":{"metrics":8,"workouts":1},"health":{"days":1},"sessions":{"imported":1},"ignoredMetrics":[],"warnings":[]}
+{"ok":true,"received":{"metrics":8,"workouts":1},"health":{"days":1},"sessions":{"imported":1},"cycle":{"periods":0,"extended":1},"ignoredMetrics":[],"ignoredFields":[],"warnings":[]}
 ```
 
 - `health.days` or `sessions.imported` > 0 → it arrived.
-- **`ignoredMetrics`** lists names that are not (yet) matched.
+- `cycle.periods` counts new periods, `cycle.extended` those that grew, `cycle.skippedDeleted` days of a period you
+  deleted in the app.
+- **`ignoredMetrics`** lists names that are not (yet) matched, **`ignoredFields`** (since 4.5) whole data types that are
+  not read – if everything else is 0, the automation probably sends one of those.
 - In Cat-O-Fit, **Health import → “Recently imported”** shows the imported daily values and workouts;
   the values also appear under **Progress → Body** and in the **Calendar**.
 
@@ -190,7 +219,7 @@ After “Run now” or the first shortcut run, the endpoint answers with a summa
 | Step Count | Steps |
 | Active Energy | Active energy (kcal) |
 | Workouts | Training, de-duplicated by HealthKit UUID – with the measured active energy, which then replaces the estimate in the training burn; indoors/outdoors and the air temperature where the watch recorded them (for the heat in the form estimate). Sent again, a workout keeps what you added in the app (effort, notes, link to a planned session); one you deleted stays deleted |
-| Menstrual Flow | Cycle (period start and duration, private) – with the automatic export, if it is sent along; with the full import after asking |
+| Menstrual Flow | Cycle (period start and duration, private) – with the automatic export, if it is sent along ([Your cycle](#your-cycle)); with the full import after asking |
 
 Existing **manual** entries are not overwritten: daily values are merged field by field (your mood,
 energy and notes stay), and a manually logged session “wins” against an identical imported one.

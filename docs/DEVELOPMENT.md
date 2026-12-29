@@ -297,7 +297,12 @@ Do **not** break these rules in the store (`storage.js`) and backend (`storage.p
   (names incl. `weight_&_body_mass`, sleep plausibility limit > 24 h, mi→km, `duration` in seconds,
   v1/v2 energy/HR, `ignoredMetrics`). `health-ingest.php` only adds auth + merge/dedup + writing.
   The metric mapping is tolerant (exact + heuristic) towards app versions; unknown things come back as
-  `ignoredMetrics`. No client sync rework – the client pulls. The “Recently imported (automatic)” overview in the
+  `ignoredMetrics`, whole data types that are not read as `ignoredFields` (since 4.5). No client sync rework – the client pulls.
+  **Cycle (since 4.5):** three formats give bleeding days (`flowDays`: `cycleTracking[]` or `metrics[]` named exactly
+  menstrual flow, Health Connect, `menstrualFlow` of the daily format); `hi_flow_runs` makes stretches of them and
+  `hi_cycle_record` decides, under the lock of `apply_ops` (guard), whether a stored period grows, a new one starts or
+  nothing changes. Names of other reproductive data never reach the answer (`hi_is_private`). `HI_CYCLE_MIN_DAYS` and
+  `cyclecalc.MIN_PERIOD_GAP` are one rule (tested in `test/cycle-import.test.js`). The “Recently imported (automatic)” overview in the
   health import view is tested in `test/views.test.js`. Guide: [Apple Health](usage/apple-health.md).
 - **Load control & fixed appointments (since v3.7.0).** Training load rests on the sRPE method
   (`load.js sessionLoad` = minutes × RPE; RPE clamped to 1–10, duration recorded → distance per sport →

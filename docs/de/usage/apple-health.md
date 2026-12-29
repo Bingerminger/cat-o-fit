@@ -52,6 +52,8 @@ Voraussetzungen: iPhone mit Apple Health, die App **Health Auto Export – JSON+
    Heart Rate Variability, VO₂ Max, Sleep Analysis, Step Count, Active Energy. **Workouts** einschalten.
 5. **Aggregation** `Daily`, **Schedule** `Daily`, **Period** `Since last sync` (schickt nur Neues).
 6. **Speichern → „Run now“** zum Testen.
+7. **Nur wenn du deinen Zyklus in Cat-O-Fit haben möchtest:** Lege genauso (Typ, URL, Header) eine zweite Automation an,
+   mit dem Datentyp **„Cycle Tracking“** statt der Health Metrics. Siehe [Dein Zyklus](#dein-zyklus).
 
 **Nur falls** deine Instanz zusätzlich hinter einer vorgeschalteten Anmeldung liegt (Reverse-Proxy
 mit Basic Auth): unter **Headers** außerdem `Authorization` mit dem Wert `Basic <base64>` eintragen
@@ -62,6 +64,30 @@ eingebaute Basic-Auth des Containers lässt den Health-Eingang ohnehin durch –
 Vergangenheit einmalig eine zusätzliche Automation mit Period „Custom“ je **Monat** senden; dichte
 Werte (Puls, Schlaf, HRV) reichen für die letzten ein bis zwei Jahre. Bei großen Zeiträumen
 **„Batch requests“** aktivieren, damit die Pakete klein bleiben.
+
+---
+
+## Dein Zyklus
+
+Der Zyklus kommt nur an, wenn du ihn schickst, und landet im privaten Bereich: Andere Familienmitglieder und Admins
+sehen ihn nicht. Das gilt für jeden Weg auf dieser Seite.
+
+- **Gelesen wird nur die Blutung selbst** („Menstrual Flow“). Was Apple Health oder Health Connect sonst dazu speichern –
+  Tests, Verhütung, sexuelle Aktivität, Zwischenblutungen –, wird weder gespeichert noch in der Antwort des Servers
+  genannt, auch wenn es mitgeschickt wird. Am besten schickst du es gar nicht erst mit.
+- **Eine Periode wächst mit den Tagen** (seit 4.5). Automatische Exporte schicken den letzten Tag oder die letzten zwei;
+  jeder neue Tag verlängert den Eintrag, und ein Tag, der verspätet ankommt, verschiebt den Beginn. Eine neue Periode
+  beginnt frühestens zwei Wochen nach dem letzten Beginn: Eine Blutung davor gehört zum selben Zyklus.
+- **Deine eigenen Einträge bleiben, wie sie sind,** und daneben entsteht kein zweiter. Löschst du eine Periode in der
+  App, kommt sie mit der nächsten Sendung nicht zurück.
+- **Einträge aus der Zeit vor 4.5:** Eine Periode, die Tag für Tag ankam, behielt die Länge von einem Tag, und ab sechs
+  Tagen entstand vier Tage später ein zweiter Eintrag. Die Zyklusseite schlägt vor, solche Einträge zusammenzuführen –
+  ohne dich ändert sich nichts. Für die echte Länge schickst du die betroffenen Monate einmal erneut (Period „Custom“,
+  siehe oben).
+
+> Das Format „Cycle Tracking“ ist nach der Dokumentation von Health Auto Export umgesetzt (Stand Oktober 2026). Kommt
+> dein Zyklus nicht an, sieh in der Antwort bei `cycle` und `ignoredFields` nach und sag uns Bescheid – die Feldnamen
+> genügen, bitte keine Werte.
 
 ---
 
@@ -110,6 +136,7 @@ Umwege zusammenklicken lässt.
 | `sleepHours` | Schlaf in Stunden | bis 24 |
 | `steps` | Schritte | bis 200 000 |
 | `activeEnergyKcal` | aktive Energie in kcal | bis 20 000 |
+| `menstrualFlow` | Blutung an diesem Tag: `true` oder die Stärke (`"light"`, `"medium"`, `"heavy"`, `"unspecified"`); an anderen Tagen weglassen, `false` und `"none"` bedeuten dasselbe (seit 4.5, noch nicht mit der Kurzbefehle-App selbst erprobt) – siehe [Dein Zyklus](#dein-zyklus) | – |
 
 Zahlen dürfen auch als Text mit Komma kommen („72,4“) – so gibt die Kurzbefehle-App sie auf Deutsch
 und in mehreren weiteren Sprachen aus. Bei `steps` und `activeEnergyKcal` gelten Zifferngruppen
@@ -166,11 +193,14 @@ Beispieldaten aus der Dokumentation der Brücken-App; bei Abweichungen zeigt die
 Nach „Run now“ bzw. dem ersten Kurzbefehl antwortet der Endpunkt mit einer Zusammenfassung, z. B.:
 
 ```json
-{"ok":true,"received":{"metrics":8,"workouts":1},"health":{"days":1},"sessions":{"imported":1},"ignoredMetrics":[],"warnings":[]}
+{"ok":true,"received":{"metrics":8,"workouts":1},"health":{"days":1},"sessions":{"imported":1},"cycle":{"periods":0,"extended":1},"ignoredMetrics":[],"ignoredFields":[],"warnings":[]}
 ```
 
 - `health.days` bzw. `sessions.imported` > 0 → es kam an.
-- **`ignoredMetrics`** listet Namen, die (noch) nicht zugeordnet werden.
+- `cycle.periods` zählt neue Perioden, `cycle.extended` solche, die gewachsen sind, `cycle.skippedDeleted` Tage einer
+  Periode, die du in der App gelöscht hast.
+- **`ignoredMetrics`** listet Namen, die (noch) nicht zugeordnet werden, **`ignoredFields`** (seit 4.5) ganze Datentypen,
+  die nicht gelesen werden – steht sonst überall 0, schickt die Automation wahrscheinlich einen davon.
 - In Cat-O-Fit zeigt **Health-Import → „Zuletzt importiert“** die übernommenen Tageswerte und Workouts;
   die Werte erscheinen außerdem unter **Fortschritt → Körper** bzw. im **Kalender**.
 
@@ -192,7 +222,7 @@ Nach „Run now“ bzw. dem ersten Kurzbefehl antwortet der Endpunkt mit einer Z
 | Step Count | Schritte |
 | Active Energy | Aktive Energie (kcal) |
 | Workouts | Training, dedupliziert per HealthKit-UUID – mit der gemessenen aktiven Energie, die dann die Schätzung im Trainingsverbrauch ersetzt; drinnen/draußen und die Lufttemperatur, wo die Uhr sie aufgezeichnet hat (für die Hitze in der Formschätzung). Erneut gesendet, behält ein Workout, was du in der App ergänzt hast (Anstrengung, Notizen, Verknüpfung mit einer geplanten Einheit); ein gelöschtes bleibt gelöscht |
-| Menstrual Flow | Zyklus (Periodenbeginn und -dauer, privat) – beim Auto-Export, wenn er mitgeschickt wird; beim Voll-Import nach Rückfrage |
+| Menstrual Flow | Zyklus (Periodenbeginn und -dauer, privat) – beim Auto-Export, wenn er mitgeschickt wird ([Dein Zyklus](#dein-zyklus)); beim Voll-Import nach Rückfrage |
 
 Vorhandene **manuelle** Einträge werden nicht überschrieben: Tageswerte werden feldweise gemergt (deine
 Stimmung, Energie und Notizen bleiben), und ein manuell erfasstes Training „gewinnt“ gegen ein

@@ -24,7 +24,7 @@ import { moduleOff } from './nutrition.js';
 import { gentleVariant } from './rolling.js';
 import { isOpen } from './planflow.js';
 import { applyAdapt } from './adapt.js';
-import { periodStarts, typicalCycleLength, longCycleCount, periodSignal, isCycleGap, PERIOD_ANSWERS } from './cyclecalc.js';
+import { periodStarts, typicalCycleLength, longCycleCount, periodSignal, isCycleGap, splitPeriods, typicalPeriodLength, PERIOD_ANSWERS } from './cyclecalc.js';
 import { periodFlag } from './redflags.js';
 
 import { t, tp } from './i18n.js';
@@ -97,8 +97,7 @@ export function answerPeriodCheck(answer, today = todayStr()) {
   }
 }
 export function avgPeriodLength() {
-  const ps = entries().map((x) => x.periodLength).filter(Boolean);
-  return ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : (store.settings().periodLength || 5);
+  return typicalPeriodLength(store.get('cycle'), todayStr(), store.settings().periodLength || 5);
 }
 function lastStart() { const e = entries(); return e.length ? e.at(-1).startDate : null; }
 
@@ -152,10 +151,12 @@ export function cyclePhase(dateStr) {
   if (!c) return null;
   const { start } = c;
   // A real cycle closed by the next entry has its known length (ovulation ~14 days before the next start).
-  const cl = c.length || avgCycleLength(), pl = avgPeriodLength();
+  const isReal = start === c.base;
+  // A recorded period lasts at least as long as it was recorded, also when it is longer than usual.
+  const own = isReal ? Math.max(0, ...entries().filter((e) => e.startDate === start).map((e) => e.periodLength || 0)) : 0;
+  const cl = c.length || avgCycleLength(), pl = Math.max(avgPeriodLength(), own);
   const day = diffDays(start, dateStr);
   if (day < 0 || (!c.length && day >= cl + 3)) return null;
-  const isReal = start === c.base;
   // The age limit counts from the real start the forecast continues from.
   if (!isReal && diffDays(c.base, dateStr) > PREDICTION_MAX_AGE_DAYS) return null;
   let phase;
@@ -283,6 +284,9 @@ export function render(view) {
     view.appendChild(noteCard(t('cycle.noteLongCycles')));
   }
 
+  const split = splitPeriods(store.get('cycle'));
+  if (split.length) view.appendChild(splitCard(split));
+
   // Current phase
   if (phase) {
     const pm = PHASE_META[phase.phase];
@@ -395,6 +399,31 @@ function noteCard(text) {
   return el('div', { class: 'card card--flat mt-2 row gap-2', style: { alignItems: 'flex-start' } }, [
     el('span', { html: iconSvg('info'), style: { color: 'var(--accent-text)', width: '18px', flex: '0 0 auto' } }),
     el('div', { class: 'muted', style: { fontSize: '.82rem' }, text }),
+  ]);
+}
+
+/** Entries that look like one period (see cyclecalc.splitPeriods): joined only when the person says so, with "Undo". */
+function splitCard(groups) {
+  const line = (g) => `${[g.keep, ...g.drop].map((c) => fmtDate(c.startDate)).join(' + ')} → ${fmtDate(g.keep.startDate)}, ${tp('cycle.periodDays', g.length)}`;
+  const undoable = (text, change) => {
+    const before = groups.flatMap((g) => [g.keep, ...g.drop]).map((c) => ({ ...c }));
+    change();
+    rerender();
+    toast(text, 'good', 6000, { label: t('common.undo'), onClick: () => { store.upsertMany('cycle', before); rerender(); } });
+  };
+  return el('div', { class: 'card mt-2 mb-4', style: { borderLeft: '4px solid var(--warn)' } }, [
+    el('div', { style: { fontWeight: '700', fontSize: '.9rem' }, text: t('cycle.splitTitle') }),
+    el('div', { class: 'muted', style: { fontSize: '.82rem', marginTop: '2px' }, text: t('cycle.splitText') }),
+    ...groups.map((g) => el('div', { style: { fontSize: '.84rem', marginTop: '6px' }, text: line(g) })),
+    el('div', { class: 'row gap-2 mt-3', style: { flexWrap: 'wrap' } }, [
+      el('button', { class: 'btn btn--soft grow', onclick: () => undoable(t('cycle.splitMerged'), () => groups.forEach((g) => {
+        store.upsert('cycle', { ...g.keep, periodLength: g.length, lastDay: g.lastDay });
+        g.drop.forEach((c) => store.remove('cycle', c.id));
+      })) }, t('cycle.splitMerge')),
+      el('button', { class: 'btn btn--ghost grow', onclick: () => undoable(t('cycle.splitKept'), () => {
+        store.upsertMany('cycle', groups.flatMap((g) => g.drop.map((c) => ({ ...c, separate: true }))));
+      }) }, t('cycle.splitKeep')),
+    ]),
   ]);
 }
 

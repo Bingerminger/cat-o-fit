@@ -28,6 +28,51 @@ export function periodStarts(cycle = []) {
     .map((c) => String(c.startDate).slice(0, 10)))].sort();
 }
 
+/** Bleeding again less than this many days after a start is no new period (api/health-map.php HI_CYCLE_MIN_DAYS). */
+export const MIN_PERIOD_GAP = 14;
+
+/** Does an imported start belong to a period that is already recorded? */
+export function samePeriod(known, start) {
+  const d = gap(known, start);
+  return d >= -3 && d < MIN_PERIOD_GAP;
+}
+
+/** Longest period an entry holds (days). */
+const MAX_PERIOD = 10;
+/** Did the automatic import create this entry (api/health-map.php hi_cycle_record)? */
+const imported = (c) => /^cyc-(apple-health|health-connect)-/.test(c.id || '');
+
+/**
+ * Average length of the periods whose length is known. An imported period that may still be under way grows day by day
+ * and does not count yet; nor do imported entries of one or two days from before 4.5 (no `lastDay`), which stopped
+ * growing after their first send.
+ */
+export function typicalPeriodLength(cycle = [], today = null, fallback = 5) {
+  const known = (cycle || []).filter((c) => c && !c.deleted && !c._kind && c.startDate && c.periodLength
+    && !(imported(c) && (c.lastDay ? today && gap(c.lastDay, today) <= 2 : c.periodLength <= 2)));
+  return known.length ? Math.round(known.reduce((a, c) => a + c.periodLength, 0) / known.length) : fallback;
+}
+/**
+ * Entries that are probably one period: up to 4.4 the automatic import stored a second start for a period of six days
+ * or more, four days after the first. Only imported entries are ever offered to go; an entry the person wants to keep
+ * apart carries `separate`.
+ * @returns {Array<{keep:object, drop:object[], length:number, lastDay:string}>}
+ */
+export function splitPeriods(cycle = []) {
+  const list = (cycle || []).filter((c) => c && !c.deleted && !c._kind && c.startDate).sort((a, b) => a.startDate.localeCompare(b.startDate));
+  const end = (c) => Math.max(dayNum(c.startDate) + Math.max(1, c.periodLength || 1) - 1, c.lastDay ? dayNum(c.lastDay) : 0);
+  const out = [];
+  let group = null;
+  for (const c of list) {
+    if (group && imported(c) && !c.separate && gap(group.keep.startDate, c.startDate) < MIN_PERIOD_GAP) group.drop.push(c);
+    else { group = { keep: c, drop: [] }; out.push(group); }
+  }
+  return out.filter((g) => g.drop.length).map((g) => {
+    const last = Math.max(...[g.keep, ...g.drop].map(end));
+    return { ...g, length: Math.min(MAX_PERIOD, last - dayNum(g.keep.startDate) + 1), lastDay: new Date(last * DAY).toISOString().slice(0, 10) };
+  });
+}
+
 /**
  * Intervals that count as real cycles: 18–90 days, without presumably forgotten
  * entries (interval ≈ 2× or 3× the median of the others, ±5 days).

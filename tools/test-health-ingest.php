@@ -240,6 +240,65 @@ check('paused workout: its duration (moving time), like the full import', ($r['n
     && ($r['newSessions']['hk-w-paused']['paceSecPerKm'] ?? null) === 360, $r['newSessions']['hk-w-paused'] ?? null);
 check('a duration far below start–end is not a pause: start/end', ($r['newSessions']['hk-w-minutes']['durationSec'] ?? null) === 3600, $r['newSessions']['hk-w-minutes'] ?? null);
 
+// --- 12) Cycle: the format "Cycle Tracking" of Health Auto Export (4.5) ------
+$flow = static fn (string $day, string $value = 'Medium', string $name = 'Menstrual Flow', array $more = []): array =>
+    ['start' => "{$day} 00:00:00 +0100", 'end' => "{$day} 23:59:59 +0100", 'name' => $name, 'value' => $value] + $more;
+$secret = ['Sexual Activity' => 'Unprotected', 'Contraceptive' => 'Oral', 'Pregnancy Test Result' => 'Positive', 'Ovulation Test Result' => 'Positive/Peak',
+    'Progesterone Test Result' => 'Negative', 'Cervical Mucus Quality' => 'Egg White', 'Pregnancy' => '', 'Lactation' => '', 'Intermenstrual Bleeding' => '',
+    'Irregular Menstrual Cycles' => '', 'Infrequent Menstrual Cycle' => '', 'Persistent Menstrual Bleeding' => '', 'Prolonged Menstrual Period' => ''];
+$r = hi_parse(['cycleTracking' => [
+    $flow('2026-12-01', 'Medium', 'Menstrual Flow', ['isCycleStart' => true]), $flow('2026-12-02', 'Heavy'), $flow('2026-12-03', 'Unspecified'), $flow('2026-12-04', 'None'),
+    ...array_map(static fn (string $n, string $v): array => $flow('2026-12-12', $v, $n), array_keys($secret), $secret),
+]]);
+check('cycleTracking alone: only "Menstrual Flow" counts, "None" does not', $r['periods'] === [['start' => '2026-12-01', 'length' => 3]], $r['periods']);
+$text = strtolower((string) json_encode($r));
+check('… and no other entry leaves a trace in the result', array_filter(array_merge(array_keys($secret), ['egg white', 'unprotected', 'oral', 'positive']),
+    static fn (string $w): bool => str_contains($text, strtolower($w))) === [], $r);
+$r = hi_parse(['cycleTracking' => [['start' => '2026-12-01 00:00:00 -0800', 'end' => '2026-12-04 00:00:00 -0800', 'name' => 'Menstrual Flow', 'value' => 'Light'],
+    ['start' => '2026-01-01 00:00:00 -0800', 'end' => '2026-06-01 00:00:00 -0800', 'name' => 'Menstrual Flow', 'value' => 'Light'], ['name' => 'Menstrual Flow', 'value' => 'Light'], 'x']]);
+check('… an entry over several days, its end at midnight not included, at most 14 days', $r['periods'] === [['start' => '2026-01-01', 'length' => 14], ['start' => '2026-12-01', 'length' => 3]] && count($r['flowDays']) === 17, $r['periods']);
+$r = hi_parse(['metrics' => [['name' => 'intermenstrual_bleeding', 'data' => [['date' => '2026-12-12 00:00:00 +0100', 'qty' => 1]]],
+    ['name' => 'sexual_activity', 'data' => [['date' => '2026-12-12 00:00:00 +0100', 'qty' => 1]]], ['name' => 'blood_glucose', 'data' => []]]]);
+check('metrics: spotting is no period, and what is private is not named as ignored', $r['periods'] === [] && $r['ignoredMetrics'] === ['blood_glucose'], $r);
+$r = hi_parse(['metrics' => [], 'symptoms' => [], 'stateOfMind' => [], 'sexual_activity' => [], str_repeat('x', 200) => []]);
+check('unknown top-level fields are named, shortened, without what is private', $r['ignoredFields'] === ['symptoms', 'stateOfMind', str_repeat('x', 40)], $r['ignoredFields'] ?? null);
+$r = hi_parse_simple(['days' => [['date' => '2026-12-01', 'menstrualFlow' => 'medium'], ['date' => '2026-12-02', 'menstrualFlow' => true],
+    ['date' => '2026-12-03', 'menstrualFlow' => 'none'], ['date' => '2026-12-04', 'menstrualFlow' => false, 'ovulationTest' => 'positive']]]);
+check('daily format: menstrualFlow, "none" and false are no bleeding', $r['periods'] === [['start' => '2026-12-01', 'length' => 2]] && $r['ignoredMetrics'] === [], $r);
+$r = hi_parse_hcw(['menstruation_flow' => [['flow' => 0, 'time' => '2026-12-01T08:00:00Z'], ['flow' => 2, 'time' => '2026-12-02T08:00:00Z']], 'sexual_activity' => [['time' => 'x']], 'hydration' => [['time' => 'x']]]);
+check('Health Connect: flow 0 means "unknown amount", not "none"; unknown data types are named', $r['periods'] === [['start' => '2026-12-01', 'length' => 2]] && $r['ignoredFields'] === ['hydration'], $r);
+check('bleeding again within two weeks of a start is no new period', hi_periods(['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-09', '2026-12-14']) === [['start' => '2026-12-01', 'length' => 3]]
+    && count(hi_periods(['2026-12-01', '2026-12-15'])) === 2, hi_periods(['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-09', '2026-12-14']));
+
+// --- 13) Cycle: bleeding days meet what is stored (4.5) ----------------------
+$auto = static fn (string $start, int $len, array $more = []): array => ['id' => "cyc-apple-health-{$start}", 'startDate' => $start, 'periodLength' => $len, 'source' => 'apple-health'] + $more;
+$meet = static function (array $records, string $from, string $to, string $source = 'apple-health'): ?array {
+    $r = hi_cycle_record(['from' => $from, 'to' => $to], $records, $source, 'now');
+    return $r === null ? null : [$r['id'], $r['startDate'], $r['periodLength']];
+};
+check('a new period', $meet([], '2026-12-01', '2026-12-02') === ['cyc-apple-health-2026-12-01', '2026-12-01', 2]);
+check('the next day lengthens it', $meet([$auto('2026-12-01', 2)], '2026-12-02', '2026-12-03') === ['cyc-apple-health-2026-12-01', '2026-12-01', 3]);
+check('one missing day still belongs to it', $meet([$auto('2026-12-01', 2)], '2026-12-04', '2026-12-04') === ['cyc-apple-health-2026-12-01', '2026-12-01', 4]);
+check('nothing new: nothing is written', $meet([$auto('2026-12-01', 5)], '2026-12-02', '2026-12-03') === null);
+check('a day that arrives late moves the start, the record keeps its id', $meet([$auto('2026-12-03', 2)], '2026-12-01', '2026-12-02') === ['cyc-apple-health-2026-12-03', '2026-12-01', 4]);
+check('an entry by hand stays, and no second start appears beside it', $meet([['id' => 'cyc_x', 'startDate' => '2026-12-01', 'periodLength' => 5]], '2026-12-06', '2026-12-07') === null
+    && $meet([['id' => 'cyc_x', 'startDate' => '2026-12-01', 'periodLength' => 5]], '2026-12-10', '2026-12-11') === null
+    && $meet([['id' => 'cyc_x', 'startDate' => '2026-12-04', 'periodLength' => 5]], '2026-12-01', '2026-12-01') === null);
+check('… nor does an imported fragment inside it grow', $meet([['id' => 'cyc_x', 'startDate' => '2026-12-01', 'periodLength' => 5], $auto('2026-12-05', 1)], '2026-12-06', '2026-12-07') === null);
+check('two fragments: the earlier one grows, the later one is left to the person', $meet([$auto('2026-12-05', 2), $auto('2026-12-01', 3)], '2026-12-01', '2026-12-07') === ['cyc-apple-health-2026-12-01', '2026-12-01', 7]);
+check('the next period starts anew', $meet([$auto('2026-12-01', 5)], '2026-12-29', '2026-12-30') === ['cyc-apple-health-2026-12-29', '2026-12-29', 2]);
+$long = $auto('2026-12-01', 1);
+for ($i = 1; $i < 20; $i++) {
+    $d = static fn (int $n): string => gmdate('Y-m-d', gmmktime(12, 0, 0, 12, 1 + $n, 2026));
+    $n = hi_cycle_record(['from' => $d($i - 1), 'to' => $d($i)], [$long], 'apple-health', 'now');
+    if ($n !== null) $long = $n;
+}
+check('20 bleeding days sent one by one: one period, its length capped at 10, the last day known', $long['startDate'] === '2026-12-01' && $long['periodLength'] === 10 && ($long['lastDay'] ?? '') === '2026-12-20' && $long['id'] === 'cyc-apple-health-2026-12-01', $long);
+$gone = ['cyc-apple-health-2026-12-01' => ['id' => 'cyc-apple-health-2026-12-01', 'deleted' => true, 'rev' => 7]];
+check('a period deleted in the app does not come back with the next days', $meet($gone, '2026-12-01', '2026-12-02') === null && $meet($gone, '2026-12-05', '2026-12-06') === null
+    && $meet($gone, '2026-12-29', '2026-12-30') !== null);
+check('helper records of the area are no periods', $meet([['id' => 'cycle-check', '_kind' => 'check', 'for' => '2026-12-01', 'startDate' => '2026-12-01']], '2026-12-02', '2026-12-02') !== null);
+
 // --- Result --------------------------------------------------------------
 echo "\nhealth-ingest mapping: {$pass} ok, {$fail} failed\n";
 exit($fail === 0 ? 0 : 1);

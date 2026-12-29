@@ -15,6 +15,7 @@ import {
 import { setHeader } from './router.js';
 import { uploadHealthExport } from './api-client.js';
 import { completeUnit } from './unit-actions.js';
+import { samePeriod } from './cyclecalc.js';
 import { sessionWeather } from './heat.js';
 import { activitiesFrom, parseActivityBytes, sameActivity, guessType, ROUTE_DAYS } from './activity-import.js';
 import { isZip, isGzip } from './zip.js';
@@ -610,13 +611,12 @@ export function importResult(result, { cycle = false } = {}) {
   });
   if (newSessions.length && !store.upsertMany('sessions', newSessions).length) wImp -= newSessions.length;
 
-  // Cycle (private) only on request: period starts not yet recorded (± 3 days).
+  // Cycle (private) only on request: periods not yet recorded (cyclecalc.samePeriod).
   if (cycle && Array.isArray(result.periods) && result.periods.length) {
     const known = store.get('cycle').filter((c) => c && !c._kind && c.startDate).map((c) => c.startDate);
-    const near = (a, b) => Math.abs(new Date(a + 'T12:00:00') - new Date(b + 'T12:00:00')) <= 3 * 86400000;
     const recs = [];
     result.periods.forEach((p) => {
-      if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.start) || known.some((k) => near(k, p.start))) return;
+      if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.start) || known.some((k) => samePeriod(k, p.start))) return;
       known.push(p.start);
       recs.push({ id: uid('cyc'), startDate: p.start, periodLength: Math.max(1, Math.min(10, p.length | 0 || 5)), source: 'health', createdAt: new Date().toISOString() });
     });

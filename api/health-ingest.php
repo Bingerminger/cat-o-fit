@@ -10,7 +10,7 @@
  *   - health  : one entry per day, merged field by field (weight, resting HR, HRV,
  *               VO₂max, sleep, body fat, lean mass, steps, active energy)
  *   - sessions: workout summaries, deduplicated by HealthKit UUID or start time
- *   - cycle   : period starts, if the source sends them (private area)
+ *   - cycle   : periods, if the source sends them (private area); a period that is under way grows
  * The client pulls the new values on the next sync – no upload, no
  * client rework. Instead of a 300 MB full export only KB-sized daily data flows.
  *
@@ -133,26 +133,24 @@ if ($parsed['newSessions']) {
     }
 }
 
-// --- cycle: period starts (private area of the person; only what the source sends) ---
-$cycleOps = [];
-if (!empty($parsed['periods'])) {
-    $store = read_store('cycle', 'user', $user);
-    $known = [];
-    foreach ($store['records'] as $rec) {
-        if (is_array($rec) && !($rec['deleted'] ?? false) && empty($rec['_kind']) && isset($rec['startDate'])) $known[] = strtotime((string) $rec['startDate']);
-    }
-    foreach ($parsed['periods'] as $p) {
-        $ts = strtotime($p['start']);
-        // Already recorded (also by hand, ± 3 days)? Then the existing entry stays.
-        $dup = false;
-        foreach ($known as $k) if ($k !== false && abs($k - $ts) <= 3 * 86400) { $dup = true; break; }
-        if ($dup) continue;
-        $known[] = $ts;
-        $cycleOps[] = ['op' => 'upsert', 'record' => [
-            'id' => 'cyc-' . $ingestSource . '-' . $p['start'], 'startDate' => $p['start'],
-            'periodLength' => max(1, min(10, (int) $p['length'])), 'source' => $ingestSource, 'createdAt' => $now,
-        ]];
-    }
+// --- cycle: periods (private area of the person; only what the source sends) ---
+// Every stretch of bleeding days meets the stored records under the lock under which it is written: an export split
+// into several requests must not create two starts (health-map.php hi_cycle_record).
+$cycle = ['periods' => 0, 'extended' => 0, 'skippedDeleted' => 0];
+$cycleRuns = hi_flow_runs($parsed['flowDays']);
+if ($cycleRuns) {
+    apply_ops('cycle', 'user', $user, array_map(static fn(array $run): array => ['op' => 'upsert', 'run' => $run], $cycleRuns),
+        static function (array $op, array $store) use ($ingestSource, $now, &$cycle) {
+            $deleted = false;
+            $record = hi_cycle_record($op['run'], $store['records'], $ingestSource, $now, $deleted);
+            if ($record === null) {
+                if ($deleted) $cycle['skippedDeleted']++;
+                return 'unchanged';
+            }
+            $old = $store['records'][$record['id']] ?? null;
+            $cycle[is_array($old) && !($old['deleted'] ?? false) ? 'extended' : 'periods']++;
+            return ['op' => 'upsert', 'record' => $record];
+        });
 }
 
 // --- Write (atomic, with rev) ------------------------------------------
@@ -160,14 +158,14 @@ if (!empty($parsed['periods'])) {
 $stored = static fn(array $ops, string $area): int => $ops ? count(apply_ops($area, 'user', $user, $ops)['records']) : 0;
 $healthStored  = $stored($healthOps, 'health');
 $sessionStored = $stored($sessionOps, 'sessions');
-$cycleStored   = $stored($cycleOps, 'cycle');
 
 respond([
     'ok' => true,
     'received'       => $parsed['received'],
     'health'         => ['days' => $healthStored, 'dates' => array_slice(array_keys($parsed['healthByDate']), 0, 10)],
     'sessions'       => ['imported' => $sessionStored, 'skippedDuplicate' => $skippedDup, 'skippedUnmappedType' => $parsed['skippedUnmappedType']],
-    'cycle'          => ['periods' => $cycleStored],
+    'cycle'          => $cycle,                      // new periods, periods that grew, days of a period deleted in the app
     'ignoredMetrics' => $parsed['ignoredMetrics'],   // which metric names are not (yet) mapped
+    'ignoredFields'  => $parsed['ignoredFields'],    // which top-level fields are not read
     'warnings'       => $parsed['warnings'],
 ]);

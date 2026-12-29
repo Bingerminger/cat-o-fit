@@ -12,6 +12,9 @@
  *   - Sleep in HOURS (totalSleep/asleep …); workout `duration` in SECONDS.
  *   - Distance/energy/HR are objects { qty, units } (distance mi or km);
  *     energy is called `activeEnergyBurned` in v2, `activeEnergy` in v1 (both mapped).
+ *   - Cycle in a list of its own, `cycleTracking` (its data type "Cycle Tracking"; since 4.5): only
+ *     "Menstrual Flow" is read. What else that list holds – tests, contraception, sexual activity, spotting –
+ *     is neither stored nor named anywhere, not even as ignored (hi_is_private).
  *
  * Titles of imported sessions come in the language passed as $lang (locales/<lang>/server.json).
  */
@@ -59,6 +62,20 @@ function hi_weather(?bool $indoor, $temp, string $units = ''): array {
     $u = strtolower($units);
     $c = (str_contains($u, 'f') && !str_contains($u, 'c')) ? ($qty - 32) * 5 / 9 : $qty;
     return ($c >= -40 && $c <= 55) ? ['tempC' => round($c, 1)] : [];
+}
+
+/** Names that stay out of every answer and list: the person's cycle, sexual and reproductive health. */
+function hi_is_private(string $name): bool {
+    return preg_match('/sexual|contracept|pregnan|lactat|ovulat|cervical|progesteron|menstrua|bleeding|basal/i', $name) === 1;
+}
+/** Names of top-level fields that are not read (since 4.5): a new data type used to be answered with nothing but zeros. */
+function hi_unknown_fields(array $data, array $known): array {
+    $out = [];
+    foreach (array_keys($data) as $k) {
+        $k = substr((string) preg_replace('/[^A-Za-z0-9_ .-]/', '', (string) $k), 0, 40);
+        if ($k !== '' && !in_array($k, $known, true) && !in_array($k, $out, true) && !hi_is_private($k) && count($out) < 20) $out[] = $k;
+    }
+    return $out;
 }
 
 /** Metric name -> [target field, type]. Exact first, then heuristic (robust against app versions). */
@@ -184,14 +201,16 @@ function hi_parse_simple(array $data, string $lang = SERVER_SOURCE_LANGUAGE): ar
     $healthByDate = [];
     $warnings = [];
     $ignored = [];
+    $flowDays = [];
     foreach ($days as $day) {
         if (!is_array($day)) continue;
         $date = hi_date($day['date'] ?? '');
         if ($date === null) { if (count($warnings) < 8) $warnings[] = 'Day without a valid date skipped'; continue; }
         foreach ($day as $key => $raw) {
             if ($key === 'date' || $key === 'hrvMethod' || $key === 'weightUnit') continue;
+            if ($key === 'menstrualFlow') { if (hi_is_flow($raw)) $flowDays[] = $date; continue; }   // cycle, private
             if (!isset(HI_SIMPLE_FIELDS[$key])) {
-                if (count($ignored) < 40 && !in_array($key, $ignored, true)) $ignored[] = (string) $key;
+                if (count($ignored) < 40 && !hi_is_private((string) $key) && !in_array($key, $ignored, true)) $ignored[] = (string) $key;
                 continue;
             }
             [$tag, $min, $max] = HI_SIMPLE_FIELDS[$key];
@@ -220,8 +239,10 @@ function hi_parse_simple(array $data, string $lang = SERVER_SOURCE_LANGUAGE): ar
     return [
         'healthByDate'        => $healthByDate,
         'newSessions'         => $w ? $w['newSessions'] : [],
-        'periods'             => [],
+        'periods'             => hi_periods($flowDays),
+        'flowDays'            => $flowDays,
         'ignoredMetrics'      => $ignored,
+        'ignoredFields'       => isset($data['days']) ? hi_unknown_fields($data, ['days', 'workouts']) : [],
         'skippedUnmappedType' => $w ? $w['skippedUnmappedType'] : 0,
         'warnings'            => $w ? array_slice(array_merge($warnings, $w['warnings']), 0, 8) : $warnings,
         'received'            => ['days' => count($days)] + ($w ? ['workouts' => $w['received']['workouts']] : []),
@@ -231,22 +252,32 @@ function hi_parse_simple(array $data, string $lang = SERVER_SOURCE_LANGUAGE): ar
 /* -------------------------------------------------------------------------
  * Periods from bleeding days (cycle from Apple Health or Health Connect):
  * consecutive days – one missing day in between still counts – form a period.
+ * Bleeding again less than HI_CYCLE_MIN_DAYS after a start belongs to that cycle, it is no new period (since 4.5).
  * Returns [['start' => 'YYYY-MM-DD', 'length' => days], …], oldest first.
  * ------------------------------------------------------------------------- */
-function hi_periods(array $dates): array {
+const HI_CYCLE_MIN_DAYS = 14;   // js/cyclecalc.js MIN_PERIOD_GAP
+
+/** Calendar day → day number, and back. */
+function hi_daynum(string $d): int { return (int) floor(strtotime($d . ' 12:00:00 UTC') / 86400); }
+function hi_dayname(int $n): string { return gmdate('Y-m-d', $n * 86400); }
+
+/** Bleeding days → stretches [['from' => …, 'to' => …], …]; one missing day in between does not end a stretch. */
+function hi_flow_runs(array $dates): array {
     $dates = array_values(array_unique(array_filter($dates, fn ($d) => is_string($d) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $d))));
     sort($dates);
     $out = [];
-    $lastDay = null;   // the real last bleeding day – the stored length is capped at 14, the bleeding is not
     foreach ($dates as $d) {
         $n = count($out);
-        if ($n && (int) round((strtotime($d) - strtotime($lastDay)) / 86400) <= 2) {
-            $out[$n - 1]['length'] = min(14, (int) round((strtotime($d) - strtotime($out[$n - 1]['start'])) / 86400) + 1);
-            $lastDay = $d;
-            continue;
-        }
-        $out[] = ['start' => $d, 'length' => 1];
-        $lastDay = $d;
+        if ($n && hi_daynum($d) - hi_daynum($out[$n - 1]['to']) <= 2) $out[$n - 1]['to'] = $d;
+        else $out[] = ['from' => $d, 'to' => $d];
+    }
+    return $out;
+}
+function hi_periods(array $dates): array {
+    $out = [];
+    foreach (hi_flow_runs($dates) as $run) {
+        if ($out && hi_daynum($run['from']) - hi_daynum($out[count($out) - 1]['start']) < HI_CYCLE_MIN_DAYS) continue;
+        $out[] = ['start' => $run['from'], 'length' => min(14, hi_daynum($run['to']) - hi_daynum($run['from']) + 1)];
     }
     return $out;
 }
@@ -254,7 +285,70 @@ function hi_periods(array $dates): array {
 function hi_is_flow($v): bool {
     if ($v === null || $v === '' || $v === false) return false;
     $s = strtolower(trim((string) $v));
-    return !in_array($s, ['none', 'keine', '5', '0', 'hkcategoryvaluemenstrualflownone'], true);
+    return !in_array($s, ['none', 'keine', '5', '0', 'hkcategoryvaluemenstrualflownone', 'false', 'no', 'nein'], true);
+}
+/** Is this the name of the bleeding itself? Not "Intermenstrual Bleeding" or "Irregular Menstrual Cycles". */
+function hi_is_flow_name($name): bool {
+    return in_array(preg_replace('/[\s\-]+/', '_', strtolower(trim(is_string($name) ? $name : ''))), ['menstrual_flow', 'menstruation', 'menstruation_flow'], true);
+}
+/** The calendar days of an entry from `$start` to `$end` (its end at midnight is not included), at most 14. */
+function hi_flow_range($start, $end): array {
+    $a = hi_date(is_string($start) ? $start : '');
+    if ($a === null) return [];
+    $from = hi_daynum($a);
+    $b = hi_date(is_string($end) ? $end : '');
+    $to = $b === null ? $from : hi_daynum($b);
+    if ($to > $from && preg_match('/\d{4}-\d{2}-\d{2}[T ]00:00(:00)?/', (string) $end)) $to--;
+    return array_map('hi_dayname', range($from, max($from, min($to, $from + 13))));
+}
+
+/**
+ * What a stretch of bleeding days (hi_flow_runs) means for the stored cycle records: the record to write, or null when
+ * nothing changes. Automatic exports send the last day or two, day by day – so a period grows (since 4.5; before, it
+ * kept the length of its first send, and from the fifth day on a second start appeared).
+ *   – Touches an imported record (one missing day in between is fine): that one grows, also towards earlier days; it
+ *     keeps its id. Of two fragments the earlier one – joining them is the person's decision (js/cyclecalc.js splitPeriods).
+ *   – Near a record the person entered, or within HI_CYCLE_MIN_DAYS after a start: nothing. No second start beside it.
+ *   – Near an imported period the person deleted: nothing, the exports send the same days again.
+ *   – Else a new period.
+ * `periodLength` ends at 10 days, as in the app; `lastDay` is the real last bleeding day.
+ * `$deleted` is set when a deleted period is the reason for null.
+ */
+function hi_cycle_record(array $run, array $records, string $source, string $now, bool &$deleted = false): ?array {
+    $deleted = false;
+    [$from, $to] = [hi_daynum($run['from']), hi_daynum($run['to'])];
+    $idOf = '/^cyc-(?:apple-health|health-connect)-(\d{4}-\d{2}-\d{2})$/';
+    $isDay = static fn ($d): bool => is_string($d) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) === 1;
+    $best = null; $near = false; $gone = false;
+    foreach ($records as $id => $r) {
+        if (!is_array($r) || !empty($r['_kind'])) continue;
+        if ($r['deleted'] ?? false) {
+            if (preg_match($idOf, (string) ($r['id'] ?? $id), $m) && abs($from - hi_daynum($m[1])) <= 6) $gone = true;
+            continue;
+        }
+        $start = substr((string) ($r['startDate'] ?? ''), 0, 10);
+        if (!$isDay($start)) continue;
+        $s = hi_daynum($start);
+        $e = max($s + max(1, (int) ($r['periodLength'] ?? 1)) - 1, $isDay($r['lastDay'] ?? null) ? hi_daynum($r['lastDay']) : $s);
+        $touches = $from <= $e + 2 && $to >= $s - 2;
+        if ($touches && preg_match($idOf, (string) ($r['id'] ?? ''))) {
+            if ($best === null || $s < $best[0]) $best = [$s, $e, $r];
+        } elseif ($touches || abs($from - $s) <= 3 || ($from > $s && $from - $s < HI_CYCLE_MIN_DAYS)) {
+            if (!preg_match($idOf, (string) ($r['id'] ?? ''))) return null;   // entered by hand, or from the full import
+            $near = true;
+        }
+    }
+    if ($best === null) {
+        if ($near) return null;
+        if ($gone) { $deleted = true; return null; }
+        return ['id' => "cyc-{$source}-{$run['from']}", 'startDate' => $run['from'], 'periodLength' => min(10, $to - $from + 1),
+            'lastDay' => $run['to'], 'source' => $source, 'createdAt' => $now];
+    }
+    [$s, $e, $r] = $best;
+    [$s2, $e2] = [min($s, $from), max($e, $to)];
+    if ($s2 === $s && $e2 === $e) return null;
+    unset($r['rev'], $r['updatedAt']);
+    return array_merge($r, ['startDate' => hi_dayname($s2), 'periodLength' => min(10, $e2 - $s2 + 1), 'lastDay' => hi_dayname($e2)]);
 }
 
 /* -------------------------------------------------------------------------
@@ -407,7 +501,8 @@ function hi_parse_hcw(array $data, string $tz = 'Europe/Berlin', string $lang = 
     }
     foreach ($list('menstruation_flow') as $r) {
         $ts = hi_ts($r['time'] ?? null);
-        if ($ts !== null && hi_is_flow($r['flow'] ?? 1)) $flowDays[] = hi_day($ts, $tz);
+        $flow = $r['flow'] ?? 1;   // as a number 0 = unknown amount, 1–3 = light to heavy: always a bleeding day
+        if ($ts !== null && (is_numeric($flow) || hi_is_flow($flow))) $flowDays[] = hi_day($ts, $tz);
     }
 
     $received = [];
@@ -416,7 +511,9 @@ function hi_parse_hcw(array $data, string $tz = 'Europe/Berlin', string $lang = 
         'healthByDate'        => $health,
         'newSessions'         => $sessions,
         'periods'             => hi_periods($flowDays),
+        'flowDays'            => $flowDays,
         'ignoredMetrics'      => [],
+        'ignoredFields'       => hi_unknown_fields(array_filter($data, 'is_array'), HI_HCW_KEYS),
         'skippedUnmappedType' => $skipped,
         'warnings'            => $warnings,
         'received'            => $received,
@@ -429,7 +526,8 @@ function hi_parse_hcw(array $data, string $tz = 'Europe/Berlin', string $lang = 
  * No DB access. Returns:
  *   healthByDate: [ 'YYYY-MM-DD' => [field=>value] ]  (incl. sleep plausibility limit)
  *   newSessions:  [ 'hk-…' => record ]              (before dedup against existing data)
- *   ignoredMetrics, skippedUnmappedType, warnings, received
+ *   periods, flowDays (bleeding days – private, only for hi_cycle_record), ignoredMetrics, ignoredFields,
+ *   skippedUnmappedType, warnings, received
  */
 function hi_parse(array $data, string $lang = SERVER_SOURCE_LANGUAGE): array {
     $metrics  = is_array($data['metrics']  ?? null) ? $data['metrics']  : [];
@@ -447,7 +545,7 @@ function hi_parse(array $data, string $lang = SERVER_SOURCE_LANGUAGE): array {
         $units  = strtolower((string) ($metric['units'] ?? ''));
         $points = is_array($metric['data'] ?? null) ? $metric['data'] : [];
 
-        if (str_contains($name, 'menstrua')) {
+        if (hi_is_flow_name($name)) {
             foreach ($points as $p) {
                 if (!is_array($p)) continue;
                 $date = hi_date($p['date'] ?? '');
@@ -475,7 +573,7 @@ function hi_parse(array $data, string $lang = SERVER_SOURCE_LANGUAGE): array {
 
         $m = hi_map_metric($name);
         if ($m === null) {
-            if ($name !== '' && count($ignoredMetrics) < 40 && !in_array($name, $ignoredMetrics, true)) $ignoredMetrics[] = $name;
+            if ($name !== '' && !hi_is_private($name) && count($ignoredMetrics) < 40 && !in_array($name, $ignoredMetrics, true)) $ignoredMetrics[] = $name;
             continue;
         }
         [$field, $tag] = $m;
@@ -494,6 +592,11 @@ function hi_parse(array $data, string $lang = SERVER_SOURCE_LANGUAGE): array {
         $hrs = $sleepAgg[$date] ?? $sleepSum[$date] ?? null;
         // Plausibility limit: more than 24 h of sleep per day is impossible -> discard (broken source).
         if ($hrs !== null && $hrs > 0 && $hrs <= 24) $healthByDate[$date]['sleepHours'] = round($hrs, 1);
+    }
+
+    // The list of the data type "Cycle Tracking": one entry per day as a rule, more days are possible.
+    foreach (is_array($data['cycleTracking'] ?? null) ? $data['cycleTracking'] : [] as $c) {
+        if (is_array($c) && hi_is_flow_name($c['name'] ?? '') && hi_is_flow($c['value'] ?? '')) array_push($flowDays, ...hi_flow_range($c['start'] ?? '', $c['end'] ?? ''));
     }
 
     $newSessions = [];
@@ -564,6 +667,8 @@ function hi_parse(array $data, string $lang = SERVER_SOURCE_LANGUAGE): array {
         'skippedUnmappedType' => $skippedWorkouts,
         'warnings'            => $warnings,
         'periods'             => hi_periods($flowDays),
+        'flowDays'            => $flowDays,
+        'ignoredFields'       => hi_unknown_fields($data, ['metrics', 'workouts', 'cycleTracking']),
         'received'            => ['metrics' => count($metrics), 'workouts' => count($workouts)],
     ];
 }

@@ -21,6 +21,13 @@ MIT licence they came with.
   days, choose so when you set up or recalculate the plan, or under “Fixed commitments”. In the calendar export such a
   session starts at 12:30, hours before a training in the evening.
 
+- **The cycle from the current format of Health Auto Export.** Its data type “Cycle Tracking” was answered with “ok”, but
+  nothing arrived. Only the bleeding itself is read; tests, contraception and everything else in that list is neither
+  stored nor named in the server’s answer. The daily format for Shortcuts and own scripts has a field for it as well
+  (`menstrualFlow`).
+- **The answer of the health endpoint names data types it does not read** (`ignoredFields`) and says whether a period is
+  new or grew – instead of nothing but zeros.
+
 ### Changed
 
 - **The week check and the coach no longer object to what the plan put together on purpose.** Beside two training sessions
@@ -35,6 +42,12 @@ MIT licence they came with.
 - **No tempo run right after the long run any more.** With training on Wednesday and Friday the long run goes on Sunday –
   and the full tempo run followed on Monday, every week. Such a plan now has the short tempo run on Tuesday; deload weeks
   have none, and weeks with a high volume get a few kilometres shorter.
+- **A period that arrives day by day keeps growing.** From Apple Health and Health Connect it stayed at one day, and from
+  six days on a second period start appeared four days after the first – the cycle looked too short, and too few days were
+  protected. Entries you made yourself stay untouched, and a period deleted in the app no longer comes back with the next
+  send. The cycle page offers to join entries that broke apart before, with “Undo”.
+- **The usual length of a period** no longer counts the one that is still under way, and every recorded day of a longer
+  period is protected.
 - **Recalculating on a day with two sessions keeps the open one.** When one session of a day was done, a fixed commitment
   still to come on that day dropped out of the plan.
 - The note “ideally straight after the easy run” only stands on strength sessions of days that have an easy run.
