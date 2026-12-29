@@ -89,6 +89,8 @@ p { margin: 0; text-wrap: pretty; }
 .hero .wrap { display: flex; flex-direction: column; min-height: clamp(600px, calc(100svh - 64px), 840px); }
 .hero__text { margin: auto 0; padding: 56px 0 24px; max-width: 590px; }
 .hero h1 { font-size: clamp(3.2rem, 4.9vw, 4rem); line-height: 1.04; letter-spacing: -0.032em; }
+/* The last words stay together on a line of their own – and still wrap where a device has a wide typeface. */
+.hero h1 .keep { display: inline-block; }
 .hero .lead { margin-top: 24px; font-size: 1.28rem; line-height: 1.45; max-width: 27em; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .hero .note { margin-top: 18px; font-size: 0.95rem; opacity: 0.9; max-width: 30em; }
@@ -102,13 +104,15 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-width: 1079px) {
   .hero::after { background: linear-gradient(180deg, #6d6679 0, #7b7487 440px, #fff 660px, #fff calc(100% - 190px), #746d80 calc(100% - 100px), #6d6679 100%); }
   .hero__still img { object-position: 50% 100%; }
-  .hero .wrap { min-height: 980px; }
+  .hero .wrap { min-height: 1000px; }
   .hero__text { margin: 0; padding: 40px 0 0; }
   .hero h1 { font-size: clamp(1.8rem, 9.4vw, 3.6rem); }
   .hero .lead { font-size: 1.15rem; margin-top: 18px; }
   .actions { margin-top: 24px; }
   .deck { margin-top: auto; }
 }
+@media (max-width: 440px) { .hero .wrap { min-height: 1070px; } }
+@media (max-width: 360px) { .hero .wrap { min-height: 1120px; } }
 
 /* A phone in front of the studio wall */
 .scene { position: relative; display: grid; place-items: center; padding: 44px 20px; border-radius: 32px; overflow: hidden;

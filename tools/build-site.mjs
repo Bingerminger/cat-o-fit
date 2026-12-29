@@ -184,7 +184,7 @@ ${['answers', 'who', 'data', 'faq', 'install'].map((id) => `<a href="#${id}">${e
 <canvas aria-hidden="true" data-show="${esc(JSON.stringify(show))}"></canvas>
 <div class="wrap">
 <div class="hero__text">
-${said('h1', T.hero.h)}
+${said('h1', T.hero.h).replace(/\S+(?:\u00a0\S+)+(?=<\/h1>)/, (line) => `<span class="keep">${line.replace(/\u00a0/g, ' ')}</span>`)}
 ${said('p', T.hero.lead, 'lead')}
 <div class="actions">
 <a class="button light" href="${demo()}">${esc(T.hero.demo)}</a>

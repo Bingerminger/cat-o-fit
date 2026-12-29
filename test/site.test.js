@@ -150,7 +150,9 @@ test('SITE-05: the stage at the top plays every exercise the page names', () => 
     assert.deepEqual(list.map((x) => x.id), STAGE); for (const x of list) assert.ok(x.name && /^#[0-9a-f]{6}$/.test(x.color), `${page}: ${x.id}`);
   }
   // Beside the text on a wide head, below it on a narrow one.
-  assert.ok(areaOf(1280, 800).x >= 0.5); assert.ok(areaOf(390, 980).y >= 0.5);
+  assert.ok(areaOf(1280, 800).x >= 0.5); assert.ok(areaOf(390, 1000).y >= 0.5);
+  assert.ok(areaOf(390, 1000, 560).y * 1000 >= 560, 'a longer text (wide typeface) moves the figure down');
+  for (const end of [0, 560, 5000]) { const a = areaOf(390, 1000, end); assert.ok(a.h > 0.2 && a.y + a.h < 0.9, 'and always leaves room for it and the buttons'); }
 });
 
 test('SITE-06: films have a still and a twin for the dark scheme, evidence in the register exists', () => {

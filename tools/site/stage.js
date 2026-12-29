@@ -27,8 +27,12 @@ export function stateAt(show, t) {
   return { done: false, seg, index: i, local, left: seg.dur - local, anim: { list: c.list, t: c.speed ? local : 0, clip: c } };
 }
 
-/** Where the figure may stand: beside the text on a wide head, below it on a narrow one. */
-export const areaOf = (w, h) => (w >= 1080 ? { x: 0.54, y: 0.05, w: 0.43, h: 0.86 } : { x: 0.06, y: 0.5, w: 0.88, h: 0.37 });
+/** Where the figure may stand: beside the text on a wide head, below it on a narrow one – `textEnd` is where the text
+    ends (px from the top), which depends on the typeface of the device; the bottom belongs to the buttons. */
+export function areaOf(w, h, textEnd = 0) {
+  if (w >= 1080) return { x: 0.54, y: 0.05, w: 0.43, h: 0.86 };
+  const y = Math.min(0.62, Math.max(0.5, (textEnd + 12) / h)); return { x: 0.06, y, w: 0.88, h: 0.87 - y };
+}
 
 export async function openStage(head) {
   const canvas = head.querySelector('canvas'); const list = JSON.parse(canvas.dataset.show);
@@ -42,9 +46,12 @@ export async function openStage(head) {
 
   const name = head.querySelector('[data-stage-name]'); const bars = [...head.querySelectorAll('[data-stage-bar] i')];
   const toggle = head.querySelector('[data-stage-toggle]'); const next = head.querySelector('[data-stage-next]');
+  const text = head.querySelector('.hero__text'); let textEnd = 0;
+  const measure = () => { textEnd = text ? text.getBoundingClientRect().bottom - head.getBoundingClientRect().top : 0; };
+  measure(); if (text && typeof ResizeObserver === 'function') new ResizeObserver(measure).observe(text);
   let T = 0; let last = null; let playing = true; let seen = true; let shown = -1; let raf = 0;
   const draw = () => {
-    const st = stateAt(show, T); const out = stage.render(T, st, { area: areaOf(canvas.clientWidth, canvas.clientHeight) });
+    const st = stateAt(show, T); const out = stage.render(T, st, { area: areaOf(canvas.clientWidth, canvas.clientHeight, textEnd) });
     if (out && out.ready === false) return false;
     head.classList.add('is-live');
     if (st.seg.i !== shown) { shown = st.seg.i; if (name) name.textContent = items[shown].name; }

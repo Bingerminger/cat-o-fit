@@ -320,11 +320,14 @@ if (want('demo')) {
     for (let i = 0; i < 50; i++) { try { if ((await fetch(`${base}/index.html`)).ok) break; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 100)); }
     // The start page in both languages, on a phone and on a desktop, light and dark: no error, nothing
     // from other servers, nothing sideways.
-    for (const [path, viewport, colorScheme] of [['/', { width: 390, height: 844 }, 'light'], ['/de/', { width: 390, height: 844 }, 'dark'], ['/', { width: 320, height: 640 }, 'light'], ['/de/', { width: 320, height: 640 }, 'light'],
+    // `wide`: a device whose system font runs wider than the ones of Apple and Windows (many Linux systems).
+    for (const [path, viewport, colorScheme, wide = false] of [['/', { width: 390, height: 844 }, 'light'], ['/de/', { width: 390, height: 844 }, 'dark'], ['/', { width: 320, height: 640 }, 'light'], ['/de/', { width: 320, height: 640 }, 'light'],
+      ['/', { width: 320, height: 640 }, 'light', true], ['/de/', { width: 390, height: 844 }, 'light', true], ['/', { width: 1280, height: 900 }, 'light', true],
       ['/', { width: 1280, height: 900 }, 'dark'], ['/de/', { width: 1100, height: 800 }, 'light'], ['/de/', { width: 1024, height: 1366 }, 'light'], ['/404.html', { width: 390, height: 844 }, 'light']]) {
-      const w = await watchedContext(chromium, `start page ${path} ${viewport.width}`, { locale: 'en-GB', viewport, origin });
+      const w = await watchedContext(chromium, `start page ${path} ${viewport.width}${wide ? ' wide font' : ''}`, { locale: 'en-GB', viewport, origin });
       await w.page.emulateMedia({ colorScheme });
       await w.page.goto(`${base}${path}`);
+      if (wide) await w.page.addStyleTag({ content: 'body { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' });
       if (path !== '/404.html') await siteWorks(w);
       await w.page.waitForTimeout(300);
       if (w.errors.length) fail(w.where, w.errors.join(' | ').slice(0, 300));

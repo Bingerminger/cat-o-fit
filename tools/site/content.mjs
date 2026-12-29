@@ -13,6 +13,7 @@
    Pictures and films lie in docs/assets/site/<lang>/ (`film` = name.mp4 with its still name.webp, `shot` = name.webp,
    each with a dark twin name-dark.* unless `oneLook` says that both schemes look the same); tools/render-site-media.mjs
    makes them, they are copied when the site is built.
+   In the headline, words joined by \u00a0 stay on one line as long as that line fits.
    `tone` is the colour of the stage something stands on: the category colours of the app's exercise library.
    ========================================================================= */
 
