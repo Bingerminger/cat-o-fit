@@ -294,7 +294,8 @@ export function lineChart(points, opts = {}) {
           if (v == null || y(v) < padT || y(v) > H - padB) return;
           svg.appendChild(s('line', { class: 'chart-band chart-band--frame', x1: padL, y1: y(v), x2: W - padR, y2: y(v), 'stroke-width': 1, 'stroke-dasharray': '2 3' }));
         });
-        if (b.label && b.hi != null && y(b.hi) >= padT && y(b.hi) <= H - padB) svg.appendChild(txt(b.label, { class: 'chart-axis', x: W - padR, y: y(b.hi) - 3, 'text-anchor': 'end', 'font-size': AXIS_FS }));
+        const edge = b.hi ?? b.lo;   // no upper limit (“HDL from 1”): the name stands at the lower one
+        if (b.label && y(edge) >= padT && y(edge) <= H - padB) svg.appendChild(txt(b.label, { class: 'chart-axis', x: W - padR, y: y(edge) - 3, 'text-anchor': 'end', 'font-size': AXIS_FS }));
       } else if (bottom > top) {
         svg.appendChild(s('rect', { class: 'chart-band chart-band--fill', x: padL, y: top, width: inner, height: bottom - top, style: `${paint('fill', b.color || 'var(--good)')};opacity:0.12` }));
         if (b.label) svg.appendChild(txt(b.label, { class: 'chart-label', x: padL + 4, y: top + 12, 'font-size': AXIS_FS }));

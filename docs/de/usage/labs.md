@@ -29,11 +29,12 @@ knapp, und das kostet Leistung, lange bevor eine Blutarmut entsteht. Cat-O-Fit z
    bewusst nicht. Für **Kinder und Jugendliche** (aus dem Geburtsjahr) werden Werte nur
    dokumentiert und nicht gegen Erwachsenenbereiche bewertet – die passenden Bereiche stehen
    auf dem Befund.
-2. **Wert erfassen:** Analyt wählen (19 sportrelevante von Ferritin über Vitamin D bis fT3;
+2. **Wert erfassen:** Analyt wählen (25 Laborwerte: 19 sportrelevante von Ferritin über Vitamin D bis fT3
+   und [sechs zu Blutzucker und Blutfetten](#blutzucker-und-blutfette);
    Magnesium als Vollblut- **und** Serumwert, B12 als Holo-TC **und** gesamt), Datum,
    Messwert und direkt daneben die **Einheit** – für fast jeden Wert die in Deutschland üblichen
    (CRP in mg/l oder mg/dl, Vitamin D in nmol/l oder ng/ml, Testosteron in nmol/l oder ng/ml
-   …). Die App rechnet um und zeigt den Wert so, wie er auf dem Befund stand –
+   …). Das Formular merkt sich, welche Einheit du bei einem Wert zuletzt benutzt hast. Die App rechnet um und zeigt den Wert so, wie er auf dem Befund stand –
    oder, mit **konventionellen Laboreinheiten** (Einstellungen → Darstellung → Maßeinheiten,
    Voreinstellung in den USA), in Einheiten wie ng/mL und mg/dL. Liegt ein Wert
    weit außerhalb des Üblichen, fragt sie „Stimmt die Einheit?“. Dazu der **Referenzbereich
@@ -82,7 +83,7 @@ knapp, und das kostet Leistung, lange bevor eine Blutarmut entsteht. Cat-O-Fit z
 
 <br clear="all" />
 
-**Was du auf einen Blick siehst:** Ein Ring zeigt, wie viele deiner Werte im Sport-Zielbereich
+**Was du auf einen Blick siehst:** Ein Ring zeigt, wie viele deiner Werte im passenden Bereich
 liegen und wie viele du beobachten solltest. Jede Zeile trägt einen **Mini-Verlauf**, sodass
 du Trends erkennst, ohne etwas zu öffnen. Beim Antippen erscheint die volle Kurve mit
 **Referenz- und Sport-Zielbereich** sowie der Änderung pro Monat. Nimmst du etwas regelmäßig
@@ -94,6 +95,36 @@ Im Beispiel oben liegt das **Ferritin bei 47 µg/l** – noch im Sport-Zielberei
 die Kurve fällt seit Monaten um knapp 4 µg/l pro Monat. Die Tendenz rechnet das weiter: In etwa
 zwei Monaten wäre der günstige Bereich unterschritten – ein guter Anlass für die nächste
 Kontrolle. Genau solche Verläufe sieht man in einem einzelnen Befund nicht.
+
+### Blutzucker und Blutfette
+
+Seit Version 4.5 kannst du auch **HbA1c, Blutzucker (Glukose), Gesamt-, LDL- und HDL-Cholesterin und Triglyceride**
+erfassen – in mmol/l oder mg/dl, HbA1c in mmol/mol oder %. Es sind allgemeine Gesundheitswerte, deshalb ist dreierlei
+anders:
+
+- **Eine empfohlene Grenze statt eines Sport-Zielbereichs.** Die App sagt, auf welcher Seite der Grenze ein Wert liegt, und
+  sonst nichts – keine Projektion, keine Bewertung deines persönlichen Risikos. Die Grenzen stammen aus Leitlinien und sind
+  streng: In der Studie hinter der Empfehlung lagen etwa 70 % der Erwachsenen über der für Gesamtcholesterin und etwa 60 %
+  über der für LDL. Welches LDL für dich richtig ist, hängt von Alter, Blutdruck, Rauchen und Familie ab – besprich es in
+  deiner Praxis. Liegt ein Wert so weit außerhalb, dass die Leitlinien eine Abklärung vorsehen, sagt die App das.
+- **Die Frage „nüchtern?“** Beim Blutzucker gilt die Grenze nur nach mindestens 8 Stunden ohne Essen, bei Triglyceriden
+  sonst eine weitere. Die App fragt deshalb direkt unter dem Wert, und „Keine Angabe“ ist eine eigene Antwort: Einen
+  erhöhten Blutzucker ordnet sie ohne sie nicht ein. Für den Trend vergleicht sie nur gleich abgenommene Werte.
+- **Eine Grenze genügt.** Auf Befunden steht oft nur „LDL < 3,0“. Hier kannst du beim Referenzbereich deines Labors nur
+  dieses eine Feld ausfüllen.
+
+| Wert | Empfohlene Grenze | Ab hier rät die App zur Abklärung |
+|---|---|---|
+| HbA1c | bis 38 mmol/mol (5,6 %) | 48 mmol/mol (6,5 %) |
+| Blutzucker, nüchtern | 3,9–5,5 mmol/l (70–99 mg/dl) | 7,0 mmol/l (126 mg/dl); nicht nüchtern 11,1 (200); unter 3,0 (54) |
+| Gesamtcholesterin | bis 5,0 mmol/l (193 mg/dl) | – |
+| LDL-Cholesterin | bis 3,0 mmol/l (116 mg/dl) | 5,0 mmol/l (193 mg/dl) |
+| HDL-Cholesterin | ab 1,2 mmol/l (46 mg/dl) für Frauen, 1,0 (39) für Männer | – |
+| Triglyceride | bis 1,7 mmol/l (151 mg/dl) nüchtern, sonst 2,0 (177) | 10 mmol/l (886 mg/dl) |
+
+**In Schwangerschaft und Stillzeit** gelten diese Grenzen nicht; dort bewertet die App nur gegen den Bereich deines eigenen
+Labors. Die Werte in mg/dl sind aus mmol/l umgerechnet; auf Befunden sind sie gerundet (190 statt 193). Eine harte Einheit
+kann Triglyceride bis zu drei Tage lang senken und HDL anheben, und nach einer Blutspende taugt der HbA1c nicht.
 
 ### Woher bekomme ich die Werte? (Deutschland)
 
@@ -111,7 +142,7 @@ der darauf steht.
 |---|---|---|
 | **Sportmedizinische Untersuchung** ⭐ | Der eigentlich passende Weg: Ärztin oder Arzt mit Zusatzbezeichnung **Sportmedizin**, oft an sportmedizinischen Instituten, Unikliniken oder in größeren Praxen. Meist Blutbild, Eisenstatus, Leber- und Nierenwerte – häufig zusammen mit einer Leistungsdiagnostik. | ca. **100–300 €** |
 | **Haus- oder Facharztpraxis** | Auf Kassenkosten nur bei **medizinischer Indikation** (Beschwerden, konkreter Verdacht). „Ferritin, weil ich viel laufe“ ist keine – das läuft als Selbstzahlerleistung (IGeL). | Kasse bei Indikation, sonst ca. **20–60 €** |
-| **Check-up 35** | Gesetzliche Vorsorge: einmalig zwischen 18 und 34, danach alle drei Jahre. Cholesterin, Blutzucker, Urinstatus – **weder Ferritin noch Vitamin D**. | Kassenleistung |
+| **Check-up 35** | Gesetzliche Vorsorge: ab 35 alle drei Jahre, zwischen 18 und 34 einmal (Blutwerte dann nur bei erhöhtem Risiko). Gesamt-, LDL- und HDL-Cholesterin, Triglyceride, Nüchternblutzucker, Urinstatus – **weder HbA1c noch Ferritin oder Vitamin D**. | Kassenleistung |
 | **Einsende-/Selbstzahlerlabor** | Testkit für zu Hause (Blut aus der Fingerbeere) oder venöse Blutentnahme als Selbstzahler bei einem klassischen Labor. | ca. **30–150 €** |
 | **Blutspende** | Hämoglobin bei jeder Spende; manche Spendedienste bestimmen bei regelmäßigen Spenden zusätzlich das **Ferritin**. | kostenlos |
 

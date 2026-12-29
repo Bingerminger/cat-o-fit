@@ -4180,7 +4180,7 @@
     },
     "checkup": {
       "title": "Check-up 35 (statutory preventive care)",
-      "what": "Once between 18 and 34, then every three years. Includes cholesterol, blood sugar and a urine test – but neither ferritin nor vitamin D.",
+      "what": "Every three years from 35, once between 18 and 34 (blood tests then only with a raised risk). Includes total, LDL and HDL cholesterol, triglycerides, fasting blood sugar and a urine test – but neither HbA1c nor ferritin or vitamin D.",
       "cost": "covered by statutory insurance",
       "tip": "A good baseline check, but it covers only some of the values that matter for sport."
     },
@@ -4305,14 +4305,46 @@
         "label": "Urea",
         "source": "Usual lab range; raised up to 24 h after a marathon: Thomas, Labor und Diagnose, ch. 51",
         "hint": "Rises with a high training load and a high-protein diet; persistently high values suggest incomplete recovery."
+      },
+      "hba1c": {
+        "label": "HbA1c (long-term blood sugar)",
+        "source": "German Diabetes Association (DDG) 2025 (below 39 mmol/mol or 5.7% unremarkable); conversion: NGSP/IFCC; biological variation: EFLM",
+        "hint": "Shows your average blood sugar over the last two to three months; what you ate before the blood draw makes no difference. After a blood donation or a larger loss of blood the value is no use, and with anaemia caused by a lack of iron, B12 or folate it can turn out too high. With known diabetes, individual targets apply."
+      },
+      "glucose": {
+        "label": "Blood sugar (glucose)",
+        "source": "German Diabetes Association (DDG) 2025 (fasting below 5.55 mmol/l or 100 mg/dl unremarkable); lower limit: Endocrine Society 2009 (above 3.9 mmol/l or 70 mg/dl clearly normal); biological variation: Ricós 2020",
+        "hint": "Your blood sugar at the moment of the blood draw. The limit applies to fasting blood, that is after at least 8 hours without food. A single value above it is not a diagnosis – have it measured again."
+      },
+      "cholesterol": {
+        "label": "Total cholesterol",
+        "hint": "All parts of cholesterol together, including HDL, which training can raise. On its own the value says little; LDL tells you more. The limit is strict: in the study behind the recommendation, about 70% of adults were above it."
+      },
+      "ldl": {
+        "label": "LDL cholesterol",
+        "hint": "The part of cholesterol that can build up in the walls of your blood vessels. Which value is right for you depends on your personal risk, such as age, blood pressure, smoking and family history. The app does not assess that – discuss it with your doctor. In the study behind the recommendation, about 60% of adults were above the limit."
+      },
+      "hdl": {
+        "label": "HDL cholesterol",
+        "hint": "There is only a lower limit here: 1.2 mmol/l for women and 1.0 for men; without an entry in your profile 1.0 applies. A hard session can raise the value for up to three days."
+      },
+      "triglycerides": {
+        "label": "Triglycerides",
+        "hint": "Blood fats that rise after a meal – which is why a tighter limit applies when fasting (1.7 instead of 2.0 mmol/l). The value varies a lot from day to day, and a hard session can lower it for up to three days."
       }
     },
     "sourceLabDependent": "Usual lab range (depends on the lab)",
+    "sourceLipids": "Limits recommended for lab reports by the European societies EAS and EFLM (Nordestgaard 2016, Langlois 2020); biological variation: Díaz-Garzón 2019",
     "statusUnknown": "unknown",
     "blockedNeedsSex": "The ranges for {label} differ by sex. Enter your sex in your profile, or your lab’s range with the value.",
     "cycleDayNoted": "Cycle day {day} is noted.",
     "blockedCycle": "{label} varies a lot across the cycle.{day} The value can only be assessed using the range your lab gives for this phase of the cycle – enter it with the value.",
     "blockedExercise": "You trained hard before the blood draw – {label} is often temporarily raised then. Have it measured again at rest (after at least one day without training).",
+    "blockedPregnancy": "During pregnancy and while breastfeeding, other ranges apply to {label}. Enter your lab’s range with the value and discuss it with your doctor.",
+    "blockedNotFasting": "{label}: the recommended limit applies to fasting blood. After a meal the value rises in everyone – it can only be interpreted from a blood draw taken while fasting.",
+    "blockedFastingUnknown": "{label}: the recommended limit applies to fasting blood, and this value doesn’t say whether you were fasting. Add it (tap the pencil below) and the app will interpret it.",
+    "caveatFastingUnknown": "This value doesn’t say whether you were fasting – it is compared with the limit for blood that was not drawn fasting.",
+    "caveatClarify": "The value is so far outside the range that a doctor should look into it – if that hasn’t already happened.",
     "caveatCrp": "CRP from the same blood draw: {crp} mg/l. Ferritin rises with inflammation – a value below 70 µg/l then still points to iron deficiency (WHO 2020).",
     "blockedCrp": "CRP from the same blood draw is {crp} mg/l – {label} rises with inflammation and can’t be meaningfully assessed then. Measure again once it has settled.",
     "unrated": "not assessed (under 18)",
@@ -4329,6 +4361,10 @@
     "belowRangeDeficient": "well below the reference range (deficiency)",
     "belowRange": "below the reference range",
     "aboveRange": "above the reference range",
+    "inRecommended": "within the recommended range",
+    "aboveRecommended": "above the recommended limit",
+    "belowRecommended": "below the recommended limit",
+    "inOwnRange": "within the reference range",
     "normalButTight": "within the normal range, but on the low side for sport",
     "normalButHigh": "within the normal range, but high",
     "favourable": "in the favourable range",
@@ -4338,7 +4374,8 @@
       "minerals": "Minerals",
       "hormones": "Hormones & metabolism",
       "loadRecovery": "Load & recovery",
-      "inflammation": "Inflammation"
+      "inflammation": "Inflammation",
+      "sugarLipids": "Blood sugar & blood lipids"
     },
     "crpOtherDay": {
       "one": "(CRP of {date}, {count} day apart)",
@@ -4517,6 +4554,7 @@
       "other": "values recorded"
     },
     "rangeFrom": "from {value}",
+    "rangeUpTo": "up to {value}",
     "months": {
       "one": "{count} month",
       "other": "{count} months"
@@ -4544,13 +4582,13 @@
     "ariaUnit": "{label}: unit",
     "ariaRefFrom": "{label}: reference from",
     "ariaRefTo": "{label}: reference to",
-    "implausibleReport": "Please check: {items} – far outside the usual range. Is the unit right? On many reports, CRP is given in mg/dl instead of mg/l, for example.",
+    "implausibleReport": "Please check: {items} – far outside the usual range. Is the unit right? On many reports, CRP is given in mg/dl instead of mg/l, or cholesterol in mg/dl instead of mmol/l, for example.",
     "valuesSaved": {
       "one": "{count} value saved",
       "other": "{count} values saved"
     },
     "exampleValue": "e.g. {value}",
-    "implausibleValue": "{value} {unit} is far outside the usual range for {label}. Is the unit right? On many reports, CRP is given in mg/dl instead of mg/l, or vitamin D in ng/ml instead of nmol/l, for example.",
+    "implausibleValue": "{value} {unit} is far outside the usual range for {label}. Is the unit right? On many reports, CRP is given in mg/dl instead of mg/l, vitamin D in ng/ml instead of nmol/l, or cholesterol in mg/dl instead of mmol/l, for example.",
     "analyte": "Lab value",
     "private": "Private",
     "setUp": "Set up",
@@ -4589,12 +4627,12 @@
     "tip": "Tip: ",
     "whereToGet": "Where do I get lab values?",
     "referenceNote": "Important: reference ranges aren’t uniform in Germany – every lab has its own. When you log a value, enter the range from your report as well, and Cat-O-Fit will assess against your lab.",
-    "inTarget": "in target range",
+    "inTarget": "in range",
     "attention": "needs attention",
     "notAssessed": "not assessed",
     "valuesCenter": "values",
     "donutLabel": "Lab values by assessment",
-    "inSportTarget": "in sport target range",
+    "inSportTarget": "in the right range",
     "toWatch": "to keep an eye on",
     "staleShort": "out of date – have it measured again",
     "eaPerWeek": "Energy availability per week",
@@ -4603,6 +4641,7 @@
     "refOwnLab": "Your lab’s reference",
     "reference": "Reference",
     "refTypical": "Reference (typical)",
+    "refRecommended": "Recommended",
     "eachLabOwn": "Every lab has its own reference ranges – enter the one from your report with the value, and Cat-O-Fit will assess against your lab.",
     "seasonalNote": "Vitamin D varies with the season – part of the trend may be down to that.",
     "noTrend": "The measurements vary within the usual range – no trend can be read from them.",
@@ -4636,7 +4675,11 @@
     "reportIntro": "Enter only what is on your report – empty rows don’t count. You’ll find your lab’s reference range next to the value; it takes priority over the standard ranges.",
     "drawCircumstancesAll": "Circumstances of the blood draw (apply to all values)",
     "hardExercise48h": "Hard exercise in the 48 hours before",
-    "fasting": "Fasting",
+    "fastingQuestion": "Fasting (nothing eaten for at least 8 hours)?",
+    "fastingYes": "Yes",
+    "fastingNo": "No",
+    "fastingNotStated": "Not stated",
+    "fastingMissing": "Were you fasting? Without the answer this can’t be interpreted: {items}.",
     "biotinTaken": "Took biotin (also in hair or skin supplements)",
     "cycleDayOptional": "Cycle day (optional)",
     "noteOptional": "Note (optional), e.g. lab or occasion",
@@ -4678,6 +4721,7 @@
     "eaFfmEstimated": "estimated from weight and body fat",
     "ctxAfterExercise": "after hard exercise",
     "ctxFasting": "fasting",
+    "ctxNotFasting": "not fasting",
     "ctxCycleDay": "cycle day {day}",
     "ctxBiotin": "biotin taken",
     "staleSeason": "or comes from a different season",

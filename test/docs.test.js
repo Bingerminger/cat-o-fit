@@ -116,8 +116,11 @@ test('DOC-12: numbers in the documentation match the code', async () => {
   expect(/(?<![\d.,])(\d+) exercises\b/g, EXERCISES.length, 'exercises');
   expect(/(?<![\d.,])(\d+) (?:Rezepte|Gerichte)\b/g, SUGGESTED_MEALS.length, 'recipes');
   expect(/(?<![\d.,])(\d+) (?:recipes|meals)\b/g, SUGGESTED_MEALS.length, 'recipes');
-  expect(/(?<![\d.,])(\d+) sportrelevante/g, Object.keys(ANALYTES).length, 'analytes');
-  expect(/(?<![\d.,])(\d+) sport-relevant/g, Object.keys(ANALYTES).length, 'analytes');
+  const sport = Object.values(ANALYTES).filter((a) => !a.plain).length;   // the others: blood sugar and lipids
+  expect(/(?<![\d.,])(\d+) sportrelevante/g, sport, 'sport-relevant analytes');
+  expect(/(?<![\d.,])(\d+) sport-relevant/g, sport, 'sport-relevant analytes');
+  expect(/(?<![\d.,])(\d+) Laborwerte\b/g, Object.keys(ANALYTES).length, 'analytes');
+  expect(/(?<![\d.,])(\d+) lab values\b/g, Object.keys(ANALYTES).length, 'analytes');
   expect(/bis zu (\d+) Personen/g, MAX_MEMBERS, 'people');
   expect(/up to (\d+) people/g, MAX_MEMBERS, 'people');
   assert.deepEqual(wrong, [], wrong.join('\n'));

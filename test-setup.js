@@ -78,6 +78,7 @@ class MiniNode {
   }
   get children() { return this.childNodes.filter((n) => n.nodeType === ELEMENT_NODE); }
   get firstChild() { return this.childNodes[0] || null; }
+  get lastChild() { return this.childNodes[this.childNodes.length - 1] || null; }
   get classList() { return this._classList; }
   set className(v) { this._className = String(v); this._classList.parse(v); }
   get className() { return this._className; }
@@ -97,7 +98,10 @@ class MiniNode {
 
   addEventListener(ev, fn) { (this._listeners[ev] || (this._listeners[ev] = [])).push(fn); }
   removeEventListener(ev, fn) { if (this._listeners[ev]) this._listeners[ev] = this._listeners[ev].filter((f) => f !== fn); }
-  dispatchEvent(ev) { (this._listeners[ev.type] || []).forEach((f) => f.call(this, ev)); return true; }
+  dispatchEvent(ev) {
+    if (typeof this['on' + ev.type] === 'function') this['on' + ev.type](ev);   // a handler set as a property, like in the browser
+    (this._listeners[ev.type] || []).forEach((f) => f.call(this, ev)); return true;
+  }
   click() { this.dispatchEvent({ type: 'click', target: this, currentTarget: this, preventDefault() {}, stopPropagation() {} }); }
   focus() {} blur() {}
 

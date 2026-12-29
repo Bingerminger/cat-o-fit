@@ -390,7 +390,7 @@
       "foodLookup": "Compléter les valeurs nutritionnelles en ligne",
       "foodLookupHint": "Activé : l’assistant d’« estimation » lors de l’ajout de repas interroge Open Food Facts (une base de données ouverte) pour les calories et les protéines des ingrédients que l’app ne connaît pas elle-même. Ton serveur n’y envoie que le nom de l’ingrédient ; les résultats sont mis en cache sur le serveur. Désactivé : estimation purement locale, sans internet.",
       "foodLookupCredit": "Données nutritionnelles : <a href=\"https://openfoodfacts.org\" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> – base de données sous licence ODbL, contenus sous DbCL.",
-      "tableCredit": "Table des aliments dans l’app (noms allemands et anglais, sans internet) : <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a>, Max Rubner-Institut, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, réduite aux noms, kcal et protéines."
+      "tableCredit": "Table des aliments dans l’app (noms allemands et anglais, sans internet) : <a href=\"https://doi.org/10.25826/Data20251217-134202-0\" target=\"_blank\" rel=\"noopener\">Bundeslebensmittelschlüssel 4.0</a>, Max Rubner-Institut, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, réduite aux noms, kcal et protéines."
     },
     "admin": {
       "manageTitle": "Gérer l’équipe/la famille",
@@ -1615,7 +1615,7 @@
     "recalcPlan": "Recalculer le plan",
     "raceDay": "Jour de course !",
     "newLogic": "Nouvelle logique de plan disponible",
-    "newLogicText": "Logique de plan améliorée : chaque semaine respecte ses règles de volume, les sorties longues et les séances de qualité gardent autant que possible leurs distances avec les engagements fixes exigeants, une course dont le jour est pris par un engagement fixe passe à un jour libre au lieu de disparaître, et la veille de la course est un court décrassage. Si tu le souhaites, l’app recalcule ton plan à partir d’aujourd’hui – le passé reste tel quel, tout comme les séances que tu as ajoutées ou déplacées toi-même.",
+    "newLogicText": "Logique de plan améliorée : chaque semaine respecte ses règles de volume, les sorties longues et les séances de qualité gardent autant que possible leurs distances avec les engagements fixes exigeants, une course dont le jour est pris par un engagement fixe passe à un jour libre au lieu de disparaître, et la veille de la course est un court décrassage. Si tu le souhaites, l’app recalcule ton plan à partir d’aujourd’hui – le passé reste tel quel, tout comme les séances que tu as ajoutées ou déplacées toi-même.",
     "newLogicTaper": "Dans ton plan, l’affûtage commence plus tôt que nécessaire : le renforcement et les séances de tempo complètes s’arrêtent avant que le volume baisse. Une fois recalculé, ils continuent jusqu’à ce que le volume baisse vraiment, dans les trois dernières semaines.",
     "newLogicLong": "Certaines semaines, un footing facile est plus long que la sortie longue. Une fois recalculé, il cède de la distance à la sortie longue jusqu’à ce que les deux soient à peu près de même longueur.",
     "newLogicClub": "À côté de l’entraînement de football, il y a maintenant une courte séance de tempo les semaines sans match. Le renforcement, s’il est prévu, tombe les jours d’entraînement pour que les jours exigeants ne s’enchaînent pas. Au recalcul, tu peux aussi le laisser sur d’autres jours.",
@@ -2404,7 +2404,7 @@
     "runStrength": {
       "base": {
         "title": "Renfo – fondation",
-        "desc": "3 tours : Squats 10× · Fentes 8×/jambe · Soulevé de terre à une jambe 8×/jambe · Montées sur pointes 15× · Gainage 40 s. Assez lourd pour que les deux dernières répétitions soient difficiles."
+        "desc": "3 tours : Squats 10× · Fentes 8×/jambe · Soulevé de terre à une jambe 8×/jambe · Montées sur pointes 15× · Gainage 40 s. Assez lourd pour que les deux dernières répétitions soient difficiles."
       },
       "build": {
         "title": "Renfo – explosivité",
@@ -2728,7 +2728,7 @@
     "noKcal": "pas de données de calories",
     "gProtein": "{g} g de protéines",
     "estSource": "estimé d’après la table nutritionnelle",
-    "estCooked": "Riz, pâtes, etc. comptent comme cuits – pesés secs ? Ajoute « cru ».",
+    "estCooked": "Riz, pâtes, etc. comptent comme cuits – pesés secs ? Ajoute « cru ».",
     "inWeekPlan": "{n}× dans le plan hebdomadaire",
     "cookedTimes": "cuisiné {n}×",
     "proteinG": "{g} g de protéines",
@@ -2786,9 +2786,9 @@
     "logged": "Enregistré – inclus dans le bilan du jour",
     "foodPlaceholder": "p. ex. 200 g de skyr, 1 banane",
     "estHint": "C’est plus précis avec une quantité : « 200 g », « 250 ml », « 1 pomme ».",
-    "pickHint": "Tape et choisis dans la liste – ou écris tout sur une ligne : « 200 g de skyr, 1 banane ».",
+    "pickHint": "Tape et choisis dans la liste – ou écris tout sur une ligne : « 200 g de skyr, 1 banane ».",
     "hitsLabel": "Résultats de la table des aliments",
-    "tableCredit": "Valeurs : Bundeslebensmittelschlüssel 4.0 (base allemande), Max Rubner-Institut (CC BY 4.0), version abrégée",
+    "tableCredit": "Valeurs : Bundeslebensmittelschlüssel 4.0 (base allemande), Max Rubner-Institut (CC BY 4.0), version abrégée",
     "tableOffline": "La table des aliments n’est pas accessible pour le moment. L’estimation fonctionne quand même.",
     "removeFood": "Retirer {name}",
     "amountMissing": "Indique la quantité en grammes pour chaque aliment",
@@ -4180,7 +4180,7 @@
     },
     "checkup": {
       "title": "Check-up 35 (prévention de l’assurance légale)",
-      "what": "Une fois entre 18 et 34 ans, puis tous les trois ans. Comprend le cholestérol, la glycémie et un test urinaire – mais ni ferritine ni vitamine D.",
+      "what": "Tous les trois ans à partir de 35 ans, une fois entre 18 et 34 ans (avec analyses de sang seulement en cas de risque accru). Comprend le cholestérol total, LDL et HDL, les triglycérides, la glycémie à jeun et un test urinaire – mais ni HbA1c, ni ferritine, ni vitamine D.",
       "cost": "pris en charge par l’assurance légale",
       "tip": "Un bon contrôle de base, mais il ne couvre qu’une partie des valeurs importantes pour le sport."
     },
@@ -4305,14 +4305,46 @@
         "label": "Urée",
         "source": "Plage usuelle des laboratoires ; élevée jusqu’à 24 h après un marathon : Thomas, Labor und Diagnose, chap. 51",
         "hint": "Augmente avec une forte charge d’entraînement et une alimentation riche en protéines ; des valeurs durablement élevées suggèrent une récupération incomplète."
+      },
+      "hba1c": {
+        "label": "HbA1c (hémoglobine glyquée)",
+        "source": "Société allemande de diabétologie (DDG) 2025 (en dessous de 39 mmol/mol ou 5,7 % : sans particularité) ; conversion : NGSP/IFCC ; variation biologique : EFLM",
+        "hint": "Indique la glycémie moyenne des deux à trois derniers mois ; ce que tu as mangé avant la prise de sang ne joue aucun rôle. Après un don de sang ou une perte de sang importante, la valeur n’est pas exploitable, et en cas d’anémie par manque de fer, de B12 ou d’acide folique, elle peut être trop élevée. En cas de diabète connu, des objectifs personnels s’appliquent."
+      },
+      "glucose": {
+        "label": "Glycémie (glucose)",
+        "source": "Société allemande de diabétologie (DDG) 2025 (à jeun en dessous de 5,55 mmol/l ou 100 mg/dl : sans particularité) ; limite inférieure : Endocrine Society 2009 (au-dessus de 3,9 mmol/l ou 70 mg/dl : clairement normal) ; variation biologique : Ricós 2020",
+        "hint": "La glycémie au moment de la prise de sang. La limite vaut à jeun, c’est-à-dire après au moins 8 heures sans manger. Une seule valeur au-dessus n’est pas un diagnostic – fais-la contrôler à nouveau."
+      },
+      "cholesterol": {
+        "label": "Cholestérol total",
+        "hint": "Toutes les fractions du cholestérol réunies, y compris le HDL, que l’entraînement peut faire monter. Seule, cette valeur dit peu de chose ; le LDL en dit plus. La limite est stricte : dans l’étude à l’origine de la recommandation, environ 70 % des adultes étaient au-dessus."
+      },
+      "ldl": {
+        "label": "Cholestérol LDL",
+        "hint": "La part du cholestérol qui peut se déposer dans les parois des vaisseaux. La valeur qui te convient dépend de ton risque personnel, par exemple l’âge, la tension, le tabac et les antécédents familiaux. L’app ne l’évalue pas – parles-en à ton médecin. Dans l’étude à l’origine de la recommandation, environ 60 % des adultes étaient au-dessus de la limite."
+      },
+      "hdl": {
+        "label": "Cholestérol HDL",
+        "hint": "Ici, il n’y a qu’une limite inférieure : 1,2 mmol/l pour les femmes et 1,0 pour les hommes ; sans indication dans ton profil, c’est 1,0. Une séance dure peut faire monter la valeur pendant jusqu’à trois jours."
+      },
+      "triglycerides": {
+        "label": "Triglycérides",
+        "hint": "Des lipides sanguins qui montent après un repas – c’est pourquoi une limite plus basse vaut à jeun (1,7 au lieu de 2,0 mmol/l). La valeur varie beaucoup d’un jour à l’autre, et une séance dure peut la faire baisser pendant jusqu’à trois jours."
       }
     },
     "sourceLabDependent": "Plage usuelle des laboratoires (dépend du laboratoire)",
+    "sourceLipids": "Limites recommandées pour les comptes rendus de laboratoire par les sociétés européennes EAS et EFLM (Nordestgaard 2016, Langlois 2020) ; variation biologique : Díaz-Garzón 2019",
     "statusUnknown": "inconnu",
     "blockedNeedsSex": "Les plages pour {label} diffèrent selon le sexe. Indique ton sexe dans ton profil, ou la plage de ton laboratoire avec la valeur.",
     "cycleDayNoted": "Jour {day} du cycle noté.",
     "blockedCycle": "{label} varie fortement au cours du cycle.{day} La valeur ne peut être évaluée qu’avec la plage que ton laboratoire indique pour cette phase du cycle – saisis-la avec la valeur.",
     "blockedExercise": "Tu as fait un effort intense avant la prise de sang – {label} est alors souvent temporairement en hausse. Fais-le mesurer à nouveau au repos (après au moins un jour sans entraînement).",
+    "blockedPregnancy": "Pendant la grossesse et l’allaitement, d’autres plages s’appliquent pour {label}. Saisis la plage de ton laboratoire avec la valeur et parles-en à ton médecin.",
+    "blockedNotFasting": "{label} : la limite recommandée vaut à jeun. Après un repas, la valeur monte chez tout le monde – elle ne s’interprète qu’à partir d’une prise de sang à jeun.",
+    "blockedFastingUnknown": "{label} : la limite recommandée vaut à jeun, et cette valeur n’indique pas si tu étais à jeun. Complète-la (touche le crayon ci-dessous) et l’app l’interprétera.",
+    "caveatFastingUnknown": "Cette valeur n’indique pas si tu étais à jeun – elle est comparée à la limite valable pour une prise de sang non à jeun.",
+    "caveatClarify": "La valeur est si loin de la plage qu’un médecin devrait l’examiner – si ce n’est pas déjà fait.",
     "caveatCrp": "CRP du même prélèvement : {crp} mg/l. La ferritine augmente avec l’inflammation – une valeur inférieure à 70 µg/l indique alors quand même une carence en fer (OMS 2020).",
     "blockedCrp": "La CRP du même prélèvement est de {crp} mg/l – {label} augmente avec l’inflammation, son évaluation n’a alors pas de sens. Refais la mesure une fois l’inflammation calmée.",
     "unrated": "pas d’évaluation (moins de 18 ans)",
@@ -4329,6 +4361,10 @@
     "belowRangeDeficient": "nettement sous la plage de référence (carence)",
     "belowRange": "sous la plage de référence",
     "aboveRange": "au-dessus de la plage de référence",
+    "inRecommended": "dans la plage recommandée",
+    "aboveRecommended": "au-dessus de la limite recommandée",
+    "belowRecommended": "en dessous de la limite recommandée",
+    "inOwnRange": "dans la plage de référence",
     "normalButTight": "dans la norme, mais en bas de fourchette pour le sport",
     "normalButHigh": "dans la norme, mais en haut de fourchette",
     "favourable": "dans la plage favorable",
@@ -4338,7 +4374,8 @@
       "minerals": "Minéraux",
       "hormones": "Hormones & métabolisme",
       "loadRecovery": "Charge & récupération",
-      "inflammation": "Inflammation"
+      "inflammation": "Inflammation",
+      "sugarLipids": "Glycémie et lipides sanguins"
     },
     "crpOtherDay": {
       "one": "(CRP du {date}, à {count} jour d’écart)",
@@ -4517,6 +4554,7 @@
       "other": "valeurs enregistrées"
     },
     "rangeFrom": "à partir de {value}",
+    "rangeUpTo": "jusqu’à {value}",
     "months": {
       "one": "{count} mois",
       "other": "{count} mois"
@@ -4544,13 +4582,13 @@
     "ariaUnit": "{label} : unité",
     "ariaRefFrom": "{label} : référence min.",
     "ariaRefTo": "{label} : référence max.",
-    "implausibleReport": "Vérifie : {items} – très en dehors de la plage habituelle. L’unité est-elle correcte ? Sur de nombreux comptes rendus, la CRP est par exemple indiquée en mg/dl au lieu de mg/l.",
+    "implausibleReport": "Vérifie : {items} – très en dehors de la plage habituelle. L’unité est-elle correcte ? Sur de nombreux comptes rendus, la CRP est par exemple indiquée en mg/dl au lieu de mg/l, ou le cholestérol en mg/dl au lieu de mmol/l.",
     "valuesSaved": {
       "one": "{count} valeur enregistrée",
       "other": "{count} valeurs enregistrées"
     },
     "exampleValue": "par ex. {value}",
-    "implausibleValue": "{value} {unit} est très en dehors de la plage habituelle pour {label}. L’unité est-elle correcte ? Sur de nombreux comptes rendus, la CRP est par exemple indiquée en mg/dl au lieu de mg/l, ou la vitamine D en ng/ml au lieu de nmol/l.",
+    "implausibleValue": "{value} {unit} est très en dehors de la plage habituelle pour {label}. L’unité est-elle correcte ? Sur de nombreux comptes rendus, la CRP est par exemple indiquée en mg/dl au lieu de mg/l, la vitamine D en ng/ml au lieu de nmol/l, ou le cholestérol en mg/dl au lieu de mmol/l.",
     "analyte": "Valeur d’analyse",
     "private": "Privé",
     "setUp": "Configurer",
@@ -4589,12 +4627,12 @@
     "tip": "Astuce : ",
     "whereToGet": "Où obtenir des valeurs de laboratoire ?",
     "referenceNote": "Important : les plages de référence ne sont pas uniformes en Allemagne – chaque laboratoire a les siennes. Quand tu saisis une valeur, indique aussi la plage de ton compte rendu et Cat-O-Fit évaluera par rapport à ton laboratoire.",
-    "inTarget": "dans la plage cible",
+    "inTarget": "dans la plage",
     "attention": "demande de l’attention",
     "notAssessed": "non évaluées",
     "valuesCenter": "valeurs",
     "donutLabel": "Valeurs de laboratoire selon l’évaluation",
-    "inSportTarget": "dans la plage cible sportive",
+    "inSportTarget": "dans la bonne plage",
     "toWatch": "à surveiller",
     "staleShort": "trop ancienne – à refaire mesurer",
     "eaPerWeek": "Disponibilité énergétique par semaine",
@@ -4603,6 +4641,7 @@
     "refOwnLab": "Référence de ton laboratoire",
     "reference": "Référence",
     "refTypical": "Référence (usuelle)",
+    "refRecommended": "Recommandé",
     "eachLabOwn": "Chaque laboratoire a ses propres plages de référence – saisis celle de ton compte rendu avec la valeur et Cat-O-Fit évaluera par rapport à ton laboratoire.",
     "seasonalNote": "La vitamine D varie selon la saison – une partie de la tendance peut y être due.",
     "noTrend": "Les mesures varient dans la plage habituelle – aucune tendance ne s’en dégage.",
@@ -4636,7 +4675,11 @@
     "reportIntro": "Saisis uniquement ce qui figure sur ton compte rendu – les lignes vides ne comptent pas. Tu trouveras la plage de référence de ton laboratoire à côté de la valeur ; elle a priorité sur les plages standard.",
     "drawCircumstancesAll": "Circonstances de la prise de sang (valables pour toutes les valeurs)",
     "hardExercise48h": "Effort intense dans les 48 heures précédentes",
-    "fasting": "À jeun",
+    "fastingQuestion": "À jeun (rien mangé depuis au moins 8 heures) ?",
+    "fastingYes": "Oui",
+    "fastingNo": "Non",
+    "fastingNotStated": "Non précisé",
+    "fastingMissing": "Étais-tu à jeun ? Sans la réponse, impossible d’interpréter : {items}.",
     "biotinTaken": "Prise de biotine (aussi dans les compléments pour les cheveux ou la peau)",
     "cycleDayOptional": "Jour du cycle (facultatif)",
     "noteOptional": "Remarque (facultatif), par ex. laboratoire ou occasion",
@@ -4678,6 +4721,7 @@
     "eaFfmEstimated": "estimée à partir du poids et de la masse grasse",
     "ctxAfterExercise": "après un effort intense",
     "ctxFasting": "à jeun",
+    "ctxNotFasting": "non à jeun",
     "ctxCycleDay": "jour {day} du cycle",
     "ctxBiotin": "biotine prise",
     "staleSeason": "ou provient d’une autre saison",

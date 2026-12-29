@@ -161,6 +161,7 @@ export function demoMemberData(prefix, today, { w0 = 78, seed = 1, level = 'mid'
      • Vitamin D below the target range       -> seasonal recommendation
      • CRP raised for one member              -> "can't be assessed" (context)
      • Magnesium/B12 within range             -> "all good" as a counter-example
+     • Blood sugar and lipids, drawn fasting  -> usual range only, without a sport corridor
    ========================================================================= */
 
 /** Lab values of the admin: four measurement dates over a year, falling iron stores. */
@@ -172,9 +173,9 @@ export function demoLabs(today) {
   const hb = [13.6, 13.4, 13.2, 13.1];
   const out = [];
   let i = 0;
-  const add = (analyte, value, off, note = null) => out.push({
+  const add = (analyte, value, off, note = null, more = {}) => out.push({
     id: `demo-lab-${analyte}-${++i}`, analyte, value, unit: null,
-    date: D(off), note, source: 'demo',
+    date: D(off), note, source: 'demo', ...more,
   });
   at.forEach((off, k) => {
     add('ferritin', ferritin[k], off, k === 3 ? t('demo.labFollowUp') : null);
@@ -187,6 +188,8 @@ export function demoLabs(today) {
   add('magnesium', 1.45, -12);                     // whole blood, within the reference range
   add('ft3', 4.6, -12);
   add('zinc', 13.2, -12);
+  // The yearly check: blood sugar and lipids (total = LDL + HDL + triglycerides / 2.2).
+  [['hba1c', 33], ['glucose', 4.8], ['cholesterol', 4.8], ['ldl', 2.6], ['hdl', 1.8], ['triglycerides', 0.9]].forEach(([k, v]) => add(k, v, -220, null, { fasting: true }));
   return out;
 }
 

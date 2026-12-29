@@ -4180,7 +4180,7 @@
     },
     "checkup": {
       "title": "Check-up 35 (wettelijke preventieve zorg)",
-      "what": "Eenmaal tussen 18 en 34 jaar, daarna elke drie jaar. Omvat cholesterol, bloedsuiker en een urinetest – maar geen ferritine en geen vitamine D.",
+      "what": "Vanaf 35 elke drie jaar, tussen 18 en 34 één keer (bloedonderzoek dan alleen bij een verhoogd risico). Omvat totaal, LDL- en HDL-cholesterol, triglyceriden, nuchtere bloedsuiker en een urinetest – maar geen HbA1c, ferritine of vitamine D.",
       "cost": "vergoed door de wettelijke verzekering",
       "tip": "Een goede basiscontrole, maar die dekt slechts een deel van de waarden die voor sport belangrijk zijn."
     },
@@ -4305,14 +4305,46 @@
         "label": "Ureum",
         "source": "Gebruikelijk labbereik; verhoogd tot 24 uur na een marathon: Thomas, Labor und Diagnose, hfst. 51",
         "hint": "Stijgt bij een hoge trainingsbelasting en een eiwitrijk dieet; aanhoudend hoge waarden wijzen op onvolledig herstel."
+      },
+      "hba1c": {
+        "label": "HbA1c (langetermijnbloedsuiker)",
+        "source": "Duitse diabetesvereniging (DDG) 2025 (onder 39 mmol/mol of 5,7% niet afwijkend); omrekening: NGSP/IFCC; biologische variatie: EFLM",
+        "hint": "Toont je gemiddelde bloedsuiker van de laatste twee tot drie maanden; wat je voor de bloedafname at, maakt niet uit. Na een bloeddonatie of groter bloedverlies is de waarde niet bruikbaar, en bij bloedarmoede door een tekort aan ijzer, B12 of foliumzuur kan hij te hoog uitvallen. Bij bekende diabetes gelten eigen streefwaarden."
+      },
+      "glucose": {
+        "label": "Bloedsuiker (glucose)",
+        "source": "Duitse diabetesvereniging (DDG) 2025 (nuchter onder 5,55 mmol/l of 100 mg/dl niet afwijkend); ondergrens: Endocrine Society 2009 (boven 3,9 mmol/l of 70 mg/dl duidelijk normaal); biologische variatie: Ricós 2020",
+        "hint": "Je bloedsuiker op het moment van de bloedafname. De grens geldt nuchter, dus na minstens 8 uur zonder eten. Eén waarde erboven is nog geen diagnose – laat hem opnieuw meten."
+      },
+      "cholesterol": {
+        "label": "Totaal cholesterol",
+        "hint": "Alle soorten cholesterol samen, ook het HDL, dat door training kan stijgen. Op zichzelf zegt de waarde weinig; het LDL zegt meer. De grens is streng: in het onderzoek achter de aanbeveling zat ongeveer 70% van de volwassenen erboven."
+      },
+      "ldl": {
+        "label": "LDL-cholesterol",
+        "hint": "Het deel van het cholesterol dat zich in de vaatwanden kan ophopen. Welke waarde voor jou goed is, hangt af van je persoonlijke risico, zoals leeftijd, bloeddruk, roken en familie. Dat beoordeelt de app niet – bespreek het met je arts. In het onderzoek achter de aanbeveling zat ongeveer 60% van de volwassenen boven de grens."
+      },
+      "hdl": {
+        "label": "HDL-cholesterol",
+        "hint": "Hier is er alleen een ondergrens: 1,2 mmol/l voor vrouwen en 1,0 voor mannen; zonder gegeven in je profiel geldt 1,0. Een zware training kan de waarde tot drie dagen lang verhogen."
+      },
+      "triglycerides": {
+        "label": "Triglyceriden",
+        "hint": "Bloedvetten die na het eten stijgen – daarom geldt nuchter een lagere grens (1,7 in plaats van 2,0 mmol/l). De waarde schommelt sterk van dag tot dag, en een zware training kan hem tot drie dagen lang verlagen."
       }
     },
     "sourceLabDependent": "Gebruikelijk labbereik (afhankelijk van het lab)",
+    "sourceLipids": "Aanbevolen grenzen voor laboratoriumuitslagen van de Europese verenigingen EAS en EFLM (Nordestgaard 2016, Langlois 2020); biologische variatie: Díaz-Garzón 2019",
     "statusUnknown": "onbekend",
     "blockedNeedsSex": "De bereiken voor {label} verschillen per geslacht. Vul je geslacht in je profiel in, of het bereik van je lab bij de waarde.",
     "cycleDayNoted": "Cyclusdag {day} is genoteerd.",
     "blockedCycle": "{label} varieert sterk gedurende de cyclus.{day} De waarde kan alleen worden beoordeeld aan de hand van het bereik dat je lab voor deze cyclusfase geeft – vul het bij de waarde in.",
     "blockedExercise": "Je hebt zwaar getraind vóór de bloedafname – {label} is dan vaak tijdelijk verhoogd. Laat het opnieuw meten in rust (na minstens één dag zonder training).",
+    "blockedPregnancy": "Tijdens zwangerschap en borstvoeding gelden andere bereiken voor {label}. Vul bij de waarde het bereik van je lab in en bespreek die met je arts.",
+    "blockedNotFasting": "{label}: de aanbevolen grens geldt nuchter. Na het eten stijgt de waarde bij iedereen – je kunt hem alleen duiden als het bloed nuchter is afgenomen.",
+    "blockedFastingUnknown": "{label}: de aanbevolen grens geldt nuchter, en bij deze waarde staat niet of je nuchter was. Vul het aan (tik hieronder op het potlood), dan duidt de app hem.",
+    "caveatFastingUnknown": "Bij deze waarde staat niet of je nuchter was – hij wordt vergeleken met de grens voor bloed dat niet nuchter is afgenomen.",
+    "caveatClarify": "De waarde ligt zo ver buiten het bereik dat een arts ernaar zou moeten kijken – als dat nog niet is gebeurd.",
     "caveatCrp": "CRP uit dezelfde bloedafname: {crp} mg/l. Ferritine stijgt bij ontsteking – een waarde onder 70 µg/l wijst dan nog steeds op ijzertekort (WHO 2020).",
     "blockedCrp": "CRP uit dezelfde bloedafname is {crp} mg/l – {label} stijgt bij ontsteking en kan dan niet zinvol worden beoordeeld. Meet opnieuw zodra de ontsteking is afgenomen.",
     "unrated": "niet beoordeeld (onder 18)",
@@ -4329,6 +4361,10 @@
     "belowRangeDeficient": "ruim onder het referentiebereik (tekort)",
     "belowRange": "onder het referentiebereik",
     "aboveRange": "boven het referentiebereik",
+    "inRecommended": "binnen het aanbevolen bereik",
+    "aboveRecommended": "boven de aanbevolen grens",
+    "belowRecommended": "onder de aanbevolen grens",
+    "inOwnRange": "binnen het referentiebereik",
     "normalButTight": "binnen het normale bereik, maar aan de lage kant voor sport",
     "normalButHigh": "binnen het normale bereik, maar hoog",
     "favourable": "in het gunstige bereik",
@@ -4338,7 +4374,8 @@
       "minerals": "Mineralen",
       "hormones": "Hormonen & stofwisseling",
       "loadRecovery": "Belasting & herstel",
-      "inflammation": "Ontsteking"
+      "inflammation": "Ontsteking",
+      "sugarLipids": "Bloedsuiker & bloedvetten"
     },
     "crpOtherDay": {
       "one": "(CRP van {date}, {count} dag ernaast)",
@@ -4517,6 +4554,7 @@
       "other": "waarden vastgelegd"
     },
     "rangeFrom": "vanaf {value}",
+    "rangeUpTo": "tot {value}",
     "months": {
       "one": "{count} maand",
       "other": "{count} maanden"
@@ -4544,13 +4582,13 @@
     "ariaUnit": "{label}: eenheid",
     "ariaRefFrom": "{label}: referentie vanaf",
     "ariaRefTo": "{label}: referentie tot",
-    "implausibleReport": "Controleer even: {items} – ver buiten het gebruikelijke bereik. Klopt de eenheid? Op veel uitslagen staat CRP bijvoorbeeld in mg/dl in plaats van mg/l.",
+    "implausibleReport": "Controleer even: {items} – ver buiten het gebruikelijke bereik. Klopt de eenheid? Op veel uitslagen staat CRP bijvoorbeeld in mg/dl in plaats van mg/l, of cholesterol in mg/dl in plaats van mmol/l.",
     "valuesSaved": {
       "one": "{count} waarde opgeslagen",
       "other": "{count} waarden opgeslagen"
     },
     "exampleValue": "bijv. {value}",
-    "implausibleValue": "{value} {unit} ligt ver buiten het gebruikelijke bereik voor {label}. Klopt de eenheid? Op veel uitslagen staat CRP bijvoorbeeld in mg/dl in plaats van mg/l, of vitamine D in ng/ml in plaats van nmol/l.",
+    "implausibleValue": "{value} {unit} ligt ver buiten het gebruikelijke bereik voor {label}. Klopt de eenheid? Op veel uitslagen staat CRP bijvoorbeeld in mg/dl in plaats van mg/l, vitamine D in ng/ml in plaats van nmol/l, of cholesterol in mg/dl in plaats van mmol/l.",
     "analyte": "Labwaarde",
     "private": "Privé",
     "setUp": "Instellen",
@@ -4589,12 +4627,12 @@
     "tip": "Tip: ",
     "whereToGet": "Waar kom ik aan labwaarden?",
     "referenceNote": "Belangrijk: referentiewaarden zijn in Duitsland niet overal gelijk – elk lab heeft zijn eigen. Voer bij het vastleggen van een waarde ook het bereik van je uitslag in, dan beoordeelt Cat-O-Fit aan de hand van jouw lab.",
-    "inTarget": "binnen streefbereik",
+    "inTarget": "binnen bereik",
     "attention": "aandacht nodig",
     "notAssessed": "niet beoordeeld",
     "valuesCenter": "waarden",
     "donutLabel": "Labwaarden per beoordeling",
-    "inSportTarget": "binnen streefbereik voor sport",
+    "inSportTarget": "in het juiste bereik",
     "toWatch": "in de gaten houden",
     "staleShort": "verouderd – laat opnieuw meten",
     "eaPerWeek": "Energiebeschikbaarheid per week",
@@ -4603,6 +4641,7 @@
     "refOwnLab": "Referentie van je lab",
     "reference": "Referentie",
     "refTypical": "Referentie (gebruikelijk)",
+    "refRecommended": "Aanbevolen",
     "eachLabOwn": "Elk lab heeft zijn eigen referentiebereiken – voer die van je uitslag samen met de waarde in, dan beoordeelt Cat-O-Fit aan de hand van jouw lab.",
     "seasonalNote": "Vitamine D varieert met het seizoen – een deel van de trend kan daardoor komen.",
     "noTrend": "De metingen variëren binnen het gebruikelijke bereik – er is geen trend uit af te lezen.",
@@ -4636,7 +4675,11 @@
     "reportIntro": "Vul alleen in wat er op je uitslag staat – lege rijen tellen niet mee. Het referentiebereik van je lab staat naast de waarde; dat gaat vóór de standaardbereiken.",
     "drawCircumstancesAll": "Omstandigheden van de bloedafname (gelden voor alle waarden)",
     "hardExercise48h": "Zware inspanning in de 48 uur ervoor",
-    "fasting": "Nuchter",
+    "fastingQuestion": "Nuchter (minstens 8 uur niets gegeten)?",
+    "fastingYes": "Ja",
+    "fastingNo": "Nee",
+    "fastingNotStated": "Niet opgegeven",
+    "fastingMissing": "Was je nuchter? Zonder het antwoord is dit niet te duiden: {items}.",
     "biotinTaken": "Biotine ingenomen (ook in haar- of huidsupplementen)",
     "cycleDayOptional": "Cyclusdag (optioneel)",
     "noteOptional": "Opmerking (optioneel), bijv. lab of aanleiding",
@@ -4678,6 +4721,7 @@
     "eaFfmEstimated": "geschat op basis van gewicht en vetpercentage",
     "ctxAfterExercise": "na zware inspanning",
     "ctxFasting": "nuchter",
+    "ctxNotFasting": "niet nuchter",
     "ctxCycleDay": "cyclusdag {day}",
     "ctxBiotin": "biotine ingenomen",
     "staleSeason": "of komt uit een ander seizoen",

@@ -4180,7 +4180,7 @@
     },
     "checkup": {
       "title": "Check-up 35 (prevenção do seguro público)",
-      "what": "Uma vez entre 18 e 34 anos, depois a cada três anos. Inclui colesterol, glicemia e um exame de urina – mas nem ferritina nem vitamina D.",
+      "what": "A cada três anos a partir dos 35, uma vez entre 18 e 34 (com exames de sangue só em caso de risco elevado). Inclui colesterol total, LDL e HDL, triglicerídeos, glicose em jejum e um exame de urina – mas nem HbA1c, nem ferritina, nem vitamina D.",
       "cost": "coberto pelo seguro público",
       "tip": "Um bom check-up de base, mas cobre só parte dos valores que importam para o esporte."
     },
@@ -4305,14 +4305,46 @@
         "label": "Ureia",
         "source": "Faixa habitual de laboratório; elevada até 24 h depois de uma maratona: Thomas, Labor und Diagnose, cap. 51",
         "hint": "Sobe com carga de treino alta e dieta rica em proteínas; valores persistentemente altos sugerem recuperação incompleta."
+      },
+      "hba1c": {
+        "label": "HbA1c (hemoglobina glicada)",
+        "source": "Sociedade Alemã de Diabetes (DDG) 2025 (abaixo de 39 mmol/mol ou 5,7% sem alterações); conversão: NGSP/IFCC; variação biológica: EFLM",
+        "hint": "Mostra a glicose média dos últimos dois a três meses; o que você comeu antes da coleta não faz diferença. Depois de doar sangue ou de uma perda maior de sangue o valor não serve, e na anemia por falta de ferro, B12 ou ácido fólico ele pode sair alto demais. Com diabetes conhecido valem metas próprias."
+      },
+      "glucose": {
+        "label": "Glicose no sangue",
+        "source": "Sociedade Alemã de Diabetes (DDG) 2025 (em jejum abaixo de 5,55 mmol/l ou 100 mg/dl sem alterações); limite inferior: Endocrine Society 2009 (acima de 3,9 mmol/l ou 70 mg/dl claramente normal); variação biológica: Ricós 2020",
+        "hint": "A glicose no momento da coleta. O limite vale em jejum, ou seja, depois de pelo menos 8 horas sem comer. Um único valor acima dele não é um diagnóstico – peça uma nova medição."
+      },
+      "cholesterol": {
+        "label": "Colesterol total",
+        "hint": "Todas as frações do colesterol juntas, inclusive o HDL, que pode subir com o treino. Sozinho, o valor diz pouco; o LDL diz mais. O limite é rigoroso: no estudo por trás da recomendação, cerca de 70% dos adultos estavam acima dele."
+      },
+      "ldl": {
+        "label": "Colesterol LDL",
+        "hint": "A parte do colesterol que pode se depositar nas paredes dos vasos. Qual valor é o certo para você depende do seu risco pessoal, por exemplo idade, pressão, cigarro e histórico familiar. O app não avalia isso – converse com seu médico ou sua médica. No estudo por trás da recomendação, cerca de 60% dos adultos estavam acima do limite."
+      },
+      "hdl": {
+        "label": "Colesterol HDL",
+        "hint": "Aqui só existe um limite inferior: 1,2 mmol/l para mulheres e 1,0 para homens; sem essa informação no perfil, vale 1,0. Uma sessão pesada pode elevar o valor por até três dias."
+      },
+      "triglycerides": {
+        "label": "Triglicerídeos",
+        "hint": "Gorduras no sangue que sobem depois de comer – por isso, em jejum vale um limite menor (1,7 em vez de 2,0 mmol/l). O valor varia muito de um dia para o outro, e uma sessão pesada pode baixá-lo por até três dias."
       }
     },
     "sourceLabDependent": "Faixa habitual de laboratório (depende do laboratório)",
+    "sourceLipids": "Limites recomendados para laudos de laboratório pelas sociedades europeias EAS e EFLM (Nordestgaard 2016, Langlois 2020); variação biológica: Díaz-Garzón 2019",
     "statusUnknown": "desconhecido",
     "blockedNeedsSex": "As faixas de {label} diferem por sexo. Informe o seu sexo no perfil, ou a faixa do seu laboratório junto com o valor.",
     "cycleDayNoted": "Dia {day} do ciclo anotado.",
     "blockedCycle": "{label} varia bastante ao longo do ciclo.{day} O valor só pode ser avaliado com a faixa que o seu laboratório informa para esta fase do ciclo – informe-a junto com o valor.",
     "blockedExercise": "Você treinou pesado antes da coleta de sangue – nesse caso, {label} costuma estar temporariamente elevado. Meça de novo em repouso (depois de pelo menos um dia sem treinar).",
+    "blockedPregnancy": "Na gravidez e na amamentação valem outras faixas para {label}. Informe a faixa do seu laboratório junto com o valor e converse com seu médico ou sua médica.",
+    "blockedNotFasting": "{label}: o limite recomendado vale em jejum. Depois de comer, o valor sobe em todo mundo – só dá para interpretar com uma coleta em jejum.",
+    "blockedFastingUnknown": "{label}: o limite recomendado vale em jejum, e este valor não diz se você estava em jejum. Complete (toque no lápis abaixo) e o app interpreta o valor.",
+    "caveatFastingUnknown": "Este valor não diz se você estava em jejum – ele é comparado com o limite para sangue coletado sem jejum.",
+    "caveatClarify": "O valor está tão fora da faixa que deveria ser avaliado por um médico ou uma médica – se isso ainda não aconteceu.",
     "caveatCrp": "PCR da mesma coleta de sangue: {crp} mg/l. A ferritina sobe com inflamação – um valor abaixo de 70 µg/l, nesse caso, ainda aponta para deficiência de ferro (OMS 2020).",
     "blockedCrp": "A PCR da mesma coleta de sangue é {crp} mg/l – {label} sobe com inflamação e, nesse caso, não dá para avaliar de forma significativa. Meça de novo quando ela tiver passado.",
     "unrated": "não avaliado (menor de 18 anos)",
@@ -4329,6 +4361,10 @@
     "belowRangeDeficient": "bem abaixo dos valores de referência (deficiência)",
     "belowRange": "abaixo dos valores de referência",
     "aboveRange": "acima dos valores de referência",
+    "inRecommended": "dentro da faixa recomendada",
+    "aboveRecommended": "acima do limite recomendado",
+    "belowRecommended": "abaixo do limite recomendado",
+    "inOwnRange": "dentro da faixa de referência",
     "normalButTight": "dentro da faixa normal, mas no limite inferior para o esporte",
     "normalButHigh": "dentro da faixa normal, mas no limite superior",
     "favourable": "na faixa favorável",
@@ -4338,7 +4374,8 @@
       "minerals": "Minerais",
       "hormones": "Hormônios e metabolismo",
       "loadRecovery": "Carga e recuperação",
-      "inflammation": "Inflamação"
+      "inflammation": "Inflamação",
+      "sugarLipids": "Açúcar e gorduras no sangue"
     },
     "crpOtherDay": {
       "one": "(PCR de {date}, {count} dia de diferença)",
@@ -4517,6 +4554,7 @@
       "other": "valores registrados"
     },
     "rangeFrom": "a partir de {value}",
+    "rangeUpTo": "até {value}",
     "months": {
       "one": "{count} mês",
       "other": "{count} meses"
@@ -4544,13 +4582,13 @@
     "ariaUnit": "{label}: unidade",
     "ariaRefFrom": "{label}: referência a partir de",
     "ariaRefTo": "{label}: referência até",
-    "implausibleReport": "Confira: {items} – muito fora da faixa habitual. A unidade está certa? Em muitos laudos, por exemplo, a PCR vem em mg/dl em vez de mg/l.",
+    "implausibleReport": "Confira: {items} – muito fora da faixa habitual. A unidade está certa? Em muitos laudos, por exemplo, a PCR vem em mg/dl em vez de mg/l, ou o colesterol em mg/dl em vez de mmol/l.",
     "valuesSaved": {
       "one": "{count} valor salvo",
       "other": "{count} valores salvos"
     },
     "exampleValue": "p. ex.: {value}",
-    "implausibleValue": "{value} {unit} está muito fora da faixa habitual de {label}. A unidade está certa? Em muitos laudos, por exemplo, a PCR vem em mg/dl em vez de mg/l, ou a vitamina D em ng/ml em vez de nmol/l.",
+    "implausibleValue": "{value} {unit} está muito fora da faixa habitual de {label}. A unidade está certa? Em muitos laudos, por exemplo, a PCR vem em mg/dl em vez de mg/l, a vitamina D em ng/ml em vez de nmol/l, ou o colesterol em mg/dl em vez de mmol/l.",
     "analyte": "Valor de exame",
     "private": "Privado",
     "setUp": "Configurar",
@@ -4589,12 +4627,12 @@
     "tip": "Dica: ",
     "whereToGet": "Onde consigo fazer exames de laboratório?",
     "referenceNote": "Importante: os valores de referência não são uniformes na Alemanha – cada laboratório tem os seus. Ao registrar um valor, informe também a faixa do seu laudo, e o Cat-O-Fit avalia com base no seu laboratório.",
-    "inTarget": "na faixa-alvo",
+    "inTarget": "dentro da faixa",
     "attention": "pede atenção",
     "notAssessed": "não avaliado",
     "valuesCenter": "valores",
     "donutLabel": "Valores de exames por avaliação",
-    "inSportTarget": "na faixa-alvo esportiva",
+    "inSportTarget": "na faixa adequada",
     "toWatch": "para ficar de olho",
     "staleShort": "desatualizado – meça de novo",
     "eaPerWeek": "Disponibilidade de energia por semana",
@@ -4603,6 +4641,7 @@
     "refOwnLab": "Referência do seu laboratório",
     "reference": "Referência",
     "refTypical": "Referência (habitual)",
+    "refRecommended": "Recomendado",
     "eachLabOwn": "Cada laboratório tem as suas próprias faixas de referência – informe a do seu laudo junto com o valor, e o Cat-O-Fit avalia com base no seu laboratório.",
     "seasonalNote": "A vitamina D varia com a estação do ano – parte da tendência pode vir daí.",
     "noTrend": "As medições variam dentro da faixa habitual – não dá para ler nenhuma tendência a partir delas.",
@@ -4636,7 +4675,11 @@
     "reportIntro": "Informe só o que está no seu laudo – linhas vazias não contam. A faixa de referência do seu laboratório fica ao lado do valor; ela tem prioridade sobre as faixas padrão.",
     "drawCircumstancesAll": "Circunstâncias da coleta de sangue (valem para todos os valores)",
     "hardExercise48h": "Exercício intenso nas 48 horas anteriores",
-    "fasting": "Em jejum",
+    "fastingQuestion": "Em jejum (sem comer há pelo menos 8 horas)?",
+    "fastingYes": "Sim",
+    "fastingNo": "Não",
+    "fastingNotStated": "Não informado",
+    "fastingMissing": "Você estava em jejum? Sem a resposta não dá para interpretar: {items}.",
     "biotinTaken": "Tomou biotina (também presente em suplementos para cabelo ou pele)",
     "cycleDayOptional": "Dia do ciclo (opcional)",
     "noteOptional": "Observação (opcional), p. ex.: laboratório ou ocasião",
@@ -4678,6 +4721,7 @@
     "eaFfmEstimated": "estimada a partir do peso e da gordura corporal",
     "ctxAfterExercise": "depois de exercício intenso",
     "ctxFasting": "em jejum",
+    "ctxNotFasting": "sem jejum",
     "ctxCycleDay": "dia {day} do ciclo",
     "ctxBiotin": "biotina tomada",
     "staleSeason": "ou é de outra estação do ano",

@@ -31,6 +31,14 @@ MIT licence they came with.
   completes the line you are writing. The values come from the German nutrient database (Bundeslebensmittelschlüssel 4.0,
   Max Rubner-Institut, CC BY 4.0) and ship with the app: nobody is asked, and once loaded the table works without a
   network. Its names are German and English; in the other five languages the estimate works as before.
+- **Lab values for blood sugar and blood lipids:** HbA1c, glucose, total, LDL and HDL cholesterol and triglycerides, in
+  mmol/l or mg/dl (HbA1c in mmol/mol or %). They carry the limits recommended by the European and German specialist societies
+  and are named as such: most adults are above some of them. The app says on which side of the limit a value lies, without a
+  sport target range, a projection or a rating of your personal risk, and advises to see a doctor only far outside. Your
+  own lab’s range still comes first, and here one limit is enough (“LDL < 3.0”).
+- **“Fasting?” is a question with three answers.** For blood sugar and triglycerides it stands right below the value,
+  because the limit depends on it. A raised blood sugar without the answer is not rated, and trends only compare values
+  drawn alike.
 - **The answer of the health endpoint names data types it does not read** (`ignoredFields`) and says in numbers what became
   of the cycle entries – instead of nothing but zeros.
 
@@ -47,6 +55,8 @@ MIT licence they came with.
   rice” used to be read like an ingredient, so dry, and gave 880 kcal instead of 300. The form says so; add “raw” if you
   weighed it dry. In your own meals the ingredients still count as dry, unless a line says “cooked” – which had no effect
   before.
+- The lab forms start with the unit you last used for a value. The ring above your lab values now says “in the right range”
+  instead of “in sport target range”, because not every value has one.
 - **“Estimate” asks Open Food Facts only for ingredients the app does not know itself.** Until now it sent every name and
   threw most answers away.
 

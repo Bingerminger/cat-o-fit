@@ -4180,7 +4180,7 @@
     },
     "checkup": {
       "title": "Check-up 35 (gesetzliche Vorsorge)",
-      "what": "Einmalig zwischen 18 und 34, danach alle drei Jahre. Enthält Cholesterin, Blutzucker und Urinstatus – aber weder Ferritin noch Vitamin D.",
+      "what": "Ab 35 alle drei Jahre, zwischen 18 und 34 einmal (Blutwerte dann nur bei erhöhtem Risiko). Enthält Gesamt-, LDL- und HDL-Cholesterin, Triglyceride, Nüchternblutzucker und Urinstatus – aber weder HbA1c noch Ferritin oder Vitamin D.",
       "cost": "Kassenleistung",
       "tip": "Gut als Basis-Check, deckt die sportrelevanten Werte aber nur teilweise ab."
     },
@@ -4305,14 +4305,46 @@
         "label": "Harnstoff",
         "source": "Laborüblicher Bereich; nach Marathon bis 24 h erhöht: Thomas, Labor und Diagnose, Kap. 51",
         "hint": "Steigt bei hoher Trainingslast und eiweißreicher Kost; anhaltend hohe Werte sprechen für unvollständige Erholung."
+      },
+      "hba1c": {
+        "label": "HbA1c (Langzeit-Blutzucker)",
+        "source": "DDG-Praxisempfehlung 2025 (unter 39 mmol/mol bzw. 5,7 % unauffällig); Umrechnung: NGSP/IFCC; biologische Variation: EFLM",
+        "hint": "Zeigt den mittleren Blutzucker der letzten zwei bis drei Monate; was du vor der Blutentnahme gegessen hast, spielt keine Rolle. Nach einer Blutspende oder größerem Blutverlust taugt der Wert nicht, und bei Blutarmut durch Eisen-, B12- oder Folsäuremangel kann er zu hoch ausfallen. Bei bekanntem Diabetes gelten eigene Ziele."
+      },
+      "glucose": {
+        "label": "Blutzucker (Glukose)",
+        "source": "DDG-Praxisempfehlung 2025 (nüchtern unter 5,55 mmol/l bzw. 100 mg/dl unauffällig); untere Grenze: Endocrine Society 2009 (über 3,9 mmol/l bzw. 70 mg/dl sicher normal); biologische Variation: Ricós 2020",
+        "hint": "Der Blutzucker im Moment der Blutentnahme. Die Grenze gilt nüchtern, also nach mindestens 8 Stunden ohne Essen. Ein einzelner Wert darüber ist noch keine Diagnose – lass ihn nachmessen."
+      },
+      "cholesterol": {
+        "label": "Gesamtcholesterin",
+        "hint": "Alle Cholesterinanteile zusammen, auch das HDL, das durch Training steigen kann. Für sich allein sagt der Wert wenig; aussagekräftiger ist das LDL. Die Grenze ist streng: In der Studie hinter der Empfehlung lagen etwa 70 % der Erwachsenen darüber."
+      },
+      "ldl": {
+        "label": "LDL-Cholesterin",
+        "hint": "Der Teil des Cholesterins, der sich in den Gefäßwänden ablagern kann. Welcher Wert für dich richtig ist, hängt von deinem persönlichen Risiko ab, zum Beispiel von Alter, Blutdruck, Rauchen und Familie. Das bewertet die App nicht – besprich es in deiner Praxis. In der Studie hinter der Empfehlung lagen etwa 60 % der Erwachsenen über der Grenze."
+      },
+      "hdl": {
+        "label": "HDL-Cholesterin",
+        "hint": "Hier gibt es nur eine untere Grenze: für Frauen 1,2 und für Männer 1,0 mmol/l; ohne Angabe im Profil gilt 1,0. Eine harte Einheit kann den Wert bis zu drei Tage lang anheben."
+      },
+      "triglycerides": {
+        "label": "Triglyceride",
+        "hint": "Blutfette, die nach dem Essen ansteigen – deshalb gilt nüchtern eine engere Grenze (1,7 statt 2,0 mmol/l). Der Wert schwankt von Tag zu Tag stark, und eine harte Einheit kann ihn bis zu drei Tage lang senken."
       }
     },
     "sourceLabDependent": "Laborüblicher Bereich (laborabhängig)",
+    "sourceLipids": "Empfohlene Grenzen für Laborbefunde der europäischen Fachgesellschaften EAS und EFLM (Nordestgaard 2016, Langlois 2020); biologische Variation: Díaz-Garzón 2019",
     "statusUnknown": "unbekannt",
     "blockedNeedsSex": "Für {label} gelten je nach Geschlecht andere Bereiche. Trag dein Geschlecht im Profil ein oder den Bereich deines Labors beim Wert.",
     "cycleDayNoted": "Zyklustag {day} ist notiert –",
     "blockedCycle": "{label} schwankt im Zyklus stark.{day} Einordnen lässt sich der Wert nur mit dem Bereich, den dein Labor für diese Zyklusphase angibt – trag ihn beim Wert ein.",
     "blockedExercise": "Vor der Blutentnahme hast du hart trainiert – {label} ist dann oft vorübergehend erhöht. In Ruhe (nach mindestens einem trainingsfreien Tag) erneut bestimmen lassen.",
+    "blockedPregnancy": "In Schwangerschaft und Stillzeit gelten für {label} andere Bereiche. Trag den Bereich deines Labors beim Wert ein und besprich ihn in deiner Praxis.",
+    "blockedNotFasting": "{label}: Die empfohlene Grenze gilt nüchtern. Nach dem Essen steigt der Wert bei allen an – einordnen lässt er sich nur aus einer Blutentnahme auf nüchternen Magen.",
+    "blockedFastingUnknown": "{label}: Die empfohlene Grenze gilt nüchtern, und bei diesem Wert steht nicht, ob du nüchtern warst. Trag es nach (unten auf den Stift tippen), dann ordnet die App ihn ein.",
+    "caveatFastingUnknown": "Bei diesem Wert steht nicht, ob du nüchtern warst – verglichen wird mit der Grenze für Blut, das nicht nüchtern abgenommen wurde.",
+    "caveatClarify": "Der Wert liegt so weit außerhalb, dass er ärztlich abgeklärt werden sollte – falls das nicht schon geschehen ist.",
     "caveatCrp": "CRP derselben Blutentnahme: {crp} mg/l. Bei einer Entzündung steigt Ferritin an – ein Wert unter 70 µg/l spricht dann trotzdem für einen Eisenmangel (WHO 2020).",
     "blockedCrp": "CRP derselben Blutentnahme liegt bei {crp} mg/l – {label} steigt bei Entzündungen an und lässt sich dann nicht sinnvoll einordnen. Nach Abklingen erneut messen.",
     "unrated": "ohne Bewertung (unter 18)",
@@ -4329,6 +4361,10 @@
     "belowRangeDeficient": "deutlich unter dem Referenzbereich (Mangel)",
     "belowRange": "unter dem Referenzbereich",
     "aboveRange": "über dem Referenzbereich",
+    "inRecommended": "im empfohlenen Bereich",
+    "aboveRecommended": "über der empfohlenen Grenze",
+    "belowRecommended": "unter der empfohlenen Grenze",
+    "inOwnRange": "im Referenzbereich",
     "normalButTight": "im Normbereich, für Sport eher knapp",
     "normalButHigh": "im Normbereich, aber hoch",
     "favourable": "im günstigen Bereich",
@@ -4338,7 +4374,8 @@
       "minerals": "Mineralstoffe",
       "hormones": "Hormone & Stoffwechsel",
       "loadRecovery": "Belastung & Regeneration",
-      "inflammation": "Entzündung"
+      "inflammation": "Entzündung",
+      "sugarLipids": "Blutzucker & Blutfette"
     },
     "crpOtherDay": {
       "one": "(CRP vom {date}, {count} Tag daneben)",
@@ -4517,6 +4554,7 @@
       "other": "Werte dokumentiert"
     },
     "rangeFrom": "ab {value}",
+    "rangeUpTo": "bis {value}",
     "months": {
       "one": "{count} Monat",
       "other": "{count} Monate"
@@ -4544,13 +4582,13 @@
     "ariaUnit": "{label}: Einheit",
     "ariaRefFrom": "{label}: Referenz von",
     "ariaRefTo": "{label}: Referenz bis",
-    "implausibleReport": "Bitte prüfen: {items} – weit außerhalb des Üblichen. Stimmt die Einheit? Auf vielen Befunden steht z. B. CRP in mg/dl statt mg/l.",
+    "implausibleReport": "Bitte prüfen: {items} – weit außerhalb des Üblichen. Stimmt die Einheit? Auf vielen Befunden steht z. B. CRP in mg/dl statt mg/l oder Cholesterin in mg/dl statt mmol/l.",
     "valuesSaved": {
       "one": "{count} Wert gespeichert",
       "other": "{count} Werte gespeichert"
     },
     "exampleValue": "z. B. {value}",
-    "implausibleValue": "{value} {unit} liegt weit außerhalb des Üblichen für {label}. Stimmt die Einheit? Auf vielen Befunden steht z. B. CRP in mg/dl statt mg/l oder Vitamin D in ng/ml statt nmol/l.",
+    "implausibleValue": "{value} {unit} liegt weit außerhalb des Üblichen für {label}. Stimmt die Einheit? Auf vielen Befunden steht z. B. CRP in mg/dl statt mg/l, Vitamin D in ng/ml statt nmol/l oder Cholesterin in mg/dl statt mmol/l.",
     "analyte": "Wert",
     "private": "Privat",
     "setUp": "Einrichten",
@@ -4589,12 +4627,12 @@
     "tip": "Tipp: ",
     "whereToGet": "Woher bekomme ich Laborwerte?",
     "referenceNote": "Wichtig: Referenzbereiche sind in Deutschland nicht einheitlich – jedes Labor hat eigene. Trag beim Erfassen den Bereich von deinem Befund mit ein, dann bewertet Cat-O-Fit gegen dein Labor.",
-    "inTarget": "im Zielbereich",
+    "inTarget": "im Bereich",
     "attention": "beachten",
     "notAssessed": "ohne Bewertung",
     "valuesCenter": "Werte",
     "donutLabel": "Laborwerte nach Bewertung",
-    "inSportTarget": "im Sport-Zielbereich",
+    "inSportTarget": "im passenden Bereich",
     "toWatch": "zum Beobachten",
     "staleShort": "älter – neu bestimmen lassen",
     "eaPerWeek": "Energieversorgung je Woche",
@@ -4603,6 +4641,7 @@
     "refOwnLab": "Referenz deines Labors",
     "reference": "Referenz",
     "refTypical": "Referenz (üblich)",
+    "refRecommended": "Empfohlen",
     "eachLabOwn": "Jedes Labor hat eigene Referenzbereiche – trag beim Wert den von deinem Befund ein, dann bewertet Cat-O-Fit gegen dein Labor.",
     "seasonalNote": "Vitamin D schwankt mit der Jahreszeit – ein Teil des Verlaufs kann daran liegen.",
     "noTrend": "Die Messungen schwanken im üblichen Rahmen – daraus lässt sich kein Trend ablesen.",
@@ -4636,7 +4675,11 @@
     "reportIntro": "Trag nur ein, was auf deinem Befund steht – leere Zeilen zählen nicht. Den Referenzbereich deines Labors findest du neben dem Wert; er hat Vorrang vor den Standardbereichen.",
     "drawCircumstancesAll": "Umstände der Blutentnahme (gelten für alle Werte)",
     "hardExercise48h": "Harte Belastung in den 48 Stunden davor",
-    "fasting": "Nüchtern",
+    "fastingQuestion": "Nüchtern (mindestens 8 Stunden nichts gegessen)?",
+    "fastingYes": "Ja",
+    "fastingNo": "Nein",
+    "fastingNotStated": "Keine Angabe",
+    "fastingMissing": "Warst du nüchtern? Ohne die Antwort lässt sich das nicht einordnen: {items}.",
     "biotinTaken": "Biotin genommen (auch in Haar- oder Hautpräparaten)",
     "cycleDayOptional": "Zyklustag (optional)",
     "noteOptional": "Notiz (optional), z. B. Labor oder Anlass",
@@ -4678,6 +4721,7 @@
     "eaFfmEstimated": "aus Gewicht und Körperfett geschätzt",
     "ctxAfterExercise": "nach harter Belastung",
     "ctxFasting": "nüchtern",
+    "ctxNotFasting": "nicht nüchtern",
     "ctxCycleDay": "Zyklustag {day}",
     "ctxBiotin": "Biotin eingenommen",
     "staleSeason": "oder stammt aus einer anderen Jahreszeit",

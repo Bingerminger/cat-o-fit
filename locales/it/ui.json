@@ -4180,7 +4180,7 @@
     },
     "checkup": {
       "title": "Check-up 35 (prevenzione della cassa pubblica)",
-      "what": "Una volta tra i 18 e i 34 anni, poi ogni tre anni. Comprende colesterolo, glicemia ed esame delle urine – ma né ferritina né vitamina D.",
+      "what": "Ogni tre anni dai 35 anni, una volta tra i 18 e i 34 (con esami del sangue solo in caso di rischio aumentato). Comprende colesterolo totale, LDL e HDL, trigliceridi, glicemia a digiuno ed esame delle urine – ma né HbA1c, né ferritina, né vitamina D.",
       "cost": "coperto dalla cassa pubblica",
       "tip": "Un buon controllo di base, ma copre solo alcuni dei valori importanti per lo sport."
     },
@@ -4305,14 +4305,46 @@
         "label": "Urea",
         "source": "Intervallo di laboratorio abituale; elevata fino a 24 h dopo una maratona: Thomas, Labor und Diagnose, cap. 51",
         "hint": "Sale con un carico di allenamento elevato e un’alimentazione ricca di proteine; valori persistentemente alti suggeriscono un recupero incompleto."
+      },
+      "hba1c": {
+        "label": "HbA1c (emoglobina glicata)",
+        "source": "Società tedesca di diabetologia (DDG) 2025 (sotto 39 mmol/mol o 5,7 % nella norma); conversione: NGSP/IFCC; variazione biologica: EFLM",
+        "hint": "Mostra la glicemia media degli ultimi due o tre mesi; quello che hai mangiato prima del prelievo non conta. Dopo una donazione di sangue o una perdita di sangue importante il valore non è utilizzabile, e in caso di anemia da carenza di ferro, B12 o acido folico può risultare troppo alto. Con un diabete noto valgono obiettivi propri."
+      },
+      "glucose": {
+        "label": "Glicemia (glucosio)",
+        "source": "Società tedesca di diabetologia (DDG) 2025 (a digiuno sotto 5,55 mmol/l o 100 mg/dl nella norma); limite inferiore: Endocrine Society 2009 (sopra 3,9 mmol/l o 70 mg/dl chiaramente normale); variazione biologica: Ricós 2020",
+        "hint": "La glicemia nel momento del prelievo. Il limite vale a digiuno, cioè dopo almeno 8 ore senza cibo. Un singolo valore più alto non è una diagnosi – fallo misurare di nuovo."
+      },
+      "cholesterol": {
+        "label": "Colesterolo totale",
+        "hint": "Tutte le frazioni del colesterolo insieme, anche l’HDL, che può salire con l’allenamento. Da solo il valore dice poco; l’LDL dice di più. Il limite è severo: nello studio alla base della raccomandazione circa il 70 % degli adulti era sopra."
+      },
+      "ldl": {
+        "label": "Colesterolo LDL",
+        "hint": "La parte del colesterolo che può depositarsi nelle pareti dei vasi. Quale valore sia giusto per te dipende dal tuo rischio personale, per esempio età, pressione, fumo e familiarità. L’app non lo valuta – parlane con il tuo medico. Nello studio alla base della raccomandazione circa il 60 % degli adulti era sopra il limite."
+      },
+      "hdl": {
+        "label": "Colesterolo HDL",
+        "hint": "Qui c’è solo un limite inferiore: 1,2 mmol/l per le donne e 1,0 per gli uomini; senza indicazione nel profilo vale 1,0. Una seduta dura può alzare il valore fino a tre giorni."
+      },
+      "triglycerides": {
+        "label": "Trigliceridi",
+        "hint": "Grassi nel sangue che salgono dopo un pasto – per questo a digiuno vale un limite più basso (1,7 invece di 2,0 mmol/l). Il valore varia molto da un giorno all’altro e una seduta dura può abbassarlo fino a tre giorni."
       }
     },
     "sourceLabDependent": "Intervallo di laboratorio abituale (dipende dal laboratorio)",
+    "sourceLipids": "Limiti raccomandati per i referti di laboratorio dalle società europee EAS ed EFLM (Nordestgaard 2016, Langlois 2020); variazione biologica: Díaz-Garzón 2019",
     "statusUnknown": "sconosciuto",
     "blockedNeedsSex": "Gli intervalli per {label} differiscono in base al sesso. Inserisci il tuo sesso nel profilo, oppure l’intervallo del tuo laboratorio insieme al valore.",
     "cycleDayNoted": "Il giorno {day} del ciclo è annotato.",
     "blockedCycle": "{label} varia molto nel corso del ciclo.{day} Il valore si può valutare solo con l’intervallo che il tuo laboratorio indica per questa fase del ciclo – inseriscilo insieme al valore.",
     "blockedExercise": "Prima del prelievo hai fatto un allenamento intenso – in quel caso il valore di {label} è spesso temporaneamente elevato. Fallo misurare di nuovo a riposo (dopo almeno un giorno senza allenamento).",
+    "blockedPregnancy": "In gravidanza e durante l’allattamento per {label} valgono altri intervalli. Inserisci l’intervallo del tuo laboratorio insieme al valore e parlane con il tuo medico.",
+    "blockedNotFasting": "{label}: il limite raccomandato vale a digiuno. Dopo un pasto il valore sale in tutti – si può interpretare solo con un prelievo a digiuno.",
+    "blockedFastingUnknown": "{label}: il limite raccomandato vale a digiuno e per questo valore non è indicato se eri a digiuno. Aggiungilo (tocca la matita qui sotto) e l’app lo interpreterà.",
+    "caveatFastingUnknown": "Per questo valore non è indicato se eri a digiuno – viene confrontato con il limite per il sangue prelevato non a digiuno.",
+    "caveatClarify": "Il valore è così lontano dall’intervallo che dovrebbe essere valutato da un medico – se non è già stato fatto.",
     "caveatCrp": "PCR dallo stesso prelievo: {crp} mg/l. La ferritina sale con l’infiammazione – un valore sotto 70 µg/l indica comunque una carenza di ferro (OMS 2020).",
     "blockedCrp": "La PCR dello stesso prelievo è {crp} mg/l – {label} sale con l’infiammazione e in quel caso il valore non si può valutare in modo sensato. Misura di nuovo quando si sarà calmata.",
     "unrated": "non valutato (sotto i 18 anni)",
@@ -4329,6 +4361,10 @@
     "belowRangeDeficient": "molto sotto l’intervallo di riferimento (carenza)",
     "belowRange": "sotto l’intervallo di riferimento",
     "aboveRange": "sopra l’intervallo di riferimento",
+    "inRecommended": "nell’intervallo raccomandato",
+    "aboveRecommended": "sopra il limite raccomandato",
+    "belowRecommended": "sotto il limite raccomandato",
+    "inOwnRange": "nell’intervallo di riferimento",
     "normalButTight": "nella norma, ma sul lato basso per lo sport",
     "normalButHigh": "nella norma, ma sul lato alto",
     "favourable": "nell’intervallo favorevole",
@@ -4338,7 +4374,8 @@
       "minerals": "Minerali",
       "hormones": "Ormoni e metabolismo",
       "loadRecovery": "Carico e recupero",
-      "inflammation": "Infiammazione"
+      "inflammation": "Infiammazione",
+      "sugarLipids": "Glicemia e grassi nel sangue"
     },
     "crpOtherDay": {
       "one": "(PCR del {date}, a {count} giorno di distanza)",
@@ -4517,6 +4554,7 @@
       "other": "valori registrati"
     },
     "rangeFrom": "da {value}",
+    "rangeUpTo": "fino a {value}",
     "months": {
       "one": "{count} mese",
       "other": "{count} mesi"
@@ -4544,13 +4582,13 @@
     "ariaUnit": "{label}: unità",
     "ariaRefFrom": "{label}: riferimento da",
     "ariaRefTo": "{label}: riferimento a",
-    "implausibleReport": "Controlla: {items} – molto fuori dall’intervallo abituale. L’unità è giusta? In molti referti, per esempio, la PCR è indicata in mg/dl invece che in mg/l.",
+    "implausibleReport": "Controlla: {items} – molto fuori dall’intervallo abituale. L’unità è giusta? In molti referti, per esempio, la PCR è indicata in mg/dl invece che in mg/l, o il colesterolo in mg/dl invece che in mmol/l.",
     "valuesSaved": {
       "one": "{count} valore salvato",
       "other": "{count} valori salvati"
     },
     "exampleValue": "es. {value}",
-    "implausibleValue": "{value} {unit} è molto fuori dall’intervallo abituale per {label}. L’unità è giusta? In molti referti, per esempio, la PCR è indicata in mg/dl invece che in mg/l, o la vitamina D in ng/ml invece che in nmol/l.",
+    "implausibleValue": "{value} {unit} è molto fuori dall’intervallo abituale per {label}. L’unità è giusta? In molti referti, per esempio, la PCR è indicata in mg/dl invece che in mg/l, la vitamina D in ng/ml invece che in nmol/l o il colesterolo in mg/dl invece che in mmol/l.",
     "analyte": "Valore di laboratorio",
     "private": "Privato",
     "setUp": "Imposta",
@@ -4589,12 +4627,12 @@
     "tip": "Suggerimento: ",
     "whereToGet": "Dove posso fare gli esami?",
     "referenceNote": "Importante: in Germania gli intervalli di riferimento non sono uniformi – ogni laboratorio ha i suoi. Quando registri un valore, inserisci anche l’intervallo dal tuo referto e Cat-O-Fit valuterà in base al tuo laboratorio.",
-    "inTarget": "nell’intervallo obiettivo",
+    "inTarget": "nell’intervallo",
     "attention": "richiede attenzione",
     "notAssessed": "non valutato",
     "valuesCenter": "valori",
     "donutLabel": "Valori di laboratorio per valutazione",
-    "inSportTarget": "nell’intervallo obiettivo sportivo",
+    "inSportTarget": "nell’intervallo giusto",
     "toWatch": "da tenere d’occhio",
     "staleShort": "datato – fallo misurare di nuovo",
     "eaPerWeek": "Disponibilità energetica per settimana",
@@ -4603,6 +4641,7 @@
     "refOwnLab": "Riferimento del tuo laboratorio",
     "reference": "Riferimento",
     "refTypical": "Riferimento (tipico)",
+    "refRecommended": "Raccomandato",
     "eachLabOwn": "Ogni laboratorio ha i propri intervalli di riferimento – inserisci quello del tuo referto insieme al valore e Cat-O-Fit valuterà in base al tuo laboratorio.",
     "seasonalNote": "La vitamina D varia con la stagione – parte dell’andamento può dipendere da questo.",
     "noTrend": "Le misurazioni variano entro l’intervallo abituale – non se ne può ricavare nessun andamento.",
@@ -4636,7 +4675,11 @@
     "reportIntro": "Inserisci solo ciò che c’è sul tuo referto – le righe vuote non contano. L’intervallo di riferimento del tuo laboratorio è accanto al valore; ha la precedenza sugli intervalli standard.",
     "drawCircumstancesAll": "Circostanze del prelievo (valgono per tutti i valori)",
     "hardExercise48h": "Attività intensa nelle 48 ore precedenti",
-    "fasting": "A digiuno",
+    "fastingQuestion": "A digiuno (niente cibo da almeno 8 ore)?",
+    "fastingYes": "Sì",
+    "fastingNo": "No",
+    "fastingNotStated": "Non indicato",
+    "fastingMissing": "Eri a digiuno? Senza la risposta non si può interpretare: {items}.",
     "biotinTaken": "Ho preso biotina (anche in integratori per capelli o pelle)",
     "cycleDayOptional": "Giorno del ciclo (facoltativo)",
     "noteOptional": "Nota (facoltativa), es. laboratorio o occasione",
@@ -4678,6 +4721,7 @@
     "eaFfmEstimated": "stimata da peso e grasso corporeo",
     "ctxAfterExercise": "dopo attività intensa",
     "ctxFasting": "a digiuno",
+    "ctxNotFasting": "non a digiuno",
     "ctxCycleDay": "giorno {day} del ciclo",
     "ctxBiotin": "biotina assunta",
     "staleSeason": "o è di un’altra stagione",

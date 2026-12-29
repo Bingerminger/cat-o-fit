@@ -16,7 +16,7 @@ import * as store from './storage.js';
 import {
   el, icon, iconSvg, uid, nowIso, todayStr, fmtDate, sectionHead, emptyState,
   toast, openSheet, closeSheet, field, input, select, confirmDialog, toggle,
-  refreshView, infoButton,
+  refreshView, infoButton, segmented,
   fmtDec, fmtWeightDec,
   rerenderView,
 } from './ui.js';
@@ -25,8 +25,8 @@ import { lineChart, barChart, sparkline, donut } from './charts.js';
 import { moduleOff } from './nutrition.js';
 import {
   ANALYTES, ANALYTE_GROUPS, groupLabel, unitsFor, unitFactor, toCanonical, fromCanonical, overview, series,
-  shownUnit, toShown, unitLabel,
-  refRange, hasOwnRef, latest, migrateLabRecord, implausible, LAB_SCHEMA, labRecordsFromReport,
+  shownUnit, toShown, toShownDelta, unitLabel,
+  refRange, hasOwnRef, limitsProblem, latest, migrateLabRecord, implausible, fastingMatters, LAB_SCHEMA, labRecordsFromReport,
 } from './labs.js';
 import { LAB_SOURCES, labSourcesTeaser, inGermany } from './labsources.js';
 import {
@@ -353,8 +353,9 @@ function labStats(rows, labs, evaluate = true) {
 }
 
 const num = fmtDec;
-/** Range as text: "15–300" or "from 35" (no upper limit). */
-const fmtRange = (r) => (r[1] == null ? t('labsView.rangeFrom', { value: num(r[0]) }) : `${num(r[0])}–${num(r[1])}`);
+/** Range as text: "15–300", "from 35" (no upper limit) or "up to 5" (no lower limit). */
+const fmtRange = (r) => (r[1] == null ? t('labsView.rangeFrom', { value: num(r[0]) })
+  : r[0] == null ? t('labsView.rangeUpTo', { value: num(r[1]) }) : `${num(r[0])}–${num(r[1])}`);
 /** Value as it stood on the report when that is the unit shown (with SI units: always the report's
     unit, as before); otherwise converted into the unit the person chose. */
 function valueText(rec, key) {
@@ -365,7 +366,7 @@ function valueText(rec, key) {
   return `${num(toShown(key, rec.value))} ${unitLabel(shown)}`;
 }
 /** Canonical range → shown unit. */
-const shownRange = (key, r) => (r ? [toShown(key, r[0]), r[1] == null ? null : toShown(key, r[1])] : r);
+const shownRange = (key, r) => (r ? r.map((x) => (x == null ? null : toShown(key, x))) : r);
 const monthsText = (days) => tp('labsView.months', Math.round(days / 30));
 
 function valueRow(r, i, labs) {
@@ -374,7 +375,7 @@ function valueRow(r, i, labs) {
   const arrow = trd ? (trd.dir === 'up' ? '↑' : trd.dir === 'down' ? '↓' : '→') : '';
   const sub = [fmtDate(r.date), a.label];
   if (r.stale) sub.push(t('labsView.staleShort'));
-  if (trd && trd.dir !== 'flat') sub.push(t('labsView.perMonth', { arrow, value: num(Math.abs(toShown(r.key, trd.perMonth))), unit: unitLabel(shownUnit(r.key)) }));
+  if (trd && trd.dir !== 'flat') sub.push(t('labsView.perMonth', { arrow, value: num(Math.abs(toShownDelta(r.key, trd.perMonth))), unit: unitLabel(shownUnit(r.key)) }));
 
   // Mini trend right in the row: spot the trend without expanding.
   const pts = series(labs, r.key).map((l) => toShown(r.key, Number(l.value)));
@@ -416,8 +417,10 @@ function fillDetail(box, r) {
   const a = r.assessment;
   const rec = r.record || latest(labs, r.key);
   // Documenting only: the range from the person's own report (which is age-appropriate), no rating.
-  const ownOnly = a.status === 'unbewertet' && hasOwnRef(rec) ? [Number(rec.refLow), Number(rec.refHigh)] : null;
+  const ownOnly = a.status === 'unbewertet' && hasOwnRef(rec) ? refRange(r.key, null, rec) : null;
   const ref = a.ref || ownOnly;
+  // A guideline's limit is not called "usual": most people lie above some of them.
+  const refName = a.ownRef || ownOnly ? null : (ANALYTES[r.key] || {}).plain ? t('labsView.refRecommended') : t('labsView.refTypical');
   const sportDiffers = a.sport && (!ref || a.sport[0] !== ref[0] || a.sport[1] !== ref[1]);
   // Ranges are canonical; shown in the person's unit like the values.
   const refShown = shownRange(r.key, ref), sportShown = shownRange(r.key, a.sport);
@@ -425,18 +428,18 @@ function fillDetail(box, r) {
     // Both corridors: reference as a dashed frame, sport target range as a filled area.
     const bands = [];
     if (sportDiffers) bands.push({ lo: sportShown[0], hi: sportShown[1], kind: 'fill', label: t('labsView.sportRange') });
-    if (ref) bands.push({ lo: refShown[0], hi: refShown[1], kind: 'frame', label: a.ownRef || ownOnly ? t('labsView.refOwnLab') : t('labsView.reference') });
+    if (ref) bands.push({ lo: refShown[0], hi: refShown[1], kind: 'frame', label: !refName ? t('labsView.refOwnLab') : (ANALYTES[r.key] || {}).plain ? refName : t('labsView.reference') });
     box.appendChild(lineChart(pts, { label: t('labsView.chartLabel', { label: r.label || t('labsView.labValue') }), unit, height: 130, bands, color: TONE_COLOR[a.tone] }));
   }
   const ranges = [];
-  if (ref) ranges.push(`${a.ownRef || ownOnly ? t('labsView.refOwnLab') : t('labsView.refTypical')} ${fmtRange(refShown)} ${unit}`);
+  if (ref) ranges.push(`${refName || t('labsView.refOwnLab')} ${fmtRange(refShown)} ${unit}`);
   if (sportDiffers) ranges.push(`${t('labsView.sportRange')} ${fmtRange(sportShown)} ${unit}`);
   if (ranges.length) box.appendChild(el('div', { class: 'dim', style: { fontSize: '.76rem' }, text: ranges.join(' · ') }));
   if (a.ref && !a.ownRef) {
     box.appendChild(el('div', { class: 'dim', style: { fontSize: '.74rem', marginTop: '2px' }, text: t('labsView.eachLabOwn') }));
   }
   if (rec && rec.enteredUnit && unitLabel(rec.enteredUnit) !== unit) box.appendChild(el('div', { class: 'dim', style: { fontSize: '.74rem', marginTop: '2px' }, text: t('labsView.onReport', { entered: num(rec.enteredValue), enteredUnit: unitLabel(rec.enteredUnit), value: num(toShown(r.key, rec.value)), unit }) }));
-  const ctx = rec ? [rec.exercise48h && t('labsView.ctxAfterExercise'), rec.fasting && t('labsView.ctxFasting'), rec.cycleDay && t('labsView.ctxCycleDay', { day: rec.cycleDay }), rec.biotin && t('labsView.ctxBiotin')].filter(Boolean) : [];
+  const ctx = rec ? [rec.exercise48h && t('labsView.ctxAfterExercise'), rec.fasting && t('labsView.ctxFasting'), rec.fasting === false && t('labsView.ctxNotFasting'), rec.cycleDay && t('labsView.ctxCycleDay', { day: rec.cycleDay }), rec.biotin && t('labsView.ctxBiotin')].filter(Boolean) : [];
   if (ctx.length) box.appendChild(el('div', { class: 'dim', style: { fontSize: '.74rem', marginTop: '2px' }, text: t('labsView.drawContext', { items: ctx.join(' · ') }) }));
   if (a.blocked) box.appendChild(el('div', { class: 'muted mt-2', style: { fontSize: '.82rem' }, text: a.blocked }));
   (a.caveats || []).forEach((c) => box.appendChild(el('div', { class: 'muted mt-2', style: { fontSize: '.8rem', borderLeft: '3px solid var(--warn)', paddingLeft: '8px' }, text: c })));
@@ -552,13 +555,24 @@ export function openLabEntry() {
  * only what someone types in from the report is saved. Up to v3.19.0 the prefill
  * was saved as "your lab" and was even converted wrongly when the unit changed.
  */
+/** "Fasting?" with three answers: "not stated" is one of its own, so an old or unanswered value never counts as "no". */
+const fastingChoice = (value, onChange) => field(t('labsView.fastingQuestion'), segmented([
+  { value: true, label: t('labsView.fastingYes') }, { value: false, label: t('labsView.fastingNo') }, { value: null, label: t('labsView.fastingNotStated') },
+], value ?? null, onChange, { label: t('labsView.fastingQuestion') }));
+
+/** Unit a form starts with: the one the person last typed this value in, otherwise the one it is shown in. */
+function startUnit(key) {
+  const last = latest(store.get('labs'), key);
+  return last && last.enteredUnit && unitFactor(key, last.enteredUnit) ? last.enteredUnit : shownUnit(key);
+}
+
 /** Record a whole report: date and circumstances once, below them all values with unit and
     the reference range of the person's own lab. Empty rows are ignored. */
 function openReportSheet() {
   const profile = store.profile();
   const dateI = input({ type: 'date', value: todayStr(), max: todayStr() });
   const noteI = input({ type: 'text', placeholder: t('labsView.labOrOccasion') });
-  const ctx = { exercise48h: false, fasting: false, biotin: false };
+  const ctx = { exercise48h: false, fasting: null, biotin: false };
   const cycleI = input({ type: 'number', min: '1', max: '60', step: '1', inputmode: 'numeric', placeholder: t('labsView.exampleCycleDay') });
   const rows = [];
   const list = el('div', { class: 'lab-report' });
@@ -569,8 +583,12 @@ function openReportSheet() {
     items.forEach(([key, a]) => {
       const units = unitsFor(key);
       const valueI = input({ type: 'number', step: 'any', inputmode: 'decimal', placeholder: t('labsView.valuePlaceholder'), 'aria-label': t('labsView.ariaResult', { label: a.label }) });
-      const unitSel = select(units.map((u) => ({ value: u, label: unitLabel(u) })), shownUnit(key), { 'aria-label': t('labsView.ariaUnit', { label: a.label }) });
+      const unitSel = select(units.map((u) => ({ value: u, label: unitLabel(u) })), startUnit(key), { 'aria-label': t('labsView.ariaUnit', { label: a.label }) });
       if (units.length < 2) unitSel.disabled = true;
+      // Blood sugar and lipids: a lab writes them all in the same unit – the rows still empty follow.
+      if (a.plain) unitSel.addEventListener('change', () => rows.forEach((r) => {
+        if (ANALYTES[r.key].plain && r.valueI.value === '' && unitFactor(r.key, unitSel.value)) r.unitSel.value = unitSel.value;
+      }));
       const loI = input({ type: 'number', step: 'any', inputmode: 'decimal', placeholder: t('labsView.from'), 'aria-label': t('labsView.ariaRefFrom', { label: a.label }) });
       const hiI = input({ type: 'number', step: 'any', inputmode: 'decimal', placeholder: t('labsView.to'), 'aria-label': t('labsView.ariaRefTo', { label: a.label }) });
       rows.push({ key, valueI, unitSel, loI, hiI });
@@ -587,7 +605,8 @@ function openReportSheet() {
   const errBox = el('div', { class: 'card card--flat mt-2', role: 'alert', hidden: true, style: { borderLeft: '3px solid var(--warn)', fontSize: '.82rem' } });
   const saveBtn = el('button', { class: 'btn btn--primary btn--block' }, [icon('check'), t('labsView.saveReport')]);
   let confirmed = null;
-  list.addEventListener('input', () => { confirmed = null; errBox.hidden = true; saveBtn.lastChild.textContent = t('labsView.saveReport'); });
+  const reset = () => { confirmed = null; errBox.hidden = true; saveBtn.lastChild.textContent = t('labsView.saveReport'); };
+  list.addEventListener('input', reset);
   saveBtn.addEventListener('click', () => {
     const res = labRecordsFromReport({
       date: dateI.value || todayStr(), note: noteI.value,
@@ -596,7 +615,10 @@ function openReportSheet() {
     }, { sex: profile.sex });
     if (res.errors.length) { errBox.textContent = res.errors.join(' · '); errBox.hidden = false; return; }
     if (!res.records.length) { toast(t('labsView.enterOneValue'), 'bad'); return; }
-    const msg = res.implausible.length ? t('labsView.implausibleReport', { items: res.implausible.join(', ') }) : null;
+    const msg = [
+      res.implausible.length ? t('labsView.implausibleReport', { items: res.implausible.join(', ') }) : '',
+      res.askFasting.length ? t('labsView.fastingMissing', { items: res.askFasting.join(', ') }) : '',
+    ].filter(Boolean).join(' ') || null;
     if (msg && confirmed !== msg) { confirmed = msg; errBox.textContent = msg; errBox.hidden = false; saveBtn.lastChild.textContent = t('labsView.saveAnyway'); return; }
     const now = nowIso();
     const saved = store.upsertMany('labs', res.records.map((r) => ({ ...r, id: uid('lab'), createdAt: now, updatedAt: now })));
@@ -610,8 +632,8 @@ function openReportSheet() {
       el('p', { class: 'muted', style: { fontSize: '.82rem' }, text: t('labsView.reportIntro') }),
       list,
       el('div', { class: 'field__label mt-3', text: t('labsView.drawCircumstancesAll') }),
+      fastingChoice(null, (v) => { ctx.fasting = v; reset(); }),
       ctxRow(t('labsView.hardExercise48h'), 'exercise48h'),
-      ctxRow(t('labsView.fasting'), 'fasting'),
       ctxRow(t('labsView.biotinTaken'), 'biotin'),
       profile.sex === 'm' ? null : field(t('labsView.cycleDayOptional'), cycleI),
       errBox,
@@ -624,7 +646,7 @@ function openValueSheet(elig = currentEligibility(), existing = null) {
   const profile = store.profile();
   const ex = existing ? migrateLabRecord(existing) : null;
   let key = ex && ANALYTES[ex.analyte] ? ex.analyte : 'ferritin';
-  let unit = ex && ex.enteredUnit && unitFactor(key, ex.enteredUnit) ? ex.enteredUnit : shownUnit(key);
+  let unit = ex && ex.enteredUnit && unitFactor(key, ex.enteredUnit) ? ex.enteredUnit : ex ? shownUnit(key) : startUnit(key);
   // Child and adolescent profile: no adult ranges as placeholders – the report knows the matching ones.
   const suggest = elig.labsEvaluate;
   const inUnit = (v) => (v == null ? '' : String(fromCanonical(key, v, unit)));
@@ -643,9 +665,10 @@ function openValueSheet(elig = currentEligibility(), existing = null) {
     return num(Number(v.toFixed(d)));
   };
   const fillPlaceholders = () => {
-    const r = suggest ? refRange(key, profile.sex) : null;
-    refLoI.placeholder = r ? t('labsView.exampleValue', { value: nice(fromCanonical(key, r[0], unit)) }) : t('labsView.from');
-    refHiI.placeholder = r && r[1] != null ? t('labsView.exampleValue', { value: nice(fromCanonical(key, r[1], unit)) }) : t('labsView.to');
+    const r = suggest ? refRange(key, profile.sex, { fasting: ctx.fasting }) : null;
+    const example = (v, empty) => (r && v != null ? t('labsView.exampleValue', { value: nice(fromCanonical(key, v, unit)) }) : empty);
+    refLoI.placeholder = example(r && r[0], t('labsView.from'));
+    refHiI.placeholder = example(r && r[1], t('labsView.to'));
     refUnitLbl.textContent = unit;
   };
 
@@ -653,7 +676,7 @@ function openValueSheet(elig = currentEligibility(), existing = null) {
   const drawUnits = (keep = false) => {
     unitSel.innerHTML = '';
     const opts = unitsFor(key);
-    if (!keep || !opts.includes(unit)) unit = shownUnit(key);
+    if (!keep || !opts.includes(unit)) unit = startUnit(key);
     opts.forEach((u) => { const o = el('option', { value: u, text: unitLabel(u) }); if (u === unit) o.selected = true; unitSel.appendChild(o); });
     unitSel.disabled = opts.length < 2;
   };
@@ -676,23 +699,33 @@ function openValueSheet(elig = currentEligibility(), existing = null) {
   const hintBox = el('div', { class: 'muted', style: { fontSize: '.8rem', marginTop: '-4px' }, text: ANALYTES[key].hint || '' });
   analyteSel.addEventListener('change', () => {
     key = analyteSel.value; drawUnits(); refLoI.value = ''; refHiI.value = '';
-    fillPlaceholders(); hintBox.textContent = ANALYTES[key].hint || ''; confirm.reset();
+    drawFasting(); fillPlaceholders(); hintBox.textContent = ANALYTES[key].hint || ''; confirm.reset();
   });
   drawUnits(true);
-  fillPlaceholders();
 
   // Circumstances of the blood draw (optional) – context rules derive from them (load, cycle, biotin).
   // For a new value from the same day, we adopt the details of the other value.
-  const sameDay = !ex && store.get('labs').find((l) => l.date === dateI.value && (l.exercise48h || l.fasting || l.biotin || l.cycleDay));
+  const sameDay = !ex && store.get('labs').find((l) => l.date === dateI.value && (l.exercise48h || l.fasting != null || l.biotin || l.cycleDay));
   const ctxSrc = ex || sameDay || {};
-  const ctx = { exercise48h: !!ctxSrc.exercise48h, fasting: !!ctxSrc.fasting, biotin: !!ctxSrc.biotin };
+  const ctx = { exercise48h: !!ctxSrc.exercise48h, fasting: ctxSrc.fasting ?? null, biotin: !!ctxSrc.biotin };
   const cycleI = input({ type: 'number', min: '1', max: '60', step: '1', inputmode: 'numeric', placeholder: t('labsView.exampleCycleDay'), value: ctxSrc.cycleDay ? String(ctxSrc.cycleDay) : '' });
   const ctxRow = (label, k) => el('div', { class: 'row row--between', style: { padding: '6px 0', gap: '12px', alignItems: 'center' } }, [
     el('span', { style: { fontSize: '.84rem' }, text: label }), toggle(ctx[k], (v) => { ctx[k] = v; }, label),
   ]);
-  const ctxBody = el('div', { hidden: !(ctxSrc.exercise48h || ctxSrc.fasting || ctxSrc.biotin || ctxSrc.cycleDay) }, [
+  // "Fasting?" stands right below the value where the rating depends on it, otherwise with the other circumstances.
+  const askFasting = el('div'), fastingInCtx = el('div');
+  const drawFasting = () => {
+    askFasting.innerHTML = ''; fastingInCtx.innerHTML = '';
+    const a = ANALYTES[key], asks = !!(a.fastingOnly || a.refNotFasting);
+    const choice = fastingChoice(ctx.fasting, (v) => { ctx.fasting = v; fillPlaceholders(); confirm.reset(); });
+    if (asks) choice.classList.add('mt-3');
+    (asks ? askFasting : fastingInCtx).appendChild(choice);
+  };
+  drawFasting();
+  fillPlaceholders();
+  const ctxBody = el('div', { hidden: !(ctxSrc.exercise48h || ctxSrc.fasting != null || ctxSrc.biotin || ctxSrc.cycleDay) }, [
+    fastingInCtx,
     ctxRow(t('labsView.hardExercise48h'), 'exercise48h'),
-    ctxRow(t('labsView.fasting'), 'fasting'),
     ctxRow(t('labsView.biotinTaken'), 'biotin'),
     profile.sex === 'm' ? null : field(t('labsView.cycleDayOptional'), cycleI),
   ]);
@@ -716,23 +749,22 @@ function openValueSheet(elig = currentEligibility(), existing = null) {
   saveBtn.onclick = () => {
     const v = toCanonical(key, valueI.value, unit);
     if (v == null) { toast(t('labsView.enterValidValue'), 'bad'); return; }
-    const hasLo = refLoI.value !== '', hasHi = refHiI.value !== '';
-    if (hasLo !== hasHi) { toast(t('labsView.enterBothLimits'), 'bad'); return; }
-    const rLo = hasLo ? toCanonical(key, refLoI.value, unit) : null;
-    const rHi = hasHi ? toCanonical(key, refHiI.value, unit) : null;
-    if (hasLo && !(rHi > rLo)) { toast(t('labsView.upperLimit'), 'bad'); return; }
-    if (!confirm.ok(implausible(key, v, profile.sex)
-      ? t('labsView.implausibleValue', { value: num(valueI.value), unit, label: ANALYTES[key].label })
-      : null)) return;
+    const [rLo, rHi] = [refLoI, refHiI].map((i) => (i.value !== '' ? toCanonical(key, i.value, unit) : null));
+    const problem = limitsProblem(key, rLo, rHi);
+    if (problem) { toast(problem === 'missing' ? t('labsView.enterBothLimits') : t('labsView.upperLimit'), 'bad'); return; }
+    if (!confirm.ok([
+      implausible(key, v, profile.sex) ? t('labsView.implausibleValue', { value: num(valueI.value), unit, label: ANALYTES[key].label }) : '',
+      ctx.fasting == null && fastingMatters(key, v) ? t('labsView.fastingMissing', { items: ANALYTES[key].label }) : '',
+    ].filter(Boolean).join(' '))) return;
     const cycleDay = parseInt(cycleI.value, 10);
     const rec = {
       ...(ex || {}),
       id: ex ? ex.id : uid('lab'), analyte: key, value: v, unit: ANALYTES[key].unit,
       date: dateI.value || todayStr(), note: noteI.value.trim() || null,
-      refLow: rLo, refHigh: rHi, refSource: hasLo ? 'lab' : null,
+      refLow: rLo, refHigh: rHi, refSource: rLo != null || rHi != null ? 'lab' : null,
       enteredValue: unit !== ANALYTES[key].unit ? Number(valueI.value) : null,
       enteredUnit: unit !== ANALYTES[key].unit ? unit : null,
-      exercise48h: ctx.exercise48h || null, fasting: ctx.fasting || null, biotin: ctx.biotin || null,
+      exercise48h: ctx.exercise48h || null, fasting: ctx.fasting, biotin: ctx.biotin || null,
       cycleDay: Number.isFinite(cycleDay) && cycleDay > 0 ? cycleDay : null,
       schema: LAB_SCHEMA, createdAt: (ex && ex.createdAt) || nowIso(), updatedAt: nowIso(),
     };
@@ -747,6 +779,7 @@ function openValueSheet(elig = currentEligibility(), existing = null) {
       field(t('labsView.analyte'), analyteSel), hintBox,
       field(t('labsView.date'), dateI),
       el('div', { class: 'field__row' }, [field(t('labsView.measuredValue'), valueI), field(t('labsView.unit'), unitSel)]),
+      askFasting,
       warnBox,
       el('div', { class: 'field__label', text: t('labsView.refRangeLab') }),
       el('div', { class: 'row gap-2' }, [

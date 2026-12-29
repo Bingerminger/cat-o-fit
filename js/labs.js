@@ -30,8 +30,10 @@ import { units } from './units.js';
  * Sport-relevant analytes. Per entry:
  *   unit        canonical unit (the one that is stored)
  *   alt         other units common in Germany with factor -> canonical
- *   ref         lab reference range [min, max|null] (rough default; `bySex` possible,
- *               `null` as upper limit = no upper limit)
+ *   offset      for a unit whose zero lies elsewhere (HbA1c in %): canonical = value · factor + offset
+ *   digits      decimals per unit for display (otherwise as stored, converted ones with three significant digits)
+ *   ref         lab reference range [min|null, max|null] (rough default; `bySex` possible,
+ *               `null` = no limit on that side – there the report often prints one limit only)
  *   needsSex    cannot be assessed without sex (or own lab range)
  *   sport       sport target range [min, max|null] (optional, `sportBySex` possible)
  *   sportFirst  above the lab range but within the sport range = "common in people who train"
@@ -41,6 +43,12 @@ import { units } from './units.js';
  *   biotin      immunoassay that biotin supplements can distort
  *   cycle       cycle-dependent – for women only assessable with their own lab range
  *   rcv         reference change value in % (minimum change from which a trend counts)
+ *   plain       a recommended limit (guideline), not a lab's reference range: named like that, no sport target, no
+ *               projection; outside it the tone stays calm until `clarify` (`clarifyLow`) – from there on the text
+ *               sends the person to a doctor
+ *   fastingOnly the range applies to fasting blood only; `clarifyNotFasting`: from here on high in any case
+ *   refNotFasting range for blood that was not drawn fasting (or where nobody said so)
+ *   plausible   [min, max] outside of which the unit is probably wrong
  *   validDays   how long a value supports recommendations (afterwards "have it re-measured")
  *   source      basis of the ranges
  */
@@ -164,12 +172,67 @@ export const ANALYTES = {
     get source() { return t('labs.analyte.urea.source'); },
     get hint() { return t('labs.analyte.urea.hint'); },
   },
+  /* Blood sugar and blood lipids (4.5): general health values, not sport values. Their limits are recommendations –
+     most adults lie above that for cholesterol –, so the app calls them that and says nothing about the personal risk.
+     mg/dl limits are converted from mmol/l; the guidelines round them (193 here, 190 there).
+     rcv after Fraser like CRP, TSH and CK (CVA 5 %), CVI: HbA1c 1.6, glucose 5.0, total 5.7, LDL 7.9, HDL 5.7,
+     triglycerides 20.4 %. Sources: docs/knowledge/methods-and-sources.md */
+  hba1c: {
+    get label() { return t('labs.analyte.hba1c.label'); }, unit: 'mmol/mol', group: 'Blutzucker & Blutfette',
+    // Master equation: % = 0.09148 · mmol/mol + 2.152
+    alt: { '%': 1 / 0.09148 }, offset: { '%': -2.152 / 0.09148 }, digits: { 'mmol/mol': 1, '%': 1 },
+    // DDG 2025: below 39 mmol/mol (5.7 %) no diabetes, from 48 (6.5 % = 47.5) on diabetes.
+    ref: [null, 38], plain: true, clarify: 47.5, plausible: [15, 180], rcv: 15, validDays: 365,
+    get source() { return t('labs.analyte.hba1c.source'); },
+    get hint() { return t('labs.analyte.hba1c.hint'); },
+  },
+  glucose: {
+    get label() { return t('labs.analyte.glucose.label'); }, unit: 'mmol/l', alt: { 'mg/dl': 0.05551 }, group: 'Blutzucker & Blutfette',
+    digits: { 'mmol/l': 2, 'mg/dl': 0 },
+    // DDG 2025: fasting below 5.55 (100 mg/dl) no diabetes, from 7.0 (126 mg/dl = 6.99) on, or 11.1 at any time, diabetes.
+    // Endocrine Society 2009: above 3.9 clearly normal, symptoms from about 3.0 down.
+    ref: [3.9, 5.5], plain: true, fastingOnly: true, clarify: 6.99, clarifyNotFasting: 11.1, clarifyLow: 3, plausible: [1.5, 35], rcv: 20, validDays: 365,
+    get source() { return t('labs.analyte.glucose.source'); },
+    get hint() { return t('labs.analyte.glucose.hint'); },
+  },
+  cholesterol: {
+    get label() { return t('labs.analyte.cholesterol.label'); }, unit: 'mmol/l', alt: { 'mg/dl': 0.02586 }, group: 'Blutzucker & Blutfette',
+    digits: { 'mmol/l': 2, 'mg/dl': 0 },
+    // EAS/EFLM 2016 and 2020, also below: flagged from 5 on.
+    ref: [null, 5], plain: true, plausible: [1.5, 20], rcv: 21, validDays: 365,
+    get source() { return t('labs.sourceLipids'); },
+    get hint() { return t('labs.analyte.cholesterol.hint'); },
+  },
+  ldl: {
+    get label() { return t('labs.analyte.ldl.label'); }, unit: 'mmol/l', alt: { 'mg/dl': 0.02586 }, group: 'Blutzucker & Blutfette',
+    digits: { 'mmol/l': 2, 'mg/dl': 0 },
+    // Flagged from 3 on; above 5 the consensus refers to a specialist.
+    ref: [null, 3], plain: true, clarify: 5, plausible: [0.2, 20], rcv: 26, validDays: 365,
+    get source() { return t('labs.sourceLipids'); },
+    get hint() { return t('labs.analyte.ldl.hint'); },
+  },
+  hdl: {
+    get label() { return t('labs.analyte.hdl.label'); }, unit: 'mmol/l', alt: { 'mg/dl': 0.02586 }, group: 'Blutzucker & Blutfette',
+    digits: { 'mmol/l': 2, 'mg/dl': 0 },
+    // Update 2020: men 1.0, women 1.2 (2016: 1.0 for both).
+    ref: [1, null], bySex: { m: [1, null], w: [1.2, null] }, plain: true, plausible: [0.2, 6], rcv: 21, validDays: 365,
+    get source() { return t('labs.sourceLipids'); },
+    get hint() { return t('labs.analyte.hdl.hint'); },
+  },
+  triglycerides: {
+    get label() { return t('labs.analyte.triglycerides.label'); }, unit: 'mmol/l', alt: { 'mg/dl': 0.01129 }, group: 'Blutzucker & Blutfette',
+    digits: { 'mmol/l': 2, 'mg/dl': 0 },
+    // Flagged from 1.7 on fasting, from 2 on otherwise; above 10 the consensus refers to a specialist.
+    ref: [null, 1.7], refNotFasting: [null, 2], plain: true, clarify: 10, plausible: [0.2, 25], rcv: 58, validDays: 365,
+    get source() { return t('labs.sourceLipids'); },
+    get hint() { return t('labs.analyte.triglycerides.hint'); },
+  },
 };
 
 /** Groups in a sensible display order. */
 export const ANALYTE_GROUPS = [
   'Eisenstatus', 'Vitamine', 'Mineralstoffe', 'Hormone & Stoffwechsel',
-  'Belastung & Regeneration', 'Entzündung',
+  'Belastung & Regeneration', 'Entzündung', 'Blutzucker & Blutfette',
 ];
 
 /** Display name of an analyte group (the group itself stays the German internal value). */
@@ -181,6 +244,7 @@ export function groupLabel(group) {
     case 'Hormone & Stoffwechsel': return t('labs.group.hormones');
     case 'Belastung & Regeneration': return t('labs.group.loadRecovery');
     case 'Entzündung': return t('labs.group.inflammation');
+    case 'Blutzucker & Blutfette': return t('labs.group.sugarLipids');
     default: return group;
   }
 }
@@ -198,13 +262,16 @@ export function unitsFor(key) {
   return [a.unit, ...Object.keys(a.alt || {})];
 }
 
-/** Factor of a unit -> canonical (1 for the canonical unit), otherwise null. */
+/** Factor of a unit -> canonical (1 for the canonical unit), otherwise null. The factor alone converts differences;
+    for values there are toCanonical/fromCanonical, which also know the offset. */
 export function unitFactor(key, unit) {
   const a = ANALYTES[key];
   if (!a) return null;
   if (!unit || unit === a.unit) return 1;
   return (a.alt || {})[unit] || null;
 }
+
+const unitOffset = (key, unit) => (ANALYTES[key].offset || {})[unit] || 0;
 
 /**
  * Converts a value into the canonical unit. Most common source of error with
@@ -215,7 +282,7 @@ export function toCanonical(key, value, unit) {
   const v = Number(value);
   const f = unitFactor(key, unit);
   if (f == null || value === '' || value == null || !Number.isFinite(v)) return null;
-  return f === 1 ? v : Math.round(v * f * 1000) / 1000;
+  return f === 1 ? v : Math.round((v * f + unitOffset(key, unit)) * 1000) / 1000;
 }
 
 /** Converts a canonical value into another unit (for placeholders and display). */
@@ -223,7 +290,7 @@ export function fromCanonical(key, value, unit) {
   const v = Number(value);
   const f = unitFactor(key, unit);
   if (f == null || !Number.isFinite(v)) return null;
-  return f === 1 ? v : Math.round((v / f) * 1000) / 1000;
+  return f === 1 ? v : Math.round(((v - unitOffset(key, unit)) / f) * 1000) / 1000;
 }
 
 /* --------------------- Conventional lab units (v4.1) ---------------------- */
@@ -235,6 +302,7 @@ const CONVENTIONAL = {
   ferritin: 'ng/ml', vitaminD: 'ng/ml', b12total: 'pg/ml', folate: 'ng/ml', magnesium: 'mg/dl',
   magnesiumSerum: 'mg/dl', zinc: 'µg/dl', tsh: 'µIU/ml', ft3: 'pg/ml', testosterone: 'ng/dl',
   estradiol: 'pg/ml', urea: 'mg/dl (BUN)',
+  hba1c: '%', glucose: 'mg/dl', cholesterol: 'mg/dl', ldl: 'mg/dl', hdl: 'mg/dl', triglycerides: 'mg/dl',
 };
 const conventional = () => units().labs === 'conventional';
 
@@ -244,14 +312,19 @@ export function shownUnit(key) {
   if (!a) return '';
   return conventional() && CONVENTIONAL[key] ? CONVENTIONAL[key] : a.unit;
 }
-/** Canonical value (or difference) → value in the shown unit; converted values to three significant
-    digits, as labs report them (75 nmol/l → 30 ng/ml, not 30.048). */
+/** Canonical value → value in the shown unit; converted values to three significant
+    digits, as labs report them (75 nmol/l → 30 ng/ml, not 30.048) – or with the `digits` of the unit. */
 export function toShown(key, value) {
   if (value == null || value === '') return value;
-  const u = shownUnit(key);
-  if (u === (ANALYTES[key] || {}).unit) return Number(value);
-  const v = fromCanonical(key, value, u);
-  return v == null || v === 0 ? v : Number(v.toPrecision(3));
+  const a = ANALYTES[key] || {}, u = shownUnit(key), digits = (a.digits || {})[u];
+  const v = u === a.unit ? Number(value) : fromCanonical(key, value, u);
+  if (v != null && digits != null) return Number(v.toFixed(digits));
+  return u === a.unit || v == null || v === 0 ? v : Number(v.toPrecision(3));
+}
+/** A difference (the change per month) in the shown unit: only the factor counts, never the offset. */
+export function toShownDelta(key, delta) {
+  const f = unitFactor(key, shownUnit(key));
+  return f === 1 || !delta ? delta : Number((delta / f).toPrecision(3));
 }
 /** Unit as written for the person: conventional style capitalises the litre ("mg/dL", "ng/mL"). */
 export function unitLabel(unit) {
@@ -311,12 +384,30 @@ export function migrateLabs(labs = []) {
 
 /* ------------------------------ Ranges --------------------------------- */
 
+/** Side on which the usual range is open: 'low' (“up to 5”), 'high' (“from 1”) or null. */
+export function openSide(key) {
+  const r = (ANALYTES[key] || {}).ref;
+  return !r ? null : r[0] == null ? 'low' : r[1] == null ? 'high' : null;
+}
+
+/**
+ * Can these limits (numbers or null) be a reference range? Both belong together – unless the usual range has one
+ * side only: “LDL < 3.0” is all a report prints.
+ * @returns {null|'missing'|'order'} null = fine (also: none at all)
+ */
+export function limitsProblem(key, lo, hi) {
+  if (lo == null && hi == null) return null;
+  if (lo == null) return openSide(key) === 'low' ? null : 'missing';
+  if (hi == null) return openSide(key) === 'high' ? null : 'missing';
+  return hi > lo ? null : 'order';
+}
+
 /** Does the reference range of this record come from the user's own lab? */
 export function hasOwnRef(record) {
   if (!record || record.refSource === 'default') return false;
-  const lo = Number(record.refLow);
-  const hi = Number(record.refHigh);
-  return record.refLow != null && record.refHigh != null && Number.isFinite(lo) && Number.isFinite(hi) && hi > lo;
+  const [lo, hi] = [record.refLow, record.refHigh].map((x) => (x == null ? null : Number(x)));
+  if ((lo == null && hi == null) || Number.isNaN(lo) || Number.isNaN(hi)) return false;
+  return limitsProblem(record.analyte, lo, hi) === null;
 }
 
 /**
@@ -330,18 +421,28 @@ export function hasOwnRef(record) {
  * – a "union range" would have rated men with anaemia as good.
  *
  * @param {object|null} record lab-value record with optional refLow/refHigh
- * @returns {[number, number|null]|null}
+ * @returns {[number|null, number|null]|null}
  */
 export function refRange(key, sex, record = null, { pregnant = false } = {}) {
-  if (hasOwnRef(record)) return [Number(record.refLow), Number(record.refHigh)];
+  if (hasOwnRef(record)) return [record.refLow, record.refHigh].map((x) => (x == null ? null : Number(x)));
   const a = ANALYTES[key];
   if (!a) return null;
   let r = null;
   if (a.bySex && sex && a.bySex[sex]) r = a.bySex[sex];
   else if (a.needsSex) return null;
-  else r = a.ref || null;
+  else r = (a.refNotFasting && !fasted(record) ? a.refNotFasting : a.ref) || null;
   if (r && pregnant && a.pregnancyLow != null && sex === 'w') r = [a.pregnancyLow, r[1]];
   return r;
+}
+
+/** Was the blood drawn fasting? Only a clear yes counts; “not stated” is no answer. */
+const fasted = (record) => !!record && record.fasting === true;
+
+/** Would the answer to “fasting?” change how this value is rated? (Then the forms ask before saving.) */
+export function fastingMatters(key, value) {
+  const a = ANALYTES[key], v = Number(value);
+  if (!a || !(a.fastingOnly || a.refNotFasting) || !above(v, a.ref[1])) return false;
+  return a.fastingOnly ? v < a.clarifyNotFasting : !above(v, a.refNotFasting[1]);
 }
 
 /** Sport range (per sex, where stored). */
@@ -437,6 +538,13 @@ export function assess(key, value, { sex = null, labs = [], today = null, record
     const day = rec && rec.cycleDay ? ` ${t('labs.cycleDayNoted', { day: rec.cycleDay })}` : '';
     return blockedResult(t('labs.blockedCycle', { label: a.label, day }));
   }
+  // Blood sugar and lipids change in pregnancy (and while breastfeeding): the usual limits say nothing then.
+  if (a.plain && pregnant && !ownRef) return blockedResult(t('labs.blockedPregnancy', { label: a.label }));
+  // Blood sugar after a meal: a normal value is normal all the same, a raised one says nothing – unless it is very high.
+  if (a.fastingOnly && !fasted(rec) && above(v, ref[1]) && v < a.clarifyNotFasting) {
+    return blockedResult(rec && rec.fasting === false ? t('labs.blockedNotFasting', { label: a.label }) : t('labs.blockedFastingUnknown', { label: a.label }));
+  }
+  if (a.refNotFasting && !ownRef && rec && rec.fasting == null && above(v, a.ref[1])) caveats.push(t('labs.caveatFastingUnknown'));
   // Raised after hard exertion (CK, urea, CRP): only meaningful at rest.
   if (a.exercise && rec && rec.exercise48h && ref[1] != null && v > ref[1]) {
     return blockedResult(t('labs.blockedExercise', { label: a.label }));
@@ -472,6 +580,7 @@ export function assess(key, value, { sex = null, labs = [], today = null, record
   if (a.sportFirst && sport && ref[1] != null && above(v, ref[1]) && (sport[1] == null || !above(v, sport[1]))) {
     return { ...base, status: 'grenzwertig', side: 'high', label: t('labs.highForAthletes'), tone: 'warn' };
   }
+  if (a.plain) return assessPlain(a, v, base);
   if (below(v, ref[0])) {
     const deficient = a.deficiencyBelow != null && below(v, a.deficiencyBelow);
     return { ...base, status: 'niedrig', side: 'low', label: deficient ? t('labs.belowRangeDeficient') : t('labs.belowRange'), tone: 'bad', deficient };
@@ -480,6 +589,17 @@ export function assess(key, value, { sex = null, labs = [], today = null, record
   if (sport && below(v, sport[0])) return { ...base, status: 'grenzwertig', side: 'low', label: a.greyLabel || t('labs.normalButTight'), tone: 'warn' };
   if (sport && sport[1] != null && above(v, sport[1])) return { ...base, status: 'grenzwertig', side: 'high', label: t('labs.normalButHigh'), tone: 'warn' };
   return { ...base, status: 'gut', side: null, label: t('labs.favourable'), tone: 'good' };
+}
+
+/** Inside or outside the recommended limit – or the range of the own lab –, nothing more (see `plain`). */
+function assessPlain(a, v, base) {
+  const [lo, hi] = base.ref, own = base.ownRef;
+  const clarify = (a.clarify != null && v >= a.clarify) || (a.clarifyLow != null && v < a.clarifyLow);
+  if (clarify) base.caveats.push(t('labs.caveatClarify'));
+  const tone = clarify ? 'bad' : 'warn';
+  if (lo != null && below(v, lo)) return { ...base, status: 'niedrig', side: 'low', label: own ? t('labs.belowRange') : t('labs.belowRecommended'), tone };
+  if (hi != null && above(v, hi)) return { ...base, status: 'hoch', side: 'high', label: own ? t('labs.aboveRange') : t('labs.aboveRecommended'), tone };
+  return { ...base, status: 'gut', side: null, label: own ? t('labs.inOwnRange') : t('labs.inRecommended'), tone: 'good' };
 }
 
 /**
@@ -492,7 +612,11 @@ export function assess(key, value, { sex = null, labs = [], today = null, record
  * @returns {{dir, perMonth, n, daysToLimit:number|null, limit:number|null, limitSide:'low'|'high'|null, seasonal:boolean}|null}
  */
 export function trend(labs = [], key, { days = 540, sex = null } = {}) {
-  const all = series(labs, key);
+  const a = ANALYTES[key] || {};
+  let all = series(labs, key);
+  // Blood sugar and triglycerides: only values drawn alike can be compared – a meal is no trend.
+  if (a.fastingOnly) all = all.filter(fasted);
+  else if (a.refNotFasting) all = all.filter((l) => fasted(l) === fasted(all.at(-1)));
   if (all.length < 3) return null;
   const last = all.at(-1);
   const pts = all.filter((l) => diffDays(l.date, last.date) <= days);
@@ -511,7 +635,6 @@ export function trend(labs = [], key, { days = 540, sex = null } = {}) {
   if (!denom) return null;
   const slope = xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / denom; // per day
 
-  const a = ANALYTES[key] || {};
   const perMonth = Math.round(slope * 30 * 100) / 100;
   const relChange = my ? Math.abs(slope * span) / Math.abs(my) * 100 : 0;
   const dir = relChange < (a.rcv || DEFAULT_RCV) ? 'flat' : (slope > 0 ? 'up' : 'down');
@@ -569,12 +692,14 @@ export function overview(labs = [], { sex = null, today = null, evaluate = true,
  * Plausibility of an input: far outside the default (below 0.2 × lower limit,
  * above 5 × upper limit) → probably the wrong unit. Very high CRP, CK or
  * urea values do occur for real, however (infection, muscle damage) – there only
- * the lower limit is checked.
+ * the lower limit is checked. Blood sugar and lipids bring their own limits (`plausible`): they have no lower
+ * reference limit, and mg/dl typed as mmol/l must be noticed in both directions.
  */
 export function implausible(key, canonicalValue, sex = null) {
   const a = ANALYTES[key];
   const v = Number(canonicalValue);
   if (!a || !Number.isFinite(v)) return false;
+  if (a.plausible) return v < a.plausible[0] || v > a.plausible[1];
   const r = (a.bySex && sex && a.bySex[sex]) || a.ref || (a.bySex && (a.bySex.m || a.bySex.w));
   if (!r) return false;
   if (r[0] > 0 && v < r[0] * 0.2) return true;
@@ -586,12 +711,13 @@ export function implausible(key, canonicalValue, sex = null) {
  * Several values of ONE report at once (MKT-09) → records as with single entry.
  * `rows`: [{ key, value, unit, refLow, refHigh }] as text from the fields (comma or point);
  * empty values do not count. `ctx`: circumstances of the blood draw, apply to all values.
- * Returns the records (without id/timestamp), errors per value and the values with an
- * implausible order of magnitude (check the unit?).
- * @returns {{records: object[], errors: string[], implausible: string[]}}
+ * `ctx.fasting`: true, false or null (not stated).
+ * Returns the records (without id/timestamp), errors per value, the values with an
+ * implausible order of magnitude (check the unit?) and those that cannot be rated without the answer to “fasting?”.
+ * @returns {{records: object[], errors: string[], implausible: string[], askFasting: string[]}}
  */
 export function labRecordsFromReport({ date, note = '', ctx = {}, rows = [] } = {}, { sex = null } = {}) {
-  const records = [], errors = [], odd = [];
+  const records = [], errors = [], odd = [], ask = [];
   const txt = (v) => String(v == null ? '' : v).trim().replace(',', '.');
   for (const r of rows) {
     const a = ANALYTES[r && r.key];
@@ -600,20 +726,22 @@ export function labRecordsFromReport({ date, note = '', ctx = {}, rows = [] } = 
     const v = toCanonical(r.key, txt(r.value), unit);
     if (v == null) { errors.push(t('labs.errorInvalidValue', { label: a.label })); continue; }
     const lo0 = txt(r.refLow), hi0 = txt(r.refHigh);
-    if ((lo0 === '') !== (hi0 === '')) { errors.push(t('labs.errorBothLimits', { label: a.label })); continue; }
     const lo = lo0 !== '' ? toCanonical(r.key, lo0, unit) : null;
     const hi = hi0 !== '' ? toCanonical(r.key, hi0, unit) : null;
-    if (lo0 !== '' && !(lo != null && hi != null && hi > lo)) { errors.push(t('labs.errorUpperLimit', { label: a.label })); continue; }
+    const unreadable = (lo0 !== '' && lo == null) || (hi0 !== '' && hi == null), problem = unreadable ? 'order' : limitsProblem(r.key, lo, hi);
+    if (problem === 'missing') { errors.push(t('labs.errorBothLimits', { label: a.label })); continue; }
+    if (problem) { errors.push(t('labs.errorUpperLimit', { label: a.label })); continue; }
     if (implausible(r.key, v, sex)) odd.push(a.label);
+    if (typeof ctx.fasting !== 'boolean' && fastingMatters(r.key, v)) ask.push(a.label);
     records.push({
       analyte: r.key, value: v, unit: a.unit, date, note: note ? String(note).trim() || null : null,
-      refLow: lo, refHigh: hi, refSource: lo != null ? 'lab' : null,
+      refLow: lo, refHigh: hi, refSource: lo != null || hi != null ? 'lab' : null,
       enteredValue: unit !== a.unit ? Number(txt(r.value)) : null,
       enteredUnit: unit !== a.unit ? unit : null,
-      exercise48h: ctx.exercise48h || null, fasting: ctx.fasting || null, biotin: ctx.biotin || null,
+      exercise48h: ctx.exercise48h || null, fasting: ctx.fasting ?? null, biotin: ctx.biotin || null,
       cycleDay: Number(ctx.cycleDay) > 0 ? Number(ctx.cycleDay) : null,
       schema: LAB_SCHEMA,
     });
   }
-  return { records, errors, implausible: odd };
+  return { records, errors, implausible: odd, askFasting: ask };
 }
